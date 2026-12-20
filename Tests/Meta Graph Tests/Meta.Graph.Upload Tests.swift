@@ -34,7 +34,7 @@ extension Meta.Graph.Upload.Test.Unit {
 }
 
 extension Meta.Graph.Upload.Test.Integration {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the upload built over the served fake answers with Meta's success`() async throws {
         let upload = Meta.Graph.Upload(sending: Meta.Graph.Upload.served(.invented))
         let file = Meta.Graph.Upload.File(address: IETF.RFC.`3986`.URI(unchecked: "https://example.com/film.mp4"))

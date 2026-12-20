@@ -123,7 +123,7 @@ extension Meta.Graph.API.Test.Unit {
 }
 
 extension Meta.Graph.API.Test.Integration {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the root built over the served fake answers each call as the implementation does`() async throws {
         let graph = Meta.Graph.API(sending: Meta.Graph.API.served(.holding(pages: [.invented(1)], accounts: [.invented(1)], media: [.invented(1)])))
         let token = try bearer("t")
@@ -143,7 +143,7 @@ extension Meta.Graph.API.Test.Integration {
         #expect(try await graph.tokens.token(.exchange("short", credential: .init(id: "app", secret: "s"))).access == "long-short")
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a node Meta does not know fails as missing and is read as none`() async throws {
         let graph = Meta.Graph.API(sending: Meta.Graph.API.served(.holding(pages: [.invented(1)])))
         let token = try bearer("t")
@@ -161,7 +161,7 @@ extension Meta.Graph.API.Test.Integration {
         #expect(found == .invented(1))
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a call sent through the answer equals the implementation called directly`() async throws {
         let graph = Meta.Graph.API.holding(pages: [.invented(1)])
         let pages = Interface.Path<Meta.Graph.API, Meta.Graph.API>.root.appending(Meta.Graph.API.Structure.pages.self)
@@ -172,7 +172,7 @@ extension Meta.Graph.API.Test.Integration {
         #expect(await Meta.Graph.API.Laws.answers(Meta.Graph.Pages.List.self, .init(fields: .all, limit: 1, access: token), at: pages, as: graph))
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `the recording double of the root records each call as the root's call`() async throws {
         let recording = Interface.Recording<Meta.Graph.API.Call>()
         let graph = Meta.Graph.API(answering: Interface.Recorded(Meta.Graph.API.holding(pages: [.invented(1)]), in: recording))

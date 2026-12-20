@@ -21,7 +21,7 @@
     }
 
     extension Meta.Graph.Credential.Test.Integration {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `the Graph client sends each call to graph.facebook.com with the call's token`() async throws {
             let asked = Mutex<[HTTP.Router.Request]>([])
             let fake = Meta.Graph.API.served(.holding(pages: [.invented(1)]))
@@ -37,7 +37,7 @@
             #expect(request.headers[.authorization].first?.text == "Bearer user")
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `the upload client sends the video to rupload.facebook.com`() async throws {
             let asked = Mutex<[HTTP.Router.Request]>([])
             let fake = Meta.Graph.Upload.served(.invented)
