@@ -29,7 +29,7 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
-        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3986", "Macros"]),
+        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3986", "ISO_8601", "Macros"]),
         .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros", "IETF_RFC_3986"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -37,6 +37,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-6750", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
     ],
     targets: [
         .target(
@@ -53,6 +54,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
                 .product(name: "JSON IETF RFC 3986", package: "json"),
+                .product(name: "JSON ISO 8601", package: "json"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
                 .product(name: "Form IETF RFC 3986", package: "form"),
@@ -62,6 +64,7 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "ISO 8601", package: "iso-8601"),
             ]
         ),
         .target(
@@ -97,6 +100,8 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "ISO 8601", package: "iso-8601"),
+                .product(name: "JSON", package: "json"),
             ]
         ),
     ],

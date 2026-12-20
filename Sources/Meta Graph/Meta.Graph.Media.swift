@@ -1,4 +1,6 @@
+public import ISO_8601
 public import JSON
+internal import JSON_ISO_8601
 public import JSON_Macros
 
 extension Meta.Graph {
@@ -7,13 +9,9 @@ extension Meta.Graph {
         public var id: ID
         public var permalink: IETF.RFC.`3986`.URI?
         public var caption: String?
-        // swift-linter:disable:next raw concept
-        // REASON: the Graph API writes an offset without a colon (2026-12-04T22:08:46+0000), which is ISO 8601 but not RFC 3339, so it is kept as Facebook gives it.
-        public var timestamp: String?
+        public var timestamp: ISO.`8601`.DateTime?
 
-        // swift-linter:disable:next raw concept
-        // REASON: the Graph API writes an offset without a colon (2026-12-04T22:08:46+0000), which is ISO 8601 but not RFC 3339, so it is kept as Facebook gives it.
-        public init(id: ID, permalink: IETF.RFC.`3986`.URI? = nil, caption: String? = nil, timestamp: String? = nil) {
+        public init(id: ID, permalink: IETF.RFC.`3986`.URI? = nil, caption: String? = nil, timestamp: ISO.`8601`.DateTime? = nil) {
             self.id = id
             self.permalink = permalink
             self.caption = caption
