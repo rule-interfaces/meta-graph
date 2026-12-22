@@ -20,7 +20,7 @@ extension Meta.Graph {
 
 extension Meta.Graph.Reel {
     public var reason: String? {
-        [status?.uploading, status?.processing, status?.publishing].lazy.compactMap { $0?.error?.message }.first
+        status?.uploading?.error?.message ?? status?.processing?.error?.message ?? status?.publishing?.error?.message
     }
 
     public var address: String {
