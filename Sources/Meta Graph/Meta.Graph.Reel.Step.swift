@@ -4,7 +4,7 @@ public import Form_Macros
 
 extension Meta.Graph.Reel {
     @Form
-    @frozen public struct Step: Form.Coded, Hashable, Sendable {
+    @frozen public struct Step: Form.Coded, Hashable {
         @Named("upload_phase")
         public var phase: Phase
         @Named("video_id")

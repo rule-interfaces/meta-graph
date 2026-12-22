@@ -1,5 +1,5 @@
 extension Meta.Graph.Page {
-    @frozen public enum Field: String, Hashable, Sendable, CaseIterable {
+    @frozen public enum Field: String, Hashable, CaseIterable {
         case id
         case name
         case token = "access_token"

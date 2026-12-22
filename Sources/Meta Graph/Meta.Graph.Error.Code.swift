@@ -1,7 +1,7 @@
 public import JSON
 
 extension Meta.Graph.Error {
-    @frozen public struct Code: JSON.Coded, RawRepresentable, ExpressibleByIntegerLiteral, Hashable, Sendable {
+    @frozen public struct Code: JSON.Coded, RawRepresentable, ExpressibleByIntegerLiteral, Hashable {
         public var rawValue: Int
 
         public init(rawValue: Int) {

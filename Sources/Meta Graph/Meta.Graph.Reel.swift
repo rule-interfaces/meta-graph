@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(nulls: .omitted)
-    @frozen public struct Reel: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Reel: JSON.Coded, Hashable {
         public var id: ID
         public var status: Status?
         @Named("permalink_url")

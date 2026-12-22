@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Meta.Graph.Reel.Status {
     @Coded(nulls: .omitted)
-    @frozen public struct Phase: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Phase: JSON.Coded, Hashable {
         public var status: String?
         @Named("publish_status")
         public var publication: String?

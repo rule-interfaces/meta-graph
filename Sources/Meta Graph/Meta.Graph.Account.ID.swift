@@ -2,7 +2,7 @@ public import Form
 public import JSON
 
 extension Meta.Graph.Account {
-    @frozen public struct ID: RawRepresentable, Hashable, Sendable {
+    @frozen public struct ID: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {

@@ -5,7 +5,7 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(nulls: .omitted)
-    @frozen public struct Media: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Media: JSON.Coded, Hashable {
         public var id: ID
         public var permalink: IETF.RFC.`3986`.URI?
         public var caption: String?

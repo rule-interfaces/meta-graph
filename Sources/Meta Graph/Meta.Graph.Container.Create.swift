@@ -4,7 +4,7 @@ public import Form_Macros
 
 extension Meta.Graph.Container {
     @Form
-    @frozen public struct Create: Form.Coded, Hashable, Sendable {
+    @frozen public struct Create: Form.Coded, Hashable {
         @Named("media_type")
         public var type: Kind
         @Named("video_url")

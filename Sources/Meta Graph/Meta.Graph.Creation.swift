@@ -7,7 +7,7 @@ public import JSON_Macros
 extension Meta.Graph {
     @Form
     @Coded
-    @frozen public struct Creation<ID: Form.Coded & JSON.Coded & Hashable & Sendable>: Form.Coded, JSON.Coded, Hashable, Sendable {
+    @frozen public struct Creation<ID: Form.Coded & JSON.Coded & Hashable & Sendable>: Form.Coded, JSON.Coded, Hashable {
         @Named("creation_id")
         public var container: ID
 

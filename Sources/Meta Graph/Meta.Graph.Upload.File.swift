@@ -1,7 +1,7 @@
 public import IETF_RFC_9110
 
 extension Meta.Graph.Upload {
-    @frozen public struct File: Hashable, Sendable {
+    @frozen public struct File: Hashable {
         public var address: IETF.RFC.`3986`.URI
 
         public init(address: IETF.RFC.`3986`.URI) {

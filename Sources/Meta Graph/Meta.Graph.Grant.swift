@@ -4,7 +4,7 @@ public import Form_Macros
 
 extension Meta.Graph {
     @Form
-    @frozen public struct Grant: Form.Coded, Hashable, Sendable {
+    @frozen public struct Grant: Form.Coded, Hashable {
         @Named("client_id")
         public var client: String
         @Named("client_secret")

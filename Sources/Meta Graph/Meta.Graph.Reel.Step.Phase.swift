@@ -1,7 +1,7 @@
 public import Form
 
 extension Meta.Graph.Reel.Step {
-    @frozen public enum Phase: String, Hashable, Sendable, CaseIterable {
+    @frozen public enum Phase: String, Hashable, CaseIterable {
         case start
         case finish
     }

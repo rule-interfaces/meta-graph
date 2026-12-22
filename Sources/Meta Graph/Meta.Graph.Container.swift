@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(nulls: .omitted)
-    @frozen public struct Container: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Container: JSON.Coded, Hashable {
         public var id: ID
         @Named("status_code")
         public var status: String?

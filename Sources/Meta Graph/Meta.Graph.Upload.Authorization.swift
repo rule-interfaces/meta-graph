@@ -1,5 +1,5 @@
 extension Meta.Graph.Upload {
-    @frozen public struct Authorization: Hashable, Sendable {
+    @frozen public struct Authorization: Hashable {
         public var token: String
 
         public init(token: String) {

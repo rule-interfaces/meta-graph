@@ -3,7 +3,7 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded
-    @frozen public struct Success: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Success: JSON.Coded, Hashable {
         public var success: Bool
 
         public init(success: Bool) {

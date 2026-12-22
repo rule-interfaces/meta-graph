@@ -58,6 +58,17 @@ extension Meta.Graph.Failure.Test.Unit {
     }
 
     @Test
+    func `a transport error reads as unreachable and an unread response as unreadable`() {
+        #expect(Meta.Graph.Failure.unreachable(HTTP.Router.Error.mismatch) == .unreachable)
+        #expect(Meta.Graph.Failure.unreadable(.malformed) == .unreadable)
+    }
+
+    @Test
+    func `an error code prints as the number Meta writes`() {
+        #expect("\(Meta.Graph.Error.Code(190))" == "190")
+    }
+
+    @Test
     func `the fields of a read are its names joined by commas, and an unknown name reads as none`() {
         #expect(Meta.Graph.Fields<Field>([.id, .name]).description == "id,name")
         #expect(Meta.Graph.Fields<Field>("id,name") == [.id, .name])
