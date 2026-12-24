@@ -1,25 +1,19 @@
 import Coder_Macros
 public import JSON
 public import JSON_Macros
+import Product_Macro
 
 extension Meta.Graph {
     @Coded(nulls: .omitted)
+    @Memberwise
     @frozen public struct Error: JSON.Coded, Hashable {
         public var message: String?
         public var type: String?
         public var code: Code?
         @Named("error_subcode")
-        public var subcode: Code?
+        public var subcode: Code? = nil
         @Named("fbtrace_id")
-        public var trace: String?
-
-        public init(message: String? = nil, type: String? = nil, code: Code? = nil, subcode: Code? = nil, trace: String? = nil) {
-            self.message = message
-            self.type = type
-            self.code = code
-            self.subcode = subcode
-            self.trace = trace
-        }
+        public var trace: String? = nil
     }
 }
 
