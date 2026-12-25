@@ -20,7 +20,7 @@ let package = Package(
         .trait(name: "HTTPClient", description: "Meta Graph HTTP Client: the origins of Graph and of its video upload over http-client")
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/meta", branch: "main"),
+        .package(url: "https://github.com/rule-codes/meta-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "Form", "JSON", "Bearer"]),
@@ -44,7 +44,7 @@ let package = Package(
         .target(
             name: "Meta Graph",
             dependencies: [
-                .product(name: "Meta", package: "meta"),
+                .product(name: "Meta", package: "meta-publications"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "HTTP", package: "http"),
