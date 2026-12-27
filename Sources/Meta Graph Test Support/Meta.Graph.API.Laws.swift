@@ -1,7 +1,6 @@
 public import Meta_Graph
 
 extension Meta.Graph.API {
-    @frozen
     public enum Laws {}
 }
 

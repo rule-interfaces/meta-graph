@@ -1,5 +1,5 @@
 extension Meta {
-    @frozen public enum Graph {}
+    public enum Graph {}
 }
 
 extension Meta.Graph {
