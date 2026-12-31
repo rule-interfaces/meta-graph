@@ -24,7 +24,8 @@ extension Entry {
                     return
                 }
                 do throws(Notice.Failure) {
-                    try Notice(licence: "Tests/Fixtures/LICENSE").mark(under: ["Sources", "Tests/Allocations"])
+                    try Notice(licence: File("Tests/Fixtures/LICENSE"))
+                        .mark(under: [File.Directory("Sources"), File.Directory("Tests/Allocations")])
                 } catch {
                     print(error)
                 }

@@ -2,52 +2,51 @@
     import File_System
 
     struct Notice {
-        var licence: String
+        var licence: File
     }
 
     extension Notice {
 
-        func mark(under folders: [String]) throws(Failure) {
+        func mark(under folders: [File.Directory]) throws(Failure) {
             let text = try Self.text(licence)
             let header = Self.header(text)
-            var holders: Set<String> = []
+            var holders: Set<File.Directory> = []
             for folder in folders {
                 for file in try Self.generated(under: folder) {
-                    let path = String(file.path)
-                    if let end = path.lastIndex(of: "/") { holders.insert(String(path[..<end])) }
-                    let source = try Self.text(path)
-                    if !source.hasPrefix(header) { try Self.write(header + source, to: path) }
+                    if let holder = file.parent { holders.insert(File.Directory(holder.path)) }
+                    let source = try Self.text(file)
+                    if !source.hasPrefix(header) { try Self.write(header + source, to: file) }
                 }
             }
-            for holder in holders { try Self.write(text, to: holder + "/LICENSE.md") }
+            for holder in holders { try Self.write(text, to: holder[file: File.Path.Component(unchecked: "LICENSE.md")]) }
         }
 
-        private static func generated(under folder: String) throws(Failure) -> [File] {
+        private static func generated(under folder: File.Directory) throws(Failure) -> [File] {
             var found: [File] = []
             do {
-                try File.Directory(try File.Path(folder)).walk.files { file in
+                try folder.walk.files { file in
                     if file.extension == "swift", String(file.path).contains("/Generated/") { found.append(file) }
                     return .continue
                 }
             } catch {
-                throw .file(folder)
+                throw .file(folder.description)
             }
             return found
         }
 
-        private static func text(_ path: String) throws(Failure) -> String {
+        private static func text(_ file: File) throws(Failure) -> String {
             do {
-                return String(decoding: try File(try File.Path(path)).read.bytes(), as: UTF8.self)
+                return String(decoding: try file.read.bytes(), as: UTF8.self)
             } catch {
-                throw .file(path)
+                throw .file(String(file.path))
             }
         }
 
-        private static func write(_ text: String, to path: String) throws(Failure) {
+        private static func write(_ text: String, to file: File) throws(Failure) {
             do {
-                try File(try File.Path(path)).write.atomic(text)
+                try file.write.atomic(text)
             } catch {
-                throw .file(path)
+                throw .file(String(file.path))
             }
         }
 
