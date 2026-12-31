@@ -1,0 +1,43 @@
+{
+    "apis": [
+        {
+            "name": "genPost",
+            "method": "POST",
+            "endpoint": "items_batch",
+            "return": "ProductCatalogItemsBatchPost",
+            "params": [
+                {
+                    "name": "allow_upsert",
+                    "required": false,
+                    "type": "bool"
+                },
+                {
+                    "name": "item_sub_type",
+                    "required": false,
+                    "type": "ProductCatalogItemsBatchPost_item_sub_type_enum_param"
+                },
+                {
+                    "name": "item_type",
+                    "required": false,
+                    "type": "string"
+                },
+                {
+                    "name": "request_origin",
+                    "required": false,
+                    "type": "ProductCatalogItemsBatchPost_request_origin_enum_param"
+                },
+                {
+                    "name": "requests",
+                    "required": false,
+                    "type": "string"
+                },
+                {
+                    "name": "version",
+                    "required": false,
+                    "type": "int"
+                }
+            ]
+        }
+    ],
+    "fields": []
+}

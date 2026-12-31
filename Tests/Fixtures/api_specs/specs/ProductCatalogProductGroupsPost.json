@@ -1,0 +1,24 @@
+{
+    "fields": [
+        {
+            "name": "id",
+            "type": "int"
+        },
+        {
+            "name": "product_catalog",
+            "type": "object"
+        },
+        {
+            "name": "products",
+            "type": "object"
+        },
+        {
+            "name": "retailer_id",
+            "type": "string"
+        },
+        {
+            "name": "variants",
+            "type": "list<object>"
+        }
+    ]
+}

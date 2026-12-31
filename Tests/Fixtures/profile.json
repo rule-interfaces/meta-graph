@@ -1,0 +1,487 @@
+{
+  "namespace": "Meta.Graph",
+  "outer": "Meta",
+  "module": "Meta Graph",
+  "corrections": {
+    "paths": {
+      "/{page_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "page_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "account_linking_token",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "fields",
+              "in": "query",
+              "required": false,
+              "style": "form",
+              "explode": false,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Fields.swift"
+            }
+          ]
+        }
+      },
+      "/{ig_user_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ig_user_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "adgroup_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "fields",
+              "in": "query",
+              "required": false,
+              "style": "form",
+              "explode": false,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Fields.swift"
+            }
+          ]
+        }
+      },
+      "/{ig_media_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ig_media_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "ad_account_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            {
+              "name": "boostable_media_callsite",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "$ref": "#/components/schemas/shadowigmedia_boostable_media_callsite"
+              }
+            },
+            {
+              "name": "business_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "primary_fb_page_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "primary_ig_user_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "secondary_fb_page_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "secondary_ig_user_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "fields",
+              "in": "query",
+              "required": false,
+              "style": "form",
+              "explode": false,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Fields.swift"
+            }
+          ]
+        }
+      },
+      "/{ad_video_id}": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ad_video_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "fields",
+              "in": "query",
+              "required": false,
+              "style": "form",
+              "explode": false,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Fields.swift"
+            }
+          ]
+        }
+      },
+      "/{user_id}/accounts": {
+        "get": {
+          "parameters": [
+            {
+              "name": "user_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "ad_id",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "is_place",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "is_promotable",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              }
+            },
+            {
+              "name": "fields",
+              "in": "query",
+              "required": false,
+              "style": "form",
+              "explode": false,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Fields.swift"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer"
+              },
+              "x-source": "meta-graph at 3812eb7, Meta.Graph.Pages.List+HTTP.Operation.swift"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "PageList",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/PageList"
+                  }
+                }
+              }
+            }
+          },
+          "x-lists": true
+        }
+      },
+      "/{ig_user_id}/media": {
+        "get": {
+          "parameters": [
+            {
+              "name": "ig_user_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "since",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "until",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "fields",
+              "in": "query",
+              "required": false,
+              "style": "form",
+              "explode": false,
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Fields.swift"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer"
+              },
+              "x-source": "meta-graph at 3812eb7, Meta.Graph.Pages.List+HTTP.Operation.swift"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "IGMediaList",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/IGMediaList"
+                  }
+                }
+              }
+            }
+          },
+          "x-lists": true
+        }
+      },
+      "/{page_id}/video_reels": {
+        "post": {
+          "responses": {
+            "200": {
+              "description": "ReelStep",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ReelStep"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/{ig_user_id}/media_publish": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/x-www-form-urlencoded": {
+                "schema": {
+                  "properties": {
+                    "creation_id": {
+                      "type": "string",
+                      "format": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "PageList": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Page"
+              }
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "x-source": "meta-graph at 3812eb7, Meta.Graph.Pages.List"
+        },
+        "IGMediaList": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/IGMedia"
+              }
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "x-source": "meta-graph at 3812eb7, Meta.Graph.Medias.List"
+        },
+        "ReelStep": {
+          "type": "object",
+          "properties": {
+            "video_id": {
+              "type": "string"
+            },
+            "upload_url": {
+              "type": "string"
+            },
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Reel.Step.Outcome.swift"
+        },
+        "VideoPhaseError": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "code": {
+              "type": "integer"
+            }
+          },
+          "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Error.swift"
+        },
+        "VideoStatusUploadingPhase": {
+          "properties": {
+            "error": {
+              "$ref": "#/components/schemas/VideoPhaseError"
+            }
+          },
+          "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Reel.Status.Phase.swift"
+        },
+        "VideoStatusProcessingPhase": {
+          "properties": {
+            "error": {
+              "$ref": "#/components/schemas/VideoPhaseError"
+            }
+          },
+          "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Reel.Status.Phase.swift"
+        },
+        "VideoStatusPublishingPhase": {
+          "properties": {
+            "error": {
+              "$ref": "#/components/schemas/VideoPhaseError"
+            }
+          },
+          "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Reel.Status.Phase.swift"
+        },
+        "Page": {
+          "required": [
+            "id"
+          ],
+          "x-source": "meta-graph at 3812eb7, every node read by the package holds its id"
+        },
+        "IGUser": {
+          "required": [
+            "id"
+          ],
+          "x-source": "meta-graph at 3812eb7, every node read by the package holds its id"
+        },
+        "IGMedia": {
+          "required": [
+            "id"
+          ],
+          "x-source": "meta-graph at 3812eb7, every node read by the package holds its id"
+        },
+        "AdVideo": {
+          "required": [
+            "id"
+          ],
+          "x-source": "meta-graph at 3812eb7, every node read by the package holds its id"
+        },
+        "pagevideo_reels_upload_phase_enum_param": {
+          "enum": [
+            "finish",
+            "start"
+          ],
+          "x-source": "meta-graph at 3812eb7, Sources/Meta Graph/Meta.Graph.Reel.Step.Phase.swift: the package sends start and finish in lower case"
+        }
+      }
+    }
+  }
+}

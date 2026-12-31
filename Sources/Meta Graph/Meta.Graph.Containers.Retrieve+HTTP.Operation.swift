@@ -1,6 +1,5 @@
 public import HTTP
 import HTTP_Router
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -11,6 +10,5 @@ extension Meta.Graph.Containers.Retrieve: HTTP.Operation {
         Meta.Graph.version
         \.id
         HTTP.Query.Field<Meta.Graph.Fields<Meta.Graph.Container.Field>>("fields")
-        HTTP.Bearer()
     }
 }

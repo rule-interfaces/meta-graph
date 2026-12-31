@@ -7,7 +7,7 @@ extension Meta.Graph {
     @frozen public struct Upload: Upload.Interface, Sendable {
         public protocol Interface {
             func video(
-                id: Meta.Graph.Reel.ID,
+                id: String,
                 authorization: Meta.Graph.Upload.Authorization,
                 file: Meta.Graph.Upload.File
             ) async throws(Meta.Graph.Failure) -> Meta.Graph.Success

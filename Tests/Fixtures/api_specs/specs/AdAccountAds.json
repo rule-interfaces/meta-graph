@@ -1,0 +1,18 @@
+{
+    "apis": [
+        {
+            "name": "genCreateAd",
+            "method": "POST",
+            "endpoint": "ads",
+            "return": "AdAccountAdsCreateAd",
+            "params": [
+                {
+                    "name": "fields",
+                    "required": false,
+                    "type": "string"
+                }
+            ]
+        }
+    ],
+    "fields": []
+}

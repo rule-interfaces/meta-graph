@@ -1,0 +1,18 @@
+{
+    "apis": [
+        {
+            "name": "genPost",
+            "method": "POST",
+            "endpoint": "products",
+            "return": "ProductCatalogProductsPost",
+            "params": [
+                {
+                    "name": "fields",
+                    "required": false,
+                    "type": "string"
+                }
+            ]
+        }
+    ],
+    "fields": []
+}
