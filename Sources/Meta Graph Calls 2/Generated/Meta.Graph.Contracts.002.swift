@@ -21,47 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
 
-extension Meta.Graph.Path.Business.BusinessCatalogAdvertiserInsights {
-    public struct CatalogAdvertiserInsights: Sendable {
+extension Meta.Graph.Path.Business {
+    public struct BusinessCatalogAdvertiserInsights: Sendable {
         package let contract: MetaGraphContracts.API
         package let businessCatalogAdvertiserInsightsId: String
     }
 }
 
-extension Meta.Graph.Path.Business.BusinessCatalogAdvertiserInsights {
-    public var catalogAdvertiserInsights: Meta.Graph.Path.Business.BusinessCatalogAdvertiserInsights.CatalogAdvertiserInsights {
+extension Meta.Graph.Path.Business {
+    public func businessCatalogAdvertiserInsights(_ businessCatalogAdvertiserInsightsId: String) -> Meta.Graph.Path.Business.BusinessCatalogAdvertiserInsights {
         .init(contract: contract, businessCatalogAdvertiserInsightsId: businessCatalogAdvertiserInsightsId)
-    }
-}
-
-extension Meta.Graph.Path.Business.BusinessCatalogAdvertiserInsights.CatalogAdvertiserInsights {
-    public func get(
-        after: String? = nil,
-        before: String? = nil,
-        categoryFilter: String? = nil,
-        categoryLevelDown: String? = nil,
-        countryCode: String? = nil,
-        fields: String? = nil,
-        limit: Int64? = nil,
-        timeRange: String? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.business.catalogAdvertiserInsights.catalogAdvertiserInsights.get(
-            businessCatalogAdvertiserInsightsId: self.businessCatalogAdvertiserInsightsId,
-            MetaGraphContracts2.Business.CatalogAdvertiserInsights.CatalogAdvertiserInsights.Request.GetQuery(
-                after: after,
-                before: before,
-                categoryFilter: categoryFilter,
-                categoryLevelDown: categoryLevelDown,
-                countryCode: countryCode,
-                fields: fields,
-                limit: limit,
-                timeRange: timeRange
-            )
-        )
     }
 }

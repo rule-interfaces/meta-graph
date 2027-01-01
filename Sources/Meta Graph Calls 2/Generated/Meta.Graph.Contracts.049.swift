@@ -22,24 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Catalog.Website {
-    public struct CatalogWebsiteSettings: Sendable {
+    public struct CatalogWebsiteOnboardingSettings: Sendable {
         package let contract: MetaGraphContracts.API
-        package let catalogWebsiteSettingsId: String
+        package let catalogWebsiteOnboardingSettingsId: String
     }
 }
 
 extension Meta.Graph.Path.Catalog.Website {
-    public func catalogWebsiteSettings(_ catalogWebsiteSettingsId: String) -> Meta.Graph.Path.Catalog.Website.CatalogWebsiteSettings {
-        .init(contract: contract, catalogWebsiteSettingsId: catalogWebsiteSettingsId)
+    public func catalogWebsiteOnboardingSettings(_ catalogWebsiteOnboardingSettingsId: String) -> Meta.Graph.Path.Catalog.Website.CatalogWebsiteOnboardingSettings {
+        .init(contract: contract, catalogWebsiteOnboardingSettingsId: catalogWebsiteOnboardingSettingsId)
     }
 }
 
-extension Meta.Graph.Path.Catalog.Website.CatalogWebsiteSettings {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogWebsiteSettings {
-        try await self.contract.catalog.website.settings.get(catalogWebsiteSettingsId: self.catalogWebsiteSettingsId)
+extension Meta.Graph.Path.Catalog.Website.CatalogWebsiteOnboardingSettings {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogWebsiteOnboardingSettings {
+        try await self.contract.catalog.website.onboardingSettings.get(catalogWebsiteOnboardingSettingsId: self.catalogWebsiteOnboardingSettingsId)
     }
 }

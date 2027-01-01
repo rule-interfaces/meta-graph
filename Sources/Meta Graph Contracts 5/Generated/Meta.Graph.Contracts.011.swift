@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Ads.ConversionGoal {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BlindPig: BlindPig.Interface, Sendable {
+    public struct ConversionEvents: ConversionEvents.Interface, Sendable {
         public protocol Interface {
-            func get(blindPigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BlindPig
+            func get(adsConversionGoalId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.BlindPig: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.ConversionGoal.ConversionEvents: HTTP.Interface {}
 
-extension MetaGraphContracts5.BlindPig.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.ConversionGoal.ConversionEvents.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.blindPigId
+        \.adsConversionGoalId
+        "conversion_events"
     }
 }

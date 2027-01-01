@@ -21,33 +21,52 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts7.Offline {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductItem: ProductItem.Interface, Sendable {
+    public struct CatalogProductSearch: CatalogProductSearch.Interface, Sendable {
         public protocol Interface {
-            var channelsToIntegrityStatus: MetaGraphContracts7.Offline.ProductItem.ChannelsToIntegrityStatus { get }
-            var overrideDetails: MetaGraphContracts7.Offline.ProductItem.OverrideDetails { get }
-            func get(offlineProductItemId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.OfflineProductItem
+            func get(igUserId: String, _ query: MetaGraphContracts7.Ig.User.CatalogProductSearch.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.ProductItem: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.CatalogProductSearch: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.ProductItem.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.CatalogProductSearch.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineProductItemId
+        \.igUserId
+        "catalog_product_search"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.CatalogProductSearch.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.CatalogProductSearch {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.CatalogProductSearch.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var catalogId: String
+        public var q: String?
+
+        public init(catalogId: String, q: String? = nil) {
+            self.catalogId = catalogId
+            self.q = q
+        }
     }
 }

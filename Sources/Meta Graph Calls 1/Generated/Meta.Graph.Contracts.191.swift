@@ -21,8 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad.AdMonetizationProperty {
     public struct Adnetworkanalytics: Sendable {
@@ -37,20 +39,20 @@ extension Meta.Graph.Path.Ad.AdMonetizationProperty {
 
 extension Meta.Graph.Path.Ad.AdMonetizationProperty.Adnetworkanalytics {
     public func get(
-        metrics: [MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery.Metrics],
-        aggregationPeriod: MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery.AggregationPeriod? = nil,
-        breakdowns: [MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery.Breakdowns]? = nil,
-        filters: [[String: String]]? = nil,
+        metrics: JSON.Text<[MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery.Metrics]>,
+        aggregationPeriod: MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery.AggregationPeriod? = nil,
+        breakdowns: JSON.Text<[MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery.Breakdowns]>? = nil,
+        filters: JSON.Text<[JSON]>? = nil,
         limit: Int64? = nil,
-        orderingColumn: MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery.OrderingColumn? = nil,
-        orderingType: MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery.OrderingType? = nil,
+        orderingColumn: MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery.OrderingColumn? = nil,
+        orderingType: MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery.OrderingType? = nil,
         shouldIncludeUntil: Bool? = nil,
         since: String? = nil,
         until: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.monetizationProperty.adnetworkanalytics.get(
             adMonetizationPropertyId: self.adMonetizationPropertyId,
-            MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery(
+            MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.GetQuery(
                 metrics: metrics,
                 aggregationPeriod: aggregationPeriod,
                 breakdowns: breakdowns,
@@ -66,19 +68,19 @@ extension Meta.Graph.Path.Ad.AdMonetizationProperty.Adnetworkanalytics {
     }
 
     public func create(
-        metrics: [MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create.Metrics],
-        aggregationPeriod: MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create.AggregationPeriod? = nil,
-        breakdowns: [MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create.Breakdowns]? = nil,
-        filters: [[String: String]]? = nil,
+        metrics: Meta.Graph.Encoded<[MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create.Metrics]>,
+        aggregationPeriod: MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create.AggregationPeriod? = nil,
+        breakdowns: Meta.Graph.Encoded<[MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create.Breakdowns]>? = nil,
+        filters: Meta.Graph.Encoded<[JSON]>? = nil,
         limit: Int64? = nil,
-        orderingColumn: MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create.OrderingColumn? = nil,
-        orderingType: MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create.OrderingType? = nil,
+        orderingColumn: MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create.OrderingColumn? = nil,
+        orderingType: MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create.OrderingType? = nil,
         since: String? = nil,
         until: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdMonetizationProperty {
         try await self.contract.ad.monetizationProperty.adnetworkanalytics.create(
             adMonetizationPropertyId: self.adMonetizationPropertyId,
-            MetaGraphContracts11.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create(
+            MetaGraphContracts2.Ad.MonetizationProperty.Adnetworkanalytics.Request.Create(
                 metrics: metrics,
                 aggregationPeriod: aggregationPeriod,
                 breakdowns: breakdowns,

@@ -23,12 +23,12 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Open {
-    public struct BridgeConfiguration: Sendable {
+extension Meta.Graph.Path {
+    public struct Open: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Open {
-    public var bridgeConfiguration: Meta.Graph.Path.Open.BridgeConfiguration { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var open: Meta.Graph.Path.Open { .init(contract: contract) }
 }

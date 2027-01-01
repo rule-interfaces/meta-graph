@@ -26,40 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveVideoAdBreakConfig: Hashable, Sendable, JSON.Coded {
-        public var defaultAdBreakDuration: Int64?
-        public var failureReasonPollingInterval: Int64?
-        public var firstBreakEligibleSecs: Int64?
-        public var guideUrl: String?
-        public var isEligibleToOnboard: Bool?
-        public var isEnabled: Bool?
-        public var onboardingUrl: String?
-        public var preparingDuration: Int64?
-        public var timeBetweenAdBreaksSecs: Int64?
-        public var viewerCountThreshold: Int64?
+    public struct ReachFrequencyDayPart: Hashable, Sendable, JSON.Coded {
+        public var days: [Int64]?
+        public var endMinute: Int64?
+        public var startMinute: Int64?
 
-        public init(
-            defaultAdBreakDuration: Int64? = nil,
-            failureReasonPollingInterval: Int64? = nil,
-            firstBreakEligibleSecs: Int64? = nil,
-            guideUrl: String? = nil,
-            isEligibleToOnboard: Bool? = nil,
-            isEnabled: Bool? = nil,
-            onboardingUrl: String? = nil,
-            preparingDuration: Int64? = nil,
-            timeBetweenAdBreaksSecs: Int64? = nil,
-            viewerCountThreshold: Int64? = nil
-        ) {
-            self.defaultAdBreakDuration = defaultAdBreakDuration
-            self.failureReasonPollingInterval = failureReasonPollingInterval
-            self.firstBreakEligibleSecs = firstBreakEligibleSecs
-            self.guideUrl = guideUrl
-            self.isEligibleToOnboard = isEligibleToOnboard
-            self.isEnabled = isEnabled
-            self.onboardingUrl = onboardingUrl
-            self.preparingDuration = preparingDuration
-            self.timeBetweenAdBreaksSecs = timeBetweenAdBreaksSecs
-            self.viewerCountThreshold = viewerCountThreshold
+        public init(days: [Int64]? = nil, endMinute: Int64? = nil, startMinute: Int64? = nil) {
+            self.days = days
+            self.endMinute = endMinute
+            self.startMinute = startMinute
         }
     }
 }

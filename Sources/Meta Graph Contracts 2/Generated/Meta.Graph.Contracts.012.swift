@@ -32,53 +32,95 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Account.Ad.Videos {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AdCustomDerivedMetrics: AdCustomDerivedMetrics.Interface, Sendable {
+    public struct Advideos: Advideos.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.AdCustomDerivedMetrics.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adAccountAdVideosId: String, _ query: MetaGraphContracts2.Ad.Account.Ad.Videos.Advideos.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.AdCustomDerivedMetrics: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Account.Ad.Videos.Advideos: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.AdCustomDerivedMetrics.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Account.Ad.Videos.Advideos.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "ad_custom_derived_metrics"
-        HTTP.Query.form(MetaGraphContracts2.Business.AdCustomDerivedMetrics.Request.GetQuery.self)
+        \.adAccountAdVideosId
+        "advideos"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Account.Ad.Videos.Advideos.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts2.Business.AdCustomDerivedMetrics {
+extension MetaGraphContracts2.Ad.Account.Ad.Videos.Advideos {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Business.AdCustomDerivedMetrics.Request {
+extension MetaGraphContracts2.Ad.Account.Ad.Videos.Advideos.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var adhocCustomMetrics: [String]?
-        public var scope: MetaGraphContracts2.Business.AdCustomDerivedMetrics.Request.GetQuery.Scope?
+        public var adAccountId: Int64?
+        public var after: String?
+        public var before: String?
+        public var dateFormat: String?
+        public var fields: String?
+        public var filtering: String?
+        public var hasIntegrityViolation: Bool?
+        public var limit: Int64?
+        public var maxAspectRatio: Double?
+        public var maxheight: Int64?
+        public var maxlength: Int64?
+        public var maxwidth: Int64?
+        public var minAspectRatio: Double?
+        public var minheight: Int64?
+        public var minlength: Int64?
+        public var minwidth: Int64?
+        public var originalvideo: Bool?
+        public var summary: String?
+        public var title: String?
 
-        public init(adhocCustomMetrics: [String]? = nil, scope: MetaGraphContracts2.Business.AdCustomDerivedMetrics.Request.GetQuery.Scope? = nil) {
-            self.adhocCustomMetrics = adhocCustomMetrics
-            self.scope = scope
+        public init(
+            adAccountId: Int64? = nil,
+            after: String? = nil,
+            before: String? = nil,
+            dateFormat: String? = nil,
+            fields: String? = nil,
+            filtering: String? = nil,
+            hasIntegrityViolation: Bool? = nil,
+            limit: Int64? = nil,
+            maxAspectRatio: Double? = nil,
+            maxheight: Int64? = nil,
+            maxlength: Int64? = nil,
+            maxwidth: Int64? = nil,
+            minAspectRatio: Double? = nil,
+            minheight: Int64? = nil,
+            minlength: Int64? = nil,
+            minwidth: Int64? = nil,
+            originalvideo: Bool? = nil,
+            summary: String? = nil,
+            title: String? = nil
+        ) {
+            self.adAccountId = adAccountId
+            self.after = after
+            self.before = before
+            self.dateFormat = dateFormat
+            self.fields = fields
+            self.filtering = filtering
+            self.hasIntegrityViolation = hasIntegrityViolation
+            self.limit = limit
+            self.maxAspectRatio = maxAspectRatio
+            self.maxheight = maxheight
+            self.maxlength = maxlength
+            self.maxwidth = maxwidth
+            self.minAspectRatio = minAspectRatio
+            self.minheight = minheight
+            self.minlength = minlength
+            self.minwidth = minwidth
+            self.originalvideo = originalvideo
+            self.summary = summary
+            self.title = title
         }
-    }
-}
-
-extension MetaGraphContracts2.Business.AdCustomDerivedMetrics.Request.GetQuery.Scope {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.AdCustomDerivedMetrics.Request.GetQuery {
-    public enum Scope: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case account = "ACCOUNT"
-        case business = "BUSINESS"
-        case businessAssetGroup = "BUSINESS_ASSET_GROUP"
     }
 }

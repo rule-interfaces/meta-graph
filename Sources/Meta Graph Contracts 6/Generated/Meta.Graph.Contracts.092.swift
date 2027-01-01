@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,67 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi {
+extension MetaGraphContracts6.ContentBlockList {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Conversations: Conversations.Interface, Sendable {
+    public struct InstagramContent: InstagramContent.Interface, Sendable {
         public protocol Interface {
-            func get(igUserForIgOnlyApiId: String, _ query: MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(contentBlockListId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations: HTTP.Interface {}
+extension MetaGraphContracts6.ContentBlockList.InstagramContent: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Get: HTTP.Operation {
+extension MetaGraphContracts6.ContentBlockList.InstagramContent.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserForIgOnlyApiId
-        "conversations"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var folder: String?
-        public var platform: MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Request.GetQuery.Platform?
-        public var tags: [String]?
-        public var updatedAfterMs: Int64?
-        public var updatedBeforeMs: Int64?
-        public var userId: String?
-
-        public init(
-            folder: String? = nil,
-            platform: MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Request.GetQuery.Platform? = nil,
-            tags: [String]? = nil,
-            updatedAfterMs: Int64? = nil,
-            updatedBeforeMs: Int64? = nil,
-            userId: String? = nil
-        ) {
-            self.folder = folder
-            self.platform = platform
-            self.tags = tags
-            self.updatedAfterMs = updatedAfterMs
-            self.updatedBeforeMs = updatedBeforeMs
-            self.userId = userId
-        }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Request.GetQuery.Platform {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Request.GetQuery {
-    public enum Platform: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case instagram = "INSTAGRAM"
-        case messenger = "MESSENGER"
+        \.contentBlockListId
+        "instagram_content"
     }
 }

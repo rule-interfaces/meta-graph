@@ -32,68 +32,83 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog.Hotels {
+extension MetaGraphContracts8.Live.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Hotels: Hotels.Interface, Sendable {
+    public struct Comments: Comments.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogHotelsId: String, _ query: MetaGraphContracts8.ProductCatalog.Hotels.Hotels.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(liveVideoId: String, _ query: MetaGraphContracts8.Live.Video.Comments.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Hotels.Hotels: HTTP.Interface {}
+extension MetaGraphContracts8.Live.Video.Comments: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Hotels.Hotels.Get: HTTP.Operation {
+extension MetaGraphContracts8.Live.Video.Comments.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogHotelsId
-        "hotels"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.Hotels.Hotels.Request.GetQuery.self)
+        \.liveVideoId
+        "comments"
+        HTTP.Query.form(MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Hotels.Hotels {
+extension MetaGraphContracts8.Live.Video.Comments {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductCatalog.Hotels.Hotels.Request {
+extension MetaGraphContracts8.Live.Video.Comments.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var displayFormat: MetaGraphContracts8.ProductCatalog.Hotels.Hotels.Request.GetQuery.DisplayFormat?
-        public var filter: String?
-        public var limit: Int64?
-        public var summary: Bool?
+        public var filter: MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.Filter?
+        public var liveFilter: MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.LiveFilter?
+        public var order: MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.Order?
+        public var since: String?
 
         public init(
-            after: String? = nil,
-            before: String? = nil,
-            displayFormat: MetaGraphContracts8.ProductCatalog.Hotels.Hotels.Request.GetQuery.DisplayFormat? = nil,
-            filter: String? = nil,
-            limit: Int64? = nil,
-            summary: Bool? = nil
+            filter: MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.Filter? = nil,
+            liveFilter: MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.LiveFilter? = nil,
+            order: MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.Order? = nil,
+            since: String? = nil
         ) {
-            self.after = after
-            self.before = before
-            self.displayFormat = displayFormat
             self.filter = filter
-            self.limit = limit
-            self.summary = summary
+            self.liveFilter = liveFilter
+            self.order = order
+            self.since = since
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Hotels.Hotels.Request.GetQuery.DisplayFormat {
+extension MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.Filter {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Hotels.Hotels.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
+extension MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.LiveFilter {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.Order {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Live.Video.Comments.Request.GetQuery {
+    public enum Filter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case stream
+        case toplevel
+    }
+}
+
+extension MetaGraphContracts8.Live.Video.Comments.Request.GetQuery {
+    public enum LiveFilter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case filterLowQuality = "filter_low_quality"
+        case noFilter = "no_filter"
+    }
+}
+
+extension MetaGraphContracts8.Live.Video.Comments.Request.GetQuery {
+    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case chronological
+        case reverseChronological = "reverse_chronological"
     }
 }

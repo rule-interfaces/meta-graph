@@ -31,7 +31,6 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts1.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -74,9 +73,9 @@ extension MetaGraphContracts1.Ad.Account.Tracking {
 extension MetaGraphContracts1.Ad.Account.Tracking.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var trackingSpecs: [String: String]
+        public var trackingSpecs: Meta.Graph.Encoded<JSON>
 
-        public init(trackingSpecs: [String: String]) {
+        public init(trackingSpecs: Meta.Graph.Encoded<JSON>) {
             self.trackingSpecs = trackingSpecs
         }
     }

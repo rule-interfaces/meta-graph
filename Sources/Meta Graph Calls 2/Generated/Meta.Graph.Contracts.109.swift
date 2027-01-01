@@ -21,24 +21,36 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Extended.Credit {
-    public struct ExtendedCreditApplication: Sendable {
+    public struct ExtendedCreditAllocationConfig: Sendable {
         package let contract: MetaGraphContracts.API
-        package let extendedCreditApplicationId: String
+        package let extendedCreditAllocationConfigId: String
     }
 }
 
 extension Meta.Graph.Path.Extended.Credit {
-    public func extendedCreditApplication(_ extendedCreditApplicationId: String) -> Meta.Graph.Path.Extended.Credit.ExtendedCreditApplication {
-        .init(contract: contract, extendedCreditApplicationId: extendedCreditApplicationId)
+    public func extendedCreditAllocationConfig(_ extendedCreditAllocationConfigId: String) -> Meta.Graph.Path.Extended.Credit.ExtendedCreditAllocationConfig {
+        .init(contract: contract, extendedCreditAllocationConfigId: extendedCreditAllocationConfigId)
     }
 }
 
-extension Meta.Graph.Path.Extended.Credit.ExtendedCreditApplication {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditApplication {
-        try await self.contract.extended.credit.application.get(extendedCreditApplicationId: self.extendedCreditApplicationId)
+extension Meta.Graph.Path.Extended.Credit.ExtendedCreditAllocationConfig {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditAllocationConfig {
+        try await self.contract.extended.credit.allocationConfig.get(extendedCreditAllocationConfigId: self.extendedCreditAllocationConfigId)
+    }
+
+    public func update(amount: Meta.Graph.Encoded<JSON>? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditAllocationConfig {
+        try await self.contract.extended.credit.allocationConfig.update(
+            extendedCreditAllocationConfigId: self.extendedCreditAllocationConfigId,
+            MetaGraphContracts7.Extended.Credit.AllocationConfig.Request.Update(amount: amount)
+        )
+    }
+
+    public func delete() async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.extended.credit.allocationConfig.delete(extendedCreditAllocationConfigId: self.extendedCreditAllocationConfigId)
     }
 }

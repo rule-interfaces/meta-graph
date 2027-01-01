@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Light.Campaign {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OwnedPixels: OwnedPixels.Interface, Sendable {
+    public struct Group: Group.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adLightCampaignGroupId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdLightCampaignGroup
         }
     }
 }
 
-extension MetaGraphContracts2.Business.OwnedPixels: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Light.Campaign.Group: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.OwnedPixels.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Light.Campaign.Group.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "owned_pixels"
+        \.adLightCampaignGroupId
     }
 }

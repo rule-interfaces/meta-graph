@@ -21,17 +21,54 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Category.Benchmark.Subcategories {
+extension MetaGraphContracts5.Analytics {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Insights: Insights.Interface, Sendable {
+    public struct Segment: Segment.Interface, Sendable {
         public protocol Interface {
-            var categoryBenchmark: MetaGraphContracts5.Category.Benchmark.Subcategories.Insights.CategoryBenchmark { get }
+            func get(analyticsSegmentId: String, _ query: MetaGraphContracts5.Analytics.Segment.Request.GetQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.AnalyticsSegment
         }
     }
 }
 
-extension MetaGraphContracts5.Category.Benchmark.Subcategories.Insights: HTTP.Interface {}
+extension MetaGraphContracts5.Analytics.Segment: HTTP.Interface {}
+
+extension MetaGraphContracts5.Analytics.Segment.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.analyticsSegmentId
+        HTTP.Query.form(MetaGraphContracts5.Analytics.Segment.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Analytics.Segment {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Analytics.Segment.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var asyncTaskId: String?
+        public var endDate: Int64?
+        public var startDate: Int64?
+
+        public init(asyncTaskId: String? = nil, endDate: Int64? = nil, startDate: Int64? = nil) {
+            self.asyncTaskId = asyncTaskId
+            self.endDate = endDate
+            self.startDate = startDate
+        }
+    }
+}

@@ -23,28 +23,28 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path.Custom.CustomConversion {
-    public struct Stats: Sendable {
+extension Meta.Graph.Path.Custom {
+    public struct CustomConversion: Sendable {
         package let contract: MetaGraphContracts.API
         package let customConversionId: String
     }
 }
 
-extension Meta.Graph.Path.Custom.CustomConversion {
-    public var stats: Meta.Graph.Path.Custom.CustomConversion.Stats { .init(contract: contract, customConversionId: customConversionId) }
+extension Meta.Graph.Path.Custom {
+    public func customConversion(_ customConversionId: String) -> Meta.Graph.Path.Custom.CustomConversion { .init(contract: contract, customConversionId: customConversionId) }
 }
 
-extension Meta.Graph.Path.Custom.CustomConversion.Stats {
-    public func get(
-        aggregation: MetaGraphContracts5.Custom.Conversion.Stats.Request.GetQuery.Aggregation? = nil,
-        endTime: String? = nil,
-        startTime: String? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.custom.conversion.stats.get(
+extension Meta.Graph.Path.Custom.CustomConversion {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CustomConversion { try await self.contract.custom.conversion.get(customConversionId: self.customConversionId) }
+
+    public func update(defaultConversionValue: Double? = nil, description: String? = nil, name: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomConversion {
+        try await self.contract.custom.conversion.update(
             customConversionId: self.customConversionId,
-            MetaGraphContracts5.Custom.Conversion.Stats.Request.GetQuery(aggregation: aggregation, endTime: endTime, startTime: startTime)
+            MetaGraphContracts6.Custom.Conversion.Request.Update(defaultConversionValue: defaultConversionValue, description: description, name: name)
         )
     }
+
+    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.custom.conversion.delete(customConversionId: self.customConversionId) }
 }

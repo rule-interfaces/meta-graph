@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,69 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Stories: Stories.Interface, Sendable {
+    public struct Comment: Comment.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            var comments: MetaGraphContracts6.Comment.Comments { get }
+            var likes: MetaGraphContracts6.Comment.Likes { get }
+            var reactions: MetaGraphContracts6.Comment.Reactions { get }
+            func get(commentId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment
+            func update(commentId: String, _ request: MetaGraphContracts6.Comment.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment
+            func delete(commentId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.Stories: HTTP.Interface {}
+extension MetaGraphContracts6.Comment: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.Stories.Get: HTTP.Operation {
+extension MetaGraphContracts6.Comment.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserId
-        "stories"
+        \.commentId
+    }
+}
+
+extension MetaGraphContracts6.Comment.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.commentId
+        HTTP.Body.form(MetaGraphContracts6.Comment.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts6.Comment.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.commentId
+    }
+}
+
+extension MetaGraphContracts6.Comment {
+    public enum Request {}
+}
+
+extension MetaGraphContracts6.Comment.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var attachmentId: String?
+        public var attachmentShareUrl: String?
+        public var attachmentUrl: String?
+        public var isHidden: Bool?
+        public var message: String?
+
+        public init(attachmentId: String? = nil, attachmentShareUrl: String? = nil, attachmentUrl: String? = nil, isHidden: Bool? = nil, message: String? = nil) {
+            self.attachmentId = attachmentId
+            self.attachmentShareUrl = attachmentShareUrl
+            self.attachmentUrl = attachmentUrl
+            self.isHidden = isHidden
+            self.message = message
+        }
     }
 }

@@ -21,8 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad.Campaign.Group.AdCampaignGroupAdsets {
     public struct Adsets: Sendable {
@@ -41,21 +43,21 @@ extension Meta.Graph.Path.Ad.Campaign.Group.AdCampaignGroupAdsets.Adsets {
         after: String? = nil,
         before: String? = nil,
         comparisonTimeRanges: String? = nil,
-        datePreset: MetaGraphContracts11.Ad.Campaign.Group.Adsets.Adsets.Request.GetQuery.DatePreset? = nil,
-        effectiveStatus: [String]? = nil,
+        datePreset: MetaGraphContracts2.Ad.Campaign.Group.Adsets.Adsets.Request.GetQuery.DatePreset? = nil,
+        effectiveStatus: JSON.Text<[String]>? = nil,
         fields: String? = nil,
         filtering: String? = nil,
         includeDrafts: Bool? = nil,
         isCompleted: Bool? = nil,
         limit: Int64? = nil,
-        sort: [String]? = nil,
+        sort: JSON.Text<[String]>? = nil,
         summary: String? = nil,
         timeRange: String? = nil,
         useEmployeeDraft: Bool? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.campaign.group.adsets.adsets.get(
             adCampaignGroupAdsetsId: self.adCampaignGroupAdsetsId,
-            MetaGraphContracts11.Ad.Campaign.Group.Adsets.Adsets.Request.GetQuery(
+            MetaGraphContracts2.Ad.Campaign.Group.Adsets.Adsets.Request.GetQuery(
                 adDraftId: adDraftId,
                 after: after,
                 before: before,

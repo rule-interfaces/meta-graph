@@ -25,13 +25,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension MetaGraphContracts5.Catalog {
+extension MetaGraphContracts5.Ads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SubscribedApps: SubscribedApps.Interface, Sendable {
+    public struct Subscription: Subscription.Interface, Sendable {
         public protocol Interface {
-            var subscribedApps: MetaGraphContracts5.Catalog.SubscribedApps.SubscribedApps { get }
+            var subscriptions: MetaGraphContracts5.Ads.Subscription.Subscriptions { get }
         }
     }
 }
 
-extension MetaGraphContracts5.Catalog.SubscribedApps: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Subscription: HTTP.Interface {}

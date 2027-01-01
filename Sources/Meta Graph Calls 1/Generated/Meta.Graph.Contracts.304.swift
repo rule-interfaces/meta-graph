@@ -22,7 +22,7 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ads.AdsSubscription {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.Ads.AdsSubscription.Subscriptions {
     public func get(after: String? = nil, before: String? = nil, limit: Int64? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ads.subscription.subscriptions.get(
             adsSubscriptionId: self.adsSubscriptionId,
-            MetaGraphContracts4.Ads.Subscription.Subscriptions.Request.GetQuery(after: after, before: before, limit: limit)
+            MetaGraphContracts5.Ads.Subscription.Subscriptions.Request.GetQuery(after: after, before: before, limit: limit)
         )
     }
 }

@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -31,21 +34,105 @@ public import Meta_Graph_Types
 
 extension MetaGraphContracts2.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct NamingTemplates: NamingTemplates.Interface, Sendable {
+    public struct VideoAds: VideoAds.Interface, Sendable {
         public protocol Interface {
-            func namingTemplates(adAccountNamingTemplatesId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adAccountId: String, _ query: MetaGraphContracts2.Ad.Account.VideoAds.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(adAccountId: String, _ request: MetaGraphContracts2.Ad.Account.VideoAds.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo
         }
     }
 }
 
-extension MetaGraphContracts2.Ad.Account.NamingTemplates: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Account.VideoAds: HTTP.Interface {}
 
-extension MetaGraphContracts2.Ad.Account.NamingTemplates.NamingTemplates: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Account.VideoAds.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.adAccountId
+        "video_ads"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Account.VideoAds.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts2.Ad.Account.VideoAds.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.adAccountNamingTemplatesId
-        "naming_templates"
+        \.adAccountId
+        "video_ads"
+        HTTP.Body.form(MetaGraphContracts2.Ad.Account.VideoAds.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts2.Ad.Account.VideoAds {
+    public enum Request {}
+}
+
+extension MetaGraphContracts2.Ad.Account.VideoAds.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var since: String?
+        public var until: String?
+
+        public init(since: String? = nil, until: String? = nil) {
+            self.since = since
+            self.until = until
+        }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Account.VideoAds.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var uploadPhase: MetaGraphContracts2.Ad.Account.VideoAds.Request.Create.UploadPhase
+        public var description: String?
+        public var isAiGenerated: Bool?
+        public var privacy: String?
+        public var title: String?
+        public var videoId: String?
+        public var videoState: MetaGraphContracts2.Ad.Account.VideoAds.Request.Create.VideoState?
+
+        public init(
+            uploadPhase: MetaGraphContracts2.Ad.Account.VideoAds.Request.Create.UploadPhase,
+            description: String? = nil,
+            isAiGenerated: Bool? = nil,
+            privacy: String? = nil,
+            title: String? = nil,
+            videoId: String? = nil,
+            videoState: MetaGraphContracts2.Ad.Account.VideoAds.Request.Create.VideoState? = nil
+        ) {
+            self.uploadPhase = uploadPhase
+            self.description = description
+            self.isAiGenerated = isAiGenerated
+            self.privacy = privacy
+            self.title = title
+            self.videoId = videoId
+            self.videoState = videoState
+        }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Account.VideoAds.Request.Create.UploadPhase {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts2.Ad.Account.VideoAds.Request.Create.VideoState {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts2.Ad.Account.VideoAds.Request.Create {
+    public enum UploadPhase: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case finish = "FINISH"
+        case start = "START"
+    }
+}
+
+extension MetaGraphContracts2.Ad.Account.VideoAds.Request.Create {
+    public enum VideoState: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case draft = "DRAFT"
+        case published = "PUBLISHED"
+        case scheduled = "SCHEDULED"
     }
 }

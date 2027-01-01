@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct MonetizedDigitalStoreObjects: Sendable {
@@ -42,7 +42,7 @@ extension Meta.Graph.Path.ApplicationStep.MonetizedDigitalStoreObjects {
     public func create(contentId: String, store: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.monetizedDigitalStoreObjects.create(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.MonetizedDigitalStoreObjects.Request.Create(contentId: contentId, store: store)
+            MetaGraphContracts5.Application.MonetizedDigitalStoreObjects.Request.Create(contentId: contentId, store: store)
         )
     }
 }

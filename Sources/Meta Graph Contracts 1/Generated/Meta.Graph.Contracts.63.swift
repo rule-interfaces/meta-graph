@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -74,10 +75,10 @@ extension MetaGraphContracts1.Ad.Account.Recommendations {
 extension MetaGraphContracts1.Ad.Account.Recommendations.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var recommendationNames: [String]?
-        public var recommendationStages: [MetaGraphContracts1.Ad.Account.Recommendations.Request.GetQuery.RecommendationStages]?
+        public var recommendationNames: JSON.Text<[String]>?
+        public var recommendationStages: JSON.Text<[MetaGraphContracts1.Ad.Account.Recommendations.Request.GetQuery.RecommendationStages]>?
 
-        public init(recommendationNames: [String]? = nil, recommendationStages: [MetaGraphContracts1.Ad.Account.Recommendations.Request.GetQuery.RecommendationStages]? = nil) {
+        public init(recommendationNames: JSON.Text<[String]>? = nil, recommendationStages: JSON.Text<[MetaGraphContracts1.Ad.Account.Recommendations.Request.GetQuery.RecommendationStages]>? = nil) {
             self.recommendationNames = recommendationNames
             self.recommendationStages = recommendationStages
         }
@@ -88,21 +89,21 @@ extension MetaGraphContracts1.Ad.Account.Recommendations.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
         public var recommendationSignature: String
-        public var ascFragmentationParameters: [String: String]?
-        public var autoflowParameters: [String: String]?
-        public var extraData: [String: String]?
-        public var fragmentationParameters: [String: String]?
-        public var musicParameters: [String: String]?
-        public var scaleGoodCampaignParameters: [String: String]?
+        public var ascFragmentationParameters: Meta.Graph.Encoded<JSON>?
+        public var autoflowParameters: Meta.Graph.Encoded<JSON>?
+        public var extraData: Meta.Graph.Encoded<JSON>?
+        public var fragmentationParameters: Meta.Graph.Encoded<JSON>?
+        public var musicParameters: Meta.Graph.Encoded<JSON>?
+        public var scaleGoodCampaignParameters: Meta.Graph.Encoded<JSON>?
 
         public init(
             recommendationSignature: String,
-            ascFragmentationParameters: [String: String]? = nil,
-            autoflowParameters: [String: String]? = nil,
-            extraData: [String: String]? = nil,
-            fragmentationParameters: [String: String]? = nil,
-            musicParameters: [String: String]? = nil,
-            scaleGoodCampaignParameters: [String: String]? = nil
+            ascFragmentationParameters: Meta.Graph.Encoded<JSON>? = nil,
+            autoflowParameters: Meta.Graph.Encoded<JSON>? = nil,
+            extraData: Meta.Graph.Encoded<JSON>? = nil,
+            fragmentationParameters: Meta.Graph.Encoded<JSON>? = nil,
+            musicParameters: Meta.Graph.Encoded<JSON>? = nil,
+            scaleGoodCampaignParameters: Meta.Graph.Encoded<JSON>? = nil
         ) {
             self.recommendationSignature = recommendationSignature
             self.ascFragmentationParameters = ascFragmentationParameters
@@ -116,13 +117,33 @@ extension MetaGraphContracts1.Ad.Account.Recommendations.Request {
 }
 
 extension MetaGraphContracts1.Ad.Account.Recommendations.Request.GetQuery.RecommendationStages {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "MFR": .mfr
+            case "PCR": .pcr
+            case "PFR": .pfr
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .mfr: "MFR"
+        case .pcr: "PCR"
+        case .pfr: "PFR"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.Recommendations.Request.GetQuery {
-    public enum RecommendationStages: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case mfr = "MFR"
-        case pcr = "PCR"
-        case pfr = "PFR"
+    public enum RecommendationStages: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case mfr
+        case pcr
+        case pfr
+        case other(String)
     }
 }

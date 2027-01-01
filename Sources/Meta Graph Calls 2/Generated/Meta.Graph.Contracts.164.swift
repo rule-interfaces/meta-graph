@@ -21,95 +21,40 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ig {
-    public struct IgUser: Sendable {
+    public struct IgUpcomingEvent: Sendable {
         package let contract: MetaGraphContracts.API
-        package let igUserId: String
+        package let igUpcomingEventId: String
     }
 }
 
 extension Meta.Graph.Path.Ig {
-    public func igUser(_ igUserId: String) -> Meta.Graph.Path.Ig.IgUser { .init(contract: contract, igUserId: igUserId) }
+    public func igUpcomingEvent(_ igUpcomingEventId: String) -> Meta.Graph.Path.Ig.IgUpcomingEvent { .init(contract: contract, igUpcomingEventId: igUpcomingEventId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser {
-    public func get(adgroupId: String? = nil, fields: Meta.Graph.Joined<String>? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUser {
-        try await self.contract.ig.user.get(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Request.GetQuery(adgroupId: adgroupId, fields: fields))
-    }
+extension Meta.Graph.Path.Ig.IgUpcomingEvent {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.IGUpcomingEvent { try await self.contract.ig.upcomingEvent.get(igUpcomingEventId: self.igUpcomingEventId) }
 
-    public func businessMessagingFeatureStatus(features: [[String: String]]) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.businessMessagingFeatureStatus(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Request.BusinessMessagingFeatureStatus(features: features))
-    }
-
-    public func extendThreadControl(duration: Int64? = nil, recipient: [String: String]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUser {
-        try await self.contract.ig.user.extendThreadControl(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Request.ExtendThreadControl(duration: duration, recipient: recipient))
-    }
-
-    public func mediaPublish(creationId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.IGMedia {
-        try await self.contract.ig.user.mediaPublish(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Request.MediaPublish(creationId: creationId))
-    }
-
-    public func mentions(mediaId: String, message: String, commentId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.mentions(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Request.Mentions(mediaId: mediaId, message: message, commentId: commentId))
-    }
-
-    public func messageAttachments(message: [String: String]) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.messageAttachments(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Request.MessageAttachments(message: message))
-    }
-
-    public func messages(
-        folder: String? = nil,
-        message: [String: String]? = nil,
-        messagingType: MetaGraphContracts6.Ig.User.Request.Messages.MessagingType? = nil,
-        payload: String? = nil,
-        recipient: [String: String]? = nil,
-        replyTo: [String: String]? = nil,
-        senderAction: MetaGraphContracts6.Ig.User.Request.Messages.SenderAction? = nil,
-        tag: [String: String]? = nil,
-        threadControl: [String: String]? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.messages(
-            igUserId: self.igUserId,
-            MetaGraphContracts6.Ig.User.Request.Messages(
-                folder: folder,
-                message: message,
-                messagingType: messagingType,
-                payload: payload,
-                recipient: recipient,
-                replyTo: replyTo,
-                senderAction: senderAction,
-                tag: tag,
-                threadControl: threadControl
+    public func update(
+        startTime: String,
+        title: String,
+        endTime: String? = nil,
+        notificationSubtypes: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.UpcomingEvent.Request.Update.NotificationSubtypes]>? = nil,
+        notificationTargetTime: MetaGraphContracts7.Ig.UpcomingEvent.Request.Update.NotificationTargetTime? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUpcomingEvent {
+        try await self.contract.ig.upcomingEvent.update(
+            igUpcomingEventId: self.igUpcomingEventId,
+            MetaGraphContracts7.Ig.UpcomingEvent.Request.Update(
+                startTime: startTime,
+                title: title,
+                endTime: endTime,
+                notificationSubtypes: notificationSubtypes,
+                notificationTargetTime: notificationTargetTime
             )
         )
-    }
-
-    public func moderateConversations(actions: [MetaGraphContracts6.Ig.User.Request.ModerateConversations.Actions], userIds: [[String: String]]) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.moderateConversations(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Request.ModerateConversations(actions: actions, userIds: userIds))
-    }
-
-    public func passThreadControl(metadata: String? = nil, recipient: [String: String]? = nil, targetAppId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.passThreadControl(
-            igUserId: self.igUserId,
-            MetaGraphContracts6.Ig.User.Request.PassThreadControl(metadata: metadata, recipient: recipient, targetAppId: targetAppId)
-        )
-    }
-
-    public func releaseThreadControl(recipient: [String: String]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUser {
-        try await self.contract.ig.user.releaseThreadControl(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Request.ReleaseThreadControl(recipient: recipient))
-    }
-
-    public func requestThreadControl(metadata: String? = nil, recipient: [String: String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.requestThreadControl(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Request.RequestThreadControl(metadata: metadata, recipient: recipient))
-    }
-
-    public func takeThreadControl(metadata: String? = nil, recipient: [String: String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.takeThreadControl(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Request.TakeThreadControl(metadata: metadata, recipient: recipient))
     }
 }

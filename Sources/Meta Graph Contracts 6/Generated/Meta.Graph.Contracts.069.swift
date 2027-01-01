@@ -23,29 +23,15 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.Category.Benchmark.Countries.Insights {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CollaborativeMedia: CollaborativeMedia.Interface, Sendable {
+    public struct CategoryBenchmark: CategoryBenchmark.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            var countries: MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries { get }
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.CollaborativeMedia: HTTP.Interface {}
-
-extension MetaGraphContracts6.Ig.User.CollaborativeMedia.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.igUserId
-        "collaborative_media"
-    }
-}
+extension MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark: HTTP.Interface {}

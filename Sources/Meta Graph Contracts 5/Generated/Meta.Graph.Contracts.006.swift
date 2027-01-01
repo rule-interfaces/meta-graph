@@ -30,22 +30,22 @@ import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Ar {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BcpCampaign: BcpCampaign.Interface, Sendable {
+    public struct AdsDataContainer: AdsDataContainer.Interface, Sendable {
         public protocol Interface {
-            func get(bcpCampaignId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BCPCampaign
+            func get(arAdsDataContainerId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ArAdsDataContainer
         }
     }
 }
 
-extension MetaGraphContracts5.BcpCampaign: HTTP.Interface {}
+extension MetaGraphContracts5.Ar.AdsDataContainer: HTTP.Interface {}
 
-extension MetaGraphContracts5.BcpCampaign.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ar.AdsDataContainer.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.bcpCampaignId
+        \.arAdsDataContainerId
     }
 }

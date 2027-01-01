@@ -30,22 +30,22 @@ import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Catalog {
+extension MetaGraphContracts5.Ads.Report.Builder {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ContentVersionConfig: ContentVersionConfig.Interface, Sendable {
+    public struct ExportCore: ExportCore.Interface, Sendable {
         public protocol Interface {
-            func get(catalogContentVersionConfigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogContentVersionConfig
+            func get(adsReportBuilderExportCoreId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsReportBuilderExportCore
         }
     }
 }
 
-extension MetaGraphContracts5.Catalog.ContentVersionConfig: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Report.Builder.ExportCore: HTTP.Interface {}
 
-extension MetaGraphContracts5.Catalog.ContentVersionConfig.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Report.Builder.ExportCore.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.catalogContentVersionConfigId
+        \.adsReportBuilderExportCoreId
     }
 }

@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,45 +33,60 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Ad.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AdsPosts: AdsPosts.Interface, Sendable {
+    public struct VideoInsights: VideoInsights.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.AdsPosts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adVideoId: String, _ query: MetaGraphContracts3.Ad.Video.VideoInsights.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.AdsPosts: HTTP.Interface {}
+extension MetaGraphContracts3.Ad.Video.VideoInsights: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.AdsPosts.Get: HTTP.Operation {
+extension MetaGraphContracts3.Ad.Video.VideoInsights.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "ads_posts"
-        HTTP.Query.form(MetaGraphContracts3.Page.AdsPosts.Request.GetQuery.self)
+        \.adVideoId
+        "video_insights"
+        HTTP.Query.form(MetaGraphContracts3.Ad.Video.VideoInsights.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.AdsPosts {
+extension MetaGraphContracts3.Ad.Video.VideoInsights {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.AdsPosts.Request {
+extension MetaGraphContracts3.Ad.Video.VideoInsights.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var excludeDynamicAds: Bool?
-        public var includeInlineCreate: Bool?
+        public var metric: JSON.Text<[JSON]>?
+        public var period: MetaGraphContracts3.Ad.Video.VideoInsights.Request.GetQuery.Period?
         public var since: String?
         public var until: String?
 
-        public init(excludeDynamicAds: Bool? = nil, includeInlineCreate: Bool? = nil, since: String? = nil, until: String? = nil) {
-            self.excludeDynamicAds = excludeDynamicAds
-            self.includeInlineCreate = includeInlineCreate
+        public init(metric: JSON.Text<[JSON]>? = nil, period: MetaGraphContracts3.Ad.Video.VideoInsights.Request.GetQuery.Period? = nil, since: String? = nil, until: String? = nil) {
+            self.metric = metric
+            self.period = period
             self.since = since
             self.until = until
         }
+    }
+}
+
+extension MetaGraphContracts3.Ad.Video.VideoInsights.Request.GetQuery.Period {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts3.Ad.Video.VideoInsights.Request.GetQuery {
+    public enum Period: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case day
+        case days28 = "days_28"
+        case lifetime
+        case month
+        case totalOverRange = "total_over_range"
+        case week
     }
 }

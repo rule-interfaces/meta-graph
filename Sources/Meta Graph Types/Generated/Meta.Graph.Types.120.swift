@@ -21,165 +21,194 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct UserForm: Hashable, Sendable, Form.Coded {
-        public var about: String?
-        public var ageRange: Meta.Graph.AgeRangeForm?
-        public var birthday: String?
-        public var clientBusinessId: String?
-        public var community: Meta.Graph.GroupForm?
-        public var cover: Meta.Graph.UserCoverPhotoForm?
-        public var currency: Meta.Graph.CurrencyForm?
-        public var education: [Meta.Graph.EducationExperienceForm]?
-        public var email: String?
-        public var favoriteAthletes: [Meta.Graph.ExperienceForm]?
-        public var favoriteTeams: [Meta.Graph.ExperienceForm]?
-        public var firstName: String?
-        public var gender: String?
-        public var hometown: Meta.Graph.Looped<Meta.Graph.PageForm>?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PagePost: Hashable, Sendable, JSON.Coded {
+        public var actions: [JSON]?
+        public var adminCreator: JSON?
+        public var allowedAdvertisingObjectives: [String]?
+        public var application: Meta.Graph.Application?
+        public var backdatedTime: String?
+        public var callToAction: JSON?
+        public var canReplyPrivately: Bool?
+        public var childAttachments: [JSON]?
+        public var commentsMirroringDomain: String?
+        public var coordinates: JSON?
+        public var createdTime: String?
+        public var event: Meta.Graph.Event?
+        public var expandedHeight: Int64?
+        public var expandedWidth: Int64?
+        public var feedTargeting: JSON?
+        public var from: JSON?
+        public var fullPicture: String?
+        public var height: Int64?
+        public var icon: String?
         public var id: String?
-        public var inspirationalPeople: [Meta.Graph.ExperienceForm]?
-        public var installType: String?
-        public var installed: Bool?
-        public var isGuestUser: Bool?
-        public var isWorkAccount: Bool?
-        public var languages: [Meta.Graph.ExperienceForm]?
-        public var lastName: String?
-        public var link: String?
-        public var localNewsMegaphoneDismissStatus: Bool?
-        public var localNewsSubscriptionStatus: Bool?
-        public var locale: String?
-        public var location: Meta.Graph.Looped<Meta.Graph.PageForm>?
-        public var meetingFor: [String]?
-        public var middleName: String?
-        public var name: String?
-        public var nameFormat: String?
-        public var paymentPricepoints: Meta.Graph.PaymentPricepointsForm?
-        public var political: String?
-        public var profilePic: String?
-        public var quotes: String?
-        public var relationshipStatus: String?
-        public var religion: String?
-        public var sharedLoginUpgradeRequiredBy: String?
-        public var shortName: String?
-        public var significantOther: Meta.Graph.Looped<Meta.Graph.UserForm>?
-        public var sports: [Meta.Graph.ExperienceForm]?
-        public var supportsDonateButtonInLiveVideo: Bool?
-        public var thirdPartyId: String?
-        public var timezone: Double?
-        public var tokenForBusiness: String?
+        public var instagramEligibility: String?
+        public var isAppShare: Bool?
+        public var isEligibleForDarkPost: Bool?
+        public var isEligibleForPromotion: Bool?
+        public var isExpired: Bool?
+        public var isFbLiveVideos: Bool?
+        public var isHidden: Bool?
+        public var isInlineCreated: Bool?
+        public var isInstagramEligible: Bool?
+        public var isLiveClip: Bool?
+        public var isPopular: Bool?
+        public var isPublished: Bool?
+        public var isSpherical: Bool?
+        public var message: String?
+        public var messageTags: [JSON]?
+        public var multiShareEndCard: Bool?
+        public var multiShareOptimized: Bool?
+        public var parentId: String?
+        public var permalinkUrl: String?
+        public var picture: String?
+        public var place: Meta.Graph.Place?
+        public var privacy: Meta.Graph.Privacy?
+        public var promotableId: String?
+        public var promotionStatus: String?
+        public var properties: [JSON]?
+        public var scheduledPublishTime: Double?
+        public var shares: JSON?
+        public var statusType: String?
+        public var story: String?
+        public var storyTags: [JSON]?
+        public var subscribed: Bool?
+        public var target: Meta.Graph.Profile?
+        public var targeting: JSON?
+        public var timelineVisibility: String?
         public var updatedTime: String?
-        public var verified: Bool?
-        public var videoUploadLimits: Meta.Graph.VideoUploadLimitsForm?
-        public var website: String?
+        public var via: JSON?
+        public var videoBuyingEligibility: [String]?
+        public var wasFbLiveVideos: Bool?
+        public var width: Int64?
 
         @inline(never)
         public init(
-            about: String? = nil,
-            ageRange: Meta.Graph.AgeRangeForm? = nil,
-            birthday: String? = nil,
-            clientBusinessId: String? = nil,
-            community: Meta.Graph.GroupForm? = nil,
-            cover: Meta.Graph.UserCoverPhotoForm? = nil,
-            currency: Meta.Graph.CurrencyForm? = nil,
-            education: [Meta.Graph.EducationExperienceForm]? = nil,
-            email: String? = nil,
-            favoriteAthletes: [Meta.Graph.ExperienceForm]? = nil,
-            favoriteTeams: [Meta.Graph.ExperienceForm]? = nil,
-            firstName: String? = nil,
-            gender: String? = nil,
-            hometown: Meta.Graph.Looped<Meta.Graph.PageForm>? = nil,
+            actions: [JSON]? = nil,
+            adminCreator: JSON? = nil,
+            allowedAdvertisingObjectives: [String]? = nil,
+            application: Meta.Graph.Application? = nil,
+            backdatedTime: String? = nil,
+            callToAction: JSON? = nil,
+            canReplyPrivately: Bool? = nil,
+            childAttachments: [JSON]? = nil,
+            commentsMirroringDomain: String? = nil,
+            coordinates: JSON? = nil,
+            createdTime: String? = nil,
+            event: Meta.Graph.Event? = nil,
+            expandedHeight: Int64? = nil,
+            expandedWidth: Int64? = nil,
+            feedTargeting: JSON? = nil,
+            from: JSON? = nil,
+            fullPicture: String? = nil,
+            height: Int64? = nil,
+            icon: String? = nil,
             id: String? = nil,
-            inspirationalPeople: [Meta.Graph.ExperienceForm]? = nil,
-            installType: String? = nil,
-            installed: Bool? = nil,
-            isGuestUser: Bool? = nil,
-            isWorkAccount: Bool? = nil,
-            languages: [Meta.Graph.ExperienceForm]? = nil,
-            lastName: String? = nil,
-            link: String? = nil,
-            localNewsMegaphoneDismissStatus: Bool? = nil,
-            localNewsSubscriptionStatus: Bool? = nil,
-            locale: String? = nil,
-            location: Meta.Graph.Looped<Meta.Graph.PageForm>? = nil,
-            meetingFor: [String]? = nil,
-            middleName: String? = nil,
-            name: String? = nil,
-            nameFormat: String? = nil,
-            paymentPricepoints: Meta.Graph.PaymentPricepointsForm? = nil,
-            political: String? = nil,
-            profilePic: String? = nil,
-            quotes: String? = nil,
-            relationshipStatus: String? = nil,
-            religion: String? = nil,
-            sharedLoginUpgradeRequiredBy: String? = nil,
-            shortName: String? = nil,
-            significantOther: Meta.Graph.Looped<Meta.Graph.UserForm>? = nil,
-            sports: [Meta.Graph.ExperienceForm]? = nil,
-            supportsDonateButtonInLiveVideo: Bool? = nil,
-            thirdPartyId: String? = nil,
-            timezone: Double? = nil,
-            tokenForBusiness: String? = nil,
+            instagramEligibility: String? = nil,
+            isAppShare: Bool? = nil,
+            isEligibleForDarkPost: Bool? = nil,
+            isEligibleForPromotion: Bool? = nil,
+            isExpired: Bool? = nil,
+            isFbLiveVideos: Bool? = nil,
+            isHidden: Bool? = nil,
+            isInlineCreated: Bool? = nil,
+            isInstagramEligible: Bool? = nil,
+            isLiveClip: Bool? = nil,
+            isPopular: Bool? = nil,
+            isPublished: Bool? = nil,
+            isSpherical: Bool? = nil,
+            message: String? = nil,
+            messageTags: [JSON]? = nil,
+            multiShareEndCard: Bool? = nil,
+            multiShareOptimized: Bool? = nil,
+            parentId: String? = nil,
+            permalinkUrl: String? = nil,
+            picture: String? = nil,
+            place: Meta.Graph.Place? = nil,
+            privacy: Meta.Graph.Privacy? = nil,
+            promotableId: String? = nil,
+            promotionStatus: String? = nil,
+            properties: [JSON]? = nil,
+            scheduledPublishTime: Double? = nil,
+            shares: JSON? = nil,
+            statusType: String? = nil,
+            story: String? = nil,
+            storyTags: [JSON]? = nil,
+            subscribed: Bool? = nil,
+            target: Meta.Graph.Profile? = nil,
+            targeting: JSON? = nil,
+            timelineVisibility: String? = nil,
             updatedTime: String? = nil,
-            verified: Bool? = nil,
-            videoUploadLimits: Meta.Graph.VideoUploadLimitsForm? = nil,
-            website: String? = nil
+            via: JSON? = nil,
+            videoBuyingEligibility: [String]? = nil,
+            wasFbLiveVideos: Bool? = nil,
+            width: Int64? = nil
         ) {
-            self.about = about
-            self.ageRange = ageRange
-            self.birthday = birthday
-            self.clientBusinessId = clientBusinessId
-            self.community = community
-            self.cover = cover
-            self.currency = currency
-            self.education = education
-            self.email = email
-            self.favoriteAthletes = favoriteAthletes
-            self.favoriteTeams = favoriteTeams
-            self.firstName = firstName
-            self.gender = gender
-            self.hometown = hometown
+            self.actions = actions
+            self.adminCreator = adminCreator
+            self.allowedAdvertisingObjectives = allowedAdvertisingObjectives
+            self.application = application
+            self.backdatedTime = backdatedTime
+            self.callToAction = callToAction
+            self.canReplyPrivately = canReplyPrivately
+            self.childAttachments = childAttachments
+            self.commentsMirroringDomain = commentsMirroringDomain
+            self.coordinates = coordinates
+            self.createdTime = createdTime
+            self.event = event
+            self.expandedHeight = expandedHeight
+            self.expandedWidth = expandedWidth
+            self.feedTargeting = feedTargeting
+            self.from = from
+            self.fullPicture = fullPicture
+            self.height = height
+            self.icon = icon
             self.id = id
-            self.inspirationalPeople = inspirationalPeople
-            self.installType = installType
-            self.installed = installed
-            self.isGuestUser = isGuestUser
-            self.isWorkAccount = isWorkAccount
-            self.languages = languages
-            self.lastName = lastName
-            self.link = link
-            self.localNewsMegaphoneDismissStatus = localNewsMegaphoneDismissStatus
-            self.localNewsSubscriptionStatus = localNewsSubscriptionStatus
-            self.locale = locale
-            self.location = location
-            self.meetingFor = meetingFor
-            self.middleName = middleName
-            self.name = name
-            self.nameFormat = nameFormat
-            self.paymentPricepoints = paymentPricepoints
-            self.political = political
-            self.profilePic = profilePic
-            self.quotes = quotes
-            self.relationshipStatus = relationshipStatus
-            self.religion = religion
-            self.sharedLoginUpgradeRequiredBy = sharedLoginUpgradeRequiredBy
-            self.shortName = shortName
-            self.significantOther = significantOther
-            self.sports = sports
-            self.supportsDonateButtonInLiveVideo = supportsDonateButtonInLiveVideo
-            self.thirdPartyId = thirdPartyId
-            self.timezone = timezone
-            self.tokenForBusiness = tokenForBusiness
+            self.instagramEligibility = instagramEligibility
+            self.isAppShare = isAppShare
+            self.isEligibleForDarkPost = isEligibleForDarkPost
+            self.isEligibleForPromotion = isEligibleForPromotion
+            self.isExpired = isExpired
+            self.isFbLiveVideos = isFbLiveVideos
+            self.isHidden = isHidden
+            self.isInlineCreated = isInlineCreated
+            self.isInstagramEligible = isInstagramEligible
+            self.isLiveClip = isLiveClip
+            self.isPopular = isPopular
+            self.isPublished = isPublished
+            self.isSpherical = isSpherical
+            self.message = message
+            self.messageTags = messageTags
+            self.multiShareEndCard = multiShareEndCard
+            self.multiShareOptimized = multiShareOptimized
+            self.parentId = parentId
+            self.permalinkUrl = permalinkUrl
+            self.picture = picture
+            self.place = place
+            self.privacy = privacy
+            self.promotableId = promotableId
+            self.promotionStatus = promotionStatus
+            self.properties = properties
+            self.scheduledPublishTime = scheduledPublishTime
+            self.shares = shares
+            self.statusType = statusType
+            self.story = story
+            self.storyTags = storyTags
+            self.subscribed = subscribed
+            self.target = target
+            self.targeting = targeting
+            self.timelineVisibility = timelineVisibility
             self.updatedTime = updatedTime
-            self.verified = verified
-            self.videoUploadLimits = videoUploadLimits
-            self.website = website
+            self.via = via
+            self.videoBuyingEligibility = videoBuyingEligibility
+            self.wasFbLiveVideos = wasFbLiveVideos
+            self.width = width
         }
     }
 }

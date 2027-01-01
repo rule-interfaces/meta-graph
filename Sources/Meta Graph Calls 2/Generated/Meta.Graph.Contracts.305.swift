@@ -21,99 +21,26 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_5
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Page {
-    public struct PagePost: Sendable {
+    public struct PageOwnedProductCatalog: Sendable {
         package let contract: MetaGraphContracts.API
-        package let pagePostId: String
+        package let pageOwnedProductCatalogId: String
     }
 }
 
 extension Meta.Graph.Path.Page {
-    public func pagePost(_ pagePostId: String) -> Meta.Graph.Path.Page.PagePost { .init(contract: contract, pagePostId: pagePostId) }
+    public func pageOwnedProductCatalog(_ pageOwnedProductCatalogId: String) -> Meta.Graph.Path.Page.PageOwnedProductCatalog {
+        .init(contract: contract, pageOwnedProductCatalogId: pageOwnedProductCatalogId)
+    }
 }
 
-extension Meta.Graph.Path.Page.PagePost {
-    public func get(primaryFbPageId: String? = nil, primaryIgUserId: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.PagePost {
-        try await self.contract.page.post.get(pagePostId: self.pagePostId, MetaGraphContracts3.Page.Post.Request.GetQuery(primaryFbPageId: primaryFbPageId, primaryIgUserId: primaryIgUserId))
+extension Meta.Graph.Path.Page.PageOwnedProductCatalog {
+    public func ownedProductCatalogs() async throws(Meta.Graph.Failure) -> Meta.Graph.PageOwnedProductCatalogPost {
+        try await self.contract.page.ownedProductCatalog.ownedProductCatalogs(pageOwnedProductCatalogId: self.pageOwnedProductCatalogId)
     }
-
-    public func update(
-        attachedMedia: [[String: String]]? = nil,
-        backdatedTime: String? = nil,
-        backdatedTimeGranularity: MetaGraphContracts3.Page.Post.Request.Update.BackdatedTimeGranularity? = nil,
-        composerSessionId: String? = nil,
-        directShareStatus: Int64? = nil,
-        explicitlyAddedMentioneeIds: [Int64]? = nil,
-        feedStoryVisibility: MetaGraphContracts3.Page.Post.Request.Update.FeedStoryVisibility? = nil,
-        isAiGenerated: Bool? = nil,
-        isExplicitLocation: Bool? = nil,
-        isHidden: Bool? = nil,
-        isPinned: Bool? = nil,
-        isPublished: Bool? = nil,
-        message: String? = nil,
-        ogActionTypeId: String? = nil,
-        ogHideObjectAttachment: Bool? = nil,
-        ogIconId: String? = nil,
-        ogObjectId: String? = nil,
-        ogPhrase: String? = nil,
-        ogSetProfileBadge: Bool? = nil,
-        ogSuggestionMechanism: String? = nil,
-        place: [String: String]? = nil,
-        privacy: String? = nil,
-        productItem: [String: String]? = nil,
-        scheduledPublishTime: Int64? = nil,
-        shouldSyncProductEdit: Bool? = nil,
-        sourceType: String? = nil,
-        sponsorId: String? = nil,
-        sponsorRelationship: Int64? = nil,
-        tags: [Int64]? = nil,
-        textFormatPresetId: String? = nil,
-        timelineVisibility: MetaGraphContracts3.Page.Post.Request.Update.TimelineVisibility? = nil,
-        tracking: String? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.PagePost {
-        try await self.contract.page.post.update(
-            pagePostId: self.pagePostId,
-            MetaGraphContracts3.Page.Post.Request.Update(
-                attachedMedia: attachedMedia,
-                backdatedTime: backdatedTime,
-                backdatedTimeGranularity: backdatedTimeGranularity,
-                composerSessionId: composerSessionId,
-                directShareStatus: directShareStatus,
-                explicitlyAddedMentioneeIds: explicitlyAddedMentioneeIds,
-                feedStoryVisibility: feedStoryVisibility,
-                isAiGenerated: isAiGenerated,
-                isExplicitLocation: isExplicitLocation,
-                isHidden: isHidden,
-                isPinned: isPinned,
-                isPublished: isPublished,
-                message: message,
-                ogActionTypeId: ogActionTypeId,
-                ogHideObjectAttachment: ogHideObjectAttachment,
-                ogIconId: ogIconId,
-                ogObjectId: ogObjectId,
-                ogPhrase: ogPhrase,
-                ogSetProfileBadge: ogSetProfileBadge,
-                ogSuggestionMechanism: ogSuggestionMechanism,
-                place: place,
-                privacy: privacy,
-                productItem: productItem,
-                scheduledPublishTime: scheduledPublishTime,
-                shouldSyncProductEdit: shouldSyncProductEdit,
-                sourceType: sourceType,
-                sponsorId: sponsorId,
-                sponsorRelationship: sponsorRelationship,
-                tags: tags,
-                textFormatPresetId: textFormatPresetId,
-                timelineVisibility: timelineVisibility,
-                tracking: tracking
-            )
-        )
-    }
-
-    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.delete(pagePostId: self.pagePostId) }
 }

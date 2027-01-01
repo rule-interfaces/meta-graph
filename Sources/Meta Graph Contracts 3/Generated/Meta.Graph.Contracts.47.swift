@@ -31,84 +31,40 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MessengerLeadForms: MessengerLeadForms.Interface, Sendable {
+    public struct Extendedcreditapplications: Extendedcreditapplications.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.MessengerLeadForms.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.Extendedcreditapplications.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.MessengerLeadForms: HTTP.Interface {}
+extension MetaGraphContracts3.Business.Extendedcreditapplications: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.MessengerLeadForms.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.Extendedcreditapplications.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "messenger_lead_forms"
+        \.businessId
+        "extendedcreditapplications"
+        HTTP.Query.form(MetaGraphContracts3.Business.Extendedcreditapplications.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.MessengerLeadForms.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.pageId
-        "messenger_lead_forms"
-        HTTP.Body.form(MetaGraphContracts3.Page.MessengerLeadForms.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts3.Page.MessengerLeadForms {
+extension MetaGraphContracts3.Business.Extendedcreditapplications {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.MessengerLeadForms.Request {
+extension MetaGraphContracts3.Business.Extendedcreditapplications.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var stepList: [[String: String]]
-        public var accountId: Int64?
-        public var blockSendApi: Bool?
-        public var exitKeyphrases: String?
-        public var handoverAppId: Int64?
-        public var handoverSummary: Bool?
-        public var privacyUrl: String?
-        public var reminderText: String?
-        public var stopQuestionMessage: String?
-        public var templateName: String?
-        public var trackingParameters: [String: String]?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var onlyShowPending: Bool?
 
-        public init(
-            stepList: [[String: String]],
-            accountId: Int64? = nil,
-            blockSendApi: Bool? = nil,
-            exitKeyphrases: String? = nil,
-            handoverAppId: Int64? = nil,
-            handoverSummary: Bool? = nil,
-            privacyUrl: String? = nil,
-            reminderText: String? = nil,
-            stopQuestionMessage: String? = nil,
-            templateName: String? = nil,
-            trackingParameters: [String: String]? = nil
-        ) {
-            self.stepList = stepList
-            self.accountId = accountId
-            self.blockSendApi = blockSendApi
-            self.exitKeyphrases = exitKeyphrases
-            self.handoverAppId = handoverAppId
-            self.handoverSummary = handoverSummary
-            self.privacyUrl = privacyUrl
-            self.reminderText = reminderText
-            self.stopQuestionMessage = stopQuestionMessage
-            self.templateName = templateName
-            self.trackingParameters = trackingParameters
+        public init(onlyShowPending: Bool? = nil) {
+            self.onlyShowPending = onlyShowPending
         }
     }
 }

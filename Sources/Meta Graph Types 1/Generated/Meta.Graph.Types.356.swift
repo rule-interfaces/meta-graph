@@ -26,15 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadGenURLEntityAtRanges: Hashable, Sendable, JSON.Coded {
-        public var length: Int64?
-        public var offset: Int64?
-        public var url: String?
+    public struct VideoStatusProcessingPhase: Hashable, Sendable, JSON.Coded {
+        public var errors: [Meta.Graph.VideoStatusError]?
+        public var status: String?
+        public var error: Meta.Graph.VideoPhaseError?
 
-        public init(length: Int64? = nil, offset: Int64? = nil, url: String? = nil) {
-            self.length = length
-            self.offset = offset
-            self.url = url
+        public init(errors: [Meta.Graph.VideoStatusError]? = nil, status: String? = nil, error: Meta.Graph.VideoPhaseError? = nil) {
+            self.errors = errors
+            self.status = status
+            self.error = error
         }
     }
 }

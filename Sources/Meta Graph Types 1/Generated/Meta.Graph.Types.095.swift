@@ -26,37 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PageInsightsAsyncExportRun: Hashable, Sendable, JSON.Coded {
-        public var dataLevel: String?
-        public var filters: [JSON]?
-        public var format: String?
-        public var genReportDate: Int64?
-        public var id: String?
-        public var reportEndDate: Int64?
-        public var reportStartDate: Int64?
-        public var sorters: [JSON]?
-        public var status: String?
+    public struct LiveVideoError: Hashable, Sendable, JSON.Coded {
+        public var creationTime: String?
+        public var errorCode: Int64?
+        public var errorMessage: String?
+        public var errorType: String?
 
-        public init(
-            dataLevel: String? = nil,
-            filters: [JSON]? = nil,
-            format: String? = nil,
-            genReportDate: Int64? = nil,
-            id: String? = nil,
-            reportEndDate: Int64? = nil,
-            reportStartDate: Int64? = nil,
-            sorters: [JSON]? = nil,
-            status: String? = nil
-        ) {
-            self.dataLevel = dataLevel
-            self.filters = filters
-            self.format = format
-            self.genReportDate = genReportDate
-            self.id = id
-            self.reportEndDate = reportEndDate
-            self.reportStartDate = reportStartDate
-            self.sorters = sorters
-            self.status = status
+        public init(creationTime: String? = nil, errorCode: Int64? = nil, errorMessage: String? = nil, errorType: String? = nil) {
+            self.creationTime = creationTime
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.errorType = errorType
         }
     }
 }

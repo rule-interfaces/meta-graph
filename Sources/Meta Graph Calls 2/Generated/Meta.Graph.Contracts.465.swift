@@ -23,19 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 
 extension Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError {
-    public struct SuggestedRules: Sendable {
+    public struct Samples: Sendable {
         package let contract: MetaGraphContracts.API
         package let productFeedUploadErrorId: String
     }
 }
 
 extension Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError {
-    public var suggestedRules: Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError.SuggestedRules { .init(contract: contract, productFeedUploadErrorId: productFeedUploadErrorId) }
+    public var samples: Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError.Samples { .init(contract: contract, productFeedUploadErrorId: productFeedUploadErrorId) }
 }
 
-extension Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError.SuggestedRules {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.productFeed.upload.error.suggestedRules.get(productFeedUploadErrorId: self.productFeedUploadErrorId) }
+extension Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError.Samples {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.productFeed.upload.error.samples.get(productFeedUploadErrorId: self.productFeedUploadErrorId) }
 }

@@ -21,31 +21,125 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Image.Copyright {
+extension MetaGraphContracts7.Extended.Credit {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Dispute: Dispute.Interface, Sendable {
+    public struct OwningCreditAllocationConfigs: OwningCreditAllocationConfigs.Interface, Sendable {
         public protocol Interface {
-            func get(imageCopyrightDisputeId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ImageCopyrightDispute
+            func get(extendedCreditId: String, _ query: MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(
+                extendedCreditId: String,
+                _ request: MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditAllocationConfig
         }
     }
 }
 
-extension MetaGraphContracts7.Image.Copyright.Dispute: HTTP.Interface {}
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs: HTTP.Interface {}
 
-extension MetaGraphContracts7.Image.Copyright.Dispute.Get: HTTP.Operation {
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.imageCopyrightDisputeId
+        \.extendedCreditId
+        "owning_credit_allocation_configs"
+        HTTP.Query.form(MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.extendedCreditId
+        "owning_credit_allocation_configs"
+        HTTP.Body.form(MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var receivingBusinessId: String?
+
+        public init(receivingBusinessId: String? = nil) {
+            self.receivingBusinessId = receivingBusinessId
+        }
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var receivingBusinessId: String
+        public var amount: Meta.Graph.Encoded<JSON>?
+        public var liabilityType: Meta.Graph.Change<MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.LiabilityType>?
+        public var partitionType: MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.PartitionType?
+        public var sendBillTo: Meta.Graph.Change<MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.SendBillTo>?
+
+        public init(
+            receivingBusinessId: String,
+            amount: Meta.Graph.Encoded<JSON>? = nil,
+            liabilityType: Meta.Graph.Change<MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.LiabilityType>? = nil,
+            partitionType: MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.PartitionType? = nil,
+            sendBillTo: Meta.Graph.Change<MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.SendBillTo>? = nil
+        ) {
+            self.receivingBusinessId = receivingBusinessId
+            self.amount = amount
+            self.liabilityType = liabilityType
+            self.partitionType = partitionType
+            self.sendBillTo = sendBillTo
+        }
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.LiabilityType {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.PartitionType {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.SendBillTo {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create {
+    public enum LiabilityType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case msa = "MSA"
+        case normal = "Normal"
+        case sequential = "Sequential"
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create {
+    public enum PartitionType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case auth = "AUTH"
+        case fixed = "FIXED"
+        case fixedWithoutPartition = "FIXED_WITHOUT_PARTITION"
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create {
+    public enum SendBillTo: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case advertiser = "Advertiser"
+        case agency = "Agency"
     }
 }

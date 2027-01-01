@@ -23,12 +23,12 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Page.Post {
-    public struct Experiment: Sendable {
+extension Meta.Graph.Path.Page {
+    public struct Post: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Page.Post {
-    public var experiment: Meta.Graph.Path.Page.Post.Experiment { .init(contract: contract) }
+extension Meta.Graph.Path.Page {
+    public var post: Meta.Graph.Path.Page.Post { .init(contract: contract) }
 }

@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_10
+public import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct PricingAnalytics: Sendable {
@@ -39,19 +40,19 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.PricingAnalytics {
     public func get(
         end: Int64,
-        granularity: MetaGraphContracts10.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery.Granularity,
+        granularity: MetaGraphContracts11.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery.Granularity,
         start: Int64,
-        countryCodes: [String]? = nil,
-        dimensions: [MetaGraphContracts10.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery.Dimensions]? = nil,
-        metricTypes: [MetaGraphContracts10.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery.MetricTypes]? = nil,
-        phoneNumbers: [String]? = nil,
-        pricingCategories: [MetaGraphContracts10.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery.PricingCategories]? = nil,
-        pricingTypes: [MetaGraphContracts10.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery.PricingTypes]? = nil,
-        tiers: [String]? = nil
+        countryCodes: JSON.Text<[String]>? = nil,
+        dimensions: JSON.Text<[MetaGraphContracts11.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery.Dimensions]>? = nil,
+        metricTypes: JSON.Text<[MetaGraphContracts11.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery.MetricTypes]>? = nil,
+        phoneNumbers: JSON.Text<[String]>? = nil,
+        pricingCategories: JSON.Text<[MetaGraphContracts11.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery.PricingCategories]>? = nil,
+        pricingTypes: JSON.Text<[MetaGraphContracts11.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery.PricingTypes]>? = nil,
+        tiers: JSON.Text<[String]>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.pricingAnalytics.get(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery(
+            MetaGraphContracts11.Whats.App.Business.Account.PricingAnalytics.Request.GetQuery(
                 end: end,
                 granularity: granularity,
                 start: start,

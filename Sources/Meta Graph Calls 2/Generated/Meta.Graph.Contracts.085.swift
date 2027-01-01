@@ -21,24 +21,30 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+public import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path {
-    public struct Destination: Sendable {
+extension Meta.Graph.Path.Custom.CustomConversion {
+    public struct Stats: Sendable {
         package let contract: MetaGraphContracts.API
+        package let customConversionId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var destination: Meta.Graph.Path.Destination { .init(contract: contract) }
+extension Meta.Graph.Path.Custom.CustomConversion {
+    public var stats: Meta.Graph.Path.Custom.CustomConversion.Stats { .init(contract: contract, customConversionId: customConversionId) }
 }
 
-extension Meta.Graph.Path {
-    public struct Dynamic: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Custom.CustomConversion.Stats {
+    public func get(
+        aggregation: MetaGraphContracts6.Custom.Conversion.Stats.Request.GetQuery.Aggregation? = nil,
+        endTime: String? = nil,
+        startTime: String? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.custom.conversion.stats.get(
+            customConversionId: self.customConversionId,
+            MetaGraphContracts6.Custom.Conversion.Stats.Request.GetQuery(aggregation: aggregation, endTime: endTime, startTime: startTime)
+        )
     }
-}
-
-extension Meta.Graph.Path {
-    public var dynamic: Meta.Graph.Path.Dynamic { .init(contract: contract) }
 }

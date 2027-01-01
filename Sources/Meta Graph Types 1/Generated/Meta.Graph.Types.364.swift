@@ -21,54 +21,22 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CopyrightReferenceContainerForm: Hashable, Sendable, Form.Coded {
-        public var contentType: String?
-        public var copyrightCreationTime: String?
-        public var downloadHdUrl: String?
-        public var durationInSec: Double?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct LeadGenThankYouPageGatedFile: Hashable, Sendable, JSON.Coded {
+        public var fileCdnUrl: String?
+        public var fileName: String?
+        public var fileSizeBytes: Int64?
         public var id: String?
-        public var iswc: String?
-        public var metadata: [String: String]?
-        public var playableVideoUri: String?
-        public var publishedTime: String?
-        public var thumbnailUrl: String?
-        public var title: String?
-        public var universalContentId: String?
-        public var writerNames: [String]?
 
-        public init(
-            contentType: String? = nil,
-            copyrightCreationTime: String? = nil,
-            downloadHdUrl: String? = nil,
-            durationInSec: Double? = nil,
-            id: String? = nil,
-            iswc: String? = nil,
-            metadata: [String: String]? = nil,
-            playableVideoUri: String? = nil,
-            publishedTime: String? = nil,
-            thumbnailUrl: String? = nil,
-            title: String? = nil,
-            universalContentId: String? = nil,
-            writerNames: [String]? = nil
-        ) {
-            self.contentType = contentType
-            self.copyrightCreationTime = copyrightCreationTime
-            self.downloadHdUrl = downloadHdUrl
-            self.durationInSec = durationInSec
+        public init(fileCdnUrl: String? = nil, fileName: String? = nil, fileSizeBytes: Int64? = nil, id: String? = nil) {
+            self.fileCdnUrl = fileCdnUrl
+            self.fileName = fileName
+            self.fileSizeBytes = fileSizeBytes
             self.id = id
-            self.iswc = iswc
-            self.metadata = metadata
-            self.playableVideoUri = playableVideoUri
-            self.publishedTime = publishedTime
-            self.thumbnailUrl = thumbnailUrl
-            self.title = title
-            self.universalContentId = universalContentId
-            self.writerNames = writerNames
         }
     }
 }

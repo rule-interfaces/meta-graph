@@ -24,21 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path {
-    public struct ManagementSiteLink: Sendable {
+    public struct LocalServiceBusiness: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var managementSiteLink: Meta.Graph.Path.ManagementSiteLink { .init(contract: contract) }
+    public var localServiceBusiness: Meta.Graph.Path.LocalServiceBusiness { .init(contract: contract) }
 }
 
 extension Meta.Graph.Path {
-    public struct MeasurementReport: Sendable {
+    public struct MailingAddress: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var measurementReport: Meta.Graph.Path.MeasurementReport { .init(contract: contract) }
+    public var mailingAddress: Meta.Graph.Path.MailingAddress { .init(contract: contract) }
 }

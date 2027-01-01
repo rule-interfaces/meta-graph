@@ -21,17 +21,21 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path.Catalog.Generic {
-    public struct CatalogGenericIngestionSessionErrors: Sendable {
+extension Meta.Graph.Path.Catalog.Generic.CatalogGenericFeeds {
+    public struct Uploads: Sendable {
         package let contract: MetaGraphContracts.API
-        package let catalogGenericIngestionSessionErrorsId: String
+        package let catalogGenericFeedsId: String
     }
 }
 
-extension Meta.Graph.Path.Catalog.Generic {
-    public func catalogGenericIngestionSessionErrors(_ catalogGenericIngestionSessionErrorsId: String) -> Meta.Graph.Path.Catalog.Generic.CatalogGenericIngestionSessionErrors {
-        .init(contract: contract, catalogGenericIngestionSessionErrorsId: catalogGenericIngestionSessionErrorsId)
-    }
+extension Meta.Graph.Path.Catalog.Generic.CatalogGenericFeeds {
+    public var uploads: Meta.Graph.Path.Catalog.Generic.CatalogGenericFeeds.Uploads { .init(contract: contract, catalogGenericFeedsId: catalogGenericFeedsId) }
+}
+
+extension Meta.Graph.Path.Catalog.Generic.CatalogGenericFeeds.Uploads {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.catalog.generic.feeds.uploads.get(catalogGenericFeedsId: self.catalogGenericFeedsId) }
 }

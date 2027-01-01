@@ -23,32 +23,24 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct Insights: Sendable {
+    public struct Dataset: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var insights: Meta.Graph.Path.Ig.IgUser.Insights { .init(contract: contract, igUserId: igUserId) }
+    public var dataset: Meta.Graph.Path.Ig.IgUser.Dataset { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.Insights {
-    public func get(
-        metric: [MetaGraphContracts6.Ig.User.Insights.Request.GetQuery.Metric],
-        period: [MetaGraphContracts6.Ig.User.Insights.Request.GetQuery.Period],
-        breakdown: [MetaGraphContracts6.Ig.User.Insights.Request.GetQuery.Breakdown]? = nil,
-        metricType: MetaGraphContracts6.Ig.User.Insights.Request.GetQuery.MetricType? = nil,
-        since: String? = nil,
-        timeframe: MetaGraphContracts6.Ig.User.Insights.Request.GetQuery.Timeframe? = nil,
-        until: String? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.insights.get(
-            igUserId: self.igUserId,
-            MetaGraphContracts6.Ig.User.Insights.Request.GetQuery(metric: metric, period: period, breakdown: breakdown, metricType: metricType, since: since, timeframe: timeframe, until: until)
-        )
+extension Meta.Graph.Path.Ig.IgUser.Dataset {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.dataset.get(igUserId: self.igUserId) }
+
+    public func create(datasetName: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.Dataset {
+        try await self.contract.ig.user.dataset.create(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.Dataset.Request.Create(datasetName: datasetName))
     }
 }

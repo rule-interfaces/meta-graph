@@ -21,8 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad.AdSet {
     public struct Ads: Sendable {
@@ -37,14 +39,14 @@ extension Meta.Graph.Path.Ad.AdSet {
 
 extension Meta.Graph.Path.Ad.AdSet.Ads {
     public func get(
-        datePreset: MetaGraphContracts11.Ad.Set.Ads.Request.GetQuery.DatePreset? = nil,
-        effectiveStatus: [String]? = nil,
-        timeRange: [String: String]? = nil,
+        datePreset: MetaGraphContracts2.Ad.Set.Ads.Request.GetQuery.DatePreset? = nil,
+        effectiveStatus: JSON.Text<[String]>? = nil,
+        timeRange: JSON.Text<JSON>? = nil,
         updatedSince: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.set.ads.get(
             adSetId: self.adSetId,
-            MetaGraphContracts11.Ad.Set.Ads.Request.GetQuery(datePreset: datePreset, effectiveStatus: effectiveStatus, timeRange: timeRange, updatedSince: updatedSince)
+            MetaGraphContracts2.Ad.Set.Ads.Request.GetQuery(datePreset: datePreset, effectiveStatus: effectiveStatus, timeRange: timeRange, updatedSince: updatedSince)
         )
     }
 }

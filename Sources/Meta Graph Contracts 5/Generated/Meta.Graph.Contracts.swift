@@ -22,3 +22,7 @@
 //
 
 public enum MetaGraphContracts5 {}
+
+extension MetaGraphContracts5 {
+    public enum Page {}
+}

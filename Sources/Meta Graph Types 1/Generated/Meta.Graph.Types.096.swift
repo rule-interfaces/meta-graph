@@ -26,26 +26,34 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PageOwnedProductCatalogPost: Hashable, Sendable, JSON.Coded {
-        public var id: Int64?
-
-        public init(id: Int64? = nil) {
-            self.id = id
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PartnerCenterExportFile: Hashable, Sendable, JSON.Coded {
+    public struct LiveVideoInputStream: Hashable, Sendable, JSON.Coded {
+        public var dashIngestUrl: String?
+        public var dashPreviewUrl: String?
         public var id: String?
-        public var reportDs: String?
-        public var url: String?
+        public var isMaster: Bool?
+        public var secureStreamUrl: String?
+        public var streamHealth: JSON?
+        public var streamId: String?
+        public var streamUrl: String?
 
-        public init(id: String? = nil, reportDs: String? = nil, url: String? = nil) {
+        public init(
+            dashIngestUrl: String? = nil,
+            dashPreviewUrl: String? = nil,
+            id: String? = nil,
+            isMaster: Bool? = nil,
+            secureStreamUrl: String? = nil,
+            streamHealth: JSON? = nil,
+            streamId: String? = nil,
+            streamUrl: String? = nil
+        ) {
+            self.dashIngestUrl = dashIngestUrl
+            self.dashPreviewUrl = dashPreviewUrl
             self.id = id
-            self.reportDs = reportDs
-            self.url = url
+            self.isMaster = isMaster
+            self.secureStreamUrl = secureStreamUrl
+            self.streamHealth = streamHealth
+            self.streamId = streamId
+            self.streamUrl = streamUrl
         }
     }
 }

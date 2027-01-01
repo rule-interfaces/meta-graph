@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Link {
+extension MetaGraphContracts7 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Likes: Likes.Interface, Sendable {
+    public struct GeoGatingPolicy: GeoGatingPolicy.Interface, Sendable {
         public protocol Interface {
-            func get(linkId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(geoGatingPolicyId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.GeoGatingPolicy
         }
     }
 }
 
-extension MetaGraphContracts7.Link.Likes: HTTP.Interface {}
+extension MetaGraphContracts7.GeoGatingPolicy: HTTP.Interface {}
 
-extension MetaGraphContracts7.Link.Likes.Get: HTTP.Operation {
+extension MetaGraphContracts7.GeoGatingPolicy.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.linkId
-        "likes"
+        \.geoGatingPolicyId
     }
 }

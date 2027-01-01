@@ -21,195 +21,204 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PagePost: Hashable, Sendable, JSON.Coded {
-        public var actions: [JSON]?
-        public var adminCreator: JSON?
-        public var allowedAdvertisingObjectives: [String]?
-        public var application: Meta.Graph.Application?
-        public var backdatedTime: String?
-        public var callToAction: JSON?
-        public var canReplyPrivately: Bool?
-        public var childAttachments: [JSON]?
-        public var commentsMirroringDomain: String?
-        public var coordinates: JSON?
-        public var createdTime: String?
-        public var event: Meta.Graph.Event?
-        public var expandedHeight: Int64?
-        public var expandedWidth: Int64?
-        public var feedTargeting: JSON?
-        public var from: JSON?
-        public var fullPicture: String?
-        public var height: Int64?
-        public var icon: String?
+    public struct Flight: Hashable, Sendable, JSON.Coded {
+        public var applinks: Meta.Graph.CatalogItemAppLinks?
+        public var currency: String?
+        @Named("custom_label_0")
+        public var customLabel0: String?
+        @Named("custom_label_1")
+        public var customLabel1: String?
+        @Named("custom_label_2")
+        public var customLabel2: String?
+        @Named("custom_label_3")
+        public var customLabel3: String?
+        @Named("custom_label_4")
+        public var customLabel4: String?
+        @Named("custom_number_0")
+        public var customNumber0: Int64?
+        @Named("custom_number_1")
+        public var customNumber1: Int64?
+        @Named("custom_number_2")
+        public var customNumber2: Int64?
+        @Named("custom_number_3")
+        public var customNumber3: Int64?
+        @Named("custom_number_4")
+        public var customNumber4: Int64?
+        public var description: String?
+        public var destinationAirport: String?
+        public var destinationCity: String?
+        public var flightId: String?
         public var id: String?
-        public var instagramEligibility: String?
-        public var isAppShare: Bool?
-        public var isEligibleForDarkPost: Bool?
-        public var isEligibleForPromotion: Bool?
-        public var isExpired: Bool?
-        public var isFbLiveVideos: Bool?
-        public var isHidden: Bool?
-        public var isInlineCreated: Bool?
-        public var isInstagramEligible: Bool?
-        public var isLiveClip: Bool?
-        public var isPopular: Bool?
-        public var isPublished: Bool?
-        public var isSpherical: Bool?
-        public var message: String?
-        public var messageTags: [JSON]?
-        public var multiShareEndCard: Bool?
-        public var multiShareOptimized: Bool?
-        public var parentId: String?
-        public var permalinkUrl: String?
-        public var picture: String?
-        public var place: Meta.Graph.Place?
-        public var privacy: Meta.Graph.Privacy?
-        public var promotableId: String?
-        public var promotionStatus: String?
-        public var properties: [JSON]?
-        public var scheduledPublishTime: Double?
-        public var shares: JSON?
-        public var statusType: String?
-        public var story: String?
-        public var storyTags: [JSON]?
-        public var subscribed: Bool?
-        public var target: Meta.Graph.Profile?
-        public var targeting: JSON?
-        public var timelineVisibility: String?
-        public var updatedTime: String?
-        public var via: JSON?
-        public var videoBuyingEligibility: [String]?
-        public var wasFbLiveVideos: Bool?
-        public var width: Int64?
+        public var imageFetchStatus: Meta.Graph.Flight.ImageFetchStatus?
+        public var images: [String]?
+        public var onewayCurrency: String?
+        public var onewayPrice: String?
+        public var originAirport: String?
+        public var originCity: String?
+        public var price: String?
+        @Named("product_priority_0")
+        public var productPriority0: Double?
+        @Named("product_priority_1")
+        public var productPriority1: Double?
+        @Named("product_priority_2")
+        public var productPriority2: Double?
+        @Named("product_priority_3")
+        public var productPriority3: Double?
+        @Named("product_priority_4")
+        public var productPriority4: Double?
+        public var sanitizedImages: [String]?
+        public var tags: [String]?
+        public var unitPrice: JSON?
+        public var url: String?
+        public var visibility: Meta.Graph.Flight.Visibility?
 
-        @inline(never)
         public init(
-            actions: [JSON]? = nil,
-            adminCreator: JSON? = nil,
-            allowedAdvertisingObjectives: [String]? = nil,
-            application: Meta.Graph.Application? = nil,
-            backdatedTime: String? = nil,
-            callToAction: JSON? = nil,
-            canReplyPrivately: Bool? = nil,
-            childAttachments: [JSON]? = nil,
-            commentsMirroringDomain: String? = nil,
-            coordinates: JSON? = nil,
-            createdTime: String? = nil,
-            event: Meta.Graph.Event? = nil,
-            expandedHeight: Int64? = nil,
-            expandedWidth: Int64? = nil,
-            feedTargeting: JSON? = nil,
-            from: JSON? = nil,
-            fullPicture: String? = nil,
-            height: Int64? = nil,
-            icon: String? = nil,
+            applinks: Meta.Graph.CatalogItemAppLinks? = nil,
+            currency: String? = nil,
+            customLabel0: String? = nil,
+            customLabel1: String? = nil,
+            customLabel2: String? = nil,
+            customLabel3: String? = nil,
+            customLabel4: String? = nil,
+            customNumber0: Int64? = nil,
+            customNumber1: Int64? = nil,
+            customNumber2: Int64? = nil,
+            customNumber3: Int64? = nil,
+            customNumber4: Int64? = nil,
+            description: String? = nil,
+            destinationAirport: String? = nil,
+            destinationCity: String? = nil,
+            flightId: String? = nil,
             id: String? = nil,
-            instagramEligibility: String? = nil,
-            isAppShare: Bool? = nil,
-            isEligibleForDarkPost: Bool? = nil,
-            isEligibleForPromotion: Bool? = nil,
-            isExpired: Bool? = nil,
-            isFbLiveVideos: Bool? = nil,
-            isHidden: Bool? = nil,
-            isInlineCreated: Bool? = nil,
-            isInstagramEligible: Bool? = nil,
-            isLiveClip: Bool? = nil,
-            isPopular: Bool? = nil,
-            isPublished: Bool? = nil,
-            isSpherical: Bool? = nil,
-            message: String? = nil,
-            messageTags: [JSON]? = nil,
-            multiShareEndCard: Bool? = nil,
-            multiShareOptimized: Bool? = nil,
-            parentId: String? = nil,
-            permalinkUrl: String? = nil,
-            picture: String? = nil,
-            place: Meta.Graph.Place? = nil,
-            privacy: Meta.Graph.Privacy? = nil,
-            promotableId: String? = nil,
-            promotionStatus: String? = nil,
-            properties: [JSON]? = nil,
-            scheduledPublishTime: Double? = nil,
-            shares: JSON? = nil,
-            statusType: String? = nil,
-            story: String? = nil,
-            storyTags: [JSON]? = nil,
-            subscribed: Bool? = nil,
-            target: Meta.Graph.Profile? = nil,
-            targeting: JSON? = nil,
-            timelineVisibility: String? = nil,
-            updatedTime: String? = nil,
-            via: JSON? = nil,
-            videoBuyingEligibility: [String]? = nil,
-            wasFbLiveVideos: Bool? = nil,
-            width: Int64? = nil
+            imageFetchStatus: Meta.Graph.Flight.ImageFetchStatus? = nil,
+            images: [String]? = nil,
+            onewayCurrency: String? = nil,
+            onewayPrice: String? = nil,
+            originAirport: String? = nil,
+            originCity: String? = nil,
+            price: String? = nil,
+            productPriority0: Double? = nil,
+            productPriority1: Double? = nil,
+            productPriority2: Double? = nil,
+            productPriority3: Double? = nil,
+            productPriority4: Double? = nil,
+            sanitizedImages: [String]? = nil,
+            tags: [String]? = nil,
+            unitPrice: JSON? = nil,
+            url: String? = nil,
+            visibility: Meta.Graph.Flight.Visibility? = nil
         ) {
-            self.actions = actions
-            self.adminCreator = adminCreator
-            self.allowedAdvertisingObjectives = allowedAdvertisingObjectives
-            self.application = application
-            self.backdatedTime = backdatedTime
-            self.callToAction = callToAction
-            self.canReplyPrivately = canReplyPrivately
-            self.childAttachments = childAttachments
-            self.commentsMirroringDomain = commentsMirroringDomain
-            self.coordinates = coordinates
-            self.createdTime = createdTime
-            self.event = event
-            self.expandedHeight = expandedHeight
-            self.expandedWidth = expandedWidth
-            self.feedTargeting = feedTargeting
-            self.from = from
-            self.fullPicture = fullPicture
-            self.height = height
-            self.icon = icon
+            self.applinks = applinks
+            self.currency = currency
+            self.customLabel0 = customLabel0
+            self.customLabel1 = customLabel1
+            self.customLabel2 = customLabel2
+            self.customLabel3 = customLabel3
+            self.customLabel4 = customLabel4
+            self.customNumber0 = customNumber0
+            self.customNumber1 = customNumber1
+            self.customNumber2 = customNumber2
+            self.customNumber3 = customNumber3
+            self.customNumber4 = customNumber4
+            self.description = description
+            self.destinationAirport = destinationAirport
+            self.destinationCity = destinationCity
+            self.flightId = flightId
             self.id = id
-            self.instagramEligibility = instagramEligibility
-            self.isAppShare = isAppShare
-            self.isEligibleForDarkPost = isEligibleForDarkPost
-            self.isEligibleForPromotion = isEligibleForPromotion
-            self.isExpired = isExpired
-            self.isFbLiveVideos = isFbLiveVideos
-            self.isHidden = isHidden
-            self.isInlineCreated = isInlineCreated
-            self.isInstagramEligible = isInstagramEligible
-            self.isLiveClip = isLiveClip
-            self.isPopular = isPopular
-            self.isPublished = isPublished
-            self.isSpherical = isSpherical
-            self.message = message
-            self.messageTags = messageTags
-            self.multiShareEndCard = multiShareEndCard
-            self.multiShareOptimized = multiShareOptimized
-            self.parentId = parentId
-            self.permalinkUrl = permalinkUrl
-            self.picture = picture
-            self.place = place
-            self.privacy = privacy
-            self.promotableId = promotableId
-            self.promotionStatus = promotionStatus
-            self.properties = properties
-            self.scheduledPublishTime = scheduledPublishTime
-            self.shares = shares
-            self.statusType = statusType
-            self.story = story
-            self.storyTags = storyTags
-            self.subscribed = subscribed
-            self.target = target
-            self.targeting = targeting
-            self.timelineVisibility = timelineVisibility
-            self.updatedTime = updatedTime
-            self.via = via
-            self.videoBuyingEligibility = videoBuyingEligibility
-            self.wasFbLiveVideos = wasFbLiveVideos
-            self.width = width
+            self.imageFetchStatus = imageFetchStatus
+            self.images = images
+            self.onewayCurrency = onewayCurrency
+            self.onewayPrice = onewayPrice
+            self.originAirport = originAirport
+            self.originCity = originCity
+            self.price = price
+            self.productPriority0 = productPriority0
+            self.productPriority1 = productPriority1
+            self.productPriority2 = productPriority2
+            self.productPriority3 = productPriority3
+            self.productPriority4 = productPriority4
+            self.sanitizedImages = sanitizedImages
+            self.tags = tags
+            self.unitPrice = unitPrice
+            self.url = url
+            self.visibility = visibility
         }
+    }
+}
+
+extension Meta.Graph.Flight.ImageFetchStatus {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "DIRECT_UPLOAD": .directUpload
+            case "FETCHED": .fetched
+            case "FETCH_FAILED": .fetchFailed
+            case "NO_STATUS": .noStatus
+            case "OUTDATED": .outdated
+            case "PARTIAL_FETCH": .partialFetch
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .directUpload: "DIRECT_UPLOAD"
+        case .fetched: "FETCHED"
+        case .fetchFailed: "FETCH_FAILED"
+        case .noStatus: "NO_STATUS"
+        case .outdated: "OUTDATED"
+        case .partialFetch: "PARTIAL_FETCH"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.Flight.Visibility {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "PUBLISHED": .published
+            case "STAGING": .staging
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .published: "PUBLISHED"
+        case .staging: "STAGING"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.Flight {
+    public enum ImageFetchStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case directUpload
+        case fetched
+        case fetchFailed
+        case noStatus
+        case outdated
+        case partialFetch
+        case other(String)
+    }
+}
+
+extension Meta.Graph.Flight {
+    public enum Visibility: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case published
+        case staging
+        case other(String)
     }
 }

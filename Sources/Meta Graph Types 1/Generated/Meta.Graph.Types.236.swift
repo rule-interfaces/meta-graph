@@ -26,31 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PlacementSoftOptOut: Hashable, Sendable, JSON.Coded {
-        public var audienceNetworkPositions: [String]?
-        public var facebookPositions: [String]?
-        public var instagramPositions: [String]?
-        public var messengerPositions: [String]?
-        public var oculusPositions: [String]?
-        public var threadsPositions: [String]?
-        public var whatsappPositions: [String]?
+    public struct AdCampaignGroupAdvantageState: Hashable, Sendable, JSON.Coded {
+        public var advantageAudienceState: String?
+        public var advantageBudgetState: String?
+        public var advantagePlacementState: String?
+        public var advantageState: String?
 
-        public init(
-            audienceNetworkPositions: [String]? = nil,
-            facebookPositions: [String]? = nil,
-            instagramPositions: [String]? = nil,
-            messengerPositions: [String]? = nil,
-            oculusPositions: [String]? = nil,
-            threadsPositions: [String]? = nil,
-            whatsappPositions: [String]? = nil
-        ) {
-            self.audienceNetworkPositions = audienceNetworkPositions
-            self.facebookPositions = facebookPositions
-            self.instagramPositions = instagramPositions
-            self.messengerPositions = messengerPositions
-            self.oculusPositions = oculusPositions
-            self.threadsPositions = threadsPositions
-            self.whatsappPositions = whatsappPositions
+        public init(advantageAudienceState: String? = nil, advantageBudgetState: String? = nil, advantagePlacementState: String? = nil, advantageState: String? = nil) {
+            self.advantageAudienceState = advantageAudienceState
+            self.advantageBudgetState = advantageBudgetState
+            self.advantagePlacementState = advantagePlacementState
+            self.advantageState = advantageState
         }
     }
 }

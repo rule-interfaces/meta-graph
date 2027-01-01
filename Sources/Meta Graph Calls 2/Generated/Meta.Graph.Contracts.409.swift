@@ -21,42 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogFlights {
-    public struct Flights: Sendable {
+extension Meta.Graph.Path.ProductCatalog {
+    public struct ProductCatalogFlights: Sendable {
         package let contract: MetaGraphContracts.API
         package let productCatalogFlightsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogFlights {
-    public var flights: Meta.Graph.Path.ProductCatalog.ProductCatalogFlights.Flights { .init(contract: contract, productCatalogFlightsId: productCatalogFlightsId) }
-}
-
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogFlights.Flights {
-    public func get(
-        after: String? = nil,
-        before: String? = nil,
-        displayFormat: MetaGraphContracts8.ProductCatalog.Flights.Flights.Request.GetQuery.DisplayFormat? = nil,
-        fields: String? = nil,
-        filter: String? = nil,
-        limit: Int64? = nil,
-        summary: Bool? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.productCatalog.flights.flights.get(
-            productCatalogFlightsId: self.productCatalogFlightsId,
-            MetaGraphContracts8.ProductCatalog.Flights.Flights.Request.GetQuery(
-                after: after,
-                before: before,
-                displayFormat: displayFormat,
-                fields: fields,
-                filter: filter,
-                limit: limit,
-                summary: summary
-            )
-        )
+extension Meta.Graph.Path.ProductCatalog {
+    public func productCatalogFlights(_ productCatalogFlightsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogFlights {
+        .init(contract: contract, productCatalogFlightsId: productCatalogFlightsId)
     }
 }

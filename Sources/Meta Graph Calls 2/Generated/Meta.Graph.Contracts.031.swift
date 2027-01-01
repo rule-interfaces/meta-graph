@@ -21,21 +21,21 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path.Cpas {
-    public struct CpasMerchantConfig: Sendable {
+extension Meta.Graph.Path.Cpas.CpasLsbImageBank {
+    public struct BackupImages: Sendable {
         package let contract: MetaGraphContracts.API
-        package let cpasMerchantConfigId: String
+        package let cpasLsbImageBankId: String
     }
 }
 
-extension Meta.Graph.Path.Cpas {
-    public func cpasMerchantConfig(_ cpasMerchantConfigId: String) -> Meta.Graph.Path.Cpas.CpasMerchantConfig { .init(contract: contract, cpasMerchantConfigId: cpasMerchantConfigId) }
+extension Meta.Graph.Path.Cpas.CpasLsbImageBank {
+    public var backupImages: Meta.Graph.Path.Cpas.CpasLsbImageBank.BackupImages { .init(contract: contract, cpasLsbImageBankId: cpasLsbImageBankId) }
 }
 
-extension Meta.Graph.Path.Cpas.CpasMerchantConfig {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CPASMerchantConfig { try await self.contract.cpas.merchantConfig.get(cpasMerchantConfigId: self.cpasMerchantConfigId) }
+extension Meta.Graph.Path.Cpas.CpasLsbImageBank.BackupImages {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.cpas.lsbImageBank.backupImages.get(cpasLsbImageBankId: self.cpasLsbImageBankId) }
 }

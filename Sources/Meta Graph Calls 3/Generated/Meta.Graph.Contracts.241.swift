@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_5
+public import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.AutomotiveModelStep {
     public struct OverrideDetails: Sendable {
@@ -37,10 +38,10 @@ extension Meta.Graph.Path.AutomotiveModelStep {
 }
 
 extension Meta.Graph.Path.AutomotiveModelStep.OverrideDetails {
-    public func get(keys: [String]? = nil, type: MetaGraphContracts5.AutomotiveModel.OverrideDetails.Request.GetQuery.TypeValue? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func get(keys: JSON.Text<[String]>? = nil, type: MetaGraphContracts6.AutomotiveModel.OverrideDetails.Request.GetQuery.TypeValue? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.automotiveModel.overrideDetails.get(
             automotiveModelId: self.automotiveModelId,
-            MetaGraphContracts5.AutomotiveModel.OverrideDetails.Request.GetQuery(keys: keys, type: type)
+            MetaGraphContracts6.AutomotiveModel.OverrideDetails.Request.GetQuery(keys: keys, type: type)
         )
     }
 }

@@ -23,29 +23,21 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Live.LiveVideo {
-    public struct Comments: Sendable {
+    public struct BlockedUsers: Sendable {
         package let contract: MetaGraphContracts.API
         package let liveVideoId: String
     }
 }
 
 extension Meta.Graph.Path.Live.LiveVideo {
-    public var comments: Meta.Graph.Path.Live.LiveVideo.Comments { .init(contract: contract, liveVideoId: liveVideoId) }
+    public var blockedUsers: Meta.Graph.Path.Live.LiveVideo.BlockedUsers { .init(contract: contract, liveVideoId: liveVideoId) }
 }
 
-extension Meta.Graph.Path.Live.LiveVideo.Comments {
-    public func get(
-        filter: MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.Filter? = nil,
-        liveFilter: MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.LiveFilter? = nil,
-        order: MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.Order? = nil,
-        since: String? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.live.video.comments.get(
-            liveVideoId: self.liveVideoId,
-            MetaGraphContracts7.Live.Video.Comments.Request.GetQuery(filter: filter, liveFilter: liveFilter, order: order, since: since)
-        )
+extension Meta.Graph.Path.Live.LiveVideo.BlockedUsers {
+    public func get(uid: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.live.video.blockedUsers.get(liveVideoId: self.liveVideoId, MetaGraphContracts8.Live.Video.BlockedUsers.Request.GetQuery(uid: uid))
     }
 }

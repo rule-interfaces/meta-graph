@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -31,7 +32,6 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts1.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -62,8 +62,8 @@ extension MetaGraphContracts1.Ad.Account.MessageDeliveryEstimate {
 extension MetaGraphContracts1.Ad.Account.MessageDeliveryEstimate.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var promotedObject: [String: String]
-        public var targetingSpec: Meta.Graph.TargetingForm
+        public var promotedObject: JSON.Text<JSON>
+        public var targetingSpec: JSON.Text<Meta.Graph.Targeting>
         public var bidAmount: Int64?
         public var dailyBudget: Int64?
         public var isDirectSendCampaign: Bool?
@@ -74,8 +74,8 @@ extension MetaGraphContracts1.Ad.Account.MessageDeliveryEstimate.Request {
 
         @inline(never)
         public init(
-            promotedObject: [String: String],
-            targetingSpec: Meta.Graph.TargetingForm,
+            promotedObject: JSON.Text<JSON>,
+            targetingSpec: JSON.Text<Meta.Graph.Targeting>,
             bidAmount: Int64? = nil,
             dailyBudget: Int64? = nil,
             isDirectSendCampaign: Bool? = nil,

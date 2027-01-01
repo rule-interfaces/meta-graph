@@ -21,14 +21,32 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+public import Meta_Graph_Contracts_9
 
-extension Meta.Graph.Path.ProductCatalog {
-    public struct DestinationItem: Sendable {
+extension Meta.Graph.Path.ProductCatalog.Data.ProductCatalogDataSources {
+    public struct DataSources: Sendable {
         package let contract: MetaGraphContracts.API
+        package let productCatalogDataSourcesId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog {
-    public var destinationItem: Meta.Graph.Path.ProductCatalog.DestinationItem { .init(contract: contract) }
+extension Meta.Graph.Path.ProductCatalog.Data.ProductCatalogDataSources {
+    public var dataSources: Meta.Graph.Path.ProductCatalog.Data.ProductCatalogDataSources.DataSources { .init(contract: contract, productCatalogDataSourcesId: productCatalogDataSourcesId) }
+}
+
+extension Meta.Graph.Path.ProductCatalog.Data.ProductCatalogDataSources.DataSources {
+    public func get(
+        after: String? = nil,
+        before: String? = nil,
+        fields: String? = nil,
+        ingestionSourceType: MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources.Request.GetQuery.IngestionSourceType? = nil,
+        limit: Int64? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.productCatalog.data.sources.dataSources.get(
+            productCatalogDataSourcesId: self.productCatalogDataSourcesId,
+            MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources.Request.GetQuery(after: after, before: before, fields: fields, ingestionSourceType: ingestionSourceType, limit: limit)
+        )
+    }
 }

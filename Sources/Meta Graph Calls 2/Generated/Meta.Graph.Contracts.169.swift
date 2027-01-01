@@ -23,38 +23,32 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct BrandedContentAdvertisableMedias: Sendable {
+    public struct BrandedContentAdPermissions: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var brandedContentAdvertisableMedias: Meta.Graph.Path.Ig.IgUser.BrandedContentAdvertisableMedias { .init(contract: contract, igUserId: igUserId) }
+    public var brandedContentAdPermissions: Meta.Graph.Path.Ig.IgUser.BrandedContentAdPermissions { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.BrandedContentAdvertisableMedias {
-    public func get(
-        adCode: String? = nil,
-        creatorUsername: String? = nil,
-        mediaRelationship: [MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery.MediaRelationship]? = nil,
-        onlyFetchAllowlisted: Bool? = nil,
-        onlyFetchRecommendedContent: Bool? = nil,
-        permalinks: [String]? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.brandedContentAdvertisableMedias.get(
+extension Meta.Graph.Path.Ig.IgUser.BrandedContentAdPermissions {
+    public func get(creatorUsername: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.brandedContentAdPermissions.get(
             igUserId: self.igUserId,
-            MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery(
-                adCode: adCode,
-                creatorUsername: creatorUsername,
-                mediaRelationship: mediaRelationship,
-                onlyFetchAllowlisted: onlyFetchAllowlisted,
-                onlyFetchRecommendedContent: onlyFetchRecommendedContent,
-                permalinks: permalinks
-            )
+            MetaGraphContracts7.Ig.User.BrandedContentAdPermissions.Request.GetQuery(creatorUsername: creatorUsername)
+        )
+    }
+
+    public func create(creatorInstagramAccount: String? = nil, creatorInstagramUsername: String? = nil, revoke: Bool? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGBCAdsPermission {
+        try await self.contract.ig.user.brandedContentAdPermissions.create(
+            igUserId: self.igUserId,
+            MetaGraphContracts7.Ig.User.BrandedContentAdPermissions.Request.Create(creatorInstagramAccount: creatorInstagramAccount, creatorInstagramUsername: creatorInstagramUsername, revoke: revoke)
         )
     }
 }

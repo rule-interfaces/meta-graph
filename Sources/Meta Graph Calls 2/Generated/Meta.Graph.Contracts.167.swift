@@ -23,19 +23,25 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct AvailableCatalogs: Sendable {
+    public struct AuthorizedAdaccounts: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var availableCatalogs: Meta.Graph.Path.Ig.IgUser.AvailableCatalogs { .init(contract: contract, igUserId: igUserId) }
+    public var authorizedAdaccounts: Meta.Graph.Path.Ig.IgUser.AuthorizedAdaccounts { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.AvailableCatalogs {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.availableCatalogs.get(igUserId: self.igUserId) }
+extension Meta.Graph.Path.Ig.IgUser.AuthorizedAdaccounts {
+    public func get(business: String) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.authorizedAdaccounts.get(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.AuthorizedAdaccounts.Request.GetQuery(business: business))
+    }
+
+    public func create(accountId: String, business: String) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUser {
+        try await self.contract.ig.user.authorizedAdaccounts.create(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.AuthorizedAdaccounts.Request.Create(accountId: accountId, business: business))
+    }
 }

@@ -21,7 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,24 +33,97 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error {
+extension MetaGraphContracts8.Photo {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Samples: Samples.Interface, Sendable {
+    public struct Insights: Insights.Interface, Sendable {
         public protocol Interface {
-            var samples: MetaGraphContracts8.ProductFeed.Upload.Error.Samples.Samples { get }
-            func get(productFeedUploadErrorId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(photoId: String, _ query: MetaGraphContracts8.Photo.Insights.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error.Samples: HTTP.Interface {}
+extension MetaGraphContracts8.Photo.Insights: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error.Samples.Get: HTTP.Operation {
+extension MetaGraphContracts8.Photo.Insights.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedUploadErrorId
-        "samples"
+        \.photoId
+        "insights"
+        HTTP.Query.form(MetaGraphContracts8.Photo.Insights.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts8.Photo.Insights {
+    public enum Request {}
+}
+
+extension MetaGraphContracts8.Photo.Insights.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var datePreset: MetaGraphContracts8.Photo.Insights.Request.GetQuery.DatePreset?
+        public var metric: JSON.Text<[JSON]>?
+        public var period: MetaGraphContracts8.Photo.Insights.Request.GetQuery.Period?
+        public var since: String?
+        public var until: String?
+
+        public init(
+            datePreset: MetaGraphContracts8.Photo.Insights.Request.GetQuery.DatePreset? = nil,
+            metric: JSON.Text<[JSON]>? = nil,
+            period: MetaGraphContracts8.Photo.Insights.Request.GetQuery.Period? = nil,
+            since: String? = nil,
+            until: String? = nil
+        ) {
+            self.datePreset = datePreset
+            self.metric = metric
+            self.period = period
+            self.since = since
+            self.until = until
+        }
+    }
+}
+
+extension MetaGraphContracts8.Photo.Insights.Request.GetQuery.DatePreset {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Photo.Insights.Request.GetQuery.Period {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Photo.Insights.Request.GetQuery {
+    public enum DatePreset: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case dataMaximum = "data_maximum"
+        case last14D = "last_14d"
+        case last28D = "last_28d"
+        case last30D = "last_30d"
+        case last3D = "last_3d"
+        case last7D = "last_7d"
+        case last90D = "last_90d"
+        case lastMonth = "last_month"
+        case lastQuarter = "last_quarter"
+        case lastWeekMonSun = "last_week_mon_sun"
+        case lastWeekSunSat = "last_week_sun_sat"
+        case lastYear = "last_year"
+        case maximum
+        case thisMonth = "this_month"
+        case thisQuarter = "this_quarter"
+        case thisWeekMonToday = "this_week_mon_today"
+        case thisWeekSunToday = "this_week_sun_today"
+        case thisYear = "this_year"
+        case today
+        case yesterday
+    }
+}
+
+extension MetaGraphContracts8.Photo.Insights.Request.GetQuery {
+    public enum Period: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case day
+        case days28 = "days_28"
+        case lifetime
+        case month
+        case totalOverRange = "total_over_range"
+        case week
     }
 }

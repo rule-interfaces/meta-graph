@@ -22,13 +22,19 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path {
-    public struct Persona: Sendable {
+extension Meta.Graph.Path.Payment {
+    public struct PaymentSubscription: Sendable {
         package let contract: MetaGraphContracts.API
+        package let paymentSubscriptionId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var persona: Meta.Graph.Path.Persona { .init(contract: contract) }
+extension Meta.Graph.Path.Payment {
+    public func paymentSubscription(_ paymentSubscriptionId: String) -> Meta.Graph.Path.Payment.PaymentSubscription { .init(contract: contract, paymentSubscriptionId: paymentSubscriptionId) }
+}
+
+extension Meta.Graph.Path.Payment.PaymentSubscription {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentSubscription { try await self.contract.payment.subscription.get(paymentSubscriptionId: self.paymentSubscriptionId) }
 }

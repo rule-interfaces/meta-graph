@@ -21,31 +21,92 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import JSON
 public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PermissionForm: Hashable, Sendable, Form.Coded {
-        public var permission: String?
-        public var status: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdsNamingTemplate: Hashable, Sendable, JSON.Coded {
+        public var apiFields: [[[String: [[String: String]]]]]?
+        public var apiVersion: String?
+        public var fieldOrder: [String]?
+        public var id: String?
+        public var level: Meta.Graph.AdsNamingTemplate.Level?
+        public var separator: String?
+        public var templateVersion: String?
+        public var userDefinedFields: [[[String: [String]]]]?
+        public var valueSeparator: String?
 
-        public init(permission: String? = nil, status: String? = nil) {
-            self.permission = permission
-            self.status = status
+        public init(
+            apiFields: [[[String: [[String: String]]]]]? = nil,
+            apiVersion: String? = nil,
+            fieldOrder: [String]? = nil,
+            id: String? = nil,
+            level: Meta.Graph.AdsNamingTemplate.Level? = nil,
+            separator: String? = nil,
+            templateVersion: String? = nil,
+            userDefinedFields: [[[String: [String]]]]? = nil,
+            valueSeparator: String? = nil
+        ) {
+            self.apiFields = apiFields
+            self.apiVersion = apiVersion
+            self.fieldOrder = fieldOrder
+            self.id = id
+            self.level = level
+            self.separator = separator
+            self.templateVersion = templateVersion
+            self.userDefinedFields = userDefinedFields
+            self.valueSeparator = valueSeparator
         }
     }
 }
 
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ArticlesAndPublicationsItemDelete: Hashable, Sendable, JSON.Coded {
-        public var success: Bool?
+extension Meta.Graph.AdsNamingTemplate.Level {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ADGROUP": .adgroup
+            case "AD_ACCOUNT": .adAccount
+            case "CAMPAIGN": .campaign
+            case "CAMPAIGN_GROUP": .campaignGroup
+            case "OPPORTUNITIES": .opportunities
+            case "PRIVACY_INFO_CENTER": .privacyInfoCenter
+            case "PRODUCT": .product
+            case "TOPLINE": .topline
+            case "UNIQUE_ADCREATIVE": .uniqueAdcreative
+            default: .other(rawValue)
+            }
+    }
 
-        public init(success: Bool? = nil) {
-            self.success = success
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .adgroup: "ADGROUP"
+        case .adAccount: "AD_ACCOUNT"
+        case .campaign: "CAMPAIGN"
+        case .campaignGroup: "CAMPAIGN_GROUP"
+        case .opportunities: "OPPORTUNITIES"
+        case .privacyInfoCenter: "PRIVACY_INFO_CENTER"
+        case .product: "PRODUCT"
+        case .topline: "TOPLINE"
+        case .uniqueAdcreative: "UNIQUE_ADCREATIVE"
+        case .other(let value): value
         }
+    }
+}
+
+extension Meta.Graph.AdsNamingTemplate {
+    public enum Level: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case adgroup
+        case adAccount
+        case campaign
+        case campaignGroup
+        case opportunities
+        case privacyInfoCenter
+        case product
+        case topline
+        case uniqueAdcreative
+        case other(String)
     }
 }

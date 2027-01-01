@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -31,59 +32,43 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Status: Status.Interface, Sendable {
+    public struct Flights: Flights.Interface, Sendable {
         public protocol Interface {
-            func get(statusId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Status
-            func likes(statusId: String, _ request: MetaGraphContracts9.Status.Request.Likes) async throws(Meta.Graph.Failure) -> JSON
+            var flights: MetaGraphContracts9.ProductFeed.Flights.Flights { get }
+            func get(productFeedId: String, _ query: MetaGraphContracts9.ProductFeed.Flights.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.Status: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Flights: HTTP.Interface {}
 
-extension MetaGraphContracts9.Status.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Flights.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.statusId
+        \.productFeedId
+        "flights"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.Flights.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.Status.Likes: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.statusId
-        "likes"
-        HTTP.Body.form(MetaGraphContracts9.Status.Request.Likes.self)
-    }
-}
-
-extension MetaGraphContracts9.Status {
+extension MetaGraphContracts9.ProductFeed.Flights {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.Status.Request {
+extension MetaGraphContracts9.ProductFeed.Flights.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Likes: Hashable, Sendable, Form.Coded {
-        public var attributionIdV2: String?
-        public var feedbackSource: String?
-        public var nectarModule: String?
-        public var notify: Bool?
-        public var tracking: String?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var bulkPagination: Bool?
+        public var filter: JSON.Text<JSON>?
 
-        public init(attributionIdV2: String? = nil, feedbackSource: String? = nil, nectarModule: String? = nil, notify: Bool? = nil, tracking: String? = nil) {
-            self.attributionIdV2 = attributionIdV2
-            self.feedbackSource = feedbackSource
-            self.nectarModule = nectarModule
-            self.notify = notify
-            self.tracking = tracking
+        public init(bulkPagination: Bool? = nil, filter: JSON.Text<JSON>? = nil) {
+            self.bulkPagination = bulkPagination
+            self.filter = filter
         }
     }
 }

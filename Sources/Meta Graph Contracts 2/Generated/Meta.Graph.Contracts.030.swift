@@ -21,100 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ClientPages: ClientPages.Interface, Sendable {
+    public struct NamingTemplates: NamingTemplates.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(businessId: String, _ request: MetaGraphContracts2.Business.ClientPages.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func namingTemplates(adAccountNamingTemplatesId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.ClientPages: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Account.NamingTemplates: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.ClientPages.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.businessId
-        "client_pages"
-    }
-}
-
-extension MetaGraphContracts2.Business.ClientPages.Create: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Account.NamingTemplates.NamingTemplates: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.businessId
-        "client_pages"
-        HTTP.Body.form(MetaGraphContracts2.Business.ClientPages.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.ClientPages {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.ClientPages.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var pageId: Int64
-        public var permittedTasks: [MetaGraphContracts2.Business.ClientPages.Request.Create.PermittedTasks]?
-
-        public init(pageId: Int64, permittedTasks: [MetaGraphContracts2.Business.ClientPages.Request.Create.PermittedTasks]? = nil) {
-            self.pageId = pageId
-            self.permittedTasks = permittedTasks
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.ClientPages.Request.Create.PermittedTasks {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.ClientPages.Request.Create {
-    public enum PermittedTasks: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case advertise = "ADVERTISE"
-        case analyze = "ANALYZE"
-        case createContent = "CREATE_CONTENT"
-        case globalStructureManagement = "GLOBAL_STRUCTURE_MANAGEMENT"
-        case manage = "MANAGE"
-        case manageLeads = "MANAGE_LEADS"
-        case messaging = "MESSAGING"
-        case moderate = "MODERATE"
-        case moderateCommunity = "MODERATE_COMMUNITY"
-        case pagesMessaging = "PAGES_MESSAGING"
-        case pagesMessagingSubscriptions = "PAGES_MESSAGING_SUBSCRIPTIONS"
-        case profilePlusAdvertise = "PROFILE_PLUS_ADVERTISE"
-        case profilePlusAnalyze = "PROFILE_PLUS_ANALYZE"
-        case profilePlusCreateContent = "PROFILE_PLUS_CREATE_CONTENT"
-        case profilePlusCreativeManagement = "PROFILE_PLUS_CREATIVE_MANAGEMENT"
-        case profilePlusCreatorManagement = "PROFILE_PLUS_CREATOR_MANAGEMENT"
-        case profilePlusFacebookAccess = "PROFILE_PLUS_FACEBOOK_ACCESS"
-        case profilePlusFullControl = "PROFILE_PLUS_FULL_CONTROL"
-        case profilePlusGlobalStructureManagement = "PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT"
-        case profilePlusManage = "PROFILE_PLUS_MANAGE"
-        case profilePlusManageLeads = "PROFILE_PLUS_MANAGE_LEADS"
-        case profilePlusMessaging = "PROFILE_PLUS_MESSAGING"
-        case profilePlusModerate = "PROFILE_PLUS_MODERATE"
-        case profilePlusModerateDelegateCommunity = "PROFILE_PLUS_MODERATE_DELEGATE_COMMUNITY"
-        case profilePlusRevenue = "PROFILE_PLUS_REVENUE"
-        case readPageMailboxes = "READ_PAGE_MAILBOXES"
-        case viewMonetizationInsights = "VIEW_MONETIZATION_INSIGHTS"
+        \.adAccountNamingTemplatesId
+        "naming_templates"
     }
 }

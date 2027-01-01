@@ -22,23 +22,22 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Offsite {
-    public struct OffsiteSignalContainerBusinessObject: Sendable {
+    public struct OffsitePixel: Sendable {
         package let contract: MetaGraphContracts.API
-        package let offsiteSignalContainerBusinessObjectId: String
+        package let offsitePixelId: String
     }
 }
 
 extension Meta.Graph.Path.Offsite {
-    public func offsiteSignalContainerBusinessObject(_ offsiteSignalContainerBusinessObjectId: String) -> Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject {
-        .init(contract: contract, offsiteSignalContainerBusinessObjectId: offsiteSignalContainerBusinessObjectId)
-    }
+    public func offsitePixel(_ offsitePixelId: String) -> Meta.Graph.Path.Offsite.OffsitePixel { .init(contract: contract, offsitePixelId: offsitePixelId) }
 }
 
-extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.OffsiteSignalContainerBusinessObject {
-        try await self.contract.offsite.signalContainerBusinessObject.get(offsiteSignalContainerBusinessObjectId: self.offsiteSignalContainerBusinessObjectId)
+extension Meta.Graph.Path.Offsite.OffsitePixel {
+    public func get(value: Int64? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.OffsitePixel {
+        try await self.contract.offsite.pixel.get(offsitePixelId: self.offsitePixelId, MetaGraphContracts8.Offsite.Pixel.Request.GetQuery(value: value))
     }
 }

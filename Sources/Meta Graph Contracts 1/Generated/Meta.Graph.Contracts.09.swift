@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -87,13 +88,21 @@ extension MetaGraphContracts1.Ad.Account.Adimages.Request {
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var bizTagId: Int64?
         public var businessId: String?
-        public var hashes: [String]?
+        public var hashes: JSON.Text<[String]>?
         public var minheight: Int64?
         public var minwidth: Int64?
         public var name: String?
-        public var selectedHashes: [String]?
+        public var selectedHashes: JSON.Text<[String]>?
 
-        public init(bizTagId: Int64? = nil, businessId: String? = nil, hashes: [String]? = nil, minheight: Int64? = nil, minwidth: Int64? = nil, name: String? = nil, selectedHashes: [String]? = nil) {
+        public init(
+            bizTagId: Int64? = nil,
+            businessId: String? = nil,
+            hashes: JSON.Text<[String]>? = nil,
+            minheight: Int64? = nil,
+            minwidth: Int64? = nil,
+            name: String? = nil,
+            selectedHashes: JSON.Text<[String]>? = nil
+        ) {
             self.bizTagId = bizTagId
             self.businessId = businessId
             self.hashes = hashes
@@ -109,9 +118,9 @@ extension MetaGraphContracts1.Ad.Account.Adimages.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
         public var bytes: String?
-        public var copyFrom: [String: String]?
+        public var copyFrom: Meta.Graph.Encoded<JSON>?
 
-        public init(bytes: String? = nil, copyFrom: [String: String]? = nil) {
+        public init(bytes: String? = nil, copyFrom: Meta.Graph.Encoded<JSON>? = nil) {
             self.bytes = bytes
             self.copyFrom = copyFrom
         }

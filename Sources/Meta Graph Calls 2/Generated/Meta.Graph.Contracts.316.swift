@@ -21,29 +21,21 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_4
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Page {
-    public struct PageUserMessageThreadLabel: Sendable {
+    public struct PageUpcomingChange: Sendable {
         package let contract: MetaGraphContracts.API
-        package let pageUserMessageThreadLabelId: String
+        package let pageUpcomingChangeId: String
     }
 }
 
 extension Meta.Graph.Path.Page {
-    public func pageUserMessageThreadLabel(_ pageUserMessageThreadLabelId: String) -> Meta.Graph.Path.Page.PageUserMessageThreadLabel {
-        .init(contract: contract, pageUserMessageThreadLabelId: pageUserMessageThreadLabelId)
-    }
+    public func pageUpcomingChange(_ pageUpcomingChangeId: String) -> Meta.Graph.Path.Page.PageUpcomingChange { .init(contract: contract, pageUpcomingChangeId: pageUpcomingChangeId) }
 }
 
-extension Meta.Graph.Path.Page.PageUserMessageThreadLabel {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PageUserMessageThreadLabel {
-        try await self.contract.page.userMessageThreadLabel.get(pageUserMessageThreadLabelId: self.pageUserMessageThreadLabelId)
-    }
-
-    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.userMessageThreadLabel.delete(pageUserMessageThreadLabelId: self.pageUserMessageThreadLabelId) }
+extension Meta.Graph.Path.Page.PageUpcomingChange {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PageUpcomingChange { try await self.contract.page.upcomingChange.get(pageUpcomingChangeId: self.pageUpcomingChangeId) }
 }

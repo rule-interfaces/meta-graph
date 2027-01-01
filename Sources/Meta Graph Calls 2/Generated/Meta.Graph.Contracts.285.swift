@@ -24,11 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path {
-    public struct Organization: Sendable {
+    public struct OpportunityScoreChangelog: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var organization: Meta.Graph.Path.Organization { .init(contract: contract) }
+    public var opportunityScoreChangelog: Meta.Graph.Path.OpportunityScoreChangelog { .init(contract: contract) }
 }

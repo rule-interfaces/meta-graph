@@ -29,54 +29,69 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Event {
+extension MetaGraphContracts5.Page.UserMessageThreadLabel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SourceGroup: SourceGroup.Interface, Sendable {
+    public struct Label: Label.Interface, Sendable {
         public protocol Interface {
-            var sharedAccounts: MetaGraphContracts5.Event.SourceGroup.SharedAccounts { get }
-            func get(eventSourceGroupId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup
-            func update(eventSourceGroupId: String, _ request: MetaGraphContracts5.Event.SourceGroup.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup
+            func create(
+                pageUserMessageThreadLabelId: String,
+                _ request: MetaGraphContracts5.Page.UserMessageThreadLabel.Label.Request.Create
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.PageUserMessageThreadLabel
+            func delete(pageUserMessageThreadLabelId: String, _ query: MetaGraphContracts5.Page.UserMessageThreadLabel.Label.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Event.SourceGroup: HTTP.Interface {}
+extension MetaGraphContracts5.Page.UserMessageThreadLabel.Label: HTTP.Interface {}
 
-extension MetaGraphContracts5.Event.SourceGroup.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.eventSourceGroupId
-    }
-}
-
-extension MetaGraphContracts5.Event.SourceGroup.Update: HTTP.Operation {
+extension MetaGraphContracts5.Page.UserMessageThreadLabel.Label.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.eventSourceGroupId
-        HTTP.Body.form(MetaGraphContracts5.Event.SourceGroup.Request.Update.self)
+        \.pageUserMessageThreadLabelId
+        "label"
+        HTTP.Body.form(MetaGraphContracts5.Page.UserMessageThreadLabel.Label.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts5.Event.SourceGroup {
+extension MetaGraphContracts5.Page.UserMessageThreadLabel.Label.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.pageUserMessageThreadLabelId
+        "label"
+        HTTP.Query.form(MetaGraphContracts5.Page.UserMessageThreadLabel.Label.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Page.UserMessageThreadLabel.Label {
     public enum Request {}
 }
 
-extension MetaGraphContracts5.Event.SourceGroup.Request {
+extension MetaGraphContracts5.Page.UserMessageThreadLabel.Label.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var eventSources: [String]
-        public var name: String
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var user: Int64
 
-        public init(eventSources: [String], name: String) {
-            self.eventSources = eventSources
-            self.name = name
+        public init(user: Int64) {
+            self.user = user
+        }
+    }
+}
+
+extension MetaGraphContracts5.Page.UserMessageThreadLabel.Label.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var user: Int64
+
+        public init(user: Int64) {
+            self.user = user
         }
     }
 }

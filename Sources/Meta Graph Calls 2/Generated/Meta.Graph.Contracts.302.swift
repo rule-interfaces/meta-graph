@@ -21,26 +21,57 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
-public import Meta_Graph_Types_1
+public import Meta_Graph_Contracts_4
 
 extension Meta.Graph.Path.Page {
-    public struct PageInsightsAsyncExportRun: Sendable {
+    public struct PageCallToAction: Sendable {
         package let contract: MetaGraphContracts.API
-        package let pageInsightsAsyncExportRunId: String
+        package let pageCallToActionId: String
     }
 }
 
 extension Meta.Graph.Path.Page {
-    public func pageInsightsAsyncExportRun(_ pageInsightsAsyncExportRunId: String) -> Meta.Graph.Path.Page.PageInsightsAsyncExportRun {
-        .init(contract: contract, pageInsightsAsyncExportRunId: pageInsightsAsyncExportRunId)
-    }
+    public func pageCallToAction(_ pageCallToActionId: String) -> Meta.Graph.Path.Page.PageCallToAction { .init(contract: contract, pageCallToActionId: pageCallToActionId) }
 }
 
-extension Meta.Graph.Path.Page.PageInsightsAsyncExportRun {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PageInsightsAsyncExportRun {
-        try await self.contract.page.insightsAsyncExportRun.get(pageInsightsAsyncExportRunId: self.pageInsightsAsyncExportRunId)
+extension Meta.Graph.Path.Page.PageCallToAction {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PageCallToAction { try await self.contract.page.callToAction.get(pageCallToActionId: self.pageCallToActionId) }
+
+    public func update(
+        androidAppId: Int64? = nil,
+        androidDestinationType: MetaGraphContracts4.Page.CallToAction.Request.Update.AndroidDestinationType? = nil,
+        androidPackageName: String? = nil,
+        androidUrl: String? = nil,
+        emailAddress: String? = nil,
+        intlNumberWithPlus: String? = nil,
+        iphoneAppId: Int64? = nil,
+        iphoneDestinationType: MetaGraphContracts4.Page.CallToAction.Request.Update.IphoneDestinationType? = nil,
+        iphoneUrl: String? = nil,
+        type: MetaGraphContracts4.Page.CallToAction.Request.Update.TypeValue? = nil,
+        webDestinationType: MetaGraphContracts4.Page.CallToAction.Request.Update.WebDestinationType? = nil,
+        webUrl: String? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.PageCallToAction {
+        try await self.contract.page.callToAction.update(
+            pageCallToActionId: self.pageCallToActionId,
+            MetaGraphContracts4.Page.CallToAction.Request.Update(
+                androidAppId: androidAppId,
+                androidDestinationType: androidDestinationType,
+                androidPackageName: androidPackageName,
+                androidUrl: androidUrl,
+                emailAddress: emailAddress,
+                intlNumberWithPlus: intlNumberWithPlus,
+                iphoneAppId: iphoneAppId,
+                iphoneDestinationType: iphoneDestinationType,
+                iphoneUrl: iphoneUrl,
+                type: type,
+                webDestinationType: webDestinationType,
+                webUrl: webUrl
+            )
+        )
     }
+
+    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.callToAction.delete(pageCallToActionId: self.pageCallToActionId) }
 }

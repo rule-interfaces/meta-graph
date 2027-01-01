@@ -26,11 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Avatar: Hashable, Sendable, JSON.Coded {
+    public struct AdsPixelCapabilityOverride: Hashable, Sendable, JSON.Coded {
+        public var capability: String?
         public var id: String?
+        public var overrideValue: String?
+        public var reason: String?
 
-        public init(id: String? = nil) {
+        public init(capability: String? = nil, id: String? = nil, overrideValue: String? = nil, reason: String? = nil) {
+            self.capability = capability
             self.id = id
+            self.overrideValue = overrideValue
+            self.reason = reason
         }
     }
 }

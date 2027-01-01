@@ -24,21 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Cpas {
-    public struct CollaborationRequest: Sendable {
+    public struct AdvertiserPartnershipRecommendation: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Cpas {
-    public var collaborationRequest: Meta.Graph.Path.Cpas.CollaborationRequest { .init(contract: contract) }
+    public var advertiserPartnershipRecommendation: Meta.Graph.Path.Cpas.AdvertiserPartnershipRecommendation { .init(contract: contract) }
 }
 
 extension Meta.Graph.Path.Cpas {
-    public struct LsbImageBank: Sendable {
+    public struct BusinessSetupConfig: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Cpas {
-    public var lsbImageBank: Meta.Graph.Path.Cpas.LsbImageBank { .init(contract: contract) }
+    public var businessSetupConfig: Meta.Graph.Path.Cpas.BusinessSetupConfig { .init(contract: contract) }
 }

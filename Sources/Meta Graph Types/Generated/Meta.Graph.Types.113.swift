@@ -27,17 +27,15 @@ public import Meta_Graph_Types_1
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PageChangeProposal: Hashable, Sendable, JSON.Coded {
-        public var acceptanceStatus: String?
-        public var category: String?
+    public struct Organization: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var upcomingChangeInfo: Meta.Graph.PageUpcomingChange?
+        public var legalEntityName: String?
+        public var ownerBusiness: Meta.Graph.Business?
 
-        public init(acceptanceStatus: String? = nil, category: String? = nil, id: String? = nil, upcomingChangeInfo: Meta.Graph.PageUpcomingChange? = nil) {
-            self.acceptanceStatus = acceptanceStatus
-            self.category = category
+        public init(id: String? = nil, legalEntityName: String? = nil, ownerBusiness: Meta.Graph.Business? = nil) {
             self.id = id
-            self.upcomingChangeInfo = upcomingChangeInfo
+            self.legalEntityName = legalEntityName
+            self.ownerBusiness = ownerBusiness
         }
     }
 }

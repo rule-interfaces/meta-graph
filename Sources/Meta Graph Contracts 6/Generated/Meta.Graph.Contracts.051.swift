@@ -26,37 +26,25 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.Media {
+extension MetaGraphContracts6.Canvas {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct PartnershipAdCode: PartnershipAdCode.Interface, Sendable {
+    public struct DynamicSetting: DynamicSetting.Interface, Sendable {
         public protocol Interface {
-            func create(igMediaId: String) async throws(Meta.Graph.Failure) -> JSON
-            func delete(igMediaId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(canvasDynamicSettingId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CanvasDynamicSetting
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.Media.PartnershipAdCode: HTTP.Interface {}
+extension MetaGraphContracts6.Canvas.DynamicSetting: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.Media.PartnershipAdCode.Create: HTTP.Operation {
+extension MetaGraphContracts6.Canvas.DynamicSetting.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .get
         "v27.0"
-        \.igMediaId
-        "partnership_ad_code"
-    }
-}
-
-extension MetaGraphContracts6.Ig.Media.PartnershipAdCode.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.igMediaId
-        "partnership_ad_code"
+        \.canvasDynamicSettingId
     }
 }

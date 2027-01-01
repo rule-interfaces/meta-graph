@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -61,9 +62,9 @@ extension MetaGraphContracts1.Ad.Account.AdsReportingMmmReports {
 extension MetaGraphContracts1.Ad.Account.AdsReportingMmmReports.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var filtering: [[String: String]]?
+        public var filtering: JSON.Text<[JSON]>?
 
-        public init(filtering: [[String: String]]? = nil) {
+        public init(filtering: JSON.Text<[JSON]>? = nil) {
             self.filtering = filtering
         }
     }

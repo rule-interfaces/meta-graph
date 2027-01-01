@@ -21,24 +21,27 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
+public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+public import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.Offline {
-    public struct OfflineTermsOfService: Sendable {
+extension Meta.Graph.Path.Offline.OfflineProductItem {
+    public struct OverrideDetails: Sendable {
         package let contract: MetaGraphContracts.API
-        package let offlineTermsOfServiceId: String
+        package let offlineProductItemId: String
     }
 }
 
-extension Meta.Graph.Path.Offline {
-    public func offlineTermsOfService(_ offlineTermsOfServiceId: String) -> Meta.Graph.Path.Offline.OfflineTermsOfService {
-        .init(contract: contract, offlineTermsOfServiceId: offlineTermsOfServiceId)
-    }
+extension Meta.Graph.Path.Offline.OfflineProductItem {
+    public var overrideDetails: Meta.Graph.Path.Offline.OfflineProductItem.OverrideDetails { .init(contract: contract, offlineProductItemId: offlineProductItemId) }
 }
 
-extension Meta.Graph.Path.Offline.OfflineTermsOfService {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.OfflineTermsOfService {
-        try await self.contract.offline.termsOfService.get(offlineTermsOfServiceId: self.offlineTermsOfServiceId)
+extension Meta.Graph.Path.Offline.OfflineProductItem.OverrideDetails {
+    public func get(keys: JSON.Text<[String]>? = nil, type: MetaGraphContracts8.Offline.ProductItem.OverrideDetails.Request.GetQuery.TypeValue? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.offline.productItem.overrideDetails.get(
+            offlineProductItemId: self.offlineProductItemId,
+            MetaGraphContracts8.Offline.ProductItem.OverrideDetails.Request.GetQuery(keys: keys, type: type)
+        )
     }
 }

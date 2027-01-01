@@ -26,13 +26,43 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeWAMOWhatsAppIdentitySpec: Hashable, Sendable, JSON.Coded {
-        public var wamoWhatsappIdentityId: String?
-        public var whatsappPhoneNumber: String?
+    public struct AdCreativeMarketingMessageStructuredSpec: Hashable, Sendable, JSON.Coded {
+        public var assetCustomization: JSON?
+        public var autoreply: JSON?
+        public var buttons: [JSON]?
+        public var conversationTemplateId: String?
+        public var footer: String?
+        public var greeting: String?
+        public var isOptimizedText: Bool?
+        public var language: String?
+        public var offer: JSON?
+        public var referencedAdgroupId: String?
+        public var whatsAppBusinessPhoneNumberId: String?
 
-        public init(wamoWhatsappIdentityId: String? = nil, whatsappPhoneNumber: String? = nil) {
-            self.wamoWhatsappIdentityId = wamoWhatsappIdentityId
-            self.whatsappPhoneNumber = whatsappPhoneNumber
+        public init(
+            assetCustomization: JSON? = nil,
+            autoreply: JSON? = nil,
+            buttons: [JSON]? = nil,
+            conversationTemplateId: String? = nil,
+            footer: String? = nil,
+            greeting: String? = nil,
+            isOptimizedText: Bool? = nil,
+            language: String? = nil,
+            offer: JSON? = nil,
+            referencedAdgroupId: String? = nil,
+            whatsAppBusinessPhoneNumberId: String? = nil
+        ) {
+            self.assetCustomization = assetCustomization
+            self.autoreply = autoreply
+            self.buttons = buttons
+            self.conversationTemplateId = conversationTemplateId
+            self.footer = footer
+            self.greeting = greeting
+            self.isOptimizedText = isOptimizedText
+            self.language = language
+            self.offer = offer
+            self.referencedAdgroupId = referencedAdgroupId
+            self.whatsAppBusinessPhoneNumberId = whatsAppBusinessPhoneNumberId
         }
     }
 }

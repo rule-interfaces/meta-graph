@@ -22,7 +22,7 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Adgroup.AdgroupFacebookFeedback {
     public struct Comments: Sendable {
@@ -36,10 +36,10 @@ extension Meta.Graph.Path.Adgroup.AdgroupFacebookFeedback {
 }
 
 extension Meta.Graph.Path.Adgroup.AdgroupFacebookFeedback.Comments {
-    public func get(order: MetaGraphContracts4.Adgroup.FacebookFeedback.Comments.Request.GetQuery.Order? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func get(order: MetaGraphContracts5.Adgroup.FacebookFeedback.Comments.Request.GetQuery.Order? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.adgroup.facebookFeedback.comments.get(
             adgroupFacebookFeedbackId: self.adgroupFacebookFeedbackId,
-            MetaGraphContracts4.Adgroup.FacebookFeedback.Comments.Request.GetQuery(order: order)
+            MetaGraphContracts5.Adgroup.FacebookFeedback.Comments.Request.GetQuery(order: order)
         )
     }
 }

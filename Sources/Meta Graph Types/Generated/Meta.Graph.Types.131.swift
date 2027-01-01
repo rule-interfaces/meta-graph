@@ -21,21 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ManagedPartnerExtendedCreditForm: Hashable, Sendable, Form.Coded {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductGroup: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var maxBalance: Meta.Graph.CurrencyAmountForm?
-        public var receivingCreditAllocationConfig: Meta.Graph.Looped<Meta.Graph.ExtendedCreditAllocationConfigForm>?
+        public var productCatalog: Meta.Graph.ProductCatalog?
+        public var retailerId: String?
+        public var variants: [Meta.Graph.ProductVariant]?
 
-        public init(id: String? = nil, maxBalance: Meta.Graph.CurrencyAmountForm? = nil, receivingCreditAllocationConfig: Meta.Graph.Looped<Meta.Graph.ExtendedCreditAllocationConfigForm>? = nil) {
+        @inline(never)
+        public init(id: String? = nil, productCatalog: Meta.Graph.ProductCatalog? = nil, retailerId: String? = nil, variants: [Meta.Graph.ProductVariant]? = nil) {
             self.id = id
-            self.maxBalance = maxBalance
-            self.receivingCreditAllocationConfig = receivingCreditAllocationConfig
+            self.productCatalog = productCatalog
+            self.retailerId = retailerId
+            self.variants = variants
         }
     }
 }

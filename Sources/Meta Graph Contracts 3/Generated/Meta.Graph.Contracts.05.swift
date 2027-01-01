@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,39 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Business.User {
+extension MetaGraphContracts3.Ad.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedPages: AssignedPages.Interface, Sendable {
+    public struct CrosspostSharedPages: CrosspostSharedPages.Interface, Sendable {
         public protocol Interface {
-            func get(businessUserId: String, _ query: MetaGraphContracts3.Business.User.AssignedPages.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adVideoId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Business.User.AssignedPages: HTTP.Interface {}
+extension MetaGraphContracts3.Ad.Video.CrosspostSharedPages: HTTP.Interface {}
 
-extension MetaGraphContracts3.Business.User.AssignedPages.Get: HTTP.Operation {
+extension MetaGraphContracts3.Ad.Video.CrosspostSharedPages.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessUserId
-        "assigned_pages"
-        HTTP.Query.form(MetaGraphContracts3.Business.User.AssignedPages.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts3.Business.User.AssignedPages {
-    public enum Request {}
-}
-
-extension MetaGraphContracts3.Business.User.AssignedPages.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var pages: [Int64]?
-
-        public init(pages: [Int64]? = nil) {
-            self.pages = pages
-        }
+        \.adVideoId
+        "crosspost_shared_pages"
     }
 }

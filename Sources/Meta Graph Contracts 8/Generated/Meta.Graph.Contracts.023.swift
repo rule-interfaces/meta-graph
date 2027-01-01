@@ -31,110 +31,111 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct HomeListings: HomeListings.Interface, Sendable {
+    public struct Link: Link.Interface, Sendable {
         public protocol Interface {
-            var homeListings: MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings { get }
-            func get(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.HomeListings.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(productCatalogId: String, _ request: MetaGraphContracts8.ProductCatalog.HomeListings.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.HomeListing
+            var likes: MetaGraphContracts8.Link.Likes { get }
+            func get(linkId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Link
+            func comments(linkId: String, _ request: MetaGraphContracts8.Link.Request.Comments) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.HomeListings: HTTP.Interface {}
+extension MetaGraphContracts8.Link: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.HomeListings.Get: HTTP.Operation {
+extension MetaGraphContracts8.Link.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "home_listings"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.HomeListings.Request.GetQuery.self)
+        \.linkId
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.HomeListings.Create: HTTP.Operation {
+extension MetaGraphContracts8.Link.Comments: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.productCatalogId
-        "home_listings"
-        HTTP.Body.form(MetaGraphContracts8.ProductCatalog.HomeListings.Request.Create.self)
+        \.linkId
+        "comments"
+        HTTP.Body.form(MetaGraphContracts8.Link.Request.Comments.self)
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.HomeListings {
+extension MetaGraphContracts8.Link {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductCatalog.HomeListings.Request {
+extension MetaGraphContracts8.Link.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var bulkPagination: Bool?
-        public var filter: [String: String]?
+    public struct Comments: Hashable, Sendable, Form.Coded {
+        public var attachmentId: String?
+        public var attachmentShareUrl: String?
+        public var attachmentUrl: String?
+        public var commentPrivacyValue: MetaGraphContracts8.Link.Request.Comments.CommentPrivacyValue?
+        public var facepileMentionedIds: Meta.Graph.Encoded<[String]>?
+        public var feedbackSource: String?
+        public var isOffline: Bool?
+        public var message: String?
+        public var nectarModule: String?
+        public var objectId: String?
+        public var parentCommentId: Meta.Graph.Encoded<JSON>?
+        public var text: String?
+        public var tracking: String?
 
-        public init(bulkPagination: Bool? = nil, filter: [String: String]? = nil) {
-            self.bulkPagination = bulkPagination
-            self.filter = filter
+        public init(
+            attachmentId: String? = nil,
+            attachmentShareUrl: String? = nil,
+            attachmentUrl: String? = nil,
+            commentPrivacyValue: MetaGraphContracts8.Link.Request.Comments.CommentPrivacyValue? = nil,
+            facepileMentionedIds: Meta.Graph.Encoded<[String]>? = nil,
+            feedbackSource: String? = nil,
+            isOffline: Bool? = nil,
+            message: String? = nil,
+            nectarModule: String? = nil,
+            objectId: String? = nil,
+            parentCommentId: Meta.Graph.Encoded<JSON>? = nil,
+            text: String? = nil,
+            tracking: String? = nil
+        ) {
+            self.attachmentId = attachmentId
+            self.attachmentShareUrl = attachmentShareUrl
+            self.attachmentUrl = attachmentUrl
+            self.commentPrivacyValue = commentPrivacyValue
+            self.facepileMentionedIds = facepileMentionedIds
+            self.feedbackSource = feedbackSource
+            self.isOffline = isOffline
+            self.message = message
+            self.nectarModule = nectarModule
+            self.objectId = objectId
+            self.parentCommentId = parentCommentId
+            self.text = text
+            self.tracking = tracking
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.HomeListings.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var address: [String: String]
-        public var availability: String
-        public var currency: String
-        public var homeListingId: String
-        public var images: [[String: String]]
-        public var name: String
-        public var price: Double
-        public var url: String
-        public var yearBuilt: Int64
-        public var description: String?
-        public var listingType: String?
-        public var numBaths: Double?
-        public var numBeds: Double?
-        public var numUnits: Double?
-        public var propertyType: String?
+extension MetaGraphContracts8.Link.Request.Comments.CommentPrivacyValue {
+    public var description: String { rawValue }
+}
 
-        public init(
-            address: [String: String],
-            availability: String,
-            currency: String,
-            homeListingId: String,
-            images: [[String: String]],
-            name: String,
-            price: Double,
-            url: String,
-            yearBuilt: Int64,
-            description: String? = nil,
-            listingType: String? = nil,
-            numBaths: Double? = nil,
-            numBeds: Double? = nil,
-            numUnits: Double? = nil,
-            propertyType: String? = nil
-        ) {
-            self.address = address
-            self.availability = availability
-            self.currency = currency
-            self.homeListingId = homeListingId
-            self.images = images
-            self.name = name
-            self.price = price
-            self.url = url
-            self.yearBuilt = yearBuilt
-            self.description = description
-            self.listingType = listingType
-            self.numBaths = numBaths
-            self.numBeds = numBeds
-            self.numUnits = numUnits
-            self.propertyType = propertyType
-        }
+extension MetaGraphContracts8.Link.Request.Comments {
+    public enum CommentPrivacyValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case declinedByAdminAssistant = "DECLINED_BY_ADMIN_ASSISTANT"
+        case defaultPrivacy = "DEFAULT_PRIVACY"
+        case friendsAndPostOwner = "FRIENDS_AND_POST_OWNER"
+        case friendsOnly = "FRIENDS_ONLY"
+        case graphqlMultipleValueHackDoNotUse = "GRAPHQL_MULTIPLE_VALUE_HACK_DO_NOT_USE"
+        case ownerOrCommenter = "OWNER_OR_COMMENTER"
+        case pendingApproval = "PENDING_APPROVAL"
+        case privateConversationParticipantsOnly = "PRIVATE_CONVERSATION_PARTICIPANTS_ONLY"
+        case removedByAdminAssistant = "REMOVED_BY_ADMIN_ASSISTANT"
+        case sideConversation = "SIDE_CONVERSATION"
+        case sideConversationAndPostOwner = "SIDE_CONVERSATION_AND_POST_OWNER"
+        case spotlightTab = "SPOTLIGHT_TAB"
     }
 }

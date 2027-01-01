@@ -32,40 +32,52 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.LeadgenForm {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct EventStats: EventStats.Interface, Sendable {
+    public struct TestLeads: TestLeads.Interface, Sendable {
         public protocol Interface {
-            var eventStats: MetaGraphContracts8.ProductCatalog.EventStats.EventStats { get }
-            func get(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.EventStats.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(leadgenFormId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(leadgenFormId: String, _ request: MetaGraphContracts8.LeadgenForm.TestLeads.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Lead
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.EventStats: HTTP.Interface {}
+extension MetaGraphContracts8.LeadgenForm.TestLeads: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.EventStats.Get: HTTP.Operation {
+extension MetaGraphContracts8.LeadgenForm.TestLeads.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "event_stats"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.EventStats.Request.GetQuery.self)
+        \.leadgenFormId
+        "test_leads"
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.EventStats {
+extension MetaGraphContracts8.LeadgenForm.TestLeads.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.leadgenFormId
+        "test_leads"
+        HTTP.Body.form(MetaGraphContracts8.LeadgenForm.TestLeads.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts8.LeadgenForm.TestLeads {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductCatalog.EventStats.Request {
+extension MetaGraphContracts8.LeadgenForm.TestLeads.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var breakdowns: [String]?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var customDisclaimerResponses: Meta.Graph.Encoded<[JSON]>?
+        public var fieldData: Meta.Graph.Encoded<[JSON]>?
 
-        public init(breakdowns: [String]? = nil) {
-            self.breakdowns = breakdowns
+        public init(customDisclaimerResponses: Meta.Graph.Encoded<[JSON]>? = nil, fieldData: Meta.Graph.Encoded<[JSON]>? = nil) {
+            self.customDisclaimerResponses = customDisclaimerResponses
+            self.fieldData = fieldData
         }
     }
 }

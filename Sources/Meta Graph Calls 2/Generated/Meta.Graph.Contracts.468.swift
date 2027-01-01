@@ -21,15 +21,42 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+public import Meta_Graph_Contracts_9
 
-extension Meta.Graph.Path.ProductFeed {
-    public struct ProductFeedFlights: Sendable {
+extension Meta.Graph.Path.ProductFeed.ProductFeedDestinations {
+    public struct Destinations: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productFeedFlightsId: String
+        package let productFeedDestinationsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductFeed {
-    public func productFeedFlights(_ productFeedFlightsId: String) -> Meta.Graph.Path.ProductFeed.ProductFeedFlights { .init(contract: contract, productFeedFlightsId: productFeedFlightsId) }
+extension Meta.Graph.Path.ProductFeed.ProductFeedDestinations {
+    public var destinations: Meta.Graph.Path.ProductFeed.ProductFeedDestinations.Destinations { .init(contract: contract, productFeedDestinationsId: productFeedDestinationsId) }
+}
+
+extension Meta.Graph.Path.ProductFeed.ProductFeedDestinations.Destinations {
+    public func get(
+        after: String? = nil,
+        before: String? = nil,
+        displayFormat: MetaGraphContracts9.ProductFeed.Destinations.Destinations.Request.GetQuery.DisplayFormat? = nil,
+        fields: String? = nil,
+        filter: String? = nil,
+        limit: Int64? = nil,
+        summary: Bool? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.productFeed.destinations.destinations.get(
+            productFeedDestinationsId: self.productFeedDestinationsId,
+            MetaGraphContracts9.ProductFeed.Destinations.Destinations.Request.GetQuery(
+                after: after,
+                before: before,
+                displayFormat: displayFormat,
+                fields: fields,
+                filter: filter,
+                limit: limit,
+                summary: summary
+            )
+        )
+    }
 }

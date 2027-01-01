@@ -22,30 +22,29 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
+public import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogBatch: Sendable {
+    public struct ProductCatalogAutomotiveItem: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogBatchId: String
+        package let productCatalogAutomotiveItemId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogBatch(_ productCatalogBatchId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogBatch { .init(contract: contract, productCatalogBatchId: productCatalogBatchId) }
+    public func productCatalogAutomotiveItem(_ productCatalogAutomotiveItemId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogAutomotiveItem {
+        .init(contract: contract, productCatalogAutomotiveItemId: productCatalogAutomotiveItemId)
+    }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogBatch {
-    public func batch(
-        allowUpsert: Bool? = nil,
-        fbeExternalBusinessId: String? = nil,
-        requests: String? = nil,
-        version: Int64? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogBatchPost {
-        try await self.contract.productCatalog.batch.batch(
-            productCatalogBatchId: self.productCatalogBatchId,
-            MetaGraphContracts8.ProductCatalog.Batch.Request.Batch(allowUpsert: allowUpsert, fbeExternalBusinessId: fbeExternalBusinessId, requests: requests, version: version)
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogAutomotiveItem {
+    public func get(
+        displayFormat: MetaGraphContracts9.ProductCatalog.AutomotiveItem.Request.GetQuery.DisplayFormat? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAutomotiveItemGet {
+        try await self.contract.productCatalog.automotiveItem.get(
+            productCatalogAutomotiveItemId: self.productCatalogAutomotiveItemId,
+            MetaGraphContracts9.ProductCatalog.AutomotiveItem.Request.GetQuery(displayFormat: displayFormat)
         )
     }
 }

@@ -21,24 +21,35 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct InstagramBackedThreadsUser: Sendable {
+    public struct Insights: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var instagramBackedThreadsUser: Meta.Graph.Path.Ig.IgUser.InstagramBackedThreadsUser { .init(contract: contract, igUserId: igUserId) }
+    public var insights: Meta.Graph.Path.Ig.IgUser.Insights { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.InstagramBackedThreadsUser {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.instagramBackedThreadsUser.get(igUserId: self.igUserId) }
-
-    public func create() async throws(Meta.Graph.Failure) -> Meta.Graph.ThreadsUser { try await self.contract.ig.user.instagramBackedThreadsUser.create(igUserId: self.igUserId) }
+extension Meta.Graph.Path.Ig.IgUser.Insights {
+    public func get(
+        metric: JSON.Text<[MetaGraphContracts7.Ig.User.Insights.Request.GetQuery.Metric]>,
+        period: JSON.Text<[MetaGraphContracts7.Ig.User.Insights.Request.GetQuery.Period]>,
+        breakdown: JSON.Text<[MetaGraphContracts7.Ig.User.Insights.Request.GetQuery.Breakdown]>? = nil,
+        metricType: MetaGraphContracts7.Ig.User.Insights.Request.GetQuery.MetricType? = nil,
+        since: String? = nil,
+        timeframe: MetaGraphContracts7.Ig.User.Insights.Request.GetQuery.Timeframe? = nil,
+        until: String? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.insights.get(
+            igUserId: self.igUserId,
+            MetaGraphContracts7.Ig.User.Insights.Request.GetQuery(metric: metric, period: period, breakdown: breakdown, metricType: metricType, since: since, timeframe: timeframe, until: until)
+        )
+    }
 }

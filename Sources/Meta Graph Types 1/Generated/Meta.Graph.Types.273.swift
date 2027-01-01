@@ -26,21 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductItemProductDisclosure: Hashable, Sendable, JSON.Coded {
-        public var content: String?
-        public var displayPreferences: JSON?
-        public var jurisdictions: [String]?
-        public var symbol: JSON?
-        public var taxonomyPublicId: String?
-        public var title: String?
+    public struct VideoCopyrightGeoGate: Hashable, Sendable, JSON.Coded {
+        public var excludedCountries: [String]?
+        public var includedCountries: [String]?
 
-        public init(content: String? = nil, displayPreferences: JSON? = nil, jurisdictions: [String]? = nil, symbol: JSON? = nil, taxonomyPublicId: String? = nil, title: String? = nil) {
-            self.content = content
-            self.displayPreferences = displayPreferences
-            self.jurisdictions = jurisdictions
-            self.symbol = symbol
-            self.taxonomyPublicId = taxonomyPublicId
-            self.title = title
+        public init(excludedCountries: [String]? = nil, includedCountries: [String]? = nil) {
+            self.excludedCountries = excludedCountries
+            self.includedCountries = includedCountries
         }
     }
 }

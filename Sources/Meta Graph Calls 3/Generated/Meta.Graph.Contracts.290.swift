@@ -24,8 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct ManagedPartnerBusinesses: Sendable {
@@ -43,8 +42,8 @@ extension Meta.Graph.Path.BusinessStep.ManagedPartnerBusinesses {
         catalogId: String,
         name: String,
         sellerExternalWebsiteUrl: String,
-        sellerTargetingCountries: [String],
-        vertical: MetaGraphContracts2.Business.ManagedPartnerBusinesses.Request.Create.Vertical,
+        sellerTargetingCountries: Meta.Graph.Encoded<[String]>,
+        vertical: MetaGraphContracts3.Business.ManagedPartnerBusinesses.Request.Create.Vertical,
         adAccountCurrency: String? = nil,
         childBusinessExternalId: String? = nil,
         creditLimit: Int64? = nil,
@@ -52,19 +51,19 @@ extension Meta.Graph.Path.BusinessStep.ManagedPartnerBusinesses {
         noAdAccount: Bool? = nil,
         pageName: String? = nil,
         pageProfileImageUrl: String? = nil,
-        partitionType: MetaGraphContracts2.Business.ManagedPartnerBusinesses.Request.Create.PartitionType? = nil,
+        partitionType: MetaGraphContracts3.Business.ManagedPartnerBusinesses.Request.Create.PartitionType? = nil,
         partnerFacebookPageUrl: String? = nil,
-        partnerRegistrationCountries: [String]? = nil,
+        partnerRegistrationCountries: Meta.Graph.Encoded<[String]>? = nil,
         salesRepEmail: String? = nil,
         skipPartnerPageCreation: Bool? = nil,
-        surveyBusinessType: MetaGraphContracts2.Business.ManagedPartnerBusinesses.Request.Create.SurveyBusinessType? = nil,
+        surveyBusinessType: MetaGraphContracts3.Business.ManagedPartnerBusinesses.Request.Create.SurveyBusinessType? = nil,
         surveyNumAssets: Int64? = nil,
         surveyNumPeople: Int64? = nil,
-        timezoneId: MetaGraphContracts2.Business.ManagedPartnerBusinesses.Request.Create.TimezoneId? = nil
+        timezoneId: MetaGraphContracts3.Business.ManagedPartnerBusinesses.Request.Create.TimezoneId? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.ManagedPartnerBusiness {
         try await self.contract.business.managedPartnerBusinesses.create(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.ManagedPartnerBusinesses.Request.Create(
+            MetaGraphContracts3.Business.ManagedPartnerBusinesses.Request.Create(
                 catalogId: catalogId,
                 name: name,
                 sellerExternalWebsiteUrl: sellerExternalWebsiteUrl,
@@ -93,7 +92,7 @@ extension Meta.Graph.Path.BusinessStep.ManagedPartnerBusinesses {
     public func delete(childBusinessExternalId: String? = nil, childBusinessId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.managedPartnerBusinesses.delete(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.ManagedPartnerBusinesses.Request.DeleteQuery(childBusinessExternalId: childBusinessExternalId, childBusinessId: childBusinessId)
+            MetaGraphContracts3.Business.ManagedPartnerBusinesses.Request.DeleteQuery(childBusinessExternalId: childBusinessExternalId, childBusinessId: childBusinessId)
         )
     }
 }

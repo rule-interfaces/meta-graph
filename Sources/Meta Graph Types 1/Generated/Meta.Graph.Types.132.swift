@@ -26,19 +26,24 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SavedMessageResponse: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var image: String?
-        public var isEnabled: Bool?
-        public var message: String?
-        public var title: String?
+    public struct ProductCatalogProfessionalServicesPost: Hashable, Sendable, JSON.Coded {
+        public var id: Int64?
 
-        public init(id: String? = nil, image: String? = nil, isEnabled: Bool? = nil, message: String? = nil, title: String? = nil) {
+        public init(id: Int64? = nil) {
             self.id = id
-            self.image = image
-            self.isEnabled = isEnabled
-            self.message = message
-            self.title = title
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductCatalogVersionItemsBatchPost: Hashable, Sendable, JSON.Coded {
+        public var handles: [String]?
+        public var validationStatus: [JSON]?
+
+        public init(handles: [String]? = nil, validationStatus: [JSON]? = nil) {
+            self.handles = handles
+            self.validationStatus = validationStatus
         }
     }
 }

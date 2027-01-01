@@ -22,13 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_8
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path.Image {
-    public struct ReferenceMatch: Sendable {
+extension Meta.Graph.Path.Image.Copyright {
+    public struct ImageCopyrightDispute: Sendable {
         package let contract: MetaGraphContracts.API
+        package let imageCopyrightDisputeId: String
     }
 }
 
-extension Meta.Graph.Path.Image {
-    public var referenceMatch: Meta.Graph.Path.Image.ReferenceMatch { .init(contract: contract) }
+extension Meta.Graph.Path.Image.Copyright {
+    public func imageCopyrightDispute(_ imageCopyrightDisputeId: String) -> Meta.Graph.Path.Image.Copyright.ImageCopyrightDispute {
+        .init(contract: contract, imageCopyrightDisputeId: imageCopyrightDisputeId)
+    }
+}
+
+extension Meta.Graph.Path.Image.Copyright.ImageCopyrightDispute {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ImageCopyrightDispute {
+        try await self.contract.image.copyright.dispute.get(imageCopyrightDisputeId: self.imageCopyrightDisputeId)
+    }
 }

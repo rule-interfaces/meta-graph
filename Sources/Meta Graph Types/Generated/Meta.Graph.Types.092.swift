@@ -24,19 +24,14 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResearchPollStudy: Hashable, Sendable, JSON.Coded {
-        public var account: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
-        public var id: String?
-        public var name: String?
+    public struct IGMediaList: Hashable, Sendable, JSON.Coded {
+        public var data: [Meta.Graph.IGMedia]
 
-        public init(account: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil, id: String? = nil, name: String? = nil) {
-            self.account = account
-            self.id = id
-            self.name = name
+        public init(data: [Meta.Graph.IGMedia]) {
+            self.data = data
         }
     }
 }

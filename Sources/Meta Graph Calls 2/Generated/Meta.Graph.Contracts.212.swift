@@ -22,23 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path {
-    public struct LeadgenForm: Sendable {
+extension Meta.Graph.Path.Lead.Gen {
+    public struct LeadGenDirectCrmIntegrationConfig: Sendable {
         package let contract: MetaGraphContracts.API
+        package let leadGenDirectCrmIntegrationConfigId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var leadgenForm: Meta.Graph.Path.LeadgenForm { .init(contract: contract) }
-}
-
-extension Meta.Graph.Path {
-    public struct LifeEvent: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Lead.Gen {
+    public func leadGenDirectCrmIntegrationConfig(_ leadGenDirectCrmIntegrationConfigId: String) -> Meta.Graph.Path.Lead.Gen.LeadGenDirectCrmIntegrationConfig {
+        .init(contract: contract, leadGenDirectCrmIntegrationConfigId: leadGenDirectCrmIntegrationConfigId)
     }
 }
 
-extension Meta.Graph.Path {
-    public var lifeEvent: Meta.Graph.Path.LifeEvent { .init(contract: contract) }
+extension Meta.Graph.Path.Lead.Gen.LeadGenDirectCrmIntegrationConfig {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.LeadGenDirectCRMIntegrationConfig {
+        try await self.contract.lead.gen.directCrmIntegrationConfig.get(leadGenDirectCrmIntegrationConfigId: self.leadGenDirectCrmIntegrationConfigId)
+    }
 }

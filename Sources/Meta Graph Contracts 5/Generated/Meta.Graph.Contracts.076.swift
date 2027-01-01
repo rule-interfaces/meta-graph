@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,41 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.CommerceMerchantSettings {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Shops: Shops.Interface, Sendable {
+    public struct AemConversionFilter: AemConversionFilter.Interface, Sendable {
         public protocol Interface {
-            func get(commerceMerchantSettingsId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(applicationId: String, _ query: MetaGraphContracts5.Application.AemConversionFilter.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.CommerceMerchantSettings.Shops: HTTP.Interface {}
+extension MetaGraphContracts5.Application.AemConversionFilter: HTTP.Interface {}
 
-extension MetaGraphContracts5.CommerceMerchantSettings.Shops.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.AemConversionFilter.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.commerceMerchantSettingsId
-        "shops"
+        \.applicationId
+        "aem_conversion_filter"
+        HTTP.Query.form(MetaGraphContracts5.Application.AemConversionFilter.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Application.AemConversionFilter {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Application.AemConversionFilter.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var catalogId: String?
+        public var fbContentIds: String?
+
+        public init(catalogId: String? = nil, fbContentIds: String? = nil) {
+            self.catalogId = catalogId
+            self.fbContentIds = fbContentIds
+        }
     }
 }

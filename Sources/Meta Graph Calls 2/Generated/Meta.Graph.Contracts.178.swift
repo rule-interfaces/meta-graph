@@ -21,26 +21,95 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_1
+public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct Dataset: Sendable {
+    public struct CreatorMarketplaceCreators: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var dataset: Meta.Graph.Path.Ig.IgUser.Dataset { .init(contract: contract, igUserId: igUserId) }
+    public var creatorMarketplaceCreators: Meta.Graph.Path.Ig.IgUser.CreatorMarketplaceCreators { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.Dataset {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.dataset.get(igUserId: self.igUserId) }
-
-    public func create(datasetName: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.Dataset {
-        try await self.contract.ig.user.dataset.create(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Dataset.Request.Create(datasetName: datasetName))
+extension Meta.Graph.Path.Ig.IgUser.CreatorMarketplaceCreators {
+    public func get(
+        creatorAgeBucket: JSON.Text<[JSON]>? = nil,
+        creatorCountries: JSON.Text<[MetaGraphContracts7.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.CreatorCountries]>? = nil,
+        creatorFollowerGrowth: JSON.Text<JSON>? = nil,
+        creatorGender: JSON.Text<[MetaGraphContracts7.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.CreatorGender]>? = nil,
+        creatorInterests: JSON.Text<[JSON]>? = nil,
+        creatorLanguage: JSON.Text<[MetaGraphContracts7.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.CreatorLanguage]>? = nil,
+        creatorLatestPostActivity: JSON.Text<JSON>? = nil,
+        creatorMaxEngagedAccounts: Int64? = nil,
+        creatorMaxFollowers: Int64? = nil,
+        creatorMinEngagedAccounts: Int64? = nil,
+        creatorMinFollowers: Int64? = nil,
+        creatorStates: JSON.Text<[String]>? = nil,
+        customAudienceId: String? = nil,
+        excludeMessagedCreators: Bool? = nil,
+        featuredInPaidAds: Bool? = nil,
+        hasPortfolio: Bool? = nil,
+        hasPublicContactEmail: Bool? = nil,
+        isPaidPartnershipMessagesEnabled: Bool? = nil,
+        majorAudienceAgeBucket: JSON.Text<[JSON]>? = nil,
+        majorAudienceCountries: JSON.Text<[MetaGraphContracts7.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.MajorAudienceCountries]>? = nil,
+        majorAudienceDeviceType: JSON.Text<[JSON]>? = nil,
+        majorAudienceGender: JSON.Text<[MetaGraphContracts7.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.MajorAudienceGender]>? = nil,
+        majorAudienceStates: JSON.Text<[String]>? = nil,
+        pageName: String? = nil,
+        platform: MetaGraphContracts7.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.Platform? = nil,
+        query: String? = nil,
+        recommendationType: MetaGraphContracts7.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.RecommendationType? = nil,
+        reelsInteractionRate: JSON.Text<JSON>? = nil,
+        showOnboardedCreatorsOnly: Bool? = nil,
+        similarToCreators: JSON.Text<[String]>? = nil,
+        username: String? = nil,
+        usernames: JSON.Text<[String]>? = nil,
+        verifiedAccount: Bool? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.creatorMarketplaceCreators.get(
+            igUserId: self.igUserId,
+            MetaGraphContracts7.Ig.User.CreatorMarketplaceCreators.Request.GetQuery(
+                creatorAgeBucket: creatorAgeBucket,
+                creatorCountries: creatorCountries,
+                creatorFollowerGrowth: creatorFollowerGrowth,
+                creatorGender: creatorGender,
+                creatorInterests: creatorInterests,
+                creatorLanguage: creatorLanguage,
+                creatorLatestPostActivity: creatorLatestPostActivity,
+                creatorMaxEngagedAccounts: creatorMaxEngagedAccounts,
+                creatorMaxFollowers: creatorMaxFollowers,
+                creatorMinEngagedAccounts: creatorMinEngagedAccounts,
+                creatorMinFollowers: creatorMinFollowers,
+                creatorStates: creatorStates,
+                customAudienceId: customAudienceId,
+                excludeMessagedCreators: excludeMessagedCreators,
+                featuredInPaidAds: featuredInPaidAds,
+                hasPortfolio: hasPortfolio,
+                hasPublicContactEmail: hasPublicContactEmail,
+                isPaidPartnershipMessagesEnabled: isPaidPartnershipMessagesEnabled,
+                majorAudienceAgeBucket: majorAudienceAgeBucket,
+                majorAudienceCountries: majorAudienceCountries,
+                majorAudienceDeviceType: majorAudienceDeviceType,
+                majorAudienceGender: majorAudienceGender,
+                majorAudienceStates: majorAudienceStates,
+                pageName: pageName,
+                platform: platform,
+                query: query,
+                recommendationType: recommendationType,
+                reelsInteractionRate: reelsInteractionRate,
+                showOnboardedCreatorsOnly: showOnboardedCreatorsOnly,
+                similarToCreators: similarToCreators,
+                username: username,
+                usernames: usernames,
+                verifiedAccount: verifiedAccount
+            )
+        )
     }
 }

@@ -23,29 +23,15 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts9.Third.Party.Partner.Panel {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Scheduled: Scheduled.Interface, Sendable {
+    public struct Activities: Activities.Interface, Sendable {
         public protocol Interface {
-            func get(thirdPartyPartnerPanelScheduledId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ThirdPartyPartnerPanelScheduled
+            var activities: MetaGraphContracts9.ProductFeed.Activities.Activities { get }
         }
     }
 }
 
-extension MetaGraphContracts9.Third.Party.Partner.Panel.Scheduled: HTTP.Interface {}
-
-extension MetaGraphContracts9.Third.Party.Partner.Panel.Scheduled.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.thirdPartyPartnerPanelScheduledId
-    }
-}
+extension MetaGraphContracts9.ProductFeed.Activities: HTTP.Interface {}

@@ -26,13 +26,26 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeInteractiveComponentsSpec: Hashable, Sendable, JSON.Coded {
-        public var childAttachments: [JSON]?
-        public var components: [JSON]?
+    public struct WithAsset3D: Hashable, Sendable, JSON.Coded {
+        public var id: String?
 
-        public init(childAttachments: [JSON]? = nil, components: [JSON]? = nil) {
-            self.childAttachments = childAttachments
-            self.components = components
+        public init(id: String? = nil) {
+            self.id = id
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeAdDisclaimer: Hashable, Sendable, JSON.Coded {
+        public var text: String?
+        public var title: String?
+        public var url: String?
+
+        public init(text: String? = nil, title: String? = nil, url: String? = nil) {
+            self.text = text
+            self.title = title
+            self.url = url
         }
     }
 }

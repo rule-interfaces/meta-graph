@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct CpasBusinessSetupConfig: Sendable {
@@ -42,13 +42,13 @@ extension Meta.Graph.Path.BusinessStep.CpasBusinessSetupConfig {
 
     public func create(
         acceptedCollabAdsTos: Bool? = nil,
-        adAccounts: [String]? = nil,
-        businessCapabilitiesStatus: [String: String]? = nil,
-        capabilitiesComplianceStatus: [String: String]? = nil
+        adAccounts: Meta.Graph.Encoded<[String]>? = nil,
+        businessCapabilitiesStatus: Meta.Graph.Encoded<JSON>? = nil,
+        capabilitiesComplianceStatus: Meta.Graph.Encoded<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.CPASBusinessSetupConfig {
         try await self.contract.business.cpasBusinessSetupConfig.create(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.CpasBusinessSetupConfig.Request.Create(
+            MetaGraphContracts3.Business.CpasBusinessSetupConfig.Request.Create(
                 acceptedCollabAdsTos: acceptedCollabAdsTos,
                 adAccounts: adAccounts,
                 businessCapabilitiesStatus: businessCapabilitiesStatus,

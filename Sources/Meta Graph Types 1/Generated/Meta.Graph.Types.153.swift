@@ -21,18 +21,26 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeWAMOWhatsAppIdentitySpecForm: Hashable, Sendable, Form.Coded {
-        public var wamoWhatsappIdentityId: String?
-        public var whatsappPhoneNumber: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Stories: Hashable, Sendable, JSON.Coded {
+        public var creationTime: String?
+        public var mediaId: String?
+        public var mediaType: String?
+        public var postId: String?
+        public var status: String?
+        public var url: String?
 
-        public init(wamoWhatsappIdentityId: String? = nil, whatsappPhoneNumber: String? = nil) {
-            self.wamoWhatsappIdentityId = wamoWhatsappIdentityId
-            self.whatsappPhoneNumber = whatsappPhoneNumber
+        public init(creationTime: String? = nil, mediaId: String? = nil, mediaType: String? = nil, postId: String? = nil, status: String? = nil, url: String? = nil) {
+            self.creationTime = creationTime
+            self.mediaId = mediaId
+            self.mediaType = mediaType
+            self.postId = postId
+            self.status = status
+            self.url = url
         }
     }
 }

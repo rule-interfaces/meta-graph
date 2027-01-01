@@ -24,72 +24,71 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PageCallToAction: Hashable, Sendable, JSON.Coded {
-        public var androidApp: Meta.Graph.Application?
-        public var androidDeeplink: String?
-        public var androidDestinationType: String?
-        public var androidPackageName: String?
-        public var androidUrl: String?
-        public var createdTime: String?
-        public var emailAddress: String?
-        public var from: Meta.Graph.Indirect<Meta.Graph.Page>?
+    public struct ExtendedCredit: Hashable, Sendable, JSON.Coded {
+        public var allocatedAmount: Meta.Graph.CurrencyAmount?
+        public var balance: Meta.Graph.CurrencyAmount?
+        public var creditAvailable: Meta.Graph.CurrencyAmount?
+        public var creditType: String?
         public var id: String?
-        public var intlNumberWithPlus: String?
-        public var iphoneApp: Meta.Graph.Application?
-        public var iphoneDeeplink: String?
-        public var iphoneDestinationType: String?
-        public var iphoneUrl: String?
-        public var status: String?
-        public var type: String?
-        public var updatedTime: String?
-        public var webDestinationType: String?
-        public var webUrl: String?
+        public var isAccessRevoked: Bool?
+        public var isAutomatedExperience: Bool?
+        public var legalEntityName: String?
+        public var liableAddress: Meta.Graph.CRMAddress?
+        public var liableBizName: String?
+        public var maxBalance: Meta.Graph.CurrencyAmount?
+        public var onlineMaxBalance: Meta.Graph.CurrencyAmount?
+        public var ownerBusiness: Meta.Graph.Indirect<Meta.Graph.Business>?
+        public var ownerBusinessName: String?
+        public var partitionFrom: String?
+        public var receivingCreditAllocationConfig: Meta.Graph.Indirect<Meta.Graph.ExtendedCreditAllocationConfig>?
+        public var sendBillToAddress: Meta.Graph.CRMAddress?
+        public var sendBillToBizName: String?
+        public var soldToAddress: Meta.Graph.CRMAddress?
 
         @inline(never)
         public init(
-            androidApp: Meta.Graph.Application? = nil,
-            androidDeeplink: String? = nil,
-            androidDestinationType: String? = nil,
-            androidPackageName: String? = nil,
-            androidUrl: String? = nil,
-            createdTime: String? = nil,
-            emailAddress: String? = nil,
-            from: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
+            allocatedAmount: Meta.Graph.CurrencyAmount? = nil,
+            balance: Meta.Graph.CurrencyAmount? = nil,
+            creditAvailable: Meta.Graph.CurrencyAmount? = nil,
+            creditType: String? = nil,
             id: String? = nil,
-            intlNumberWithPlus: String? = nil,
-            iphoneApp: Meta.Graph.Application? = nil,
-            iphoneDeeplink: String? = nil,
-            iphoneDestinationType: String? = nil,
-            iphoneUrl: String? = nil,
-            status: String? = nil,
-            type: String? = nil,
-            updatedTime: String? = nil,
-            webDestinationType: String? = nil,
-            webUrl: String? = nil
+            isAccessRevoked: Bool? = nil,
+            isAutomatedExperience: Bool? = nil,
+            legalEntityName: String? = nil,
+            liableAddress: Meta.Graph.CRMAddress? = nil,
+            liableBizName: String? = nil,
+            maxBalance: Meta.Graph.CurrencyAmount? = nil,
+            onlineMaxBalance: Meta.Graph.CurrencyAmount? = nil,
+            ownerBusiness: Meta.Graph.Indirect<Meta.Graph.Business>? = nil,
+            ownerBusinessName: String? = nil,
+            partitionFrom: String? = nil,
+            receivingCreditAllocationConfig: Meta.Graph.Indirect<Meta.Graph.ExtendedCreditAllocationConfig>? = nil,
+            sendBillToAddress: Meta.Graph.CRMAddress? = nil,
+            sendBillToBizName: String? = nil,
+            soldToAddress: Meta.Graph.CRMAddress? = nil
         ) {
-            self.androidApp = androidApp
-            self.androidDeeplink = androidDeeplink
-            self.androidDestinationType = androidDestinationType
-            self.androidPackageName = androidPackageName
-            self.androidUrl = androidUrl
-            self.createdTime = createdTime
-            self.emailAddress = emailAddress
-            self.from = from
+            self.allocatedAmount = allocatedAmount
+            self.balance = balance
+            self.creditAvailable = creditAvailable
+            self.creditType = creditType
             self.id = id
-            self.intlNumberWithPlus = intlNumberWithPlus
-            self.iphoneApp = iphoneApp
-            self.iphoneDeeplink = iphoneDeeplink
-            self.iphoneDestinationType = iphoneDestinationType
-            self.iphoneUrl = iphoneUrl
-            self.status = status
-            self.type = type
-            self.updatedTime = updatedTime
-            self.webDestinationType = webDestinationType
-            self.webUrl = webUrl
+            self.isAccessRevoked = isAccessRevoked
+            self.isAutomatedExperience = isAutomatedExperience
+            self.legalEntityName = legalEntityName
+            self.liableAddress = liableAddress
+            self.liableBizName = liableBizName
+            self.maxBalance = maxBalance
+            self.onlineMaxBalance = onlineMaxBalance
+            self.ownerBusiness = ownerBusiness
+            self.ownerBusinessName = ownerBusinessName
+            self.partitionFrom = partitionFrom
+            self.receivingCreditAllocationConfig = receivingCreditAllocationConfig
+            self.sendBillToAddress = sendBillToAddress
+            self.sendBillToBizName = sendBillToBizName
+            self.soldToAddress = soldToAddress
         }
     }
 }

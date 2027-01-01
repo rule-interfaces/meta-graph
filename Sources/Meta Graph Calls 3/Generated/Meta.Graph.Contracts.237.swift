@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct WhatsappBusinessSolutions: Sendable {
@@ -37,7 +37,7 @@ extension Meta.Graph.Path.ApplicationStep {
 }
 
 extension Meta.Graph.Path.ApplicationStep.WhatsappBusinessSolutions {
-    public func get(role: MetaGraphContracts4.Application.WhatsappBusinessSolutions.Request.GetQuery.Role? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.application.whatsappBusinessSolutions.get(applicationId: self.applicationId, MetaGraphContracts4.Application.WhatsappBusinessSolutions.Request.GetQuery(role: role))
+    public func get(role: MetaGraphContracts5.Application.WhatsappBusinessSolutions.Request.GetQuery.Role? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.application.whatsappBusinessSolutions.get(applicationId: self.applicationId, MetaGraphContracts5.Application.WhatsappBusinessSolutions.Request.GetQuery(role: role))
     }
 }

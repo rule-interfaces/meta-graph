@@ -22,7 +22,7 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Ads.AdsPixel {
     public struct AssignedUsers: Sendable {
@@ -37,10 +37,10 @@ extension Meta.Graph.Path.Ads.AdsPixel {
 
 extension Meta.Graph.Path.Ads.AdsPixel.AssignedUsers {
     public func get(business: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ads.pixel.assignedUsers.get(adsPixelId: self.adsPixelId, MetaGraphContracts4.Ads.Pixel.AssignedUsers.Request.GetQuery(business: business))
+        try await self.contract.ads.pixel.assignedUsers.get(adsPixelId: self.adsPixelId, MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request.GetQuery(business: business))
     }
 
-    public func create(tasks: [MetaGraphContracts4.Ads.Pixel.AssignedUsers.Request.Create.Tasks], user: Int64) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel {
-        try await self.contract.ads.pixel.assignedUsers.create(adsPixelId: self.adsPixelId, MetaGraphContracts4.Ads.Pixel.AssignedUsers.Request.Create(tasks: tasks, user: user))
+    public func create(tasks: Meta.Graph.Encoded<[MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request.Create.Tasks]>, user: Int64) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel {
+        try await self.contract.ads.pixel.assignedUsers.create(adsPixelId: self.adsPixelId, MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request.Create(tasks: tasks, user: user))
     }
 }

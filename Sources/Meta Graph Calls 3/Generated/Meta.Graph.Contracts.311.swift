@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct Picture: Sendable {
@@ -41,9 +41,9 @@ extension Meta.Graph.Path.BusinessStep.Picture {
     public func get(
         height: Int64? = nil,
         redirect: Bool? = nil,
-        type: MetaGraphContracts2.Business.Picture.Request.GetQuery.TypeValue? = nil,
+        type: MetaGraphContracts3.Business.Picture.Request.GetQuery.TypeValue? = nil,
         width: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.business.picture.get(businessId: self.businessId, MetaGraphContracts2.Business.Picture.Request.GetQuery(height: height, redirect: redirect, type: type, width: width))
+        try await self.contract.business.picture.get(businessId: self.businessId, MetaGraphContracts3.Business.Picture.Request.GetQuery(height: height, redirect: redirect, type: type, width: width))
     }
 }

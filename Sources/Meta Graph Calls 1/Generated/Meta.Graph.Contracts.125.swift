@@ -26,8 +26,8 @@ public import HTTP_Router
 public import HTTP_Router_Multipart
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Advideos: Sendable {
@@ -99,7 +99,7 @@ extension Meta.Graph.Path.Ad.AdAccount.Advideos {
         frontZRotation: Double? = nil,
         funFactPromptId: String? = nil,
         funFactToasteeId: Int64? = nil,
-        guide: [[Int64]]? = nil,
+        guide: Meta.Graph.Encoded<[[Int64]]>? = nil,
         guideEnabled: Bool? = nil,
         initialHeading: Int64? = nil,
         initialPitch: Int64? = nil,

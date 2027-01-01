@@ -21,30 +21,73 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Ad.Account {
+extension MetaGraphContracts2.Ad.Account.Ad.Creatives {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct UserSettings: UserSettings.Interface, Sendable {
+    public struct Adcreatives: Adcreatives.Interface, Sendable {
         public protocol Interface {
-            func get(adAccountUserSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccountUserSettings
+            func get(adAccountAdCreativesId: String, _ query: MetaGraphContracts2.Ad.Account.Ad.Creatives.Adcreatives.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Ad.Account.UserSettings: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Account.Ad.Creatives.Adcreatives: HTTP.Interface {}
 
-extension MetaGraphContracts2.Ad.Account.UserSettings.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Account.Ad.Creatives.Adcreatives.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.adAccountUserSettingsId
+        \.adAccountAdCreativesId
+        "adcreatives"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Account.Ad.Creatives.Adcreatives.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts2.Ad.Account.Ad.Creatives.Adcreatives {
+    public enum Request {}
+}
+
+extension MetaGraphContracts2.Ad.Account.Ad.Creatives.Adcreatives.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var fields: String?
+        public var filtering: String?
+        public var limit: Int64?
+        public var summary: String?
+        public var thumbnailHeight: Int64?
+        public var thumbnailWidth: Int64?
+
+        public init(
+            after: String? = nil,
+            before: String? = nil,
+            fields: String? = nil,
+            filtering: String? = nil,
+            limit: Int64? = nil,
+            summary: String? = nil,
+            thumbnailHeight: Int64? = nil,
+            thumbnailWidth: Int64? = nil
+        ) {
+            self.after = after
+            self.before = before
+            self.fields = fields
+            self.filtering = filtering
+            self.limit = limit
+            self.summary = summary
+            self.thumbnailHeight = thumbnailHeight
+            self.thumbnailWidth = thumbnailWidth
+        }
     }
 }

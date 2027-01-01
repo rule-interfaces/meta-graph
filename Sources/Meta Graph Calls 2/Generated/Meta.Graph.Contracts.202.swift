@@ -22,24 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Instagram {
-    public struct InstagramBusinessAsset: Sendable {
+    public struct User: Sendable {
         package let contract: MetaGraphContracts.API
-        package let instagramBusinessAssetId: String
     }
 }
 
 extension Meta.Graph.Path.Instagram {
-    public func instagramBusinessAsset(_ instagramBusinessAssetId: String) -> Meta.Graph.Path.Instagram.InstagramBusinessAsset {
-        .init(contract: contract, instagramBusinessAssetId: instagramBusinessAssetId)
-    }
-}
-
-extension Meta.Graph.Path.Instagram.InstagramBusinessAsset {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.InstagramBusinessAsset {
-        try await self.contract.instagram.businessAsset.get(instagramBusinessAssetId: self.instagramBusinessAssetId)
-    }
+    public var user: Meta.Graph.Path.Instagram.User { .init(contract: contract) }
 }

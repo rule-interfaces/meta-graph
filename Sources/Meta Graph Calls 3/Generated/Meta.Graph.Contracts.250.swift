@@ -28,7 +28,6 @@ public import JSON
 public import Meta_Graph_Calls_1
 public import Meta_Graph_Contracts_12
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph.Path {
     public struct BusinessStep: Sendable {
@@ -60,7 +59,7 @@ extension Meta.Graph.Path.BusinessStep {
 
     public func accessToken(
         appId: String,
-        scope: [Meta.Graph.PermissionForm],
+        scope: Meta.Graph.Encoded<[Meta.Graph.Permission]>,
         fbeExternalBusinessId: String? = nil,
         systemUserName: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
@@ -70,13 +69,13 @@ extension Meta.Graph.Path.BusinessStep {
         )
     }
 
-    public func adReviewRequests(adAccountIds: [String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func adReviewRequests(adAccountIds: Meta.Graph.Encoded<[String]>? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.adReviewRequests(businessId: self.businessId, MetaGraphContracts12.Business.Request.AdReviewRequests(adAccountIds: adAccountIds))
     }
 
     public func adaccount(
         currency: String,
-        endAdvertiser: [String: String],
+        endAdvertiser: Meta.Graph.Encoded<JSON>,
         mediaAgency: String,
         name: String,
         partner: String,
@@ -85,7 +84,7 @@ extension Meta.Graph.Path.BusinessStep {
         fundingId: String? = nil,
         invoice: Bool? = nil,
         invoiceGroupId: String? = nil,
-        invoicingEmails: [String]? = nil,
+        invoicingEmails: Meta.Graph.Encoded<[String]>? = nil,
         io: Bool? = nil,
         poNumber: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccount {
@@ -121,7 +120,7 @@ extension Meta.Graph.Path.BusinessStep {
         try await self.contract.business.blockListDrafts(businessId: self.businessId, MetaGraphContracts12.Business.Request.BlockListDrafts(publisherUrlsFile: publisherUrlsFile))
     }
 
-    public func bmReviewRequests(businessManagerIds: [String]) async throws(Meta.Graph.Failure) -> JSON {
+    public func bmReviewRequests(businessManagerIds: Meta.Graph.Encoded<[String]>) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.bmReviewRequests(businessId: self.businessId, MetaGraphContracts12.Business.Request.BmReviewRequests(businessManagerIds: businessManagerIds))
     }
 
@@ -166,7 +165,7 @@ extension Meta.Graph.Path.BusinessStep {
         adPlacementsValidationOnly: Bool? = nil,
         bytes: String? = nil,
         name: String? = nil,
-        validationAdPlacements: [MetaGraphContracts12.Business.Request.Images.ValidationAdPlacements]? = nil
+        validationAdPlacements: Meta.Graph.Encoded<[MetaGraphContracts12.Business.Request.Images.ValidationAdPlacements]>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessImage {
         try await self.contract.business.images(
             businessId: self.businessId,
@@ -184,10 +183,10 @@ extension Meta.Graph.Path.BusinessStep {
         activeAdAccountId: String? = nil,
         activePageId: Int64? = nil,
         partnerFacebookPageUrl: String? = nil,
-        partnerRegistrationCountries: [String]? = nil,
+        partnerRegistrationCountries: Meta.Graph.Encoded<[String]>? = nil,
         sellerEmailAddress: String? = nil,
         sellerExternalWebsiteUrl: String? = nil,
-        template: [[String: String]]? = nil
+        template: Meta.Graph.Encoded<[JSON]>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
         try await self.contract.business.managedPartnerBusinessSetup(
             businessId: self.businessId,
@@ -211,7 +210,7 @@ extension Meta.Graph.Path.BusinessStep {
         enableBasketInsight: Bool,
         enableExtendedAudienceRetargeting: Bool,
         partnerBusinessId: String,
-        retailerCustomAudienceConfig: [String: String],
+        retailerCustomAudienceConfig: Meta.Graph.Encoded<JSON>,
         catalogSegmentId: String? = nil,
         vendorId: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
@@ -233,11 +232,11 @@ extension Meta.Graph.Path.BusinessStep {
     public func selfCertifyWhatsappBusiness(
         businessDocuments: [String],
         endBusinessId: String,
-        averageMonthlyRevenueSpendWithPartner: [String: String]? = nil,
+        averageMonthlyRevenueSpendWithPartner: Meta.Graph.Encoded<JSON>? = nil,
         businessVertical: MetaGraphContracts12.Business.Request.SelfCertifyWhatsappBusiness.BusinessVertical? = nil,
-        endBusinessAddress: [String: String]? = nil,
+        endBusinessAddress: Meta.Graph.Encoded<JSON>? = nil,
         endBusinessLegalName: String? = nil,
-        endBusinessTradeNames: [String]? = nil,
+        endBusinessTradeNames: Meta.Graph.Encoded<[String]>? = nil,
         endBusinessWebsite: String? = nil,
         numBillingCyclesWithPartner: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
@@ -258,9 +257,9 @@ extension Meta.Graph.Path.BusinessStep {
     }
 
     public func systemUserAccessTokens(
-        asset: [Int64]? = nil,
+        asset: Meta.Graph.Encoded<[Int64]>? = nil,
         fetchOnly: Bool? = nil,
-        scope: [Meta.Graph.PermissionForm]? = nil,
+        scope: Meta.Graph.Encoded<[Meta.Graph.Permission]>? = nil,
         setTokenExpiresIn60Days: Bool? = nil,
         systemUserId: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
@@ -301,7 +300,7 @@ extension Meta.Graph.Path.BusinessStep {
         frontZRotation: Double? = nil,
         funFactPromptId: String? = nil,
         funFactToasteeId: Int64? = nil,
-        guide: [[Int64]]? = nil,
+        guide: Meta.Graph.Encoded<[[Int64]]>? = nil,
         guideEnabled: Bool? = nil,
         initialHeading: Int64? = nil,
         initialPitch: Int64? = nil,
@@ -338,7 +337,7 @@ extension Meta.Graph.Path.BusinessStep {
         uploadPhase: MetaGraphContracts12.Business.Request.Videos.Values.UploadPhase? = nil,
         uploadSessionId: String? = nil,
         uploadSettingProperties: String? = nil,
-        validationAdPlacements: [MetaGraphContracts12.Business.Request.Videos.Values.ValidationAdPlacements]? = nil,
+        validationAdPlacements: Meta.Graph.Encoded<[MetaGraphContracts12.Business.Request.Videos.Values.ValidationAdPlacements]>? = nil,
         videoFileChunk: String? = nil,
         videoIdOriginal: String? = nil,
         videoStartTimeMs: Int64? = nil,

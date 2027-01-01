@@ -22,39 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogLocalizedItemsBatch: Sendable {
+    public struct ProductCatalogLocalizationSettings: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogLocalizedItemsBatchId: String
+        package let productCatalogLocalizationSettingsId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogLocalizedItemsBatch(_ productCatalogLocalizedItemsBatchId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogLocalizedItemsBatch {
-        .init(contract: contract, productCatalogLocalizedItemsBatchId: productCatalogLocalizedItemsBatchId)
+    public func productCatalogLocalizationSettings(_ productCatalogLocalizationSettingsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogLocalizationSettings {
+        .init(contract: contract, productCatalogLocalizationSettingsId: productCatalogLocalizationSettingsId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogLocalizedItemsBatch {
-    public func localizedItemsBatch(
-        allowUpsert: Bool? = nil,
-        itemSubType: MetaGraphContracts8.ProductCatalog.LocalizedItemsBatch.Request.LocalizedItemsBatch.ItemSubType? = nil,
-        itemType: String? = nil,
-        requests: String? = nil,
-        version: Int64? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogLocalizedItemsBatchPost {
-        try await self.contract.productCatalog.localizedItemsBatch.localizedItemsBatch(
-            productCatalogLocalizedItemsBatchId: self.productCatalogLocalizedItemsBatchId,
-            MetaGraphContracts8.ProductCatalog.LocalizedItemsBatch.Request.LocalizedItemsBatch(
-                allowUpsert: allowUpsert,
-                itemSubType: itemSubType,
-                itemType: itemType,
-                requests: requests,
-                version: version
-            )
-        )
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogLocalizationSettings {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogLocalizationSettings {
+        try await self.contract.productCatalog.localizationSettings.get(productCatalogLocalizationSettingsId: self.productCatalogLocalizationSettingsId)
     }
 }

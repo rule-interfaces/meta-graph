@@ -26,13 +26,21 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgeRange: Hashable, Sendable, JSON.Coded {
-        public var max: Int64?
-        public var min: Int64?
+    public struct ReachFrequencyActivity: Hashable, Sendable, JSON.Coded {
+        public var accountId: String?
+        public var campaignActive: Bool?
+        public var campaignStarted: Bool?
+        public var creativeUploaded: Bool?
+        public var ioApproved: Bool?
+        public var sfLink: String?
 
-        public init(max: Int64? = nil, min: Int64? = nil) {
-            self.max = max
-            self.min = min
+        public init(accountId: String? = nil, campaignActive: Bool? = nil, campaignStarted: Bool? = nil, creativeUploaded: Bool? = nil, ioApproved: Bool? = nil, sfLink: String? = nil) {
+            self.accountId = accountId
+            self.campaignActive = campaignActive
+            self.campaignStarted = campaignStarted
+            self.creativeUploaded = creativeUploaded
+            self.ioApproved = ioApproved
+            self.sfLink = sfLink
         }
     }
 }

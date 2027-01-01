@@ -21,78 +21,33 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
-public import Meta_Graph_Types_1
+public import Meta_Graph_Contracts_9
 
-extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogProductFeeds: Sendable {
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogHotels {
+    public struct Hotels: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogProductFeedsId: String
+        package let productCatalogHotelsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogProductFeeds(_ productCatalogProductFeedsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogProductFeeds {
-        .init(contract: contract, productCatalogProductFeedsId: productCatalogProductFeedsId)
-    }
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogHotels {
+    public var hotels: Meta.Graph.Path.ProductCatalog.ProductCatalogHotels.Hotels { .init(contract: contract, productCatalogHotelsId: productCatalogHotelsId) }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogProductFeeds {
-    public func productFeeds(
-        configurationSourceName: String? = nil,
-        country: String? = nil,
-        defaultCurrency: String? = nil,
-        deletionEnabled: String? = nil,
-        delimiter: String? = nil,
-        encoding: String? = nil,
-        feedIngestionType: String? = nil,
-        feedType: String? = nil,
-        fields: String? = nil,
-        fileName: String? = nil,
-        ingestionSourceType: String? = nil,
-        itemSubType: String? = nil,
-        migratedFromFeedId: String? = nil,
-        name: String? = nil,
-        overrideType: String? = nil,
-        overrideValue: String? = nil,
-        primaryFeedIds: String? = nil,
-        quotedFieldsMode: String? = nil,
-        rules: String? = nil,
-        schedule: String? = nil,
-        selectedOverrideFields: String? = nil,
-        updateSchedule: String? = nil,
-        uploadableItemType: String? = nil,
-        useCase: String? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProductFeedsPost {
-        try await self.contract.productCatalog.productFeeds.productFeeds(
-            productCatalogProductFeedsId: self.productCatalogProductFeedsId,
-            MetaGraphContracts8.ProductCatalog.ProductFeeds.Request.ProductFeeds(
-                configurationSourceName: configurationSourceName,
-                country: country,
-                defaultCurrency: defaultCurrency,
-                deletionEnabled: deletionEnabled,
-                delimiter: delimiter,
-                encoding: encoding,
-                feedIngestionType: feedIngestionType,
-                feedType: feedType,
-                fields: fields,
-                fileName: fileName,
-                ingestionSourceType: ingestionSourceType,
-                itemSubType: itemSubType,
-                migratedFromFeedId: migratedFromFeedId,
-                name: name,
-                overrideType: overrideType,
-                overrideValue: overrideValue,
-                primaryFeedIds: primaryFeedIds,
-                quotedFieldsMode: quotedFieldsMode,
-                rules: rules,
-                schedule: schedule,
-                selectedOverrideFields: selectedOverrideFields,
-                updateSchedule: updateSchedule,
-                uploadableItemType: uploadableItemType,
-                useCase: useCase
-            )
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogHotels.Hotels {
+    public func get(
+        after: String? = nil,
+        before: String? = nil,
+        displayFormat: MetaGraphContracts9.ProductCatalog.Hotels.Hotels.Request.GetQuery.DisplayFormat? = nil,
+        filter: String? = nil,
+        limit: Int64? = nil,
+        summary: Bool? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.productCatalog.hotels.hotels.get(
+            productCatalogHotelsId: self.productCatalogHotelsId,
+            MetaGraphContracts9.ProductCatalog.Hotels.Hotels.Request.GetQuery(after: after, before: before, displayFormat: displayFormat, filter: filter, limit: limit, summary: summary)
         )
     }
 }

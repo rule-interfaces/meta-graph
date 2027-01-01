@@ -26,13 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductFeedUploadErrorReport: Hashable, Sendable, JSON.Coded {
-        public var fileHandle: String?
-        public var reportStatus: String?
+    public struct UserCoverPhoto: Hashable, Sendable, JSON.Coded {
+        public var offsetX: Double?
+        public var offsetY: Double?
+        public var source: String?
 
-        public init(fileHandle: String? = nil, reportStatus: String? = nil) {
-            self.fileHandle = fileHandle
-            self.reportStatus = reportStatus
+        public init(offsetX: Double? = nil, offsetY: Double? = nil, source: String? = nil) {
+            self.offsetX = offsetX
+            self.offsetY = offsetY
+            self.source = source
         }
     }
 }

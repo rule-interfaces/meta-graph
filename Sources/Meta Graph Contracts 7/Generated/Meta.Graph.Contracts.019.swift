@@ -21,74 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.FundraiserPersonToCharity {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct LeadgenForm: LeadgenForm.Interface, Sendable {
+    public struct Donations: Donations.Interface, Sendable {
         public protocol Interface {
-            var leads: MetaGraphContracts7.LeadgenForm.Leads { get }
-            var testLeads: MetaGraphContracts7.LeadgenForm.TestLeads { get }
-            func get(leadgenFormId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.LeadgenForm
-            func update(leadgenFormId: String, _ request: MetaGraphContracts7.LeadgenForm.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.LeadgenForm
+            func get(fundraiserPersonToCharityId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.LeadgenForm: HTTP.Interface {}
+extension MetaGraphContracts7.FundraiserPersonToCharity.Donations: HTTP.Interface {}
 
-extension MetaGraphContracts7.LeadgenForm.Get: HTTP.Operation {
+extension MetaGraphContracts7.FundraiserPersonToCharity.Donations.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.leadgenFormId
-    }
-}
-
-extension MetaGraphContracts7.LeadgenForm.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.leadgenFormId
-        HTTP.Body.form(MetaGraphContracts7.LeadgenForm.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts7.LeadgenForm {
-    public enum Request {}
-}
-
-extension MetaGraphContracts7.LeadgenForm.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var status: MetaGraphContracts7.LeadgenForm.Request.Update.Status?
-
-        public init(status: MetaGraphContracts7.LeadgenForm.Request.Update.Status? = nil) {
-            self.status = status
-        }
-    }
-}
-
-extension MetaGraphContracts7.LeadgenForm.Request.Update.Status {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.LeadgenForm.Request.Update {
-    public enum Status: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case active = "ACTIVE"
-        case archived = "ARCHIVED"
-        case deleted = "DELETED"
-        case draft = "DRAFT"
+        \.fundraiserPersonToCharityId
+        "donations"
     }
 }

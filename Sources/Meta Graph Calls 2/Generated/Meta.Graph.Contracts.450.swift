@@ -24,14 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.ProductFeed.Rule {
-    public struct ProductFeedRulePreviewSamples: Sendable {
+    public struct PreviewSamples: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productFeedRulePreviewSamplesId: String
     }
 }
 
 extension Meta.Graph.Path.ProductFeed.Rule {
-    public func productFeedRulePreviewSamples(_ productFeedRulePreviewSamplesId: String) -> Meta.Graph.Path.ProductFeed.Rule.ProductFeedRulePreviewSamples {
-        .init(contract: contract, productFeedRulePreviewSamplesId: productFeedRulePreviewSamplesId)
-    }
+    public var previewSamples: Meta.Graph.Path.ProductFeed.Rule.PreviewSamples { .init(contract: contract) }
 }

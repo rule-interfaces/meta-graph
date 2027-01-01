@@ -23,28 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public struct SubscribedApps: Sendable {
+    public struct Stories: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public var subscribedApps: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.SubscribedApps { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
+    public var stories: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Stories { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.SubscribedApps {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.forIgOnlyApi.subscribedApps.get(igUserForIgOnlyApiId: self.igUserForIgOnlyApiId) }
-
-    public func create(subscribedFields: [MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Request.Create.SubscribedFields]) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.subscribedApps.create(
-            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Request.Create(subscribedFields: subscribedFields)
-        )
-    }
-
-    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.forIgOnlyApi.subscribedApps.delete(igUserForIgOnlyApiId: self.igUserForIgOnlyApiId) }
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Stories {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.forIgOnlyApi.stories.get(igUserForIgOnlyApiId: self.igUserForIgOnlyApiId) }
 }

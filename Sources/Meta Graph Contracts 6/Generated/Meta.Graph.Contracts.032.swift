@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,102 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6 {
+extension MetaGraphContracts6.Cpas.LsbImageBank {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct HomeListing: HomeListing.Interface, Sendable {
+    public struct BackupImages: BackupImages.Interface, Sendable {
         public protocol Interface {
-            var channelsToIntegrityStatus: MetaGraphContracts6.HomeListing.ChannelsToIntegrityStatus { get }
-            var overrideDetails: MetaGraphContracts6.HomeListing.OverrideDetails { get }
-            var videosMetadata: MetaGraphContracts6.HomeListing.VideosMetadata { get }
-            func get(homeListingId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.HomeListing
-            func update(homeListingId: String, _ request: MetaGraphContracts6.HomeListing.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.HomeListing
-            func delete(homeListingId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(cpasLsbImageBankId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.HomeListing: HTTP.Interface {}
+extension MetaGraphContracts6.Cpas.LsbImageBank.BackupImages: HTTP.Interface {}
 
-extension MetaGraphContracts6.HomeListing.Get: HTTP.Operation {
+extension MetaGraphContracts6.Cpas.LsbImageBank.BackupImages.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.homeListingId
-    }
-}
-
-extension MetaGraphContracts6.HomeListing.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.homeListingId
-        HTTP.Body.form(MetaGraphContracts6.HomeListing.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts6.HomeListing.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.homeListingId
-    }
-}
-
-extension MetaGraphContracts6.HomeListing {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.HomeListing.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var address: [String: String]?
-        public var availability: String?
-        public var currency: String?
-        public var description: String?
-        public var images: [[String: String]]?
-        public var listingType: String?
-        public var name: String?
-        public var numBaths: Double?
-        public var numBeds: Double?
-        public var numUnits: Double?
-        public var price: Double?
-        public var propertyType: String?
-        public var url: String?
-        public var yearBuilt: Int64?
-
-        public init(
-            address: [String: String]? = nil,
-            availability: String? = nil,
-            currency: String? = nil,
-            description: String? = nil,
-            images: [[String: String]]? = nil,
-            listingType: String? = nil,
-            name: String? = nil,
-            numBaths: Double? = nil,
-            numBeds: Double? = nil,
-            numUnits: Double? = nil,
-            price: Double? = nil,
-            propertyType: String? = nil,
-            url: String? = nil,
-            yearBuilt: Int64? = nil
-        ) {
-            self.address = address
-            self.availability = availability
-            self.currency = currency
-            self.description = description
-            self.images = images
-            self.listingType = listingType
-            self.name = name
-            self.numBaths = numBaths
-            self.numBeds = numBeds
-            self.numUnits = numUnits
-            self.price = price
-            self.propertyType = propertyType
-            self.url = url
-            self.yearBuilt = yearBuilt
-        }
+        \.cpasLsbImageBankId
+        "backup_images"
     }
 }

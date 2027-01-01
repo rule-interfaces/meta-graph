@@ -26,52 +26,32 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessengerBusinessTemplate: Hashable, Sendable, JSON.Coded {
-        public var category: String?
-        public var components: [JSON]?
-        public var creationTime: Int64?
+    public struct IGBCAdsPermission: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var language: String?
-        public var languageCount: Int64?
-        public var lastUpdatedTime: String?
-        public var libraryTemplateName: String?
-        public var name: String?
-        public var parameterFormat: String?
-        public var rejectedReason: String?
-        public var rejectionReasons: JSON?
-        public var specificRejectionReasons: JSON?
+        public var permissionType: String?
         public var status: String?
 
-        public init(
-            category: String? = nil,
-            components: [JSON]? = nil,
-            creationTime: Int64? = nil,
-            id: String? = nil,
-            language: String? = nil,
-            languageCount: Int64? = nil,
-            lastUpdatedTime: String? = nil,
-            libraryTemplateName: String? = nil,
-            name: String? = nil,
-            parameterFormat: String? = nil,
-            rejectedReason: String? = nil,
-            rejectionReasons: JSON? = nil,
-            specificRejectionReasons: JSON? = nil,
-            status: String? = nil
-        ) {
-            self.category = category
-            self.components = components
-            self.creationTime = creationTime
+        public init(id: String? = nil, permissionType: String? = nil, status: String? = nil) {
             self.id = id
-            self.language = language
-            self.languageCount = languageCount
-            self.lastUpdatedTime = lastUpdatedTime
-            self.libraryTemplateName = libraryTemplateName
-            self.name = name
-            self.parameterFormat = parameterFormat
-            self.rejectedReason = rejectedReason
-            self.rejectionReasons = rejectionReasons
-            self.specificRejectionReasons = specificRejectionReasons
+            self.permissionType = permissionType
             self.status = status
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ShadowIGUserCollaborationInvites: Hashable, Sendable, JSON.Coded {
+        public var caption: String?
+        public var mediaId: String?
+        public var mediaOwnerUsername: String?
+        public var mediaUrl: String?
+
+        public init(caption: String? = nil, mediaId: String? = nil, mediaOwnerUsername: String? = nil, mediaUrl: String? = nil) {
+            self.caption = caption
+            self.mediaId = mediaId
+            self.mediaOwnerUsername = mediaOwnerUsername
+            self.mediaUrl = mediaUrl
         }
     }
 }

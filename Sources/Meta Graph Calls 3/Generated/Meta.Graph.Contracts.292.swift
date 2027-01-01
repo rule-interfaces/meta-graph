@@ -24,8 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct OwnedAdAccounts: Sendable {
@@ -42,11 +41,11 @@ extension Meta.Graph.Path.BusinessStep.OwnedAdAccounts {
     public func get(includeSharedAdAccounts: Bool? = nil, searchQuery: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.ownedAdAccounts.get(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.OwnedAdAccounts.Request.GetQuery(includeSharedAdAccounts: includeSharedAdAccounts, searchQuery: searchQuery)
+            MetaGraphContracts3.Business.OwnedAdAccounts.Request.GetQuery(includeSharedAdAccounts: includeSharedAdAccounts, searchQuery: searchQuery)
         )
     }
 
     public func create(adaccountId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
-        try await self.contract.business.ownedAdAccounts.create(businessId: self.businessId, MetaGraphContracts2.Business.OwnedAdAccounts.Request.Create(adaccountId: adaccountId))
+        try await self.contract.business.ownedAdAccounts.create(businessId: self.businessId, MetaGraphContracts3.Business.OwnedAdAccounts.Request.Create(adaccountId: adaccountId))
     }
 }

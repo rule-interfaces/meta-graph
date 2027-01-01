@@ -32,45 +32,165 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error.Samples {
+extension MetaGraphContracts8.Photo {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Samples: Samples.Interface, Sendable {
+    public struct Comments: Comments.Interface, Sendable {
         public protocol Interface {
-            func get(productFeedUploadErrorSamplesId: String, _ query: MetaGraphContracts8.ProductFeed.Upload.Error.Samples.Samples.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(photoId: String, _ query: MetaGraphContracts8.Photo.Comments.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(photoId: String, _ request: MetaGraphContracts8.Photo.Comments.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error.Samples.Samples: HTTP.Interface {}
+extension MetaGraphContracts8.Photo.Comments: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error.Samples.Samples.Get: HTTP.Operation {
+extension MetaGraphContracts8.Photo.Comments.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedUploadErrorSamplesId
-        "samples"
-        HTTP.Query.form(MetaGraphContracts8.ProductFeed.Upload.Error.Samples.Samples.Request.GetQuery.self)
+        \.photoId
+        "comments"
+        HTTP.Query.form(MetaGraphContracts8.Photo.Comments.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error.Samples.Samples {
+extension MetaGraphContracts8.Photo.Comments.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.photoId
+        "comments"
+        HTTP.Body.form(MetaGraphContracts8.Photo.Comments.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts8.Photo.Comments {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error.Samples.Samples.Request {
+extension MetaGraphContracts8.Photo.Comments.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var fields: String?
-        public var limit: Int64?
+        public var filter: MetaGraphContracts8.Photo.Comments.Request.GetQuery.Filter?
+        public var liveFilter: MetaGraphContracts8.Photo.Comments.Request.GetQuery.LiveFilter?
+        public var order: MetaGraphContracts8.Photo.Comments.Request.GetQuery.Order?
+        public var since: String?
 
-        public init(after: String? = nil, before: String? = nil, fields: String? = nil, limit: Int64? = nil) {
-            self.after = after
-            self.before = before
-            self.fields = fields
-            self.limit = limit
+        public init(
+            filter: MetaGraphContracts8.Photo.Comments.Request.GetQuery.Filter? = nil,
+            liveFilter: MetaGraphContracts8.Photo.Comments.Request.GetQuery.LiveFilter? = nil,
+            order: MetaGraphContracts8.Photo.Comments.Request.GetQuery.Order? = nil,
+            since: String? = nil
+        ) {
+            self.filter = filter
+            self.liveFilter = liveFilter
+            self.order = order
+            self.since = since
         }
+    }
+}
+
+extension MetaGraphContracts8.Photo.Comments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var attachmentId: String?
+        public var attachmentShareUrl: String?
+        public var attachmentUrl: String?
+        public var commentPrivacyValue: MetaGraphContracts8.Photo.Comments.Request.Create.CommentPrivacyValue?
+        public var facepileMentionedIds: Meta.Graph.Encoded<[String]>?
+        public var feedbackSource: String?
+        public var isOffline: Bool?
+        public var message: String?
+        public var nectarModule: String?
+        public var objectId: String?
+        public var parentCommentId: Meta.Graph.Encoded<JSON>?
+        public var text: String?
+        public var tracking: String?
+
+        public init(
+            attachmentId: String? = nil,
+            attachmentShareUrl: String? = nil,
+            attachmentUrl: String? = nil,
+            commentPrivacyValue: MetaGraphContracts8.Photo.Comments.Request.Create.CommentPrivacyValue? = nil,
+            facepileMentionedIds: Meta.Graph.Encoded<[String]>? = nil,
+            feedbackSource: String? = nil,
+            isOffline: Bool? = nil,
+            message: String? = nil,
+            nectarModule: String? = nil,
+            objectId: String? = nil,
+            parentCommentId: Meta.Graph.Encoded<JSON>? = nil,
+            text: String? = nil,
+            tracking: String? = nil
+        ) {
+            self.attachmentId = attachmentId
+            self.attachmentShareUrl = attachmentShareUrl
+            self.attachmentUrl = attachmentUrl
+            self.commentPrivacyValue = commentPrivacyValue
+            self.facepileMentionedIds = facepileMentionedIds
+            self.feedbackSource = feedbackSource
+            self.isOffline = isOffline
+            self.message = message
+            self.nectarModule = nectarModule
+            self.objectId = objectId
+            self.parentCommentId = parentCommentId
+            self.text = text
+            self.tracking = tracking
+        }
+    }
+}
+
+extension MetaGraphContracts8.Photo.Comments.Request.GetQuery.Filter {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Photo.Comments.Request.GetQuery.LiveFilter {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Photo.Comments.Request.GetQuery.Order {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Photo.Comments.Request.GetQuery {
+    public enum Filter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case stream
+        case toplevel
+    }
+}
+
+extension MetaGraphContracts8.Photo.Comments.Request.GetQuery {
+    public enum LiveFilter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case filterLowQuality = "filter_low_quality"
+        case noFilter = "no_filter"
+    }
+}
+
+extension MetaGraphContracts8.Photo.Comments.Request.GetQuery {
+    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case chronological
+        case reverseChronological = "reverse_chronological"
+    }
+}
+
+extension MetaGraphContracts8.Photo.Comments.Request.Create.CommentPrivacyValue {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Photo.Comments.Request.Create {
+    public enum CommentPrivacyValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case declinedByAdminAssistant = "DECLINED_BY_ADMIN_ASSISTANT"
+        case defaultPrivacy = "DEFAULT_PRIVACY"
+        case friendsAndPostOwner = "FRIENDS_AND_POST_OWNER"
+        case friendsOnly = "FRIENDS_ONLY"
+        case graphqlMultipleValueHackDoNotUse = "GRAPHQL_MULTIPLE_VALUE_HACK_DO_NOT_USE"
+        case ownerOrCommenter = "OWNER_OR_COMMENTER"
+        case pendingApproval = "PENDING_APPROVAL"
+        case privateConversationParticipantsOnly = "PRIVATE_CONVERSATION_PARTICIPANTS_ONLY"
+        case removedByAdminAssistant = "REMOVED_BY_ADMIN_ASSISTANT"
+        case sideConversation = "SIDE_CONVERSATION"
+        case sideConversationAndPostOwner = "SIDE_CONVERSATION_AND_POST_OWNER"
+        case spotlightTab = "SPOTLIGHT_TAB"
     }
 }

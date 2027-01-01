@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,180 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business.Asset.Group {
+extension MetaGraphContracts2.Ad.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedUsers: AssignedUsers.Interface, Sendable {
+    public struct Adcreatives: Adcreatives.Interface, Sendable {
         public protocol Interface {
-            func get(businessAssetGroupId: String, _ query: MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(
-                businessAssetGroupId: String,
-                _ request: MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup
-            func delete(businessAssetGroupId: String, _ query: MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adSetId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Set.Adcreatives: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Set.Adcreatives.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessAssetGroupId
-        "assigned_users"
-        HTTP.Query.form(MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessAssetGroupId
-        "assigned_users"
-        HTTP.Body.form(MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.businessAssetGroupId
-        "assigned_users"
-        HTTP.Query.form(MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var business: String
-
-        public init(business: String) {
-            self.business = business
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var user: Int64
-        public var adaccountTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.AdaccountTasks]?
-        public var offlineConversionDataSetTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.OfflineConversionDataSetTasks]?
-        public var pageTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.PageTasks]?
-        public var pixelTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.PixelTasks]?
-
-        public init(
-            user: Int64,
-            adaccountTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.AdaccountTasks]? = nil,
-            offlineConversionDataSetTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.OfflineConversionDataSetTasks]? = nil,
-            pageTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.PageTasks]? = nil,
-            pixelTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.PixelTasks]? = nil
-        ) {
-            self.user = user
-            self.adaccountTasks = adaccountTasks
-            self.offlineConversionDataSetTasks = offlineConversionDataSetTasks
-            self.pageTasks = pageTasks
-            self.pixelTasks = pixelTasks
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var user: Int64
-
-        public init(user: Int64) {
-            self.user = user
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.AdaccountTasks {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.OfflineConversionDataSetTasks {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.PageTasks {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.PixelTasks {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create {
-    public enum AdaccountTasks: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case aaAnalyze = "AA_ANALYZE"
-        case advertise = "ADVERTISE"
-        case analyze = "ANALYZE"
-        case draft = "DRAFT"
-        case manage = "MANAGE"
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create {
-    public enum OfflineConversionDataSetTasks: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case aaAnalyze = "AA_ANALYZE"
-        case advertise = "ADVERTISE"
-        case manage = "MANAGE"
-        case upload = "UPLOAD"
-        case view = "VIEW"
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create {
-    public enum PageTasks: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case advertise = "ADVERTISE"
-        case analyze = "ANALYZE"
-        case createContent = "CREATE_CONTENT"
-        case globalStructureManagement = "GLOBAL_STRUCTURE_MANAGEMENT"
-        case manage = "MANAGE"
-        case manageLeads = "MANAGE_LEADS"
-        case messaging = "MESSAGING"
-        case moderate = "MODERATE"
-        case moderateCommunity = "MODERATE_COMMUNITY"
-        case pagesMessaging = "PAGES_MESSAGING"
-        case pagesMessagingSubscriptions = "PAGES_MESSAGING_SUBSCRIPTIONS"
-        case profilePlusAdvertise = "PROFILE_PLUS_ADVERTISE"
-        case profilePlusAnalyze = "PROFILE_PLUS_ANALYZE"
-        case profilePlusCreateContent = "PROFILE_PLUS_CREATE_CONTENT"
-        case profilePlusCreativeManagement = "PROFILE_PLUS_CREATIVE_MANAGEMENT"
-        case profilePlusCreatorManagement = "PROFILE_PLUS_CREATOR_MANAGEMENT"
-        case profilePlusFacebookAccess = "PROFILE_PLUS_FACEBOOK_ACCESS"
-        case profilePlusFullControl = "PROFILE_PLUS_FULL_CONTROL"
-        case profilePlusGlobalStructureManagement = "PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT"
-        case profilePlusManage = "PROFILE_PLUS_MANAGE"
-        case profilePlusManageLeads = "PROFILE_PLUS_MANAGE_LEADS"
-        case profilePlusMessaging = "PROFILE_PLUS_MESSAGING"
-        case profilePlusModerate = "PROFILE_PLUS_MODERATE"
-        case profilePlusModerateDelegateCommunity = "PROFILE_PLUS_MODERATE_DELEGATE_COMMUNITY"
-        case profilePlusRevenue = "PROFILE_PLUS_REVENUE"
-        case readPageMailboxes = "READ_PAGE_MAILBOXES"
-        case viewMonetizationInsights = "VIEW_MONETIZATION_INSIGHTS"
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create {
-    public enum PixelTasks: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case aaAnalyze = "AA_ANALYZE"
-        case advertise = "ADVERTISE"
-        case analyze = "ANALYZE"
-        case edit = "EDIT"
-        case upload = "UPLOAD"
+        \.adSetId
+        "adcreatives"
     }
 }

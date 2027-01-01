@@ -23,23 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
+extension Meta.Graph.Path.Catalog {
+    public struct Generic: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path.Catalog {
+    public var generic: Meta.Graph.Path.Catalog.Generic { .init(contract: contract) }
+}
+
 extension Meta.Graph.Path.Catalog.Generic {
-    public struct IngestionSessionErrors: Sendable {
+    public struct Feeds: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Catalog.Generic {
-    public var ingestionSessionErrors: Meta.Graph.Path.Catalog.Generic.IngestionSessionErrors { .init(contract: contract) }
-}
-
-extension Meta.Graph.Path.Catalog.Generic {
-    public struct CatalogGenericFeeds: Sendable {
-        package let contract: MetaGraphContracts.API
-        package let catalogGenericFeedsId: String
-    }
-}
-
-extension Meta.Graph.Path.Catalog.Generic {
-    public func catalogGenericFeeds(_ catalogGenericFeedsId: String) -> Meta.Graph.Path.Catalog.Generic.CatalogGenericFeeds { .init(contract: contract, catalogGenericFeedsId: catalogGenericFeedsId) }
+    public var feeds: Meta.Graph.Path.Catalog.Generic.Feeds { .init(contract: contract) }
 }

@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.User {
+extension MetaGraphContracts9.ProductFeed.Upload.Error {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Apprequests: Apprequests.Interface, Sendable {
+    public struct Sample: Sample.Interface, Sendable {
         public protocol Interface {
-            func get(userId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(productFeedUploadErrorSampleId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedUploadErrorSample
         }
     }
 }
 
-extension MetaGraphContracts9.User.Apprequests: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Upload.Error.Sample: HTTP.Interface {}
 
-extension MetaGraphContracts9.User.Apprequests.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Upload.Error.Sample.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.userId
-        "apprequests"
+        \.productFeedUploadErrorSampleId
     }
 }

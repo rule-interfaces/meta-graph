@@ -21,72 +21,19 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct VideoCopyrightForm: Hashable, Sendable, Form.Coded {
-        public var contentCategory: String?
-        public var contentProtectProtectionDisabledReason: String?
-        public var copyrightContentId: String?
-        public var creator: Meta.Graph.UserForm?
-        public var disableProtectionByContentProtectStatus: Bool?
-        public var excludedOwnershipSegments: [Meta.Graph.VideoCopyrightSegmentForm]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct StoreCatalogSettings: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var inConflict: Bool?
-        public var monitoringStatus: String?
-        public var monitoringType: String?
-        public var ownershipCountries: Meta.Graph.VideoCopyrightGeoGateForm?
-        public var referenceFile: Meta.Graph.CopyrightReferenceContainerForm?
-        public var referenceFileDisabled: Bool?
-        public var referenceFileDisabledByOps: Bool?
-        public var referenceOwnerId: String?
-        public var ruleIds: [Meta.Graph.VideoCopyrightRuleForm]?
-        public var tags: [String]?
-        public var whitelistedIds: [String]?
+        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
 
-        @inline(never)
-        public init(
-            contentCategory: String? = nil,
-            contentProtectProtectionDisabledReason: String? = nil,
-            copyrightContentId: String? = nil,
-            creator: Meta.Graph.UserForm? = nil,
-            disableProtectionByContentProtectStatus: Bool? = nil,
-            excludedOwnershipSegments: [Meta.Graph.VideoCopyrightSegmentForm]? = nil,
-            id: String? = nil,
-            inConflict: Bool? = nil,
-            monitoringStatus: String? = nil,
-            monitoringType: String? = nil,
-            ownershipCountries: Meta.Graph.VideoCopyrightGeoGateForm? = nil,
-            referenceFile: Meta.Graph.CopyrightReferenceContainerForm? = nil,
-            referenceFileDisabled: Bool? = nil,
-            referenceFileDisabledByOps: Bool? = nil,
-            referenceOwnerId: String? = nil,
-            ruleIds: [Meta.Graph.VideoCopyrightRuleForm]? = nil,
-            tags: [String]? = nil,
-            whitelistedIds: [String]? = nil
-        ) {
-            self.contentCategory = contentCategory
-            self.contentProtectProtectionDisabledReason = contentProtectProtectionDisabledReason
-            self.copyrightContentId = copyrightContentId
-            self.creator = creator
-            self.disableProtectionByContentProtectStatus = disableProtectionByContentProtectStatus
-            self.excludedOwnershipSegments = excludedOwnershipSegments
+        public init(id: String? = nil, page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil) {
             self.id = id
-            self.inConflict = inConflict
-            self.monitoringStatus = monitoringStatus
-            self.monitoringType = monitoringType
-            self.ownershipCountries = ownershipCountries
-            self.referenceFile = referenceFile
-            self.referenceFileDisabled = referenceFileDisabled
-            self.referenceFileDisabledByOps = referenceFileDisabledByOps
-            self.referenceOwnerId = referenceOwnerId
-            self.ruleIds = ruleIds
-            self.tags = tags
-            self.whitelistedIds = whitelistedIds
+            self.page = page
         }
     }
 }

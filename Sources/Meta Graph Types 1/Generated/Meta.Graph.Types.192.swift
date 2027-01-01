@@ -21,36 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PlacementSoftOptOutForm: Hashable, Sendable, Form.Coded {
-        public var audienceNetworkPositions: [String]?
-        public var facebookPositions: [String]?
-        public var instagramPositions: [String]?
-        public var messengerPositions: [String]?
-        public var oculusPositions: [String]?
-        public var threadsPositions: [String]?
-        public var whatsappPositions: [String]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeAssetGroupsSpec: Hashable, Sendable, JSON.Coded {
+        public var groups: [JSON]?
+        public var origin: String?
+        public var origins: [String]?
 
-        public init(
-            audienceNetworkPositions: [String]? = nil,
-            facebookPositions: [String]? = nil,
-            instagramPositions: [String]? = nil,
-            messengerPositions: [String]? = nil,
-            oculusPositions: [String]? = nil,
-            threadsPositions: [String]? = nil,
-            whatsappPositions: [String]? = nil
-        ) {
-            self.audienceNetworkPositions = audienceNetworkPositions
-            self.facebookPositions = facebookPositions
-            self.instagramPositions = instagramPositions
-            self.messengerPositions = messengerPositions
-            self.oculusPositions = oculusPositions
-            self.threadsPositions = threadsPositions
-            self.whatsappPositions = whatsappPositions
+        public init(groups: [JSON]? = nil, origin: String? = nil, origins: [String]? = nil) {
+            self.groups = groups
+            self.origin = origin
+            self.origins = origins
         }
     }
 }

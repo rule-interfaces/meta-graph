@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad.AdSet {
     public struct MessageDeliveryEstimate: Sendable {
@@ -43,14 +44,14 @@ extension Meta.Graph.Path.Ad.AdSet.MessageDeliveryEstimate {
         isDirectSendCampaign: Bool? = nil,
         lifetimeBudget: Int64? = nil,
         lifetimeInDays: Int64? = nil,
-        optimizationGoal: MetaGraphContracts11.Ad.Set.MessageDeliveryEstimate.Request.GetQuery.OptimizationGoal? = nil,
-        pacingType: MetaGraphContracts11.Ad.Set.MessageDeliveryEstimate.Request.GetQuery.PacingType? = nil,
-        promotedObject: [String: String]? = nil,
-        targetingSpec: Meta.Graph.TargetingForm? = nil
+        optimizationGoal: MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery.OptimizationGoal? = nil,
+        pacingType: MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery.PacingType? = nil,
+        promotedObject: JSON.Text<JSON>? = nil,
+        targetingSpec: JSON.Text<Meta.Graph.Targeting>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.set.messageDeliveryEstimate.get(
             adSetId: self.adSetId,
-            MetaGraphContracts11.Ad.Set.MessageDeliveryEstimate.Request.GetQuery(
+            MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery(
                 bidAmount: bidAmount,
                 dailyBudget: dailyBudget,
                 isDirectSendCampaign: isDirectSendCampaign,

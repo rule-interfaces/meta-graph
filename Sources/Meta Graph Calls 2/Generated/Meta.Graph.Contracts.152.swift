@@ -23,24 +23,27 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_7
 
-extension Meta.Graph.Path.Ig.IgComment {
-    public struct Replies: Sendable {
+extension Meta.Graph.Path.Ig {
+    public struct IgComment: Sendable {
         package let contract: MetaGraphContracts.API
         package let igCommentId: String
     }
 }
 
-extension Meta.Graph.Path.Ig.IgComment {
-    public var replies: Meta.Graph.Path.Ig.IgComment.Replies { .init(contract: contract, igCommentId: igCommentId) }
+extension Meta.Graph.Path.Ig {
+    public func igComment(_ igCommentId: String) -> Meta.Graph.Path.Ig.IgComment { .init(contract: contract, igCommentId: igCommentId) }
 }
 
-extension Meta.Graph.Path.Ig.IgComment.Replies {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.comment.replies.get(igCommentId: self.igCommentId) }
+extension Meta.Graph.Path.Ig.IgComment {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment { try await self.contract.ig.comment.get(igCommentId: self.igCommentId) }
 
-    public func create(message: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment {
-        try await self.contract.ig.comment.replies.create(igCommentId: self.igCommentId, MetaGraphContracts6.Ig.Comment.Replies.Request.Create(message: message))
+    public func update(hide: Bool, adId: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment {
+        try await self.contract.ig.comment.update(igCommentId: self.igCommentId, MetaGraphContracts7.Ig.Comment.Request.Update(hide: hide, adId: adId))
+    }
+
+    public func delete(adId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.comment.delete(igCommentId: self.igCommentId, MetaGraphContracts7.Ig.Comment.Request.DeleteQuery(adId: adId))
     }
 }

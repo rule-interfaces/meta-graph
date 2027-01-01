@@ -24,11 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct Media: Sendable {
+    public struct LocalizedItemsBatch: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public var media: Meta.Graph.Path.ProductCatalog.Media { .init(contract: contract) }
+    public var localizedItemsBatch: Meta.Graph.Path.ProductCatalog.LocalizedItemsBatch { .init(contract: contract) }
 }

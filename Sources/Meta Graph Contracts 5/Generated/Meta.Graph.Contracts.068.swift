@@ -23,29 +23,17 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts5 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CollaborativeAdsShareSettings: CollaborativeAdsShareSettings.Interface, Sendable {
+    public struct App: App.Interface, Sendable {
         public protocol Interface {
-            func get(collaborativeAdsShareSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CollaborativeAdsShareSettings
+            var eventConfig: MetaGraphContracts5.App.EventConfig { get }
+            var links: MetaGraphContracts5.App.Links { get }
+            var requestNode: MetaGraphContracts5.App.RequestNode { get }
         }
     }
 }
 
-extension MetaGraphContracts5.CollaborativeAdsShareSettings: HTTP.Interface {}
-
-extension MetaGraphContracts5.CollaborativeAdsShareSettings.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.collaborativeAdsShareSettingsId
-    }
-}
+extension MetaGraphContracts5.App: HTTP.Interface {}

@@ -24,20 +24,110 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CanvasCollectionThumbnail: Hashable, Sendable, JSON.Coded {
-        public var elementChildIndex: Int64?
-        public var elementId: String?
-        public var photo: Meta.Graph.Photo?
+    public struct OfflineConversionDataSet: Hashable, Sendable, JSON.Coded {
+        public var automaticMatchingFields: [String]?
+        public var business: Meta.Graph.Business?
+        public var canProxy: Bool?
+        public var config: String?
+        public var creationTime: String?
+        public var creator: Meta.Graph.User?
+        public var dataUseSetting: String?
+        public var description: String?
+        public var duplicateEntries: Int64?
+        public var enableAutoAssignToAccounts: Bool?
+        public var enableAutomaticMatching: Bool?
+        public var eventStats: String?
+        public var eventTimeMax: Int64?
+        public var eventTimeMin: Int64?
+        public var firstPartyCookieStatus: String?
+        public var id: String?
+        public var isConsolidatedContainer: Bool?
+        public var isCreatedByBusiness: Bool?
+        public var isCrm: Bool?
+        public var isMtaUse: Bool?
+        public var isRestrictedUse: Bool?
+        public var isUnavailable: Bool?
+        public var lastFiredTime: String?
+        public var lastUploadApp: String?
+        public var lastUploadAppChangedTime: Int64?
+        public var matchRateApprox: Int64?
+        public var matchedEntries: Int64?
+        public var name: String?
+        public var ownerAdAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
+        public var ownerBusiness: Meta.Graph.Business?
+        public var usage: Meta.Graph.OfflineConversionDataSetUsage?
+        public var validEntries: Int64?
 
         @inline(never)
-        public init(elementChildIndex: Int64? = nil, elementId: String? = nil, photo: Meta.Graph.Photo? = nil) {
-            self.elementChildIndex = elementChildIndex
-            self.elementId = elementId
-            self.photo = photo
+        public init(
+            automaticMatchingFields: [String]? = nil,
+            business: Meta.Graph.Business? = nil,
+            canProxy: Bool? = nil,
+            config: String? = nil,
+            creationTime: String? = nil,
+            creator: Meta.Graph.User? = nil,
+            dataUseSetting: String? = nil,
+            description: String? = nil,
+            duplicateEntries: Int64? = nil,
+            enableAutoAssignToAccounts: Bool? = nil,
+            enableAutomaticMatching: Bool? = nil,
+            eventStats: String? = nil,
+            eventTimeMax: Int64? = nil,
+            eventTimeMin: Int64? = nil,
+            firstPartyCookieStatus: String? = nil,
+            id: String? = nil,
+            isConsolidatedContainer: Bool? = nil,
+            isCreatedByBusiness: Bool? = nil,
+            isCrm: Bool? = nil,
+            isMtaUse: Bool? = nil,
+            isRestrictedUse: Bool? = nil,
+            isUnavailable: Bool? = nil,
+            lastFiredTime: String? = nil,
+            lastUploadApp: String? = nil,
+            lastUploadAppChangedTime: Int64? = nil,
+            matchRateApprox: Int64? = nil,
+            matchedEntries: Int64? = nil,
+            name: String? = nil,
+            ownerAdAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil,
+            ownerBusiness: Meta.Graph.Business? = nil,
+            usage: Meta.Graph.OfflineConversionDataSetUsage? = nil,
+            validEntries: Int64? = nil
+        ) {
+            self.automaticMatchingFields = automaticMatchingFields
+            self.business = business
+            self.canProxy = canProxy
+            self.config = config
+            self.creationTime = creationTime
+            self.creator = creator
+            self.dataUseSetting = dataUseSetting
+            self.description = description
+            self.duplicateEntries = duplicateEntries
+            self.enableAutoAssignToAccounts = enableAutoAssignToAccounts
+            self.enableAutomaticMatching = enableAutomaticMatching
+            self.eventStats = eventStats
+            self.eventTimeMax = eventTimeMax
+            self.eventTimeMin = eventTimeMin
+            self.firstPartyCookieStatus = firstPartyCookieStatus
+            self.id = id
+            self.isConsolidatedContainer = isConsolidatedContainer
+            self.isCreatedByBusiness = isCreatedByBusiness
+            self.isCrm = isCrm
+            self.isMtaUse = isMtaUse
+            self.isRestrictedUse = isRestrictedUse
+            self.isUnavailable = isUnavailable
+            self.lastFiredTime = lastFiredTime
+            self.lastUploadApp = lastUploadApp
+            self.lastUploadAppChangedTime = lastUploadAppChangedTime
+            self.matchRateApprox = matchRateApprox
+            self.matchedEntries = matchedEntries
+            self.name = name
+            self.ownerAdAccount = ownerAdAccount
+            self.ownerBusiness = ownerBusiness
+            self.usage = usage
+            self.validEntries = validEntries
         }
     }
 }

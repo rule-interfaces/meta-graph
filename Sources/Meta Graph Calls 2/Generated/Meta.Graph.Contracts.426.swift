@@ -22,29 +22,30 @@
 //
 
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogDestinationItem: Sendable {
+    public struct ProductCatalogBatch: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogDestinationItemId: String
+        package let productCatalogBatchId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogDestinationItem(_ productCatalogDestinationItemId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogDestinationItem {
-        .init(contract: contract, productCatalogDestinationItemId: productCatalogDestinationItemId)
-    }
+    public func productCatalogBatch(_ productCatalogBatchId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogBatch { .init(contract: contract, productCatalogBatchId: productCatalogBatchId) }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogDestinationItem {
-    public func get(
-        displayFormat: MetaGraphContracts8.ProductCatalog.DestinationItem.Request.GetQuery.DisplayFormat? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogDestinationItemGet {
-        try await self.contract.productCatalog.destinationItem.get(
-            productCatalogDestinationItemId: self.productCatalogDestinationItemId,
-            MetaGraphContracts8.ProductCatalog.DestinationItem.Request.GetQuery(displayFormat: displayFormat)
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogBatch {
+    public func batch(
+        allowUpsert: Bool? = nil,
+        fbeExternalBusinessId: String? = nil,
+        requests: String? = nil,
+        version: Int64? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogBatchPost {
+        try await self.contract.productCatalog.batch.batch(
+            productCatalogBatchId: self.productCatalogBatchId,
+            MetaGraphContracts9.ProductCatalog.Batch.Request.Batch(allowUpsert: allowUpsert, fbeExternalBusinessId: fbeExternalBusinessId, requests: requests, version: version)
         )
     }
 }

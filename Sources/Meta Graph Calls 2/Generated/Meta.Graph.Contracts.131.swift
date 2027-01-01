@@ -21,28 +21,25 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ig.Media {
-    public struct IgMediaForIgOnlyApi: Sendable {
+    public struct IgMediaBoostEligibilityInfo: Sendable {
         package let contract: MetaGraphContracts.API
-        package let igMediaForIgOnlyApiId: String
+        package let igMediaBoostEligibilityInfoId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.Media {
-    public func igMediaForIgOnlyApi(_ igMediaForIgOnlyApiId: String) -> Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi { .init(contract: contract, igMediaForIgOnlyApiId: igMediaForIgOnlyApiId) }
+    public func igMediaBoostEligibilityInfo(_ igMediaBoostEligibilityInfoId: String) -> Meta.Graph.Path.Ig.Media.IgMediaBoostEligibilityInfo {
+        .init(contract: contract, igMediaBoostEligibilityInfoId: igMediaBoostEligibilityInfoId)
+    }
 }
 
-extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.forIgOnlyApi.get(igMediaForIgOnlyApiId: self.igMediaForIgOnlyApiId) }
-
-    public func update(commentEnabled: Bool) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.media.forIgOnlyApi.update(
-            igMediaForIgOnlyApiId: self.igMediaForIgOnlyApiId,
-            MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Request.Update(commentEnabled: commentEnabled)
-        )
+extension Meta.Graph.Path.Ig.Media.IgMediaBoostEligibilityInfo {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.IGMediaBoostEligibilityInfo {
+        try await self.contract.ig.media.boostEligibilityInfo.get(igMediaBoostEligibilityInfoId: self.igMediaBoostEligibilityInfoId)
     }
 }

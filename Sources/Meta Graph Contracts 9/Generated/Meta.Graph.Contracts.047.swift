@@ -21,33 +21,57 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.Rtb.Dynamic {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Post: Post.Interface, Sendable {
+    public struct Batch: Batch.Interface, Sendable {
         public protocol Interface {
-            var comments: MetaGraphContracts9.Rtb.Dynamic.Post.Comments { get }
-            var likes: MetaGraphContracts9.Rtb.Dynamic.Post.Likes { get }
-            func get(rtbDynamicPostId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.RTBDynamicPost
+            func batch(productCatalogBatchId: String, _ request: MetaGraphContracts9.ProductCatalog.Batch.Request.Batch) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogBatchPost
         }
     }
 }
 
-extension MetaGraphContracts9.Rtb.Dynamic.Post: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Batch: HTTP.Interface {}
 
-extension MetaGraphContracts9.Rtb.Dynamic.Post.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.Batch.Batch: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .post
         "v27.0"
-        \.rtbDynamicPostId
+        \.productCatalogBatchId
+        "batch"
+        HTTP.Body.form(MetaGraphContracts9.ProductCatalog.Batch.Request.Batch.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.Batch {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductCatalog.Batch.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Batch: Hashable, Sendable, Form.Coded {
+        public var allowUpsert: Bool?
+        public var fbeExternalBusinessId: String?
+        public var requests: String?
+        public var version: Int64?
+
+        public init(allowUpsert: Bool? = nil, fbeExternalBusinessId: String? = nil, requests: String? = nil, version: Int64? = nil) {
+            self.allowUpsert = allowUpsert
+            self.fbeExternalBusinessId = fbeExternalBusinessId
+            self.requests = requests
+            self.version = version
+        }
     }
 }

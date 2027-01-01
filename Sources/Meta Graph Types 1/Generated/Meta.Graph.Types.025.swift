@@ -26,33 +26,34 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsInsightsAccountPost: Hashable, Sendable, JSON.Coded {
-        public var reportRunId: String?
+    public struct HighDemandPeriod: Hashable, Sendable, JSON.Coded {
+        public var adObjectId: String?
+        public var budgetValue: Int64?
+        public var budgetValueType: String?
+        public var id: String?
+        public var recurrenceType: String?
+        public var timeEnd: String?
+        public var timeStart: String?
+        public var weeklySchedule: [Meta.Graph.HighDemandPeriodTimeSuggestionWeeklySegment]?
 
-        public init(reportRunId: String? = nil) {
-            self.reportRunId = reportRunId
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsInsightsAdgroupPost: Hashable, Sendable, JSON.Coded {
-        public var reportRunId: String?
-
-        public init(reportRunId: String? = nil) {
-            self.reportRunId = reportRunId
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsInsightsCampaignGroupPost: Hashable, Sendable, JSON.Coded {
-        public var reportRunId: String?
-
-        public init(reportRunId: String? = nil) {
-            self.reportRunId = reportRunId
+        public init(
+            adObjectId: String? = nil,
+            budgetValue: Int64? = nil,
+            budgetValueType: String? = nil,
+            id: String? = nil,
+            recurrenceType: String? = nil,
+            timeEnd: String? = nil,
+            timeStart: String? = nil,
+            weeklySchedule: [Meta.Graph.HighDemandPeriodTimeSuggestionWeeklySegment]? = nil
+        ) {
+            self.adObjectId = adObjectId
+            self.budgetValue = budgetValue
+            self.budgetValueType = budgetValueType
+            self.id = id
+            self.recurrenceType = recurrenceType
+            self.timeEnd = timeEnd
+            self.timeStart = timeStart
+            self.weeklySchedule = weeklySchedule
         }
     }
 }

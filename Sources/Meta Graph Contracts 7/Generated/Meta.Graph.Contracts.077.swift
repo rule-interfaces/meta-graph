@@ -23,17 +23,29 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Offline: Offline.Interface, Sendable {
+    public struct CollaborativeMedia: CollaborativeMedia.Interface, Sendable {
         public protocol Interface {
-            var conversion: MetaGraphContracts7.Offline.Conversion { get }
-            var productItem: MetaGraphContracts7.Offline.ProductItem { get }
-            var termsOfService: MetaGraphContracts7.Offline.TermsOfService { get }
+            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offline: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.CollaborativeMedia: HTTP.Interface {}
+
+extension MetaGraphContracts7.Ig.User.CollaborativeMedia.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.igUserId
+        "collaborative_media"
+    }
+}

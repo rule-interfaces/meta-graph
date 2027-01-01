@@ -26,14 +26,10 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CPASLsbImageBank: Hashable, Sendable, JSON.Coded {
-        public var adGroupId: String?
-        public var catalogSegmentProxyId: String?
+    public struct Avatar: Hashable, Sendable, JSON.Coded {
         public var id: String?
 
-        public init(adGroupId: String? = nil, catalogSegmentProxyId: String? = nil, id: String? = nil) {
-            self.adGroupId = adGroupId
-            self.catalogSegmentProxyId = catalogSegmentProxyId
+        public init(id: String? = nil) {
             self.id = id
         }
     }

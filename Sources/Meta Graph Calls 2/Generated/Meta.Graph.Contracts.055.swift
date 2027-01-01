@@ -21,24 +21,21 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path {
-    public struct Category: Sendable {
+extension Meta.Graph.Path.Catalog.CatalogSubscribedApps {
+    public struct SubscribedApps: Sendable {
         package let contract: MetaGraphContracts.API
+        package let catalogSubscribedAppsId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var category: Meta.Graph.Path.Category { .init(contract: contract) }
+extension Meta.Graph.Path.Catalog.CatalogSubscribedApps {
+    public var subscribedApps: Meta.Graph.Path.Catalog.CatalogSubscribedApps.SubscribedApps { .init(contract: contract, catalogSubscribedAppsId: catalogSubscribedAppsId) }
 }
 
-extension Meta.Graph.Path.Category {
-    public struct Benchmark: Sendable {
-        package let contract: MetaGraphContracts.API
-    }
-}
-
-extension Meta.Graph.Path.Category {
-    public var benchmark: Meta.Graph.Path.Category.Benchmark { .init(contract: contract) }
+extension Meta.Graph.Path.Catalog.CatalogSubscribedApps.SubscribedApps {
+    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.catalog.subscribedApps.subscribedApps.delete(catalogSubscribedAppsId: self.catalogSubscribedAppsId) }
 }

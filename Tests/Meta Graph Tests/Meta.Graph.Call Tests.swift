@@ -73,6 +73,39 @@
         }
 
         @Test(.hang)
+        func `a list in a query is one field that holds JSON text, and the fields stay joined by commas`() async throws {
+            let wire = Wire(#"{"data":[]}"#)
+
+            _ = try await Self.api(wire).ad.insights.get(
+                adId: "7",
+                .init(actionBreakdowns: .init([.actionType, .actionDevice]), fields: ["impressions", "spend"])
+            )
+
+            try Self.expect(
+                wire,
+                .get,
+                "/7/insights?action_breakdowns=%5B%22action_type%22,%22action_device%22%5D&fields=impressions,spend"
+            )
+        }
+
+        @Test(.hang)
+        func `an object in a form is one field that holds JSON text`() async throws {
+            let wire = Wire(#"{"id":"3"}"#)
+
+            _ = try await Self.api(wire).ad.account.adcreatives.create(
+                adAccountId: "act_8",
+                .init(name: "Lantern", objectStorySpec: .init(.init(pageId: "9")))
+            )
+
+            try Self.expect(
+                wire,
+                .post,
+                "/act_8/adcreatives",
+                "name=Lantern&object_story_spec=%7B%22page_id%22%3A%229%22%7D"
+            )
+        }
+
+        @Test(.hang)
         func `the steps of a Reel are forms posted to the Page's video_reels`() async throws {
             let start = Wire(#"{"video_id":"3","upload_url":"https://rupload.facebook.com/video-upload/v27.0/3"}"#)
             #expect(try await Self.api(start).page.videoReels.create(pageId: "9", .init(uploadPhase: .start)).videoId == "3")

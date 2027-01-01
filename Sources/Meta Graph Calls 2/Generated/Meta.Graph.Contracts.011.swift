@@ -21,31 +21,21 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_4
 
 extension Meta.Graph.Path.Business {
-    public struct BusinessRoleRequest: Sendable {
+    public struct BusinessRequest: Sendable {
         package let contract: MetaGraphContracts.API
-        package let businessRoleRequestId: String
+        package let businessRequestId: String
     }
 }
 
 extension Meta.Graph.Path.Business {
-    public func businessRoleRequest(_ businessRoleRequestId: String) -> Meta.Graph.Path.Business.BusinessRoleRequest { .init(contract: contract, businessRoleRequestId: businessRoleRequestId) }
+    public func businessRequest(_ businessRequestId: String) -> Meta.Graph.Path.Business.BusinessRequest { .init(contract: contract, businessRequestId: businessRequestId) }
 }
 
-extension Meta.Graph.Path.Business.BusinessRoleRequest {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessRoleRequest { try await self.contract.business.roleRequest.get(businessRoleRequestId: self.businessRoleRequestId) }
-
-    public func update(
-        role: MetaGraphContracts2.Business.RoleRequest.Request.Update.Role? = nil,
-        tasks: [MetaGraphContracts2.Business.RoleRequest.Request.Update.Tasks]? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessRoleRequest {
-        try await self.contract.business.roleRequest.update(businessRoleRequestId: self.businessRoleRequestId, MetaGraphContracts2.Business.RoleRequest.Request.Update(role: role, tasks: tasks))
-    }
-
-    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.business.roleRequest.delete(businessRoleRequestId: self.businessRoleRequestId) }
+extension Meta.Graph.Path.Business.BusinessRequest {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessRequest { try await self.contract.business.requestNode.get(businessRequestId: self.businessRequestId) }
 }

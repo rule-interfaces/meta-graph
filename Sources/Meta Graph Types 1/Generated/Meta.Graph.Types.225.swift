@@ -26,58 +26,11 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReachFrequencyEstimatesPlacementBreakdown: Hashable, Sendable, JSON.Coded {
-        public var android: [Double]?
-        public var audienceNetwork: [Double]?
-        public var desktop: [Double]?
-        public var facebookSearch: [Double]?
-        public var fbReels: [Double]?
-        public var fbReelsOverlay: [Double]?
-        public var igAndroid: [Double]?
-        public var igIos: [Double]?
-        public var igOther: [Double]?
-        public var igReels: [Double]?
-        public var igStory: [Double]?
-        public var instantArticles: [Double]?
-        public var instreamVideos: [Double]?
-        public var ios: [Double]?
-        public var msite: [Double]?
-        public var suggestedVideos: [Double]?
+    public struct OfflineConversionDataSetUsage: Hashable, Sendable, JSON.Coded {
+        public var numLiftStudies: Int64?
 
-        public init(
-            android: [Double]? = nil,
-            audienceNetwork: [Double]? = nil,
-            desktop: [Double]? = nil,
-            facebookSearch: [Double]? = nil,
-            fbReels: [Double]? = nil,
-            fbReelsOverlay: [Double]? = nil,
-            igAndroid: [Double]? = nil,
-            igIos: [Double]? = nil,
-            igOther: [Double]? = nil,
-            igReels: [Double]? = nil,
-            igStory: [Double]? = nil,
-            instantArticles: [Double]? = nil,
-            instreamVideos: [Double]? = nil,
-            ios: [Double]? = nil,
-            msite: [Double]? = nil,
-            suggestedVideos: [Double]? = nil
-        ) {
-            self.android = android
-            self.audienceNetwork = audienceNetwork
-            self.desktop = desktop
-            self.facebookSearch = facebookSearch
-            self.fbReels = fbReels
-            self.fbReelsOverlay = fbReelsOverlay
-            self.igAndroid = igAndroid
-            self.igIos = igIos
-            self.igOther = igOther
-            self.igReels = igReels
-            self.igStory = igStory
-            self.instantArticles = instantArticles
-            self.instreamVideos = instreamVideos
-            self.ios = ios
-            self.msite = msite
-            self.suggestedVideos = suggestedVideos
+        public init(numLiftStudies: Int64? = nil) {
+            self.numLiftStudies = numLiftStudies
         }
     }
 }

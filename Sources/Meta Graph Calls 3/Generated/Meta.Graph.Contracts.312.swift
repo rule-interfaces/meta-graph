@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct PreverifiedNumbers: Sendable {
@@ -39,12 +39,12 @@ extension Meta.Graph.Path.BusinessStep {
 
 extension Meta.Graph.Path.BusinessStep.PreverifiedNumbers {
     public func get(
-        codeVerificationStatus: MetaGraphContracts2.Business.PreverifiedNumbers.Request.GetQuery.CodeVerificationStatus? = nil,
+        codeVerificationStatus: MetaGraphContracts3.Business.PreverifiedNumbers.Request.GetQuery.CodeVerificationStatus? = nil,
         phoneNumber: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.preverifiedNumbers.get(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.PreverifiedNumbers.Request.GetQuery(codeVerificationStatus: codeVerificationStatus, phoneNumber: phoneNumber)
+            MetaGraphContracts3.Business.PreverifiedNumbers.Request.GetQuery(codeVerificationStatus: codeVerificationStatus, phoneNumber: phoneNumber)
         )
     }
 }

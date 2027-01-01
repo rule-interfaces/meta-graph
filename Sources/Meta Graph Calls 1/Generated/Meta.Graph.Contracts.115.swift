@@ -23,7 +23,8 @@
 
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct AdrulesLibrary: Sendable {
@@ -40,12 +41,12 @@ extension Meta.Graph.Path.Ad.AdAccount.AdrulesLibrary {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ad.account.adrulesLibrary.get(adAccountId: self.adAccountId) }
 
     public func create(
-        evaluationSpec: [String: String],
-        executionSpec: [String: String],
+        evaluationSpec: Meta.Graph.Encoded<JSON>,
+        executionSpec: Meta.Graph.Encoded<JSON>,
         name: String,
         accountId: String? = nil,
         recommendedRuleKey: String? = nil,
-        scheduleSpec: [String: String]? = nil,
+        scheduleSpec: Meta.Graph.Encoded<JSON>? = nil,
         status: MetaGraphContracts1.Ad.Account.AdrulesLibrary.Request.Create.Status? = nil,
         uiCreationSource: MetaGraphContracts1.Ad.Account.AdrulesLibrary.Request.Create.UiCreationSource? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdRule {

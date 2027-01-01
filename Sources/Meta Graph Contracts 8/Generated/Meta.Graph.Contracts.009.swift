@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Instagram.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CollaborativeAdsLsbImageBank: CollaborativeAdsLsbImageBank.Interface, Sendable {
+    public struct UpcomingEvents: UpcomingEvents.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(instagramUserId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.CollaborativeAdsLsbImageBank: HTTP.Interface {}
+extension MetaGraphContracts8.Instagram.User.UpcomingEvents: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.CollaborativeAdsLsbImageBank.Get: HTTP.Operation {
+extension MetaGraphContracts8.Instagram.User.UpcomingEvents.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "collaborative_ads_lsb_image_bank"
+        \.instagramUserId
+        "upcoming_events"
     }
 }

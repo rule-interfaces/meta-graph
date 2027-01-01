@@ -21,14 +21,25 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path {
-    public struct OmegaCustomerTrx: Sendable {
+extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject {
+    public struct LinkedPage: Sendable {
         package let contract: MetaGraphContracts.API
+        package let offsiteSignalContainerBusinessObjectId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var omegaCustomerTrx: Meta.Graph.Path.OmegaCustomerTrx { .init(contract: contract) }
+extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject {
+    public var linkedPage: Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject.LinkedPage {
+        .init(contract: contract, offsiteSignalContainerBusinessObjectId: offsiteSignalContainerBusinessObjectId)
+    }
+}
+
+extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject.LinkedPage {
+    public func get() async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.offsite.signalContainerBusinessObject.linkedPage.get(offsiteSignalContainerBusinessObjectId: self.offsiteSignalContainerBusinessObjectId)
+    }
 }

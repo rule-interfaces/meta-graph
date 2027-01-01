@@ -21,22 +21,22 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCampaignGroupAdvantageStateForm: Hashable, Sendable, Form.Coded {
-        public var advantageAudienceState: String?
-        public var advantageBudgetState: String?
-        public var advantagePlacementState: String?
-        public var advantageState: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductItemError: Hashable, Sendable, JSON.Coded {
+        public var description: String?
+        public var errorPriority: String?
+        public var errorType: String?
+        public var title: String?
 
-        public init(advantageAudienceState: String? = nil, advantageBudgetState: String? = nil, advantagePlacementState: String? = nil, advantageState: String? = nil) {
-            self.advantageAudienceState = advantageAudienceState
-            self.advantageBudgetState = advantageBudgetState
-            self.advantagePlacementState = advantagePlacementState
-            self.advantageState = advantageState
+        public init(description: String? = nil, errorPriority: String? = nil, errorType: String? = nil, title: String? = nil) {
+            self.description = description
+            self.errorPriority = errorPriority
+            self.errorType = errorType
+            self.title = title
         }
     }
 }

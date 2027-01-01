@@ -21,53 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Catalog.Generic.IngestionSessionErrors {
+extension MetaGraphContracts5.Ads.Report.Builder {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Errors: Errors.Interface, Sendable {
+    public struct Mmm: Mmm.Interface, Sendable {
         public protocol Interface {
-            func get(
-                catalogGenericIngestionSessionErrorsId: String,
-                _ query: MetaGraphContracts5.Catalog.Generic.IngestionSessionErrors.Errors.Request.GetQuery
-            ) async throws(Meta.Graph.Failure) -> JSON
+            var report: MetaGraphContracts5.Ads.Report.Builder.Mmm.Report { get }
         }
     }
 }
 
-extension MetaGraphContracts5.Catalog.Generic.IngestionSessionErrors.Errors: HTTP.Interface {}
-
-extension MetaGraphContracts5.Catalog.Generic.IngestionSessionErrors.Errors.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.catalogGenericIngestionSessionErrorsId
-        "errors"
-        HTTP.Query.form(MetaGraphContracts5.Catalog.Generic.IngestionSessionErrors.Errors.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts5.Catalog.Generic.IngestionSessionErrors.Errors {
-    public enum Request {}
-}
-
-extension MetaGraphContracts5.Catalog.Generic.IngestionSessionErrors.Errors.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var errorPriority: String?
-
-        public init(errorPriority: String? = nil) {
-            self.errorPriority = errorPriority
-        }
-    }
-}
+extension MetaGraphContracts5.Ads.Report.Builder.Mmm: HTTP.Interface {}

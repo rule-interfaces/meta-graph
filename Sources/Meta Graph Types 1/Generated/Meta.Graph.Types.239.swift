@@ -26,15 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PlatformImageSource: Hashable, Sendable, JSON.Coded {
-        public var height: Int64?
-        public var source: String?
-        public var width: Int64?
+    public struct CustomAudienceStatus: Hashable, Sendable, JSON.Coded {
+        public var code: Int64?
+        public var description: String?
 
-        public init(height: Int64? = nil, source: String? = nil, width: Int64? = nil) {
-            self.height = height
-            self.source = source
-            self.width = width
+        public init(code: Int64? = nil, description: String? = nil) {
+            self.code = code
+            self.description = description
         }
     }
 }

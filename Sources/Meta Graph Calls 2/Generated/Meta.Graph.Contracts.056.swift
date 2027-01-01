@@ -23,22 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Category.Benchmark {
-    public struct Countries: Sendable {
+extension Meta.Graph.Path {
+    public struct Category: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Category.Benchmark {
-    public var countries: Meta.Graph.Path.Category.Benchmark.Countries { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var category: Meta.Graph.Path.Category { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Category.Benchmark {
-    public struct Subcategories: Sendable {
+extension Meta.Graph.Path.Category {
+    public struct Benchmark: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Category.Benchmark {
-    public var subcategories: Meta.Graph.Path.Category.Benchmark.Subcategories { .init(contract: contract) }
+extension Meta.Graph.Path.Category {
+    public var benchmark: Meta.Graph.Path.Category.Benchmark { .init(contract: contract) }
 }

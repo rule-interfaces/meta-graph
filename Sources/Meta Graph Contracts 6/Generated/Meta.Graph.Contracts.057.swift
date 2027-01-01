@@ -32,51 +32,42 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.Media {
+extension MetaGraphContracts6.Catalog.Generic.IngestionSessionErrors {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ForIgOnlyApi: ForIgOnlyApi.Interface, Sendable {
+    public struct Errors: Errors.Interface, Sendable {
         public protocol Interface {
-            var children: MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Children { get }
-            var comments: MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments { get }
-            var insights: MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Insights { get }
-            func get(igMediaForIgOnlyApiId: String) async throws(Meta.Graph.Failure) -> JSON
-            func update(igMediaForIgOnlyApiId: String, _ request: MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Request.Update) async throws(Meta.Graph.Failure) -> JSON
+            func get(
+                catalogGenericIngestionSessionErrorsId: String,
+                _ query: MetaGraphContracts6.Catalog.Generic.IngestionSessionErrors.Errors.Request.GetQuery
+            ) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.Media.ForIgOnlyApi: HTTP.Interface {}
+extension MetaGraphContracts6.Catalog.Generic.IngestionSessionErrors.Errors: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Get: HTTP.Operation {
+extension MetaGraphContracts6.Catalog.Generic.IngestionSessionErrors.Errors.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igMediaForIgOnlyApiId
+        \.catalogGenericIngestionSessionErrorsId
+        "errors"
+        HTTP.Query.form(MetaGraphContracts6.Catalog.Generic.IngestionSessionErrors.Errors.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igMediaForIgOnlyApiId
-        HTTP.Body.form(MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.Media.ForIgOnlyApi {
+extension MetaGraphContracts6.Catalog.Generic.IngestionSessionErrors.Errors {
     public enum Request {}
 }
 
-extension MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Request {
+extension MetaGraphContracts6.Catalog.Generic.IngestionSessionErrors.Errors.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var commentEnabled: Bool
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var errorPriority: String?
 
-        public init(commentEnabled: Bool) {
-            self.commentEnabled = commentEnabled
+        public init(errorPriority: String? = nil) {
+            self.errorPriority = errorPriority
         }
     }
 }

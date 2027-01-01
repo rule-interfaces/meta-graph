@@ -21,7 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +33,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CallToActions: CallToActions.Interface, Sendable {
+    public struct AdnetworkanalyticsResults: AdnetworkanalyticsResults.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.AdnetworkanalyticsResults.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.CallToActions: HTTP.Interface {}
+extension MetaGraphContracts3.Business.AdnetworkanalyticsResults: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.CallToActions.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.AdnetworkanalyticsResults.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "call_to_actions"
+        \.businessId
+        "adnetworkanalytics_results"
+        HTTP.Query.form(MetaGraphContracts3.Business.AdnetworkanalyticsResults.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.AdnetworkanalyticsResults {
+    public enum Request {}
+}
+
+extension MetaGraphContracts3.Business.AdnetworkanalyticsResults.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var queryIds: JSON.Text<[String]>?
+
+        public init(queryIds: JSON.Text<[String]>? = nil) {
+            self.queryIds = queryIds
+        }
     }
 }

@@ -32,60 +32,76 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page.Post {
+extension MetaGraphContracts3.Business.Asset.Group {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Reactions: Reactions.Interface, Sendable {
+    public struct ContainedCustomConversions: ContainedCustomConversions.Interface, Sendable {
         public protocol Interface {
-            func get(pagePostId: String, _ query: MetaGraphContracts3.Page.Post.Reactions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessAssetGroupId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(
+                businessAssetGroupId: String,
+                _ request: MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions.Request.Create
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup
+            func delete(businessAssetGroupId: String, _ query: MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Reactions: HTTP.Interface {}
+extension MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Post.Reactions.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pagePostId
-        "reactions"
-        HTTP.Query.form(MetaGraphContracts3.Page.Post.Reactions.Request.GetQuery.self)
+        \.businessAssetGroupId
+        "contained_custom_conversions"
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Reactions {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.businessAssetGroupId
+        "contained_custom_conversions"
+        HTTP.Body.form(MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.businessAssetGroupId
+        "contained_custom_conversions"
+        HTTP.Query.form(MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Post.Reactions.Request {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var type: MetaGraphContracts3.Page.Post.Reactions.Request.GetQuery.TypeValue?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var assetId: String
 
-        public init(type: MetaGraphContracts3.Page.Post.Reactions.Request.GetQuery.TypeValue? = nil) {
-            self.type = type
+        public init(assetId: String) {
+            self.assetId = assetId
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Reactions.Request.GetQuery.TypeValue {
-    public var description: String { rawValue }
-}
+extension MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var assetId: String
 
-extension MetaGraphContracts3.Page.Post.Reactions.Request.GetQuery {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case angry = "ANGRY"
-        case care = "CARE"
-        case fire = "FIRE"
-        case haha = "HAHA"
-        case hundred = "HUNDRED"
-        case like = "LIKE"
-        case love = "LOVE"
-        case none = "NONE"
-        case pride = "PRIDE"
-        case sad = "SAD"
-        case thankful = "THANKFUL"
-        case wow = "WOW"
+        public init(assetId: String) {
+            self.assetId = assetId
+        }
     }
 }

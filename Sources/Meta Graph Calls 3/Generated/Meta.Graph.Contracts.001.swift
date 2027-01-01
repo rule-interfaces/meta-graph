@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 public import Meta_Graph_Calls_2
-public import Meta_Graph_Contracts_8
+public import Meta_Graph_Contracts_9
 
 extension Meta.Graph.Path.ProductFeed.ProductFeedProducts {
     public struct Products: Sendable {
@@ -43,10 +43,10 @@ extension Meta.Graph.Path.ProductFeed.ProductFeedProducts.Products {
         before: String? = nil,
         dedupeByGroupIdForSmallCatalogs: String? = nil,
         dedupeItemsByGroup: String? = nil,
-        displayFormat: MetaGraphContracts8.ProductFeed.Products.Products.Request.GetQuery.DisplayFormat? = nil,
+        displayFormat: MetaGraphContracts9.ProductFeed.Products.Products.Request.GetQuery.DisplayFormat? = nil,
         enableTypeahead: String? = nil,
-        errorPriority: MetaGraphContracts8.ProductFeed.Products.Products.Request.GetQuery.ErrorPriority? = nil,
-        errorType: MetaGraphContracts8.ProductFeed.Products.Products.Request.GetQuery.ErrorType? = nil,
+        errorPriority: MetaGraphContracts9.ProductFeed.Products.Products.Request.GetQuery.ErrorPriority? = nil,
+        errorType: MetaGraphContracts9.ProductFeed.Products.Products.Request.GetQuery.ErrorType? = nil,
         fields: String? = nil,
         filter: String? = nil,
         limit: Int64? = nil,
@@ -55,7 +55,7 @@ extension Meta.Graph.Path.ProductFeed.ProductFeedProducts.Products {
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.productFeed.products.products.get(
             productFeedProductsId: self.productFeedProductsId,
-            MetaGraphContracts8.ProductFeed.Products.Products.Request.GetQuery(
+            MetaGraphContracts9.ProductFeed.Products.Products.Request.GetQuery(
                 after: after,
                 before: before,
                 dedupeByGroupIdForSmallCatalogs: dedupeByGroupIdForSmallCatalogs,

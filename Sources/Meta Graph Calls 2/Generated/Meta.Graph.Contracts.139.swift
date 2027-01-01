@@ -23,24 +23,24 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public struct ContentPublishingLimit: Sendable {
+    public struct BusinessMessagingFeatureStatus: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public var contentPublishingLimit: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.ContentPublishingLimit { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
+    public var businessMessagingFeatureStatus: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.BusinessMessagingFeatureStatus { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.ContentPublishingLimit {
-    public func get(since: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.contentPublishingLimit.get(
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.BusinessMessagingFeatureStatus {
+    public func get(feature: String) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.businessMessagingFeatureStatus.get(
             igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.ContentPublishingLimit.Request.GetQuery(since: since)
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.BusinessMessagingFeatureStatus.Request.GetQuery(feature: feature)
         )
     }
 }

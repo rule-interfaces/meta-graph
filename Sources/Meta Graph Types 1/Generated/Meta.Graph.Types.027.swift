@@ -26,31 +26,31 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsMcmeConversion: Hashable, Sendable, JSON.Coded {
-        public var creationTime: String?
-        public var description: String?
+    public struct AdStudyCell: Hashable, Sendable, JSON.Coded {
+        public var adEntitiesCount: Int64?
+        public var adIds: [String]?
+        public var controlPercentage: Double?
+        public var exclusionGeo: [String]?
         public var id: String?
-        public var isArchived: Bool?
-        public var mcmeConversionType: String?
         public var name: String?
-        public var omnichannelObjectId: String?
+        public var treatmentPercentage: Double?
 
         public init(
-            creationTime: String? = nil,
-            description: String? = nil,
+            adEntitiesCount: Int64? = nil,
+            adIds: [String]? = nil,
+            controlPercentage: Double? = nil,
+            exclusionGeo: [String]? = nil,
             id: String? = nil,
-            isArchived: Bool? = nil,
-            mcmeConversionType: String? = nil,
             name: String? = nil,
-            omnichannelObjectId: String? = nil
+            treatmentPercentage: Double? = nil
         ) {
-            self.creationTime = creationTime
-            self.description = description
+            self.adEntitiesCount = adEntitiesCount
+            self.adIds = adIds
+            self.controlPercentage = controlPercentage
+            self.exclusionGeo = exclusionGeo
             self.id = id
-            self.isArchived = isArchived
-            self.mcmeConversionType = mcmeConversionType
             self.name = name
-            self.omnichannelObjectId = omnichannelObjectId
+            self.treatmentPercentage = treatmentPercentage
         }
     }
 }

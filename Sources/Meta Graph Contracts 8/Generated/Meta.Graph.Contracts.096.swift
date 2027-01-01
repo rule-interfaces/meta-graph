@@ -21,56 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed.Rule.PreviewSamples {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct RulePreviewSamples: RulePreviewSamples.Interface, Sendable {
+    public struct Partner: Partner.Interface, Sendable {
         public protocol Interface {
-            func get(productFeedRulePreviewSamplesId: String, _ query: MetaGraphContracts8.ProductFeed.Rule.PreviewSamples.RulePreviewSamples.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var accountLinking: MetaGraphContracts8.Partner.AccountLinking { get }
+            var centerExportFile: MetaGraphContracts8.Partner.CenterExportFile { get }
+            var integrationLinked: MetaGraphContracts8.Partner.IntegrationLinked { get }
+            var study: MetaGraphContracts8.Partner.Study { get }
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Rule.PreviewSamples.RulePreviewSamples: HTTP.Interface {}
-
-extension MetaGraphContracts8.ProductFeed.Rule.PreviewSamples.RulePreviewSamples.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.productFeedRulePreviewSamplesId
-        "rule_preview_samples"
-        HTTP.Query.form(MetaGraphContracts8.ProductFeed.Rule.PreviewSamples.RulePreviewSamples.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Rule.PreviewSamples.RulePreviewSamples {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductFeed.Rule.PreviewSamples.RulePreviewSamples.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var attribute: String?
-        public var fields: String?
-        public var params: String?
-        public var ruleType: String?
-
-        public init(attribute: String? = nil, fields: String? = nil, params: String? = nil, ruleType: String? = nil) {
-            self.attribute = attribute
-            self.fields = fields
-            self.params = params
-            self.ruleType = ruleType
-        }
-    }
-}
+extension MetaGraphContracts8.Partner: HTTP.Interface {}

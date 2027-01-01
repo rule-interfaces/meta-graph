@@ -21,23 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public struct Sessions: Sendable {
+    public struct Salts: Sendable {
         package let contract: MetaGraphContracts.API
         package let customAudienceId: String
     }
 }
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public var sessions: Meta.Graph.Path.Custom.CustomAudience.Sessions { .init(contract: contract, customAudienceId: customAudienceId) }
+    public var salts: Meta.Graph.Path.Custom.CustomAudience.Salts { .init(contract: contract, customAudienceId: customAudienceId) }
 }
 
-extension Meta.Graph.Path.Custom.CustomAudience.Sessions {
-    public func get(sessionId: Int64? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.custom.audience.sessions.get(customAudienceId: self.customAudienceId, MetaGraphContracts5.Custom.Audience.Sessions.Request.GetQuery(sessionId: sessionId))
+extension Meta.Graph.Path.Custom.CustomAudience.Salts {
+    public func get(params: JSON.Text<[String]>? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.custom.audience.salts.get(customAudienceId: self.customAudienceId, MetaGraphContracts6.Custom.Audience.Salts.Request.GetQuery(params: params))
+    }
+
+    public func create(salt: String, validFrom: String, validTo: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomAudience {
+        try await self.contract.custom.audience.salts.create(
+            customAudienceId: self.customAudienceId,
+            MetaGraphContracts6.Custom.Audience.Salts.Request.Create(salt: salt, validFrom: validFrom, validTo: validTo)
+        )
     }
 }

@@ -21,30 +21,34 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path.Custom {
-    public struct CustomConversion: Sendable {
+extension Meta.Graph.Path.Custom.CustomAudience {
+    public struct Users: Sendable {
         package let contract: MetaGraphContracts.API
-        package let customConversionId: String
+        package let customAudienceId: String
     }
 }
 
-extension Meta.Graph.Path.Custom {
-    public func customConversion(_ customConversionId: String) -> Meta.Graph.Path.Custom.CustomConversion { .init(contract: contract, customConversionId: customConversionId) }
+extension Meta.Graph.Path.Custom.CustomAudience {
+    public var users: Meta.Graph.Path.Custom.CustomAudience.Users { .init(contract: contract, customAudienceId: customAudienceId) }
 }
 
-extension Meta.Graph.Path.Custom.CustomConversion {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CustomConversion { try await self.contract.custom.conversion.get(customConversionId: self.customConversionId) }
-
-    public func update(defaultConversionValue: Double? = nil, description: String? = nil, name: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomConversion {
-        try await self.contract.custom.conversion.update(
-            customConversionId: self.customConversionId,
-            MetaGraphContracts5.Custom.Conversion.Request.Update(defaultConversionValue: defaultConversionValue, description: description, name: name)
+extension Meta.Graph.Path.Custom.CustomAudience.Users {
+    public func create(namespace: String? = nil, payload: Meta.Graph.Encoded<JSON>? = nil, session: Meta.Graph.Encoded<JSON>? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomAudience {
+        try await self.contract.custom.audience.users.create(
+            customAudienceId: self.customAudienceId,
+            MetaGraphContracts6.Custom.Audience.Users.Request.Create(namespace: namespace, payload: payload, session: session)
         )
     }
 
-    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.custom.conversion.delete(customConversionId: self.customConversionId) }
+    public func delete(namespace: String? = nil, payload: JSON.Text<JSON>? = nil, session: JSON.Text<JSON>? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.custom.audience.users.delete(
+            customAudienceId: self.customAudienceId,
+            MetaGraphContracts6.Custom.Audience.Users.Request.DeleteQuery(namespace: namespace, payload: payload, session: session)
+        )
+    }
 }

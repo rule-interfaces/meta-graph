@@ -21,18 +21,107 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Open: Open.Interface, Sendable {
+    public struct MessengerProfile: MessengerProfile.Interface, Sendable {
         public protocol Interface {
-            var bridgeConfiguration: MetaGraphContracts7.Open.BridgeConfiguration { get }
-            var graphContext: MetaGraphContracts7.Open.GraphContext { get }
+            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(igUserId: String, _ request: MetaGraphContracts7.Ig.User.MessengerProfile.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUserMessengerProfile
+            func delete(igUserId: String, _ query: MetaGraphContracts7.Ig.User.MessengerProfile.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Open: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.MessengerProfile: HTTP.Interface {}
+
+extension MetaGraphContracts7.Ig.User.MessengerProfile.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.igUserId
+        "messenger_profile"
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.MessengerProfile.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igUserId
+        "messenger_profile"
+        HTTP.Body.form(MetaGraphContracts7.Ig.User.MessengerProfile.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.MessengerProfile.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.igUserId
+        "messenger_profile"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.MessengerProfile.Request.DeleteQuery.self).minimum(1, "fields") { $0.fields.elements.count }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.MessengerProfile {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.MessengerProfile.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var iceBreakers: Meta.Graph.Encoded<[JSON]>?
+        public var persistentMenu: Meta.Graph.Encoded<[JSON]>?
+
+        public init(iceBreakers: Meta.Graph.Encoded<[JSON]>? = nil, persistentMenu: Meta.Graph.Encoded<[JSON]>? = nil) {
+            self.iceBreakers = iceBreakers
+            self.persistentMenu = persistentMenu
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.MessengerProfile.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: Meta.Graph.Joined<MetaGraphContracts7.Ig.User.MessengerProfile.Request.DeleteQuery.FieldsValue>
+
+        public init(fields: Meta.Graph.Joined<MetaGraphContracts7.Ig.User.MessengerProfile.Request.DeleteQuery.FieldsValue>) {
+            self.fields = fields
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.MessengerProfile.Request.DeleteQuery.FieldsValue {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts7.Ig.User.MessengerProfile.Request.DeleteQuery {
+    public enum FieldsValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case accountLinkingUrl = "ACCOUNT_LINKING_URL"
+        case commands = "COMMANDS"
+        case description = "DESCRIPTION"
+        case getStarted = "GET_STARTED"
+        case homeUrl = "HOME_URL"
+        case iceBreakers = "ICE_BREAKERS"
+        case persistentMenu = "PERSISTENT_MENU"
+        case platform = "PLATFORM"
+        case subjectToNewEuPrivacyRules = "SUBJECT_TO_NEW_EU_PRIVACY_RULES"
+        case title = "TITLE"
+        case whitelistedDomains = "WHITELISTED_DOMAINS"
+    }
+}

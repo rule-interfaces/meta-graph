@@ -23,29 +23,21 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Post {
+extension MetaGraphContracts7 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Attachments: Attachments.Interface, Sendable {
+    public struct Ig: Ig.Interface, Sendable {
         public protocol Interface {
-            func get(postId: String) async throws(Meta.Graph.Failure) -> JSON
+            var accessTokenForIgOnlyApi: MetaGraphContracts7.Ig.AccessTokenForIgOnlyApi { get }
+            var boostMediaAd: MetaGraphContracts7.Ig.BoostMediaAd { get }
+            var comment: MetaGraphContracts7.Ig.Comment { get }
+            var media: MetaGraphContracts7.Ig.Media { get }
+            var refreshAccessTokenForIgOnlyApi: MetaGraphContracts7.Ig.RefreshAccessTokenForIgOnlyApi { get }
+            var upcomingEvent: MetaGraphContracts7.Ig.UpcomingEvent { get }
+            var user: MetaGraphContracts7.Ig.User { get }
         }
     }
 }
 
-extension MetaGraphContracts7.Post.Attachments: HTTP.Interface {}
-
-extension MetaGraphContracts7.Post.Attachments.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.postId
-        "attachments"
-    }
-}
+extension MetaGraphContracts7.Ig: HTTP.Interface {}

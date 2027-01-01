@@ -29,162 +29,75 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts3.Page.Post {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Comments: Comments.Interface, Sendable {
+    public struct Agreement: Agreement.Interface, Sendable {
         public protocol Interface {
-            func get(pagePostId: String, _ query: MetaGraphContracts3.Page.Post.Comments.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(pagePostId: String, _ request: MetaGraphContracts3.Page.Post.Comments.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment
+            func get(businessAgreementId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAgreement
+            func update(businessAgreementId: String, _ request: MetaGraphContracts3.Business.Agreement.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAgreement
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Comments: HTTP.Interface {}
+extension MetaGraphContracts3.Business.Agreement: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Post.Comments.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.Agreement.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pagePostId
-        "comments"
-        HTTP.Query.form(MetaGraphContracts3.Page.Post.Comments.Request.GetQuery.self)
+        \.businessAgreementId
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Comments.Create: HTTP.Operation {
+extension MetaGraphContracts3.Business.Agreement.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pagePostId
-        "comments"
-        HTTP.Body.form(MetaGraphContracts3.Page.Post.Comments.Request.Create.self)
+        \.businessAgreementId
+        HTTP.Body.form(MetaGraphContracts3.Business.Agreement.Request.Update.self)
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Comments {
+extension MetaGraphContracts3.Business.Agreement {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Post.Comments.Request {
+extension MetaGraphContracts3.Business.Agreement.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var filter: MetaGraphContracts3.Page.Post.Comments.Request.GetQuery.Filter?
-        public var liveFilter: MetaGraphContracts3.Page.Post.Comments.Request.GetQuery.LiveFilter?
-        public var order: MetaGraphContracts3.Page.Post.Comments.Request.GetQuery.Order?
-        public var since: String?
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var assetId: Int64?
+        public var requestStatus: MetaGraphContracts3.Business.Agreement.Request.Update.RequestStatus?
 
-        public init(
-            filter: MetaGraphContracts3.Page.Post.Comments.Request.GetQuery.Filter? = nil,
-            liveFilter: MetaGraphContracts3.Page.Post.Comments.Request.GetQuery.LiveFilter? = nil,
-            order: MetaGraphContracts3.Page.Post.Comments.Request.GetQuery.Order? = nil,
-            since: String? = nil
-        ) {
-            self.filter = filter
-            self.liveFilter = liveFilter
-            self.order = order
-            self.since = since
+        public init(assetId: Int64? = nil, requestStatus: MetaGraphContracts3.Business.Agreement.Request.Update.RequestStatus? = nil) {
+            self.assetId = assetId
+            self.requestStatus = requestStatus
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Comments.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var attachmentId: String?
-        public var attachmentShareUrl: String?
-        public var attachmentUrl: String?
-        public var comment: String?
-        public var commentPrivacyValue: MetaGraphContracts3.Page.Post.Comments.Request.Create.CommentPrivacyValue?
-        public var feedbackSource: String?
-        public var message: String?
-        public var nectarModule: String?
-        public var parentCommentId: [String: String]?
-        public var postId: String?
-        public var tracking: String?
-
-        public init(
-            attachmentId: String? = nil,
-            attachmentShareUrl: String? = nil,
-            attachmentUrl: String? = nil,
-            comment: String? = nil,
-            commentPrivacyValue: MetaGraphContracts3.Page.Post.Comments.Request.Create.CommentPrivacyValue? = nil,
-            feedbackSource: String? = nil,
-            message: String? = nil,
-            nectarModule: String? = nil,
-            parentCommentId: [String: String]? = nil,
-            postId: String? = nil,
-            tracking: String? = nil
-        ) {
-            self.attachmentId = attachmentId
-            self.attachmentShareUrl = attachmentShareUrl
-            self.attachmentUrl = attachmentUrl
-            self.comment = comment
-            self.commentPrivacyValue = commentPrivacyValue
-            self.feedbackSource = feedbackSource
-            self.message = message
-            self.nectarModule = nectarModule
-            self.parentCommentId = parentCommentId
-            self.postId = postId
-            self.tracking = tracking
-        }
-    }
-}
-
-extension MetaGraphContracts3.Page.Post.Comments.Request.GetQuery.Filter {
+extension MetaGraphContracts3.Business.Agreement.Request.Update.RequestStatus {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts3.Page.Post.Comments.Request.GetQuery.LiveFilter {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.Post.Comments.Request.GetQuery.Order {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.Post.Comments.Request.GetQuery {
-    public enum Filter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case stream
-        case toplevel
-    }
-}
-
-extension MetaGraphContracts3.Page.Post.Comments.Request.GetQuery {
-    public enum LiveFilter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case filterLowQuality = "filter_low_quality"
-        case noFilter = "no_filter"
-    }
-}
-
-extension MetaGraphContracts3.Page.Post.Comments.Request.GetQuery {
-    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case chronological
-        case reverseChronological = "reverse_chronological"
-    }
-}
-
-extension MetaGraphContracts3.Page.Post.Comments.Request.Create.CommentPrivacyValue {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.Post.Comments.Request.Create {
-    public enum CommentPrivacyValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case declinedByAdminAssistant = "DECLINED_BY_ADMIN_ASSISTANT"
-        case defaultPrivacy = "DEFAULT_PRIVACY"
-        case friendsAndPostOwner = "FRIENDS_AND_POST_OWNER"
-        case friendsOnly = "FRIENDS_ONLY"
-        case graphqlMultipleValueHackDoNotUse = "GRAPHQL_MULTIPLE_VALUE_HACK_DO_NOT_USE"
-        case ownerOrCommenter = "OWNER_OR_COMMENTER"
-        case pendingApproval = "PENDING_APPROVAL"
-        case privateConversationParticipantsOnly = "PRIVATE_CONVERSATION_PARTICIPANTS_ONLY"
-        case removedByAdminAssistant = "REMOVED_BY_ADMIN_ASSISTANT"
-        case sideConversation = "SIDE_CONVERSATION"
-        case sideConversationAndPostOwner = "SIDE_CONVERSATION_AND_POST_OWNER"
-        case spotlightTab = "SPOTLIGHT_TAB"
+extension MetaGraphContracts3.Business.Agreement.Request.Update {
+    public enum RequestStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case approve = "APPROVE"
+        case canceled = "CANCELED"
+        case decline = "DECLINE"
+        case expired = "EXPIRED"
+        case inProgress = "IN_PROGRESS"
+        case mmaDirectAssetsApproved = "MMA_DIRECT_ASSETS_APPROVED"
+        case mmaDirectAssetsDeclined = "MMA_DIRECT_ASSETS_DECLINED"
+        case mmaDirectAssetsExpired = "MMA_DIRECT_ASSETS_EXPIRED"
+        case mmaDirectAssetsPending = "MMA_DIRECT_ASSETS_PENDING"
+        case pending = "PENDING"
+        case pendingEmailVerification = "PENDING_EMAIL_VERIFICATION"
+        case pendingIntegrityReview = "PENDING_INTEGRITY_REVIEW"
     }
 }

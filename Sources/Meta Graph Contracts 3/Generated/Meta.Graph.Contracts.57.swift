@@ -32,45 +32,50 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct PublishedPosts: PublishedPosts.Interface, Sendable {
+    public struct OwnedApps: OwnedApps.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.PublishedPosts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.OwnedApps.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
         }
     }
 }
 
-extension MetaGraphContracts3.Page.PublishedPosts: HTTP.Interface {}
+extension MetaGraphContracts3.Business.OwnedApps: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.PublishedPosts.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.OwnedApps.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "published_posts"
-        HTTP.Query.form(MetaGraphContracts3.Page.PublishedPosts.Request.GetQuery.self)
+        \.businessId
+        "owned_apps"
     }
 }
 
-extension MetaGraphContracts3.Page.PublishedPosts {
+extension MetaGraphContracts3.Business.OwnedApps.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.businessId
+        "owned_apps"
+        HTTP.Body.form(MetaGraphContracts3.Business.OwnedApps.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.OwnedApps {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.PublishedPosts.Request {
+extension MetaGraphContracts3.Business.OwnedApps.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var includeHidden: Bool?
-        public var limit: Int64?
-        public var showExpired: Bool?
-        public var with: String?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var appId: Meta.Graph.Encoded<JSON>
 
-        public init(includeHidden: Bool? = nil, limit: Int64? = nil, showExpired: Bool? = nil, with: String? = nil) {
-            self.includeHidden = includeHidden
-            self.limit = limit
-            self.showExpired = showExpired
-            self.with = with
+        public init(appId: Meta.Graph.Encoded<JSON>) {
+            self.appId = appId
         }
     }
 }

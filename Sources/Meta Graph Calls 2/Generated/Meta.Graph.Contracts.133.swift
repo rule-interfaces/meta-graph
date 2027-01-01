@@ -23,26 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi {
-    public struct Comments: Sendable {
+    public struct Children: Sendable {
         package let contract: MetaGraphContracts.API
         package let igMediaForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi {
-    public var comments: Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi.Comments { .init(contract: contract, igMediaForIgOnlyApiId: igMediaForIgOnlyApiId) }
+    public var children: Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi.Children { .init(contract: contract, igMediaForIgOnlyApiId: igMediaForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi.Comments {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.forIgOnlyApi.comments.get(igMediaForIgOnlyApiId: self.igMediaForIgOnlyApiId) }
-
-    public func create(message: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.media.forIgOnlyApi.comments.create(
-            igMediaForIgOnlyApiId: self.igMediaForIgOnlyApiId,
-            MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments.Request.Create(message: message)
-        )
-    }
+extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi.Children {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.forIgOnlyApi.children.get(igMediaForIgOnlyApiId: self.igMediaForIgOnlyApiId) }
 }

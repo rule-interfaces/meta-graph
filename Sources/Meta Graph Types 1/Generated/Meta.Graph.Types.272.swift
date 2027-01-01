@@ -26,21 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductItemImporterAddress: Hashable, Sendable, JSON.Coded {
-        public var city: String?
-        public var country: String?
-        public var postalCode: String?
-        public var region: String?
-        public var street1: String?
-        public var street2: String?
+    public struct ExtendedCreditEmail: Hashable, Sendable, JSON.Coded {
+        public var email: String?
+        public var id: String?
 
-        public init(city: String? = nil, country: String? = nil, postalCode: String? = nil, region: String? = nil, street1: String? = nil, street2: String? = nil) {
-            self.city = city
-            self.country = country
-            self.postalCode = postalCode
-            self.region = region
-            self.street1 = street1
-            self.street2 = street2
+        public init(email: String? = nil, id: String? = nil) {
+            self.email = email
+            self.id = id
         }
     }
 }

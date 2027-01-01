@@ -22,8 +22,7 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_9
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_10
 
 extension Meta.Graph.Path.Shadow.Ig {
     public struct ShadowIgMediaBuilder: Sendable {

@@ -21,21 +21,43 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public struct LiveMedia: Sendable {
+    public struct Insights: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public var liveMedia: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.LiveMedia { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
+    public var insights: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Insights { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.LiveMedia {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.forIgOnlyApi.liveMedia.get(igUserForIgOnlyApiId: self.igUserForIgOnlyApiId) }
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Insights {
+    public func get(
+        metric: JSON.Text<[MetaGraphContracts7.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery.Metric]>,
+        period: JSON.Text<[MetaGraphContracts7.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery.Period]>,
+        breakdown: JSON.Text<[MetaGraphContracts7.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery.Breakdown]>? = nil,
+        metricType: MetaGraphContracts7.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery.MetricType? = nil,
+        since: String? = nil,
+        timeframe: MetaGraphContracts7.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery.Timeframe? = nil,
+        until: String? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.insights.get(
+            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery(
+                metric: metric,
+                period: period,
+                breakdown: breakdown,
+                metricType: metricType,
+                since: since,
+                timeframe: timeframe,
+                until: until
+            )
+        )
+    }
 }

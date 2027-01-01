@@ -23,15 +23,29 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Category.Benchmark {
+extension MetaGraphContracts5.Analytics {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Subcategories: Subcategories.Interface, Sendable {
+    public struct UserConfig: UserConfig.Interface, Sendable {
         public protocol Interface {
-            var insights: MetaGraphContracts5.Category.Benchmark.Subcategories.Insights { get }
+            func get(analyticsUserConfigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AnalyticsUserConfig
         }
     }
 }
 
-extension MetaGraphContracts5.Category.Benchmark.Subcategories: HTTP.Interface {}
+extension MetaGraphContracts5.Analytics.UserConfig: HTTP.Interface {}
+
+extension MetaGraphContracts5.Analytics.UserConfig.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.analyticsUserConfigId
+    }
+}

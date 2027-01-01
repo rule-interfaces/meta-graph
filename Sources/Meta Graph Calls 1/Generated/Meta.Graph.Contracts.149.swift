@@ -21,9 +21,12 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ad.AdAccount {
@@ -39,28 +42,28 @@ extension Meta.Graph.Path.Ad.AdAccount {
 
 extension Meta.Graph.Path.Ad.AdAccount.Insights {
     public func get(
-        actionAttributionWindows: [MetaGraphContracts1.Ad.Account.Insights.Request.GetQuery.ActionAttributionWindows]? = nil,
-        actionBreakdowns: [MetaGraphContracts1.Ad.Account.Insights.Request.GetQuery.ActionBreakdowns]? = nil,
+        actionAttributionWindows: JSON.Text<[MetaGraphContracts1.Ad.Account.Insights.Request.GetQuery.ActionAttributionWindows]>? = nil,
+        actionBreakdowns: JSON.Text<[MetaGraphContracts1.Ad.Account.Insights.Request.GetQuery.ActionBreakdowns]>? = nil,
         actionReportTime: MetaGraphContracts1.Ad.Account.Insights.Request.GetQuery.ActionReportTime? = nil,
-        breakdowns: [MetaGraphContracts1.Ad.Account.Insights.Request.GetQuery.Breakdowns]? = nil,
+        breakdowns: JSON.Text<[MetaGraphContracts1.Ad.Account.Insights.Request.GetQuery.Breakdowns]>? = nil,
         cpasOnly: String? = nil,
         datePreset: MetaGraphContracts1.Ad.Account.Insights.Request.GetQuery.DatePreset? = nil,
         defaultSummary: Bool? = nil,
-        exportColumns: [String]? = nil,
+        exportColumns: JSON.Text<[String]>? = nil,
         exportFormat: String? = nil,
         exportName: String? = nil,
-        fields: [String]? = nil,
-        filtering: [[String: String]]? = nil,
+        fields: Meta.Graph.Joined<String>? = nil,
+        filtering: JSON.Text<[JSON]>? = nil,
         graphCache: Bool? = nil,
         level: MetaGraphContracts1.Ad.Account.Insights.Request.GetQuery.Level? = nil,
         limit: Int64? = nil,
         productIdLimit: Int64? = nil,
-        sort: [String]? = nil,
-        summary: [String]? = nil,
-        summaryActionBreakdowns: [MetaGraphContracts1.Ad.Account.Insights.Request.GetQuery.SummaryActionBreakdowns]? = nil,
+        sort: JSON.Text<[String]>? = nil,
+        summary: JSON.Text<[String]>? = nil,
+        summaryActionBreakdowns: JSON.Text<[MetaGraphContracts1.Ad.Account.Insights.Request.GetQuery.SummaryActionBreakdowns]>? = nil,
         timeIncrement: String? = nil,
-        timeRange: [String: String]? = nil,
-        timeRanges: [[String: String]]? = nil,
+        timeRange: JSON.Text<JSON>? = nil,
+        timeRanges: JSON.Text<[JSON]>? = nil,
         useAccountAttributionSetting: Bool? = nil,
         useUnifiedAttributionSetting: Bool? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
@@ -96,28 +99,28 @@ extension Meta.Graph.Path.Ad.AdAccount.Insights {
     }
 
     public func create(
-        actionAttributionWindows: [MetaGraphContracts1.Ad.Account.Insights.Request.Create.ActionAttributionWindows]? = nil,
-        actionBreakdowns: [MetaGraphContracts1.Ad.Account.Insights.Request.Create.ActionBreakdowns]? = nil,
+        actionAttributionWindows: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Insights.Request.Create.ActionAttributionWindows]>? = nil,
+        actionBreakdowns: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Insights.Request.Create.ActionBreakdowns]>? = nil,
         actionReportTime: MetaGraphContracts1.Ad.Account.Insights.Request.Create.ActionReportTime? = nil,
-        breakdowns: [MetaGraphContracts1.Ad.Account.Insights.Request.Create.Breakdowns]? = nil,
+        breakdowns: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Insights.Request.Create.Breakdowns]>? = nil,
         cpasOnly: String? = nil,
         datePreset: MetaGraphContracts1.Ad.Account.Insights.Request.Create.DatePreset? = nil,
         defaultSummary: Bool? = nil,
-        exportColumns: [String]? = nil,
+        exportColumns: Meta.Graph.Encoded<[String]>? = nil,
         exportFormat: String? = nil,
         exportName: String? = nil,
-        fields: [String]? = nil,
-        filtering: [[String: String]]? = nil,
+        fields: Meta.Graph.Joined<String>? = nil,
+        filtering: Meta.Graph.Encoded<[JSON]>? = nil,
         graphCache: Bool? = nil,
         level: MetaGraphContracts1.Ad.Account.Insights.Request.Create.Level? = nil,
         limit: Int64? = nil,
         productIdLimit: Int64? = nil,
-        sort: [String]? = nil,
-        summary: [String]? = nil,
-        summaryActionBreakdowns: [MetaGraphContracts1.Ad.Account.Insights.Request.Create.SummaryActionBreakdowns]? = nil,
+        sort: Meta.Graph.Encoded<[String]>? = nil,
+        summary: Meta.Graph.Encoded<[String]>? = nil,
+        summaryActionBreakdowns: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Insights.Request.Create.SummaryActionBreakdowns]>? = nil,
         timeIncrement: String? = nil,
-        timeRange: [String: String]? = nil,
-        timeRanges: [[String: String]]? = nil,
+        timeRange: Meta.Graph.Encoded<JSON>? = nil,
+        timeRanges: Meta.Graph.Encoded<[JSON]>? = nil,
         useAccountAttributionSetting: Bool? = nil,
         useUnifiedAttributionSetting: Bool? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdReportRun {

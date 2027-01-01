@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct AemConversionFilter: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.ApplicationStep.AemConversionFilter {
     public func get(catalogId: String? = nil, fbContentIds: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.aemConversionFilter.get(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.AemConversionFilter.Request.GetQuery(catalogId: catalogId, fbContentIds: fbContentIds)
+            MetaGraphContracts5.Application.AemConversionFilter.Request.GetQuery(catalogId: catalogId, fbContentIds: fbContentIds)
         )
     }
 }

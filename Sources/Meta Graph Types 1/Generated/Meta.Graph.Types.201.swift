@@ -26,15 +26,24 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BusinessPartnerPremiumOptions: Hashable, Sendable, JSON.Coded {
-        public var enableBasketInsight: Bool?
-        public var enableExtendedAudienceRetargeting: Bool?
-        public var retailerCustomAudienceConfig: JSON?
+    public struct AdCreativeTextData: Hashable, Sendable, JSON.Coded {
+        public var message: String?
 
-        public init(enableBasketInsight: Bool? = nil, enableExtendedAudienceRetargeting: Bool? = nil, retailerCustomAudienceConfig: JSON? = nil) {
-            self.enableBasketInsight = enableBasketInsight
-            self.enableExtendedAudienceRetargeting = enableExtendedAudienceRetargeting
-            self.retailerCustomAudienceConfig = retailerCustomAudienceConfig
+        public init(message: String? = nil) {
+            self.message = message
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdRuleScheduleSpec: Hashable, Sendable, JSON.Coded {
+        public var schedule: [Meta.Graph.AdRuleSchedule]?
+        public var scheduleType: String?
+
+        public init(schedule: [Meta.Graph.AdRuleSchedule]? = nil, scheduleType: String? = nil) {
+            self.schedule = schedule
+            self.scheduleType = scheduleType
         }
     }
 }

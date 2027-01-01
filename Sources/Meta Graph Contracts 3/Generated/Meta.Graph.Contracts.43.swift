@@ -31,183 +31,62 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MessageTemplates: MessageTemplates.Interface, Sendable {
+    public struct CpasBusinessSetupConfig: CpasBusinessSetupConfig.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.MessageTemplates.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.MessageTemplates.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func delete(pageId: String, _ query: MetaGraphContracts3.Page.MessageTemplates.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.CpasBusinessSetupConfig.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.CPASBusinessSetupConfig
         }
     }
 }
 
-extension MetaGraphContracts3.Page.MessageTemplates: HTTP.Interface {}
+extension MetaGraphContracts3.Business.CpasBusinessSetupConfig: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.MessageTemplates.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.CpasBusinessSetupConfig.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "message_templates"
-        HTTP.Query.form(MetaGraphContracts3.Page.MessageTemplates.Request.GetQuery.self)
+        \.businessId
+        "cpas_business_setup_config"
     }
 }
 
-extension MetaGraphContracts3.Page.MessageTemplates.Create: HTTP.Operation {
+extension MetaGraphContracts3.Business.CpasBusinessSetupConfig.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "message_templates"
-        HTTP.Body.form(MetaGraphContracts3.Page.MessageTemplates.Request.Create.self)
+        \.businessId
+        "cpas_business_setup_config"
+        HTTP.Body.form(MetaGraphContracts3.Business.CpasBusinessSetupConfig.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts3.Page.MessageTemplates.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.pageId
-        "message_templates"
-        HTTP.Query.form(MetaGraphContracts3.Page.MessageTemplates.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts3.Page.MessageTemplates {
+extension MetaGraphContracts3.Business.CpasBusinessSetupConfig {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.MessageTemplates.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var category: [String]?
-        public var content: String?
-        public var language: [String]?
-        public var name: String?
-        public var nameOrContent: String?
-        public var status: [MetaGraphContracts3.Page.MessageTemplates.Request.GetQuery.Status]?
-
-        public init(
-            category: [String]? = nil,
-            content: String? = nil,
-            language: [String]? = nil,
-            name: String? = nil,
-            nameOrContent: String? = nil,
-            status: [MetaGraphContracts3.Page.MessageTemplates.Request.GetQuery.Status]? = nil
-        ) {
-            self.category = category
-            self.content = content
-            self.language = language
-            self.name = name
-            self.nameOrContent = nameOrContent
-            self.status = status
-        }
-    }
-}
-
-extension MetaGraphContracts3.Page.MessageTemplates.Request {
+extension MetaGraphContracts3.Business.CpasBusinessSetupConfig.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public let category: MetaGraphContracts3.Page.MessageTemplates.Request.Create.Category
-        public var language: String
-        public var name: String
-        public var components: [[String: String]]?
-        public var libraryTemplateButtonInputs: [[String: String]]?
-        public var libraryTemplateName: String?
-        public var parameterFormat: MetaGraphContracts3.Page.MessageTemplates.Request.Create.ParameterFormat?
+        public var acceptedCollabAdsTos: Bool?
+        public var adAccounts: Meta.Graph.Encoded<[String]>?
+        public var businessCapabilitiesStatus: Meta.Graph.Encoded<JSON>?
+        public var capabilitiesComplianceStatus: Meta.Graph.Encoded<JSON>?
 
         public init(
-            language: String,
-            name: String,
-            components: [[String: String]]? = nil,
-            libraryTemplateButtonInputs: [[String: String]]? = nil,
-            libraryTemplateName: String? = nil,
-            parameterFormat: MetaGraphContracts3.Page.MessageTemplates.Request.Create.ParameterFormat? = nil
+            acceptedCollabAdsTos: Bool? = nil,
+            adAccounts: Meta.Graph.Encoded<[String]>? = nil,
+            businessCapabilitiesStatus: Meta.Graph.Encoded<JSON>? = nil,
+            capabilitiesComplianceStatus: Meta.Graph.Encoded<JSON>? = nil
         ) {
-            self.language = language
-            self.name = name
-            self.components = components
-            self.libraryTemplateButtonInputs = libraryTemplateButtonInputs
-            self.libraryTemplateName = libraryTemplateName
-            self.parameterFormat = parameterFormat
-            self.category = .utility
+            self.acceptedCollabAdsTos = acceptedCollabAdsTos
+            self.adAccounts = adAccounts
+            self.businessCapabilitiesStatus = businessCapabilitiesStatus
+            self.capabilitiesComplianceStatus = capabilitiesComplianceStatus
         }
-
-        private init(
-            category: MetaGraphContracts3.Page.MessageTemplates.Request.Create.Category,
-            language: String,
-            name: String,
-            components: [[String: String]]?,
-            libraryTemplateButtonInputs: [[String: String]]?,
-            libraryTemplateName: String?,
-            parameterFormat: MetaGraphContracts3.Page.MessageTemplates.Request.Create.ParameterFormat?
-        ) {
-            self.category = category
-            self.language = language
-            self.name = name
-            self.components = components
-            self.libraryTemplateButtonInputs = libraryTemplateButtonInputs
-            self.libraryTemplateName = libraryTemplateName
-            self.parameterFormat = parameterFormat
-        }
-    }
-}
-
-extension MetaGraphContracts3.Page.MessageTemplates.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var name: String
-        public var templateId: String?
-
-        public init(name: String, templateId: String? = nil) {
-            self.name = name
-            self.templateId = templateId
-        }
-    }
-}
-
-extension MetaGraphContracts3.Page.MessageTemplates.Request.GetQuery.Status {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.MessageTemplates.Request.GetQuery {
-    public enum Status: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case approved = "APPROVED"
-        case archived = "ARCHIVED"
-        case deleted = "DELETED"
-        case disabled = "DISABLED"
-        case inAppeal = "IN_APPEAL"
-        case limitExceeded = "LIMIT_EXCEEDED"
-        case paused = "PAUSED"
-        case pending = "PENDING"
-        case pendingDeletion = "PENDING_DELETION"
-        case rejected = "REJECTED"
-    }
-}
-
-extension MetaGraphContracts3.Page.MessageTemplates.Request.Create.Category {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.MessageTemplates.Request.Create.ParameterFormat {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.MessageTemplates.Request.Create {
-    public enum Category: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case utility = "UTILITY"
-    }
-}
-
-extension MetaGraphContracts3.Page.MessageTemplates.Request.Create {
-    public enum ParameterFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case named = "NAMED"
-        case positional = "POSITIONAL"
     }
 }

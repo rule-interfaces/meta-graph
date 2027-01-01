@@ -24,14 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Offline.Conversion.Data.Set {
-    public struct OfflineConversionDataSetUploads: Sendable {
+    public struct Upload: Sendable {
         package let contract: MetaGraphContracts.API
-        package let offlineConversionDataSetUploadsId: String
     }
 }
 
 extension Meta.Graph.Path.Offline.Conversion.Data.Set {
-    public func offlineConversionDataSetUploads(_ offlineConversionDataSetUploadsId: String) -> Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUploads {
-        .init(contract: contract, offlineConversionDataSetUploadsId: offlineConversionDataSetUploadsId)
-    }
+    public var upload: Meta.Graph.Path.Offline.Conversion.Data.Set.Upload { .init(contract: contract) }
 }

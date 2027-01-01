@@ -21,36 +21,66 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativePromotionMetadataSpecForm: Hashable, Sendable, Form.Coded {
-        public var endDate: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ShadowIGUserCollaborativeMedia: Hashable, Sendable, JSON.Coded {
+        public var caption: String?
+        public var commentsCount: Int64?
         public var id: String?
-        public var promotionSource: String?
-        public var promotionType: String?
-        public var promotionValue: Double?
-        public var requiredCode: String?
-        public var startDate: Int64?
+        public var likeCount: Int64?
+        public var mediaProductType: String?
+        public var mediaType: String?
+        public var mediaUrl: String?
+        public var permalink: String?
+        public var repostsCount: Int64?
+        public var savedCount: Int64?
+        public var sharesCount: Int64?
+        public var thumbnailUrl: String?
+        public var timestamp: String?
+        public var totalCommentsCount: Int64?
+        public var totalLikeCount: Int64?
+        public var totalViewsCount: Int64?
+        public var username: String?
 
         public init(
-            endDate: Int64? = nil,
+            caption: String? = nil,
+            commentsCount: Int64? = nil,
             id: String? = nil,
-            promotionSource: String? = nil,
-            promotionType: String? = nil,
-            promotionValue: Double? = nil,
-            requiredCode: String? = nil,
-            startDate: Int64? = nil
+            likeCount: Int64? = nil,
+            mediaProductType: String? = nil,
+            mediaType: String? = nil,
+            mediaUrl: String? = nil,
+            permalink: String? = nil,
+            repostsCount: Int64? = nil,
+            savedCount: Int64? = nil,
+            sharesCount: Int64? = nil,
+            thumbnailUrl: String? = nil,
+            timestamp: String? = nil,
+            totalCommentsCount: Int64? = nil,
+            totalLikeCount: Int64? = nil,
+            totalViewsCount: Int64? = nil,
+            username: String? = nil
         ) {
-            self.endDate = endDate
+            self.caption = caption
+            self.commentsCount = commentsCount
             self.id = id
-            self.promotionSource = promotionSource
-            self.promotionType = promotionType
-            self.promotionValue = promotionValue
-            self.requiredCode = requiredCode
-            self.startDate = startDate
+            self.likeCount = likeCount
+            self.mediaProductType = mediaProductType
+            self.mediaType = mediaType
+            self.mediaUrl = mediaUrl
+            self.permalink = permalink
+            self.repostsCount = repostsCount
+            self.savedCount = savedCount
+            self.sharesCount = sharesCount
+            self.thumbnailUrl = thumbnailUrl
+            self.timestamp = timestamp
+            self.totalCommentsCount = totalCommentsCount
+            self.totalLikeCount = totalLikeCount
+            self.totalViewsCount = totalViewsCount
+            self.username = username
         }
     }
 }

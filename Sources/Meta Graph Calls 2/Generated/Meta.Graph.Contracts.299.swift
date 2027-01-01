@@ -24,12 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Page {
-    public struct PageProductCatalogs: Sendable {
+    public struct UserMessageThreadLabel: Sendable {
         package let contract: MetaGraphContracts.API
-        package let pageProductCatalogsId: String
     }
 }
 
 extension Meta.Graph.Path.Page {
-    public func pageProductCatalogs(_ pageProductCatalogsId: String) -> Meta.Graph.Path.Page.PageProductCatalogs { .init(contract: contract, pageProductCatalogsId: pageProductCatalogsId) }
+    public var userMessageThreadLabel: Meta.Graph.Path.Page.UserMessageThreadLabel { .init(contract: contract) }
 }

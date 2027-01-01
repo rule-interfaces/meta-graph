@@ -22,41 +22,27 @@
 //
 
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
+public import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogItemsBatch: Sendable {
+    public struct ProductCatalogFlightItem: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogItemsBatchId: String
+        package let productCatalogFlightItemId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogItemsBatch(_ productCatalogItemsBatchId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogItemsBatch {
-        .init(contract: contract, productCatalogItemsBatchId: productCatalogItemsBatchId)
+    public func productCatalogFlightItem(_ productCatalogFlightItemId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogFlightItem {
+        .init(contract: contract, productCatalogFlightItemId: productCatalogFlightItemId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogItemsBatch {
-    public func itemsBatch(
-        allowUpsert: Bool? = nil,
-        itemSubType: MetaGraphContracts8.ProductCatalog.ItemsBatch.Request.ItemsBatch.ItemSubType? = nil,
-        itemType: String? = nil,
-        requestOrigin: MetaGraphContracts8.ProductCatalog.ItemsBatch.Request.ItemsBatch.RequestOrigin? = nil,
-        requests: String? = nil,
-        version: Int64? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogItemsBatchPost {
-        try await self.contract.productCatalog.itemsBatch.itemsBatch(
-            productCatalogItemsBatchId: self.productCatalogItemsBatchId,
-            MetaGraphContracts8.ProductCatalog.ItemsBatch.Request.ItemsBatch(
-                allowUpsert: allowUpsert,
-                itemSubType: itemSubType,
-                itemType: itemType,
-                requestOrigin: requestOrigin,
-                requests: requests,
-                version: version
-            )
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogFlightItem {
+    public func get(displayFormat: MetaGraphContracts9.ProductCatalog.FlightItem.Request.GetQuery.DisplayFormat? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogFlightItemGet {
+        try await self.contract.productCatalog.flightItem.get(
+            productCatalogFlightItemId: self.productCatalogFlightItemId,
+            MetaGraphContracts9.ProductCatalog.FlightItem.Request.GetQuery(displayFormat: displayFormat)
         )
     }
 }

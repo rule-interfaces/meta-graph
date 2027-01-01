@@ -23,43 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Live.LiveVideo {
-    public struct Polls: Sendable {
+    public struct Errors: Sendable {
         package let contract: MetaGraphContracts.API
         package let liveVideoId: String
     }
 }
 
 extension Meta.Graph.Path.Live.LiveVideo {
-    public var polls: Meta.Graph.Path.Live.LiveVideo.Polls { .init(contract: contract, liveVideoId: liveVideoId) }
+    public var errors: Meta.Graph.Path.Live.LiveVideo.Errors { .init(contract: contract, liveVideoId: liveVideoId) }
 }
 
-extension Meta.Graph.Path.Live.LiveVideo.Polls {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.live.video.polls.get(liveVideoId: self.liveVideoId) }
-
-    public func create(
-        options: [String],
-        question: String,
-        closeAfterVoting: Bool? = nil,
-        correctOption: Int64? = nil,
-        defaultOpen: Bool? = nil,
-        showGradient: Bool? = nil,
-        showResults: Bool? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.VideoPoll {
-        try await self.contract.live.video.polls.create(
-            liveVideoId: self.liveVideoId,
-            MetaGraphContracts7.Live.Video.Polls.Request.Create(
-                options: options,
-                question: question,
-                closeAfterVoting: closeAfterVoting,
-                correctOption: correctOption,
-                defaultOpen: defaultOpen,
-                showGradient: showGradient,
-                showResults: showResults
-            )
-        )
-    }
+extension Meta.Graph.Path.Live.LiveVideo.Errors {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.live.video.errors.get(liveVideoId: self.liveVideoId) }
 }

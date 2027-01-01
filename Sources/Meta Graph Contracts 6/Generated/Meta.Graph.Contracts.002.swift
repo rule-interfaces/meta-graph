@@ -21,31 +21,73 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts6 {
+extension MetaGraphContracts6.Assigned.AdAccounts {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct FbImageCopyrightMatch: FbImageCopyrightMatch.Interface, Sendable {
+    public struct AssignedAdAccounts: AssignedAdAccounts.Interface, Sendable {
         public protocol Interface {
-            func get(fbImageCopyrightMatchId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.FBImageCopyrightMatch
+            func get(assignedAdAccountsId: String, _ query: MetaGraphContracts6.Assigned.AdAccounts.AssignedAdAccounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.FbImageCopyrightMatch: HTTP.Interface {}
+extension MetaGraphContracts6.Assigned.AdAccounts.AssignedAdAccounts: HTTP.Interface {}
 
-extension MetaGraphContracts6.FbImageCopyrightMatch.Get: HTTP.Operation {
+extension MetaGraphContracts6.Assigned.AdAccounts.AssignedAdAccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.fbImageCopyrightMatchId
+        \.assignedAdAccountsId
+        "assigned_ad_accounts"
+        HTTP.Query.form(MetaGraphContracts6.Assigned.AdAccounts.AssignedAdAccounts.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts6.Assigned.AdAccounts.AssignedAdAccounts {
+    public enum Request {}
+}
+
+extension MetaGraphContracts6.Assigned.AdAccounts.AssignedAdAccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var dateFormat: String?
+        public var fields: String?
+        public var filtering: String?
+        public var limit: Int64?
+        public var summary: String?
+        public var timezone: String?
+
+        public init(
+            after: String? = nil,
+            before: String? = nil,
+            dateFormat: String? = nil,
+            fields: String? = nil,
+            filtering: String? = nil,
+            limit: Int64? = nil,
+            summary: String? = nil,
+            timezone: String? = nil
+        ) {
+            self.after = after
+            self.before = before
+            self.dateFormat = dateFormat
+            self.fields = fields
+            self.filtering = filtering
+            self.limit = limit
+            self.summary = summary
+            self.timezone = timezone
+        }
     }
 }

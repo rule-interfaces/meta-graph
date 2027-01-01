@@ -22,7 +22,7 @@
 //
 
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_4
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
@@ -61,7 +61,7 @@ extension Meta.Graph.Path.Business.Owned.BusinessOwnedProductCatalogs {
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessOwnedProductCatalogsPost {
         try await self.contract.business.owned.productCatalogs.ownedProductCatalogs(
             businessOwnedProductCatalogsId: self.businessOwnedProductCatalogsId,
-            MetaGraphContracts2.Business.Owned.ProductCatalogs.Request.OwnedProductCatalogs(
+            MetaGraphContracts4.Business.Owned.ProductCatalogs.Request.OwnedProductCatalogs(
                 additionalVerticalOption: additionalVerticalOption,
                 businessMetadata: businessMetadata,
                 capabilities: capabilities,

@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_10
+public import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct CallAnalytics: Sendable {
@@ -39,18 +40,18 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.CallAnalytics {
     public func get(
         end: Int64,
-        granularity: MetaGraphContracts10.Whats.App.Business.Account.CallAnalytics.Request.GetQuery.Granularity,
+        granularity: MetaGraphContracts11.Whats.App.Business.Account.CallAnalytics.Request.GetQuery.Granularity,
         start: Int64,
-        countryCodes: [String]? = nil,
-        dimensions: [MetaGraphContracts10.Whats.App.Business.Account.CallAnalytics.Request.GetQuery.Dimensions]? = nil,
-        directions: [MetaGraphContracts10.Whats.App.Business.Account.CallAnalytics.Request.GetQuery.Directions]? = nil,
-        metricTypes: [MetaGraphContracts10.Whats.App.Business.Account.CallAnalytics.Request.GetQuery.MetricTypes]? = nil,
-        phoneNumbers: [String]? = nil,
-        tiers: [String]? = nil
+        countryCodes: JSON.Text<[String]>? = nil,
+        dimensions: JSON.Text<[MetaGraphContracts11.Whats.App.Business.Account.CallAnalytics.Request.GetQuery.Dimensions]>? = nil,
+        directions: JSON.Text<[MetaGraphContracts11.Whats.App.Business.Account.CallAnalytics.Request.GetQuery.Directions]>? = nil,
+        metricTypes: JSON.Text<[MetaGraphContracts11.Whats.App.Business.Account.CallAnalytics.Request.GetQuery.MetricTypes]>? = nil,
+        phoneNumbers: JSON.Text<[String]>? = nil,
+        tiers: JSON.Text<[String]>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.callAnalytics.get(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.CallAnalytics.Request.GetQuery(
+            MetaGraphContracts11.Whats.App.Business.Account.CallAnalytics.Request.GetQuery(
                 end: end,
                 granularity: granularity,
                 start: start,

@@ -21,83 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Agreement: Agreement.Interface, Sendable {
+    public struct AdStudies: AdStudies.Interface, Sendable {
         public protocol Interface {
-            func get(businessAgreementId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAgreement
-            func update(businessAgreementId: String, _ request: MetaGraphContracts2.Business.Agreement.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAgreement
+            func get(adSetId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Agreement: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Set.AdStudies: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Agreement.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Set.AdStudies.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessAgreementId
-    }
-}
-
-extension MetaGraphContracts2.Business.Agreement.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessAgreementId
-        HTTP.Body.form(MetaGraphContracts2.Business.Agreement.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Agreement {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.Agreement.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var assetId: Int64?
-        public var requestStatus: MetaGraphContracts2.Business.Agreement.Request.Update.RequestStatus?
-
-        public init(assetId: Int64? = nil, requestStatus: MetaGraphContracts2.Business.Agreement.Request.Update.RequestStatus? = nil) {
-            self.assetId = assetId
-            self.requestStatus = requestStatus
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.Agreement.Request.Update.RequestStatus {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.Agreement.Request.Update {
-    public enum RequestStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case approve = "APPROVE"
-        case canceled = "CANCELED"
-        case decline = "DECLINE"
-        case expired = "EXPIRED"
-        case inProgress = "IN_PROGRESS"
-        case mmaDirectAssetsApproved = "MMA_DIRECT_ASSETS_APPROVED"
-        case mmaDirectAssetsDeclined = "MMA_DIRECT_ASSETS_DECLINED"
-        case mmaDirectAssetsExpired = "MMA_DIRECT_ASSETS_EXPIRED"
-        case mmaDirectAssetsPending = "MMA_DIRECT_ASSETS_PENDING"
-        case pending = "PENDING"
-        case pendingEmailVerification = "PENDING_EMAIL_VERIFICATION"
-        case pendingIntegrityReview = "PENDING_INTEGRITY_REVIEW"
+        \.adSetId
+        "ad_studies"
     }
 }

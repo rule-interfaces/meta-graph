@@ -23,8 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_4
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.AlbumStep {
     public struct Photos: Sendable {
@@ -49,12 +48,12 @@ extension Meta.Graph.Path.AlbumStep.Photos {
         attempt: Int64? = nil,
         audienceExp: Bool? = nil,
         backdatedTime: String? = nil,
-        backdatedTimeGranularity: MetaGraphContracts4.Album.Photos.Request.Create.BackdatedTimeGranularity? = nil,
+        backdatedTimeGranularity: MetaGraphContracts5.Album.Photos.Request.Create.BackdatedTimeGranularity? = nil,
         caption: String? = nil,
         composerEntryPoint: String? = nil,
         composerSessionId: String? = nil,
         directShareStatus: Int64? = nil,
-        feedTargeting: [String: String]? = nil,
+        feedTargeting: Meta.Graph.Encoded<JSON>? = nil,
         filterType: Int64? = nil,
         fullResIsComingLater: Bool? = nil,
         initialViewHeadingOverrideDegrees: Int64? = nil,
@@ -74,28 +73,28 @@ extension Meta.Graph.Path.AlbumStep.Photos {
         ogPhrase: String? = nil,
         ogSetProfileBadge: Bool? = nil,
         ogSuggestionMechanism: String? = nil,
-        place: [String: String]? = nil,
+        place: Meta.Graph.Encoded<JSON>? = nil,
         privacy: String? = nil,
         profileId: Int64? = nil,
         proxiedAppId: String? = nil,
         published: Bool? = nil,
         qn: String? = nil,
-        sphericalMetadata: [String: String]? = nil,
+        sphericalMetadata: Meta.Graph.Encoded<JSON>? = nil,
         sponsorId: String? = nil,
         sponsorRelationship: Int64? = nil,
-        tags: [[String: String]]? = nil,
+        tags: Meta.Graph.Encoded<[JSON]>? = nil,
         targetId: Int64? = nil,
-        targeting: [String: String]? = nil,
+        targeting: Meta.Graph.Encoded<JSON>? = nil,
         timeSinceOriginalPost: Int64? = nil,
         uid: Int64? = nil,
-        unpublishedContentType: MetaGraphContracts4.Album.Photos.Request.Create.UnpublishedContentType? = nil,
+        unpublishedContentType: MetaGraphContracts5.Album.Photos.Request.Create.UnpublishedContentType? = nil,
         url: String? = nil,
         userSelectedTags: Bool? = nil,
         vaultImageId: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Photo {
         try await self.contract.album.photos.create(
             albumId: self.albumId,
-            MetaGraphContracts4.Album.Photos.Request.Create(
+            MetaGraphContracts5.Album.Photos.Request.Create(
                 aid: aid,
                 allowSphericalPhoto: allowSphericalPhoto,
                 altTextCustom: altTextCustom,

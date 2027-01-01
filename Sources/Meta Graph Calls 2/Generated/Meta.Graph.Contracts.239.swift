@@ -21,25 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.Messenger.MessengerAdsPartialAutomatedStepList {
-    public struct Steps: Sendable {
+extension Meta.Graph.Path.Messenger {
+    public struct MessengerAdsPartialAutomatedStepList: Sendable {
         package let contract: MetaGraphContracts.API
         package let messengerAdsPartialAutomatedStepListId: String
     }
 }
 
-extension Meta.Graph.Path.Messenger.MessengerAdsPartialAutomatedStepList {
-    public var steps: Meta.Graph.Path.Messenger.MessengerAdsPartialAutomatedStepList.Steps {
+extension Meta.Graph.Path.Messenger {
+    public func messengerAdsPartialAutomatedStepList(_ messengerAdsPartialAutomatedStepListId: String) -> Meta.Graph.Path.Messenger.MessengerAdsPartialAutomatedStepList {
         .init(contract: contract, messengerAdsPartialAutomatedStepListId: messengerAdsPartialAutomatedStepListId)
     }
 }
 
-extension Meta.Graph.Path.Messenger.MessengerAdsPartialAutomatedStepList.Steps {
-    public func get() async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.messenger.adsPartialAutomatedStepList.steps.get(messengerAdsPartialAutomatedStepListId: self.messengerAdsPartialAutomatedStepListId)
+extension Meta.Graph.Path.Messenger.MessengerAdsPartialAutomatedStepList {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerAdsPartialAutomatedStepList {
+        try await self.contract.messenger.adsPartialAutomatedStepList.get(messengerAdsPartialAutomatedStepListId: self.messengerAdsPartialAutomatedStepListId)
     }
 }

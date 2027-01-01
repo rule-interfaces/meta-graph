@@ -21,24 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdAssetOnsiteDestinationsForm: Hashable, Sendable, Form.Coded {
-        public var autoOptimization: String?
-        public var detailsPageProductId: String?
-        public var shopCollectionProductSetId: String?
-        public var source: String?
-        public var storefrontShopId: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct IGCommentFromUser: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var selfIgScopedId: String?
+        public var username: String?
 
-        public init(autoOptimization: String? = nil, detailsPageProductId: String? = nil, shopCollectionProductSetId: String? = nil, source: String? = nil, storefrontShopId: String? = nil) {
-            self.autoOptimization = autoOptimization
-            self.detailsPageProductId = detailsPageProductId
-            self.shopCollectionProductSetId = shopCollectionProductSetId
-            self.source = source
-            self.storefrontShopId = storefrontShopId
+        public init(id: String? = nil, selfIgScopedId: String? = nil, username: String? = nil) {
+            self.id = id
+            self.selfIgScopedId = selfIgScopedId
+            self.username = username
         }
     }
 }

@@ -21,8 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ad.AdMonetizationProperty {
@@ -37,10 +39,10 @@ extension Meta.Graph.Path.Ad.AdMonetizationProperty {
 }
 
 extension Meta.Graph.Path.Ad.AdMonetizationProperty.AdnetworkanalyticsResults {
-    public func get(queryIds: [String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func get(queryIds: JSON.Text<[String]>? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.monetizationProperty.adnetworkanalyticsResults.get(
             adMonetizationPropertyId: self.adMonetizationPropertyId,
-            MetaGraphContracts11.Ad.MonetizationProperty.AdnetworkanalyticsResults.Request.GetQuery(queryIds: queryIds)
+            MetaGraphContracts2.Ad.MonetizationProperty.AdnetworkanalyticsResults.Request.GetQuery(queryIds: queryIds)
         )
     }
 }

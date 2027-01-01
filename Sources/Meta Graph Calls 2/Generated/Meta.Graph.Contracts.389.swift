@@ -22,24 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog.Media {
-    public struct ProductCatalogMediaTitle: Sendable {
+    public struct Titles: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogMediaTitleId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog.Media {
-    public func productCatalogMediaTitle(_ productCatalogMediaTitleId: String) -> Meta.Graph.Path.ProductCatalog.Media.ProductCatalogMediaTitle {
-        .init(contract: contract, productCatalogMediaTitleId: productCatalogMediaTitleId)
-    }
-}
-
-extension Meta.Graph.Path.ProductCatalog.Media.ProductCatalogMediaTitle {
-    public func delete() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogMediaTitleDelete {
-        try await self.contract.productCatalog.media.title.delete(productCatalogMediaTitleId: self.productCatalogMediaTitleId)
-    }
+    public var titles: Meta.Graph.Path.ProductCatalog.Media.Titles { .init(contract: contract) }
 }

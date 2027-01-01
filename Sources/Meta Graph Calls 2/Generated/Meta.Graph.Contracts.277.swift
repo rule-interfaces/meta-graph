@@ -23,23 +23,23 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject {
-    public struct LinkedPage: Sendable {
+    public struct LinkedApplication: Sendable {
         package let contract: MetaGraphContracts.API
         package let offsiteSignalContainerBusinessObjectId: String
     }
 }
 
 extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject {
-    public var linkedPage: Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject.LinkedPage {
+    public var linkedApplication: Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject.LinkedApplication {
         .init(contract: contract, offsiteSignalContainerBusinessObjectId: offsiteSignalContainerBusinessObjectId)
     }
 }
 
-extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject.LinkedPage {
+extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject.LinkedApplication {
     public func get() async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.offsite.signalContainerBusinessObject.linkedPage.get(offsiteSignalContainerBusinessObjectId: self.offsiteSignalContainerBusinessObjectId)
+        try await self.contract.offsite.signalContainerBusinessObject.linkedApplication.get(offsiteSignalContainerBusinessObjectId: self.offsiteSignalContainerBusinessObjectId)
     }
 }

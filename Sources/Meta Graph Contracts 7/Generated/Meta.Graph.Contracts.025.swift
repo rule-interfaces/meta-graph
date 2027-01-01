@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,83 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Live.Video {
+extension MetaGraphContracts7.Group {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Comments: Comments.Interface, Sendable {
+    public struct Docs: Docs.Interface, Sendable {
         public protocol Interface {
-            func get(liveVideoId: String, _ query: MetaGraphContracts7.Live.Video.Comments.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(groupId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Live.Video.Comments: HTTP.Interface {}
+extension MetaGraphContracts7.Group.Docs: HTTP.Interface {}
 
-extension MetaGraphContracts7.Live.Video.Comments.Get: HTTP.Operation {
+extension MetaGraphContracts7.Group.Docs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.liveVideoId
-        "comments"
-        HTTP.Query.form(MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts7.Live.Video.Comments {
-    public enum Request {}
-}
-
-extension MetaGraphContracts7.Live.Video.Comments.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var filter: MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.Filter?
-        public var liveFilter: MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.LiveFilter?
-        public var order: MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.Order?
-        public var since: String?
-
-        public init(
-            filter: MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.Filter? = nil,
-            liveFilter: MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.LiveFilter? = nil,
-            order: MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.Order? = nil,
-            since: String? = nil
-        ) {
-            self.filter = filter
-            self.liveFilter = liveFilter
-            self.order = order
-            self.since = since
-        }
-    }
-}
-
-extension MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.Filter {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.LiveFilter {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Live.Video.Comments.Request.GetQuery.Order {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Live.Video.Comments.Request.GetQuery {
-    public enum Filter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case stream
-        case toplevel
-    }
-}
-
-extension MetaGraphContracts7.Live.Video.Comments.Request.GetQuery {
-    public enum LiveFilter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case filterLowQuality = "filter_low_quality"
-        case noFilter = "no_filter"
-    }
-}
-
-extension MetaGraphContracts7.Live.Video.Comments.Request.GetQuery {
-    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case chronological
-        case reverseChronological = "reverse_chronological"
+        \.groupId
+        "docs"
     }
 }

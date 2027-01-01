@@ -21,7 +21,8 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
@@ -38,6 +39,6 @@ extension Meta.Graph.Path.Ad {
 
 extension Meta.Graph.Path.Ad.AdCampaign {
     public func get(fields: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdCampaignGet {
-        try await self.contract.ad.campaign.get(adCampaignId: self.adCampaignId, MetaGraphContracts11.Ad.Campaign.Request.GetQuery(fields: fields))
+        try await self.contract.ad.campaign.get(adCampaignId: self.adCampaignId, MetaGraphContracts2.Ad.Campaign.Request.GetQuery(fields: fields))
     }
 }

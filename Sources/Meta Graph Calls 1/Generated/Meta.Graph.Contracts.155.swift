@@ -21,10 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct MessageDeliveryEstimate: Sendable {
@@ -39,8 +40,8 @@ extension Meta.Graph.Path.Ad.AdAccount {
 
 extension Meta.Graph.Path.Ad.AdAccount.MessageDeliveryEstimate {
     public func get(
-        promotedObject: [String: String],
-        targetingSpec: Meta.Graph.TargetingForm,
+        promotedObject: JSON.Text<JSON>,
+        targetingSpec: JSON.Text<Meta.Graph.Targeting>,
         bidAmount: Int64? = nil,
         dailyBudget: Int64? = nil,
         isDirectSendCampaign: Bool? = nil,

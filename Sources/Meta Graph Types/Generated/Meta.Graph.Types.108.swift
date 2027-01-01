@@ -21,285 +21,56 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdPromotedObjectForm: Hashable, Sendable, Form.Coded {
-        public var adsSignalSourceType: String?
-        public var applicationId: String?
-        public var boostedProductSetId: String?
-        public var conversionGoalId: String?
-        public var customAttributionSourceIds: [String]?
-        public var customConversionId: String?
-        public var customEventStr: String?
-        public var customEventType: Meta.Graph.AdPromotedObjectForm.CustomEventType?
-        public var datasetSplitId: String?
-        public var datasetSplitIds: [String]?
-        public var datasetSplitSpecs: [[String: String]]?
-        public var eventId: String?
-        public var fullFunnelObjective: Meta.Graph.AdPromotedObjectForm.FullFunnelObjective?
-        public var fundraiserCampaignId: String?
-        public var instagramActorId: String?
-        public var isCatalogUserAcknowledged: Bool?
-        public var jobListingId: String?
-        public var leadAdsCustomEventStr: String?
-        public var leadAdsCustomEventType: Meta.Graph.AdPromotedObjectForm.LeadAdsCustomEventType?
-        public var leadAdsFollowUpEvent: String?
-        public var leadAdsFormEventSourceType: String?
-        public var leadAdsOffsiteConversionType: String?
-        public var leadAdsQualityVolumeSetting: String?
-        public var leadAdsSelectedPixelId: String?
-        public var liveVideoDestination: String?
-        public var mcmeConversionId: String?
-        public var multiEventProduct: Int64?
-        public var objectStoreUrl: String?
-        public var objectStoreUrls: [String]?
-        public var offerId: String?
-        public var offlineConversionDataSetId: String?
-        public var offsiteConversionEventId: String?
-        public var omnichannelObject: [String: String]?
-        public var optimizationProductSetId: String?
-        public var pageId: String?
-        public var passbackApplicationId: String?
-        public var passbackPixelId: String?
-        public var pixelAggregationRule: String?
-        public var pixelId: String?
-        public var pixelRule: String?
-        public var placePageSet: Meta.Graph.AdPlacePageSetForm?
-        public var placePageSetId: String?
-        public var productCatalogId: String?
-        public var productItemId: String?
-        public var productSet: Meta.Graph.Looped<Meta.Graph.ProductSetForm>?
-        public var productSetId: String?
-        public var productSetOptimization: String?
-        public var retentionDays: String?
-        public var smartPseEnabled: Bool?
-        public var smartPseSetting: String?
-        public var valueSemanticType: String?
-        public var variation: String?
-        public var whatsAppBusinessPhoneNumberId: String?
-        public var whatsappPhoneNumber: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct MusicWorkCopyright: Hashable, Sendable, JSON.Coded {
+        public var availableUiActions: [String]?
+        public var claimStatus: String?
+        public var creationTime: String?
+        public var displayedFbMatchesCount: Int64?
+        public var displayedIgMatchesCount: Int64?
+        public var displayedMatchesCount: Int64?
+        public var hasRevShareEligibleIsrcs: Bool?
+        public var id: String?
+        public var isLinkingRequiredToMonetizeForManualClaim: Bool?
+        public var matchRule: Meta.Graph.VideoCopyrightRule?
+        public var status: String?
+        public var tags: [String]?
+        public var updateTime: String?
 
         @inline(never)
         public init(
-            adsSignalSourceType: String? = nil,
-            applicationId: String? = nil,
-            boostedProductSetId: String? = nil,
-            conversionGoalId: String? = nil,
-            customAttributionSourceIds: [String]? = nil,
-            customConversionId: String? = nil,
-            customEventStr: String? = nil,
-            customEventType: Meta.Graph.AdPromotedObjectForm.CustomEventType? = nil,
-            datasetSplitId: String? = nil,
-            datasetSplitIds: [String]? = nil,
-            datasetSplitSpecs: [[String: String]]? = nil,
-            eventId: String? = nil,
-            fullFunnelObjective: Meta.Graph.AdPromotedObjectForm.FullFunnelObjective? = nil,
-            fundraiserCampaignId: String? = nil,
-            instagramActorId: String? = nil,
-            isCatalogUserAcknowledged: Bool? = nil,
-            jobListingId: String? = nil,
-            leadAdsCustomEventStr: String? = nil,
-            leadAdsCustomEventType: Meta.Graph.AdPromotedObjectForm.LeadAdsCustomEventType? = nil,
-            leadAdsFollowUpEvent: String? = nil,
-            leadAdsFormEventSourceType: String? = nil,
-            leadAdsOffsiteConversionType: String? = nil,
-            leadAdsQualityVolumeSetting: String? = nil,
-            leadAdsSelectedPixelId: String? = nil,
-            liveVideoDestination: String? = nil,
-            mcmeConversionId: String? = nil,
-            multiEventProduct: Int64? = nil,
-            objectStoreUrl: String? = nil,
-            objectStoreUrls: [String]? = nil,
-            offerId: String? = nil,
-            offlineConversionDataSetId: String? = nil,
-            offsiteConversionEventId: String? = nil,
-            omnichannelObject: [String: String]? = nil,
-            optimizationProductSetId: String? = nil,
-            pageId: String? = nil,
-            passbackApplicationId: String? = nil,
-            passbackPixelId: String? = nil,
-            pixelAggregationRule: String? = nil,
-            pixelId: String? = nil,
-            pixelRule: String? = nil,
-            placePageSet: Meta.Graph.AdPlacePageSetForm? = nil,
-            placePageSetId: String? = nil,
-            productCatalogId: String? = nil,
-            productItemId: String? = nil,
-            productSet: Meta.Graph.Looped<Meta.Graph.ProductSetForm>? = nil,
-            productSetId: String? = nil,
-            productSetOptimization: String? = nil,
-            retentionDays: String? = nil,
-            smartPseEnabled: Bool? = nil,
-            smartPseSetting: String? = nil,
-            valueSemanticType: String? = nil,
-            variation: String? = nil,
-            whatsAppBusinessPhoneNumberId: String? = nil,
-            whatsappPhoneNumber: String? = nil
+            availableUiActions: [String]? = nil,
+            claimStatus: String? = nil,
+            creationTime: String? = nil,
+            displayedFbMatchesCount: Int64? = nil,
+            displayedIgMatchesCount: Int64? = nil,
+            displayedMatchesCount: Int64? = nil,
+            hasRevShareEligibleIsrcs: Bool? = nil,
+            id: String? = nil,
+            isLinkingRequiredToMonetizeForManualClaim: Bool? = nil,
+            matchRule: Meta.Graph.VideoCopyrightRule? = nil,
+            status: String? = nil,
+            tags: [String]? = nil,
+            updateTime: String? = nil
         ) {
-            self.adsSignalSourceType = adsSignalSourceType
-            self.applicationId = applicationId
-            self.boostedProductSetId = boostedProductSetId
-            self.conversionGoalId = conversionGoalId
-            self.customAttributionSourceIds = customAttributionSourceIds
-            self.customConversionId = customConversionId
-            self.customEventStr = customEventStr
-            self.customEventType = customEventType
-            self.datasetSplitId = datasetSplitId
-            self.datasetSplitIds = datasetSplitIds
-            self.datasetSplitSpecs = datasetSplitSpecs
-            self.eventId = eventId
-            self.fullFunnelObjective = fullFunnelObjective
-            self.fundraiserCampaignId = fundraiserCampaignId
-            self.instagramActorId = instagramActorId
-            self.isCatalogUserAcknowledged = isCatalogUserAcknowledged
-            self.jobListingId = jobListingId
-            self.leadAdsCustomEventStr = leadAdsCustomEventStr
-            self.leadAdsCustomEventType = leadAdsCustomEventType
-            self.leadAdsFollowUpEvent = leadAdsFollowUpEvent
-            self.leadAdsFormEventSourceType = leadAdsFormEventSourceType
-            self.leadAdsOffsiteConversionType = leadAdsOffsiteConversionType
-            self.leadAdsQualityVolumeSetting = leadAdsQualityVolumeSetting
-            self.leadAdsSelectedPixelId = leadAdsSelectedPixelId
-            self.liveVideoDestination = liveVideoDestination
-            self.mcmeConversionId = mcmeConversionId
-            self.multiEventProduct = multiEventProduct
-            self.objectStoreUrl = objectStoreUrl
-            self.objectStoreUrls = objectStoreUrls
-            self.offerId = offerId
-            self.offlineConversionDataSetId = offlineConversionDataSetId
-            self.offsiteConversionEventId = offsiteConversionEventId
-            self.omnichannelObject = omnichannelObject
-            self.optimizationProductSetId = optimizationProductSetId
-            self.pageId = pageId
-            self.passbackApplicationId = passbackApplicationId
-            self.passbackPixelId = passbackPixelId
-            self.pixelAggregationRule = pixelAggregationRule
-            self.pixelId = pixelId
-            self.pixelRule = pixelRule
-            self.placePageSet = placePageSet
-            self.placePageSetId = placePageSetId
-            self.productCatalogId = productCatalogId
-            self.productItemId = productItemId
-            self.productSet = productSet
-            self.productSetId = productSetId
-            self.productSetOptimization = productSetOptimization
-            self.retentionDays = retentionDays
-            self.smartPseEnabled = smartPseEnabled
-            self.smartPseSetting = smartPseSetting
-            self.valueSemanticType = valueSemanticType
-            self.variation = variation
-            self.whatsAppBusinessPhoneNumberId = whatsAppBusinessPhoneNumberId
-            self.whatsappPhoneNumber = whatsappPhoneNumber
+            self.availableUiActions = availableUiActions
+            self.claimStatus = claimStatus
+            self.creationTime = creationTime
+            self.displayedFbMatchesCount = displayedFbMatchesCount
+            self.displayedIgMatchesCount = displayedIgMatchesCount
+            self.displayedMatchesCount = displayedMatchesCount
+            self.hasRevShareEligibleIsrcs = hasRevShareEligibleIsrcs
+            self.id = id
+            self.isLinkingRequiredToMonetizeForManualClaim = isLinkingRequiredToMonetizeForManualClaim
+            self.matchRule = matchRule
+            self.status = status
+            self.tags = tags
+            self.updateTime = updateTime
         }
-    }
-}
-
-extension Meta.Graph.AdPromotedObjectForm.CustomEventType {
-    public var description: String { rawValue }
-}
-
-extension Meta.Graph.AdPromotedObjectForm.FullFunnelObjective {
-    public var description: String { rawValue }
-}
-
-extension Meta.Graph.AdPromotedObjectForm.LeadAdsCustomEventType {
-    public var description: String { rawValue }
-}
-
-extension Meta.Graph.AdPromotedObjectForm {
-    public enum CustomEventType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case achievementUnlocked = "ACHIEVEMENT_UNLOCKED"
-        case addPaymentInfo = "ADD_PAYMENT_INFO"
-        case addToCart = "ADD_TO_CART"
-        case addToWishlist = "ADD_TO_WISHLIST"
-        case adImpression = "AD_IMPRESSION"
-        case completeRegistration = "COMPLETE_REGISTRATION"
-        case contact = "CONTACT"
-        case contentView = "CONTENT_VIEW"
-        case customizeProduct = "CUSTOMIZE_PRODUCT"
-        case d2Retention = "D2_RETENTION"
-        case d7Retention = "D7_RETENTION"
-        case donate = "DONATE"
-        case findLocation = "FIND_LOCATION"
-        case initiatedCheckout = "INITIATED_CHECKOUT"
-        case lead = "LEAD"
-        case levelAchieved = "LEVEL_ACHIEVED"
-        case listingInteraction = "LISTING_INTERACTION"
-        case messagingConversationStarted7D = "MESSAGING_CONVERSATION_STARTED_7D"
-        case other = "OTHER"
-        case purchase = "PURCHASE"
-        case rate = "RATE"
-        case schedule = "SCHEDULE"
-        case search = "SEARCH"
-        case serviceBookingRequest = "SERVICE_BOOKING_REQUEST"
-        case spentCredits = "SPENT_CREDITS"
-        case startTrial = "START_TRIAL"
-        case submitApplication = "SUBMIT_APPLICATION"
-        case subscribe = "SUBSCRIBE"
-        case tutorialCompletion = "TUTORIAL_COMPLETION"
-    }
-}
-
-extension Meta.Graph.AdPromotedObjectForm {
-    public enum FullFunnelObjective: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case appInstalls = "APP_INSTALLS"
-        case brandAwareness = "BRAND_AWARENESS"
-        case eventResponses = "EVENT_RESPONSES"
-        case leadGeneration = "LEAD_GENERATION"
-        case linkClicks = "LINK_CLICKS"
-        case localAwareness = "LOCAL_AWARENESS"
-        case messages = "MESSAGES"
-        case offerClaims = "OFFER_CLAIMS"
-        case outcomeAppPromotion = "OUTCOME_APP_PROMOTION"
-        case outcomeAwareness = "OUTCOME_AWARENESS"
-        case outcomeEngagement = "OUTCOME_ENGAGEMENT"
-        case outcomeLeads = "OUTCOME_LEADS"
-        case outcomeSales = "OUTCOME_SALES"
-        case outcomeTraffic = "OUTCOME_TRAFFIC"
-        case pageLikes = "PAGE_LIKES"
-        case postEngagement = "POST_ENGAGEMENT"
-        case productCatalogSales = "PRODUCT_CATALOG_SALES"
-        case reach = "REACH"
-        case storeVisits = "STORE_VISITS"
-        case videoViews = "VIDEO_VIEWS"
-        case websiteConversions = "WEBSITE_CONVERSIONS"
-    }
-}
-
-extension Meta.Graph.AdPromotedObjectForm {
-    public enum LeadAdsCustomEventType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case achievementUnlocked = "ACHIEVEMENT_UNLOCKED"
-        case addPaymentInfo = "ADD_PAYMENT_INFO"
-        case addToCart = "ADD_TO_CART"
-        case addToWishlist = "ADD_TO_WISHLIST"
-        case adImpression = "AD_IMPRESSION"
-        case completeRegistration = "COMPLETE_REGISTRATION"
-        case contact = "CONTACT"
-        case contentView = "CONTENT_VIEW"
-        case customizeProduct = "CUSTOMIZE_PRODUCT"
-        case d2Retention = "D2_RETENTION"
-        case d7Retention = "D7_RETENTION"
-        case donate = "DONATE"
-        case findLocation = "FIND_LOCATION"
-        case initiatedCheckout = "INITIATED_CHECKOUT"
-        case lead = "LEAD"
-        case levelAchieved = "LEVEL_ACHIEVED"
-        case listingInteraction = "LISTING_INTERACTION"
-        case messagingConversationStarted7D = "MESSAGING_CONVERSATION_STARTED_7D"
-        case other = "OTHER"
-        case purchase = "PURCHASE"
-        case rate = "RATE"
-        case schedule = "SCHEDULE"
-        case search = "SEARCH"
-        case serviceBookingRequest = "SERVICE_BOOKING_REQUEST"
-        case spentCredits = "SPENT_CREDITS"
-        case startTrial = "START_TRIAL"
-        case submitApplication = "SUBMIT_APPLICATION"
-        case subscribe = "SUBSCRIBE"
-        case tutorialCompletion = "TUTORIAL_COMPLETION"
     }
 }

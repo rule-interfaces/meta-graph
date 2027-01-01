@@ -26,76 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FundraiserPersonToCharity: Hashable, Sendable, JSON.Coded {
-        public var amountRaised: Int64?
-        public var charityId: String?
-        public var currency: String?
-        public var description: String?
-        public var donationsCount: Int64?
-        public var donorsCount: Int64?
-        public var endTime: String?
-        public var externalAmountRaised: Int64?
-        public var externalDonationsCount: Int64?
-        public var externalDonorsCount: Int64?
-        public var externalEventName: String?
-        public var externalEventStartTime: String?
-        public var externalEventUri: String?
-        public var externalFundraiserUri: String?
-        public var externalId: String?
-        public var goalAmount: Int64?
+    public struct CatalogWebsiteSettings: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var internalAmountRaised: Int64?
-        public var internalDonationsCount: Int64?
-        public var internalDonorsCount: Int64?
-        public var name: String?
-        public var uri: String?
+        public var isAllowedToCrawl: Bool?
 
-        public init(
-            amountRaised: Int64? = nil,
-            charityId: String? = nil,
-            currency: String? = nil,
-            description: String? = nil,
-            donationsCount: Int64? = nil,
-            donorsCount: Int64? = nil,
-            endTime: String? = nil,
-            externalAmountRaised: Int64? = nil,
-            externalDonationsCount: Int64? = nil,
-            externalDonorsCount: Int64? = nil,
-            externalEventName: String? = nil,
-            externalEventStartTime: String? = nil,
-            externalEventUri: String? = nil,
-            externalFundraiserUri: String? = nil,
-            externalId: String? = nil,
-            goalAmount: Int64? = nil,
-            id: String? = nil,
-            internalAmountRaised: Int64? = nil,
-            internalDonationsCount: Int64? = nil,
-            internalDonorsCount: Int64? = nil,
-            name: String? = nil,
-            uri: String? = nil
-        ) {
-            self.amountRaised = amountRaised
-            self.charityId = charityId
-            self.currency = currency
-            self.description = description
-            self.donationsCount = donationsCount
-            self.donorsCount = donorsCount
-            self.endTime = endTime
-            self.externalAmountRaised = externalAmountRaised
-            self.externalDonationsCount = externalDonationsCount
-            self.externalDonorsCount = externalDonorsCount
-            self.externalEventName = externalEventName
-            self.externalEventStartTime = externalEventStartTime
-            self.externalEventUri = externalEventUri
-            self.externalFundraiserUri = externalFundraiserUri
-            self.externalId = externalId
-            self.goalAmount = goalAmount
+        public init(id: String? = nil, isAllowedToCrawl: Bool? = nil) {
             self.id = id
-            self.internalAmountRaised = internalAmountRaised
-            self.internalDonationsCount = internalDonationsCount
-            self.internalDonorsCount = internalDonorsCount
-            self.name = name
-            self.uri = uri
+            self.isAllowedToCrawl = isAllowedToCrawl
         }
     }
 }

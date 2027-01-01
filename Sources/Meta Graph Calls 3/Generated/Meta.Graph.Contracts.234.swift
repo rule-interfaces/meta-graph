@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct Subscriptions: Sendable {
@@ -42,14 +43,14 @@ extension Meta.Graph.Path.ApplicationStep.Subscriptions {
     public func create(
         object: String,
         callbackUrl: String? = nil,
-        fields: [String]? = nil,
+        fields: Meta.Graph.Joined<String>? = nil,
         includeClientCertificate: Bool? = nil,
         includeValues: Bool? = nil,
         verifyToken: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.subscriptions.create(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.Subscriptions.Request.Create(
+            MetaGraphContracts5.Application.Subscriptions.Request.Create(
                 object: object,
                 callbackUrl: callbackUrl,
                 fields: fields,
@@ -60,7 +61,7 @@ extension Meta.Graph.Path.ApplicationStep.Subscriptions {
         )
     }
 
-    public func delete(fields: [String]? = nil, object: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.application.subscriptions.delete(applicationId: self.applicationId, MetaGraphContracts4.Application.Subscriptions.Request.DeleteQuery(fields: fields, object: object))
+    public func delete(fields: Meta.Graph.Joined<String>? = nil, object: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.application.subscriptions.delete(applicationId: self.applicationId, MetaGraphContracts5.Application.Subscriptions.Request.DeleteQuery(fields: fields, object: object))
     }
 }

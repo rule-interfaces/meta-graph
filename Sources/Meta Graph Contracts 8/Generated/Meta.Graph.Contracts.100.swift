@@ -21,60 +21,41 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductFeed.Upload.Errors {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Errors: Errors.Interface, Sendable {
+    public struct Persona: Persona.Interface, Sendable {
         public protocol Interface {
-            func get(productFeedUploadErrorsId: String, _ query: MetaGraphContracts8.ProductFeed.Upload.Errors.Errors.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(personaId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Persona
+            func delete(personaId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Upload.Errors.Errors: HTTP.Interface {}
+extension MetaGraphContracts8.Persona: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Upload.Errors.Errors.Get: HTTP.Operation {
+extension MetaGraphContracts8.Persona.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedUploadErrorsId
-        "errors"
-        HTTP.Query.form(MetaGraphContracts8.ProductFeed.Upload.Errors.Errors.Request.GetQuery.self)
+        \.personaId
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Upload.Errors.Errors {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductFeed.Upload.Errors.Errors.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var errorPriority: String?
-        public var fields: String?
-        public var limit: Int64?
-        public var summary: String?
-
-        public init(after: String? = nil, before: String? = nil, errorPriority: String? = nil, fields: String? = nil, limit: Int64? = nil, summary: String? = nil) {
-            self.after = after
-            self.before = before
-            self.errorPriority = errorPriority
-            self.fields = fields
-            self.limit = limit
-            self.summary = summary
-        }
+extension MetaGraphContracts8.Persona.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.personaId
     }
 }

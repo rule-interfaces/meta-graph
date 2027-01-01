@@ -21,20 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct IGCommentFromUserForm: Hashable, Sendable, Form.Coded {
-        public var id: String?
-        public var selfIgScopedId: String?
-        public var username: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct LeadGenConditionalQuestionsGroupChoices: Hashable, Sendable, JSON.Coded {
+        public var customizedToken: String?
+        public var nextQuestionChoices: [Meta.Graph.LeadGenConditionalQuestionsGroupChoices]?
+        public var value: String?
 
-        public init(id: String? = nil, selfIgScopedId: String? = nil, username: String? = nil) {
-            self.id = id
-            self.selfIgScopedId = selfIgScopedId
-            self.username = username
+        public init(customizedToken: String? = nil, nextQuestionChoices: [Meta.Graph.LeadGenConditionalQuestionsGroupChoices]? = nil, value: String? = nil) {
+            self.customizedToken = customizedToken
+            self.nextQuestionChoices = nextQuestionChoices
+            self.value = value
         }
     }
 }

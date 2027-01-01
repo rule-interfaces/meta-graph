@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -31,52 +32,80 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts6.Ig.Comment {
+extension MetaGraphContracts6.Campaign {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Replies: Replies.Interface, Sendable {
+    public struct Ads: Ads.Interface, Sendable {
         public protocol Interface {
-            func get(igCommentId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(igCommentId: String, _ request: MetaGraphContracts6.Ig.Comment.Replies.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment
+            func get(campaignId: String, _ query: MetaGraphContracts6.Campaign.Ads.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.Comment.Replies: HTTP.Interface {}
+extension MetaGraphContracts6.Campaign.Ads: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.Comment.Replies.Get: HTTP.Operation {
+extension MetaGraphContracts6.Campaign.Ads.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igCommentId
-        "replies"
+        \.campaignId
+        "ads"
+        HTTP.Query.form(MetaGraphContracts6.Campaign.Ads.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts6.Ig.Comment.Replies.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igCommentId
-        "replies"
-        HTTP.Body.form(MetaGraphContracts6.Ig.Comment.Replies.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.Comment.Replies {
+extension MetaGraphContracts6.Campaign.Ads {
     public enum Request {}
 }
 
-extension MetaGraphContracts6.Ig.Comment.Replies.Request {
+extension MetaGraphContracts6.Campaign.Ads.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var message: String?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var datePreset: MetaGraphContracts6.Campaign.Ads.Request.GetQuery.DatePreset?
+        public var effectiveStatus: JSON.Text<[String]>?
+        public var timeRange: JSON.Text<JSON>?
+        public var updatedSince: Int64?
 
-        public init(message: String? = nil) {
-            self.message = message
+        public init(
+            datePreset: MetaGraphContracts6.Campaign.Ads.Request.GetQuery.DatePreset? = nil,
+            effectiveStatus: JSON.Text<[String]>? = nil,
+            timeRange: JSON.Text<JSON>? = nil,
+            updatedSince: Int64? = nil
+        ) {
+            self.datePreset = datePreset
+            self.effectiveStatus = effectiveStatus
+            self.timeRange = timeRange
+            self.updatedSince = updatedSince
         }
+    }
+}
+
+extension MetaGraphContracts6.Campaign.Ads.Request.GetQuery.DatePreset {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts6.Campaign.Ads.Request.GetQuery {
+    public enum DatePreset: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case dataMaximum = "data_maximum"
+        case last14D = "last_14d"
+        case last28D = "last_28d"
+        case last30D = "last_30d"
+        case last3D = "last_3d"
+        case last7D = "last_7d"
+        case last90D = "last_90d"
+        case lastMonth = "last_month"
+        case lastQuarter = "last_quarter"
+        case lastWeekMonSun = "last_week_mon_sun"
+        case lastWeekSunSat = "last_week_sun_sat"
+        case lastYear = "last_year"
+        case maximum
+        case thisMonth = "this_month"
+        case thisQuarter = "this_quarter"
+        case thisWeekMonToday = "this_week_mon_today"
+        case thisWeekSunToday = "this_week_sun_today"
+        case thisYear = "this_year"
+        case today
+        case yesterday
     }
 }

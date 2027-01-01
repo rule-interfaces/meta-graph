@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,42 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig {
+extension MetaGraphContracts6.Campaign {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AccessTokenForIgOnlyApi: AccessTokenForIgOnlyApi.Interface, Sendable {
+    public struct AdStudies: AdStudies.Interface, Sendable {
         public protocol Interface {
-            func get(igAccessTokenForIgOnlyApiId: String, _ query: MetaGraphContracts6.Ig.AccessTokenForIgOnlyApi.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(campaignId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.AccessTokenForIgOnlyApi: HTTP.Interface {}
+extension MetaGraphContracts6.Campaign.AdStudies: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.AccessTokenForIgOnlyApi.Get: HTTP.Operation {
+extension MetaGraphContracts6.Campaign.AdStudies.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igAccessTokenForIgOnlyApiId
-        HTTP.Query.form(MetaGraphContracts6.Ig.AccessTokenForIgOnlyApi.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.AccessTokenForIgOnlyApi {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.AccessTokenForIgOnlyApi.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var accessToken: String
-        public var clientSecret: String
-        public var grantType: String
-
-        public init(accessToken: String, clientSecret: String, grantType: String) {
-            self.accessToken = accessToken
-            self.clientSecret = clientSecret
-            self.grantType = grantType
-        }
+        \.campaignId
+        "ad_studies"
     }
 }

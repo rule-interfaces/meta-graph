@@ -23,24 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public struct Audiences: Sendable {
+    public struct Agencies: Sendable {
         package let contract: MetaGraphContracts.API
         package let offlineConversionDataSetId: String
     }
 }
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public var audiences: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Audiences { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
+    public var agencies: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Agencies { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Audiences {
-    public func get(actionSource: MetaGraphContracts7.Offline.Conversion.Data.Set.Audiences.Request.GetQuery.ActionSource? = nil, adAccount: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.offline.conversion.data.set.audiences.get(
-            offlineConversionDataSetId: self.offlineConversionDataSetId,
-            MetaGraphContracts7.Offline.Conversion.Data.Set.Audiences.Request.GetQuery(actionSource: actionSource, adAccount: adAccount)
-        )
-    }
+extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Agencies {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.offline.conversion.data.set.agencies.get(offlineConversionDataSetId: self.offlineConversionDataSetId) }
 }

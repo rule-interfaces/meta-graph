@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,71 +33,42 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductSet.Destinations {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Destinations: Destinations.Interface, Sendable {
         public protocol Interface {
-            func get(productSetDestinationsId: String, _ query: MetaGraphContracts9.ProductSet.Destinations.Destinations.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var destinations: MetaGraphContracts9.ProductCatalog.Destinations.Destinations { get }
+            func get(productCatalogId: String, _ query: MetaGraphContracts9.ProductCatalog.Destinations.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductSet.Destinations.Destinations: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Destinations: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductSet.Destinations.Destinations.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.Destinations.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productSetDestinationsId
+        \.productCatalogId
         "destinations"
-        HTTP.Query.form(MetaGraphContracts9.ProductSet.Destinations.Destinations.Request.GetQuery.self)
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.Destinations.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.ProductSet.Destinations.Destinations {
+extension MetaGraphContracts9.ProductCatalog.Destinations {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductSet.Destinations.Destinations.Request {
+extension MetaGraphContracts9.ProductCatalog.Destinations.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var displayFormat: MetaGraphContracts9.ProductSet.Destinations.Destinations.Request.GetQuery.DisplayFormat?
-        public var fields: String?
-        public var filter: String?
-        public var limit: Int64?
-        public var summary: Bool?
+        public var bulkPagination: Bool?
+        public var filter: JSON.Text<JSON>?
 
-        public init(
-            after: String? = nil,
-            before: String? = nil,
-            displayFormat: MetaGraphContracts9.ProductSet.Destinations.Destinations.Request.GetQuery.DisplayFormat? = nil,
-            fields: String? = nil,
-            filter: String? = nil,
-            limit: Int64? = nil,
-            summary: Bool? = nil
-        ) {
-            self.after = after
-            self.before = before
-            self.displayFormat = displayFormat
-            self.fields = fields
+        public init(bulkPagination: Bool? = nil, filter: JSON.Text<JSON>? = nil) {
+            self.bulkPagination = bulkPagination
             self.filter = filter
-            self.limit = limit
-            self.summary = summary
         }
-    }
-}
-
-extension MetaGraphContracts9.ProductSet.Destinations.Destinations.Request.GetQuery.DisplayFormat {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts9.ProductSet.Destinations.Destinations.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
     }
 }

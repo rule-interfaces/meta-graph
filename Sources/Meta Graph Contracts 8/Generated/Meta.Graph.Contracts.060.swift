@@ -21,18 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Media: Media.Interface, Sendable {
+    public struct Customconversions: Customconversions.Interface, Sendable {
         public protocol Interface {
-            var title: MetaGraphContracts8.ProductCatalog.Media.Title { get }
-            var titles: MetaGraphContracts8.ProductCatalog.Media.Titles { get }
+            func get(offlineConversionDataSetId: String, _ query: MetaGraphContracts8.Offline.Conversion.Data.Set.Customconversions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Media: HTTP.Interface {}
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Customconversions: HTTP.Interface {}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Customconversions.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.offlineConversionDataSetId
+        "customconversions"
+        HTTP.Query.form(MetaGraphContracts8.Offline.Conversion.Data.Set.Customconversions.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Customconversions {
+    public enum Request {}
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Customconversions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var adAccount: String?
+
+        public init(adAccount: String? = nil) {
+            self.adAccount = adAccount
+        }
+    }
+}

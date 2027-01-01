@@ -24,5 +24,9 @@
 public enum MetaGraphContracts4 {}
 
 extension MetaGraphContracts4 {
+    public enum Business {}
+}
+
+extension MetaGraphContracts4 {
     public enum Page {}
 }

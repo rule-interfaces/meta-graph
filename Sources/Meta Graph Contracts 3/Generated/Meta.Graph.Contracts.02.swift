@@ -24,62 +24,91 @@
 public import Form
 public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
+public import HTTP_Router
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import HTTP_Router_Multipart
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Business.User.AssignedAdAccounts {
+extension MetaGraphContracts3.Ad.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedAdAccounts: AssignedAdAccounts.Interface, Sendable {
+    public struct Captions: Captions.Interface, Sendable {
         public protocol Interface {
-            func get(
-                businessUserAssignedAdAccountsId: String,
-                _ query: MetaGraphContracts3.Business.User.AssignedAdAccounts.AssignedAdAccounts.Request.GetQuery
-            ) async throws(Meta.Graph.Failure) -> JSON
+            func get(adVideoId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(adVideoId: String, _ request: MetaGraphContracts3.Ad.Video.Captions.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo
         }
     }
 }
 
-extension MetaGraphContracts3.Business.User.AssignedAdAccounts.AssignedAdAccounts: HTTP.Interface {}
+extension MetaGraphContracts3.Ad.Video.Captions: HTTP.Interface {}
 
-extension MetaGraphContracts3.Business.User.AssignedAdAccounts.AssignedAdAccounts.Get: HTTP.Operation {
+extension MetaGraphContracts3.Ad.Video.Captions.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessUserAssignedAdAccountsId
-        "assigned_ad_accounts"
-        HTTP.Query.form(MetaGraphContracts3.Business.User.AssignedAdAccounts.AssignedAdAccounts.Request.GetQuery.self)
+        \.adVideoId
+        "captions"
     }
 }
 
-extension MetaGraphContracts3.Business.User.AssignedAdAccounts.AssignedAdAccounts {
+extension MetaGraphContracts3.Ad.Video.Captions.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adVideoId
+        "captions"
+        HTTP.Body.multipart(MetaGraphContracts3.Ad.Video.Captions.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts3.Ad.Video.Captions {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Business.User.AssignedAdAccounts.AssignedAdAccounts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var fields: String?
-        public var filtering: String?
-        public var limit: Int64?
-        public var sort: String?
-        public var summary: String?
+extension MetaGraphContracts3.Ad.Video.Captions.Request {
+    public struct Create: Hashable, Sendable, HTTP.Body.Multipart.Upload {
+        public var captionsFile: HTTP.Body.Multipart.File?
+        public var defaultLocale: String?
+        public var localesToDelete: Meta.Graph.Encoded<[String]>?
 
-        public init(after: String? = nil, before: String? = nil, fields: String? = nil, filtering: String? = nil, limit: Int64? = nil, sort: String? = nil, summary: String? = nil) {
-            self.after = after
-            self.before = before
-            self.fields = fields
-            self.filtering = filtering
-            self.limit = limit
-            self.sort = sort
-            self.summary = summary
+        public init(captionsFile: HTTP.Body.Multipart.File? = nil, defaultLocale: String? = nil, localesToDelete: Meta.Graph.Encoded<[String]>? = nil) {
+            self.captionsFile = captionsFile
+            self.defaultLocale = defaultLocale
+            self.localesToDelete = localesToDelete
+        }
+    }
+}
+
+extension MetaGraphContracts3.Ad.Video.Captions.Request.Create {
+    public init?(values: Values, files: [String: [HTTP.Body.Multipart.File]]) {
+        self.init(captionsFile: files["captions_file"]?.first, defaultLocale: values.defaultLocale, localesToDelete: values.localesToDelete)
+    }
+
+    public var values: Values { .init(defaultLocale: defaultLocale, localesToDelete: localesToDelete) }
+
+    public var files: [String: [HTTP.Body.Multipart.File]] {
+        var parts: [String: [HTTP.Body.Multipart.File]] = [:]
+        parts["captions_file"] = captionsFile.map { [$0] }
+        return parts
+    }
+
+    public static var contentTypes: [String: String] { ["locales_to_delete": "application/json"] }
+}
+
+extension MetaGraphContracts3.Ad.Video.Captions.Request.Create {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        public var defaultLocale: String?
+        public var localesToDelete: Meta.Graph.Encoded<[String]>?
+
+        public init(defaultLocale: String? = nil, localesToDelete: Meta.Graph.Encoded<[String]>? = nil) {
+            self.defaultLocale = defaultLocale
+            self.localesToDelete = localesToDelete
         }
     }
 }

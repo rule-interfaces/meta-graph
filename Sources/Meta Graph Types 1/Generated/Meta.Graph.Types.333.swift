@@ -21,20 +21,66 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct BusinessManagedPartnerEligibilityForm: Hashable, Sendable, Form.Coded {
-        public var isEligible: Bool?
-        public var reasonCode: String?
-        public var reasonDescription: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeLinkDataCallToActionValue: Hashable, Sendable, JSON.Coded {
+        public var androidUrl: String?
+        public var appDestination: String?
+        public var appLink: String?
+        public var application: String?
+        public var eventId: String?
+        public var instagramProfileCtaDestination: String?
+        public var iosUrl: String?
+        public var landOnWhatsappCatalog: Int64?
+        public var landOnWhatsappProfile: Int64?
+        public var leadGenFormId: String?
+        public var link: String?
+        public var linkCaption: String?
+        public var linkFormat: String?
+        public var objectStoreUrls: [String]?
+        public var page: String?
+        public var productLink: String?
+        public var whatsappNumber: String?
 
-        public init(isEligible: Bool? = nil, reasonCode: String? = nil, reasonDescription: String? = nil) {
-            self.isEligible = isEligible
-            self.reasonCode = reasonCode
-            self.reasonDescription = reasonDescription
+        public init(
+            androidUrl: String? = nil,
+            appDestination: String? = nil,
+            appLink: String? = nil,
+            application: String? = nil,
+            eventId: String? = nil,
+            instagramProfileCtaDestination: String? = nil,
+            iosUrl: String? = nil,
+            landOnWhatsappCatalog: Int64? = nil,
+            landOnWhatsappProfile: Int64? = nil,
+            leadGenFormId: String? = nil,
+            link: String? = nil,
+            linkCaption: String? = nil,
+            linkFormat: String? = nil,
+            objectStoreUrls: [String]? = nil,
+            page: String? = nil,
+            productLink: String? = nil,
+            whatsappNumber: String? = nil
+        ) {
+            self.androidUrl = androidUrl
+            self.appDestination = appDestination
+            self.appLink = appLink
+            self.application = application
+            self.eventId = eventId
+            self.instagramProfileCtaDestination = instagramProfileCtaDestination
+            self.iosUrl = iosUrl
+            self.landOnWhatsappCatalog = landOnWhatsappCatalog
+            self.landOnWhatsappProfile = landOnWhatsappProfile
+            self.leadGenFormId = leadGenFormId
+            self.link = link
+            self.linkCaption = linkCaption
+            self.linkFormat = linkFormat
+            self.objectStoreUrls = objectStoreUrls
+            self.page = page
+            self.productLink = productLink
+            self.whatsappNumber = whatsappNumber
         }
     }
 }

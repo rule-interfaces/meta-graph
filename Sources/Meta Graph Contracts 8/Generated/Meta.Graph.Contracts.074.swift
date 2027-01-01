@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,65 +33,53 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed.Hotels {
+extension MetaGraphContracts8.Offline.ProductItem {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Hotels: Hotels.Interface, Sendable {
+    public struct OverrideDetails: OverrideDetails.Interface, Sendable {
         public protocol Interface {
-            func get(productFeedHotelsId: String, _ query: MetaGraphContracts8.ProductFeed.Hotels.Hotels.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(offlineProductItemId: String, _ query: MetaGraphContracts8.Offline.ProductItem.OverrideDetails.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Hotels.Hotels: HTTP.Interface {}
+extension MetaGraphContracts8.Offline.ProductItem.OverrideDetails: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Hotels.Hotels.Get: HTTP.Operation {
+extension MetaGraphContracts8.Offline.ProductItem.OverrideDetails.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedHotelsId
-        "hotels"
-        HTTP.Query.form(MetaGraphContracts8.ProductFeed.Hotels.Hotels.Request.GetQuery.self)
+        \.offlineProductItemId
+        "override_details"
+        HTTP.Query.form(MetaGraphContracts8.Offline.ProductItem.OverrideDetails.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Hotels.Hotels {
+extension MetaGraphContracts8.Offline.ProductItem.OverrideDetails {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductFeed.Hotels.Hotels.Request {
+extension MetaGraphContracts8.Offline.ProductItem.OverrideDetails.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var displayFormat: MetaGraphContracts8.ProductFeed.Hotels.Hotels.Request.GetQuery.DisplayFormat?
-        public var limit: Int64?
-        public var summary: Bool?
+        public var keys: JSON.Text<[String]>?
+        public var type: MetaGraphContracts8.Offline.ProductItem.OverrideDetails.Request.GetQuery.TypeValue?
 
-        public init(
-            after: String? = nil,
-            before: String? = nil,
-            displayFormat: MetaGraphContracts8.ProductFeed.Hotels.Hotels.Request.GetQuery.DisplayFormat? = nil,
-            limit: Int64? = nil,
-            summary: Bool? = nil
-        ) {
-            self.after = after
-            self.before = before
-            self.displayFormat = displayFormat
-            self.limit = limit
-            self.summary = summary
+        public init(keys: JSON.Text<[String]>? = nil, type: MetaGraphContracts8.Offline.ProductItem.OverrideDetails.Request.GetQuery.TypeValue? = nil) {
+            self.keys = keys
+            self.type = type
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Hotels.Hotels.Request.GetQuery.DisplayFormat {
+extension MetaGraphContracts8.Offline.ProductItem.OverrideDetails.Request.GetQuery.TypeValue {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts8.ProductFeed.Hotels.Hotels.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
+extension MetaGraphContracts8.Offline.ProductItem.OverrideDetails.Request.GetQuery {
+    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case country = "COUNTRY"
+        case language = "LANGUAGE"
+        case languageAndCountry = "LANGUAGE_AND_COUNTRY"
     }
 }

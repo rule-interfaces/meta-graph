@@ -26,11 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdAccountMarketingMessagesSettings: Hashable, Sendable, JSON.Coded {
-        public var whatsappActivationStatus: String?
+    public struct BrandSafetyCampaignConfig: Hashable, Sendable, JSON.Coded {
+        public var commentModerationFilter: String?
+        public var fbCommentModerationFilter: String?
+        public var igCommentModerationFilter: String?
+        public var threadsCommentModerationFilter: String?
 
-        public init(whatsappActivationStatus: String? = nil) {
-            self.whatsappActivationStatus = whatsappActivationStatus
+        public init(commentModerationFilter: String? = nil, fbCommentModerationFilter: String? = nil, igCommentModerationFilter: String? = nil, threadsCommentModerationFilter: String? = nil) {
+            self.commentModerationFilter = commentModerationFilter
+            self.fbCommentModerationFilter = fbCommentModerationFilter
+            self.igCommentModerationFilter = igCommentModerationFilter
+            self.threadsCommentModerationFilter = threadsCommentModerationFilter
         }
     }
 }

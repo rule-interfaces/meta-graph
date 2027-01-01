@@ -23,29 +23,15 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Group {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Groups: Groups.Interface, Sendable {
+    public struct BenchmarkAvailability: BenchmarkAvailability.Interface, Sendable {
         public protocol Interface {
-            func get(groupId: String) async throws(Meta.Graph.Failure) -> JSON
+            var insights: MetaGraphContracts6.BenchmarkAvailability.Insights { get }
         }
     }
 }
 
-extension MetaGraphContracts6.Group.Groups: HTTP.Interface {}
-
-extension MetaGraphContracts6.Group.Groups.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.groupId
-        "groups"
-    }
-}
+extension MetaGraphContracts6.BenchmarkAvailability: HTTP.Interface {}

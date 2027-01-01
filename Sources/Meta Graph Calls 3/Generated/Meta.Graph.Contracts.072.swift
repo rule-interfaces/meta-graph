@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_9
+public import Meta_Graph_Contracts_10
 
 extension Meta.Graph.Path.Rtb.Dynamic.RtbDynamicPost {
     public struct Comments: Sendable {
@@ -38,14 +38,14 @@ extension Meta.Graph.Path.Rtb.Dynamic.RtbDynamicPost {
 
 extension Meta.Graph.Path.Rtb.Dynamic.RtbDynamicPost.Comments {
     public func get(
-        filter: MetaGraphContracts9.Rtb.Dynamic.Post.Comments.Request.GetQuery.Filter? = nil,
-        liveFilter: MetaGraphContracts9.Rtb.Dynamic.Post.Comments.Request.GetQuery.LiveFilter? = nil,
-        order: MetaGraphContracts9.Rtb.Dynamic.Post.Comments.Request.GetQuery.Order? = nil,
+        filter: MetaGraphContracts10.Rtb.Dynamic.Post.Comments.Request.GetQuery.Filter? = nil,
+        liveFilter: MetaGraphContracts10.Rtb.Dynamic.Post.Comments.Request.GetQuery.LiveFilter? = nil,
+        order: MetaGraphContracts10.Rtb.Dynamic.Post.Comments.Request.GetQuery.Order? = nil,
         since: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.rtb.dynamic.post.comments.get(
             rtbDynamicPostId: self.rtbDynamicPostId,
-            MetaGraphContracts9.Rtb.Dynamic.Post.Comments.Request.GetQuery(filter: filter, liveFilter: liveFilter, order: order, since: since)
+            MetaGraphContracts10.Rtb.Dynamic.Post.Comments.Request.GetQuery(filter: filter, liveFilter: liveFilter, order: order, since: since)
         )
     }
 }

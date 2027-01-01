@@ -23,15 +23,32 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Category.Benchmark.Subcategories.Insights {
+extension MetaGraphContracts5 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CategoryBenchmark: CategoryBenchmark.Interface, Sendable {
+    public struct Album: Album.Interface, Sendable {
         public protocol Interface {
-            var subcategories: MetaGraphContracts5.Category.Benchmark.Subcategories.Insights.CategoryBenchmark.Subcategories { get }
+            var comments: MetaGraphContracts5.Album.Comments { get }
+            var likes: MetaGraphContracts5.Album.Likes { get }
+            var photos: MetaGraphContracts5.Album.Photos { get }
+            var picture: MetaGraphContracts5.Album.Picture { get }
+            func get(albumId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Album
         }
     }
 }
 
-extension MetaGraphContracts5.Category.Benchmark.Subcategories.Insights.CategoryBenchmark: HTTP.Interface {}
+extension MetaGraphContracts5.Album: HTTP.Interface {}
+
+extension MetaGraphContracts5.Album.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.albumId
+    }
+}

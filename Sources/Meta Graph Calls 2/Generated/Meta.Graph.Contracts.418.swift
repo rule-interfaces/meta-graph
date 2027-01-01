@@ -22,16 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_9
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogVehicleOffers: Sendable {
+    public struct ProductCatalogProducts: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogVehicleOffersId: String
+        package let productCatalogProductsId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogVehicleOffers(_ productCatalogVehicleOffersId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogVehicleOffers {
-        .init(contract: contract, productCatalogVehicleOffersId: productCatalogVehicleOffersId)
+    public func productCatalogProducts(_ productCatalogProductsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogProducts {
+        .init(contract: contract, productCatalogProductsId: productCatalogProductsId)
+    }
+}
+
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogProducts {
+    public func products(fields: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProductsPost {
+        try await self.contract.productCatalog.products.products(productCatalogProductsId: self.productCatalogProductsId, MetaGraphContracts9.ProductCatalog.Products.Request.Products(fields: fields))
     }
 }

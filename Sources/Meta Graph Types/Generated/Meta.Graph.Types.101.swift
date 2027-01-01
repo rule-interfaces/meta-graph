@@ -24,33 +24,37 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WoodhengeSupporter: Hashable, Sendable, JSON.Coded {
-        public var creationTime: String?
+    public struct LifeEvent: Hashable, Sendable, JSON.Coded {
+        public var description: String?
+        public var endTime: String?
+        public var from: Meta.Graph.Indirect<Meta.Graph.Page>?
         public var id: String?
-        public var isGiftedSubscription: Bool?
-        public var mostRecentSubscriptionTime: String?
-        public var numberOfMonthsSubscribed: Int64?
-        public var user: Meta.Graph.User?
+        public var isHidden: Bool?
+        public var startTime: String?
+        public var title: String?
+        public var updatedTime: String?
 
-        @inline(never)
         public init(
-            creationTime: String? = nil,
+            description: String? = nil,
+            endTime: String? = nil,
+            from: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
             id: String? = nil,
-            isGiftedSubscription: Bool? = nil,
-            mostRecentSubscriptionTime: String? = nil,
-            numberOfMonthsSubscribed: Int64? = nil,
-            user: Meta.Graph.User? = nil
+            isHidden: Bool? = nil,
+            startTime: String? = nil,
+            title: String? = nil,
+            updatedTime: String? = nil
         ) {
-            self.creationTime = creationTime
+            self.description = description
+            self.endTime = endTime
+            self.from = from
             self.id = id
-            self.isGiftedSubscription = isGiftedSubscription
-            self.mostRecentSubscriptionTime = mostRecentSubscriptionTime
-            self.numberOfMonthsSubscribed = numberOfMonthsSubscribed
-            self.user = user
+            self.isHidden = isHidden
+            self.startTime = startTime
+            self.title = title
+            self.updatedTime = updatedTime
         }
     }
 }

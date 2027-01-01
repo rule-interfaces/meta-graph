@@ -21,36 +21,14 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import HTTP
-public import HTTP_Router
-public import HTTP_Router_Multipart
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Media {
-    public struct MediaFingerprint: Sendable {
+    public struct Fingerprint: Sendable {
         package let contract: MetaGraphContracts.API
-        package let mediaFingerprintId: String
     }
 }
 
 extension Meta.Graph.Path.Media {
-    public func mediaFingerprint(_ mediaFingerprintId: String) -> Meta.Graph.Path.Media.MediaFingerprint { .init(contract: contract, mediaFingerprintId: mediaFingerprintId) }
-}
-
-extension Meta.Graph.Path.Media.MediaFingerprint {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.MediaFingerprint { try await self.contract.media.fingerprint.get(mediaFingerprintId: self.mediaFingerprintId) }
-
-    public func update(
-        source: HTTP.Body.Multipart.File? = nil,
-        metadata: [[String: String]]? = nil,
-        title: String? = nil,
-        universalContentId: String? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.MediaFingerprint {
-        try await self.contract.media.fingerprint.update(
-            mediaFingerprintId: self.mediaFingerprintId,
-            MetaGraphContracts7.Media.Fingerprint.Request.Update(source: source, metadata: metadata, title: title, universalContentId: universalContentId)
-        )
-    }
+    public var fingerprint: Meta.Graph.Path.Media.Fingerprint { .init(contract: contract) }
 }

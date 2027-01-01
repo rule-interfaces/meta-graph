@@ -30,24 +30,23 @@ import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.Shadow.Ig {
+extension MetaGraphContracts9.ProductCatalog.Media {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Hashtag: Hashtag.Interface, Sendable {
+    public struct Titles: Titles.Interface, Sendable {
         public protocol Interface {
-            var recentMedia: MetaGraphContracts9.Shadow.Ig.Hashtag.RecentMedia { get }
-            var topMedia: MetaGraphContracts9.Shadow.Ig.Hashtag.TopMedia { get }
-            func get(shadowIgHashtagId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGHashtag
+            func mediaTitles(productCatalogMediaTitlesId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogMediaTitlesPost
         }
     }
 }
 
-extension MetaGraphContracts9.Shadow.Ig.Hashtag: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Media.Titles: HTTP.Interface {}
 
-extension MetaGraphContracts9.Shadow.Ig.Hashtag.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.Media.Titles.MediaTitles: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .post
         "v27.0"
-        \.shadowIgHashtagId
+        \.productCatalogMediaTitlesId
+        "media_titles"
     }
 }

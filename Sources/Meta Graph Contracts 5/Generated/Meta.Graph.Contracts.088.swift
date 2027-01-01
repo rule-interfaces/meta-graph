@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,41 +33,55 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Custom.Audience {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Ads: Ads.Interface, Sendable {
+    public struct DaChecks: DaChecks.Interface, Sendable {
         public protocol Interface {
-            func get(customAudienceId: String, _ query: MetaGraphContracts5.Custom.Audience.Ads.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var daChecks: MetaGraphContracts5.Application.DaChecks.DaChecks { get }
+            func get(applicationId: String, _ query: MetaGraphContracts5.Application.DaChecks.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Custom.Audience.Ads: HTTP.Interface {}
+extension MetaGraphContracts5.Application.DaChecks: HTTP.Interface {}
 
-extension MetaGraphContracts5.Custom.Audience.Ads.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.DaChecks.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.customAudienceId
-        "ads"
-        HTTP.Query.form(MetaGraphContracts5.Custom.Audience.Ads.Request.GetQuery.self)
+        \.applicationId
+        "da_checks"
+        HTTP.Query.form(MetaGraphContracts5.Application.DaChecks.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts5.Custom.Audience.Ads {
+extension MetaGraphContracts5.Application.DaChecks {
     public enum Request {}
 }
 
-extension MetaGraphContracts5.Custom.Audience.Ads.Request {
+extension MetaGraphContracts5.Application.DaChecks.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var effectiveStatus: [String]?
-        public var status: [String]?
+        public var checks: JSON.Text<[String]>?
+        public var connectionMethod: MetaGraphContracts5.Application.DaChecks.Request.GetQuery.ConnectionMethod?
 
-        public init(effectiveStatus: [String]? = nil, status: [String]? = nil) {
-            self.effectiveStatus = effectiveStatus
-            self.status = status
+        public init(checks: JSON.Text<[String]>? = nil, connectionMethod: MetaGraphContracts5.Application.DaChecks.Request.GetQuery.ConnectionMethod? = nil) {
+            self.checks = checks
+            self.connectionMethod = connectionMethod
         }
+    }
+}
+
+extension MetaGraphContracts5.Application.DaChecks.Request.GetQuery.ConnectionMethod {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts5.Application.DaChecks.Request.GetQuery {
+    public enum ConnectionMethod: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case all = "ALL"
+        case app = "APP"
+        case browser = "BROWSER"
+        case server = "SERVER"
     }
 }

@@ -26,37 +26,46 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProfilePictureSource: Hashable, Sendable, JSON.Coded {
-        public var bottom: Int64?
-        public var cacheKey: String?
-        public var height: Int64?
-        public var isSilhouette: Bool?
-        public var left: Int64?
-        public var right: Int64?
-        public var top: Int64?
-        public var url: String?
-        public var width: Int64?
+    public struct Link: Hashable, Sendable, JSON.Coded {
+        public var caption: String?
+        public var createdTime: String?
+        public var description: String?
+        public var from: JSON?
+        public var icon: String?
+        public var id: String?
+        public var link: String?
+        public var message: String?
+        public var multiShareOptimized: Bool?
+        public var name: String?
+        public var privacy: Meta.Graph.Privacy?
+        public var via: JSON?
 
         public init(
-            bottom: Int64? = nil,
-            cacheKey: String? = nil,
-            height: Int64? = nil,
-            isSilhouette: Bool? = nil,
-            left: Int64? = nil,
-            right: Int64? = nil,
-            top: Int64? = nil,
-            url: String? = nil,
-            width: Int64? = nil
+            caption: String? = nil,
+            createdTime: String? = nil,
+            description: String? = nil,
+            from: JSON? = nil,
+            icon: String? = nil,
+            id: String? = nil,
+            link: String? = nil,
+            message: String? = nil,
+            multiShareOptimized: Bool? = nil,
+            name: String? = nil,
+            privacy: Meta.Graph.Privacy? = nil,
+            via: JSON? = nil
         ) {
-            self.bottom = bottom
-            self.cacheKey = cacheKey
-            self.height = height
-            self.isSilhouette = isSilhouette
-            self.left = left
-            self.right = right
-            self.top = top
-            self.url = url
-            self.width = width
+            self.caption = caption
+            self.createdTime = createdTime
+            self.description = description
+            self.from = from
+            self.icon = icon
+            self.id = id
+            self.link = link
+            self.message = message
+            self.multiShareOptimized = multiShareOptimized
+            self.name = name
+            self.privacy = privacy
+            self.via = via
         }
     }
 }

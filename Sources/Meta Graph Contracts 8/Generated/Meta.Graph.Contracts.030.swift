@@ -31,86 +31,61 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Live.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductGroups: ProductGroups.Interface, Sendable {
+    public struct Reactions: Reactions.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(productCatalogId: String, _ request: MetaGraphContracts8.ProductCatalog.ProductGroups.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductGroup
-            func productGroups(
-                productCatalogProductGroupsId: String,
-                _ request: MetaGraphContracts8.ProductCatalog.ProductGroups.Request.ProductGroups
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProductGroupsPost
+            func get(liveVideoId: String, _ query: MetaGraphContracts8.Live.Video.Reactions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.ProductGroups: HTTP.Interface {}
+extension MetaGraphContracts8.Live.Video.Reactions: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.ProductGroups.Get: HTTP.Operation {
+extension MetaGraphContracts8.Live.Video.Reactions.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "product_groups"
+        \.liveVideoId
+        "reactions"
+        HTTP.Query.form(MetaGraphContracts8.Live.Video.Reactions.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.ProductGroups.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productCatalogId
-        "product_groups"
-        HTTP.Body.form(MetaGraphContracts8.ProductCatalog.ProductGroups.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.ProductGroups.ProductGroups: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productCatalogProductGroupsId
-        "product_groups"
-        HTTP.Body.form(MetaGraphContracts8.ProductCatalog.ProductGroups.Request.ProductGroups.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.ProductGroups {
+extension MetaGraphContracts8.Live.Video.Reactions {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductCatalog.ProductGroups.Request {
+extension MetaGraphContracts8.Live.Video.Reactions.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var retailerId: String?
-        public var variants: [[String: String]]?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var type: MetaGraphContracts8.Live.Video.Reactions.Request.GetQuery.TypeValue?
 
-        public init(retailerId: String? = nil, variants: [[String: String]]? = nil) {
-            self.retailerId = retailerId
-            self.variants = variants
+        public init(type: MetaGraphContracts8.Live.Video.Reactions.Request.GetQuery.TypeValue? = nil) {
+            self.type = type
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.ProductGroups.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ProductGroups: Hashable, Sendable, Form.Coded {
-        public var fields: String?
-        public var retailerId: String?
-        public var retailerIdMode: String?
-        public var variants: String?
+extension MetaGraphContracts8.Live.Video.Reactions.Request.GetQuery.TypeValue {
+    public var description: String { rawValue }
+}
 
-        public init(fields: String? = nil, retailerId: String? = nil, retailerIdMode: String? = nil, variants: String? = nil) {
-            self.fields = fields
-            self.retailerId = retailerId
-            self.retailerIdMode = retailerIdMode
-            self.variants = variants
-        }
+extension MetaGraphContracts8.Live.Video.Reactions.Request.GetQuery {
+    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case angry = "ANGRY"
+        case care = "CARE"
+        case fire = "FIRE"
+        case haha = "HAHA"
+        case hundred = "HUNDRED"
+        case like = "LIKE"
+        case love = "LOVE"
+        case none = "NONE"
+        case pride = "PRIDE"
+        case sad = "SAD"
+        case thankful = "THANKFUL"
+        case wow = "WOW"
     }
 }

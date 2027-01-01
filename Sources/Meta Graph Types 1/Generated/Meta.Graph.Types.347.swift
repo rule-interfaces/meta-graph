@@ -21,36 +21,33 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct EngagementForm: Hashable, Sendable, Form.Coded {
-        public var count: Int64?
-        public var countString: String?
-        public var countStringWithLike: String?
-        public var countStringWithoutLike: String?
-        public var socialSentence: String?
-        public var socialSentenceWithLike: String?
-        public var socialSentenceWithoutLike: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeStaticFallbackSpec: Hashable, Sendable, JSON.Coded {
+        public var callToAction: Meta.Graph.AdCreativeLinkDataCallToAction?
+        public var description: String?
+        public var imageHash: String?
+        public var link: String?
+        public var message: String?
+        public var name: String?
 
         public init(
-            count: Int64? = nil,
-            countString: String? = nil,
-            countStringWithLike: String? = nil,
-            countStringWithoutLike: String? = nil,
-            socialSentence: String? = nil,
-            socialSentenceWithLike: String? = nil,
-            socialSentenceWithoutLike: String? = nil
+            callToAction: Meta.Graph.AdCreativeLinkDataCallToAction? = nil,
+            description: String? = nil,
+            imageHash: String? = nil,
+            link: String? = nil,
+            message: String? = nil,
+            name: String? = nil
         ) {
-            self.count = count
-            self.countString = countString
-            self.countStringWithLike = countStringWithLike
-            self.countStringWithoutLike = countStringWithoutLike
-            self.socialSentence = socialSentence
-            self.socialSentenceWithLike = socialSentenceWithLike
-            self.socialSentenceWithoutLike = socialSentenceWithoutLike
+            self.callToAction = callToAction
+            self.description = description
+            self.imageHash = imageHash
+            self.link = link
+            self.message = message
+            self.name = name
         }
     }
 }

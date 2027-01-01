@@ -24,11 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path {
-    public struct OwnedDomain: Sendable {
+    public struct Organization: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var ownedDomain: Meta.Graph.Path.OwnedDomain { .init(contract: contract) }
+    public var organization: Meta.Graph.Path.Organization { .init(contract: contract) }
 }

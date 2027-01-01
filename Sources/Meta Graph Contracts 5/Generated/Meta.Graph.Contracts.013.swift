@@ -28,24 +28,23 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Brand {
+extension MetaGraphContracts5.Ads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SafetyDownloadable: SafetyDownloadable.Interface, Sendable {
+    public struct CreationSavedState: CreationSavedState.Interface, Sendable {
         public protocol Interface {
-            func get(brandSafetyDownloadableId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BrandSafetyDownloadable
+            func get(adsCreationSavedStateId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsCreationSavedState
         }
     }
 }
 
-extension MetaGraphContracts5.Brand.SafetyDownloadable: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.CreationSavedState: HTTP.Interface {}
 
-extension MetaGraphContracts5.Brand.SafetyDownloadable.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.CreationSavedState.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.brandSafetyDownloadableId
+        \.adsCreationSavedStateId
     }
 }

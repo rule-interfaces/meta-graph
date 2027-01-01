@@ -28,24 +28,24 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.Shadow.Ig {
+extension MetaGraphContracts9.ProductCatalog.Professional.Services {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ScheduledMedia: ScheduledMedia.Interface, Sendable {
+    public struct Item: Item.Interface, Sendable {
         public protocol Interface {
-            func get(shadowIgScheduledMediaId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGScheduledMedia
+            func replace(productCatalogProfessionalServicesItemId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProfessionalServicesItemPut
         }
     }
 }
 
-extension MetaGraphContracts9.Shadow.Ig.ScheduledMedia: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Professional.Services.Item: HTTP.Interface {}
 
-extension MetaGraphContracts9.Shadow.Ig.ScheduledMedia.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.Professional.Services.Item.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .put
         "v27.0"
-        \.shadowIgScheduledMediaId
+        \.productCatalogProfessionalServicesItemId
     }
 }

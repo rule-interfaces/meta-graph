@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog.Professional.Services {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Item: Item.Interface, Sendable {
+    public struct ServerEventsPermittedBusiness: ServerEventsPermittedBusiness.Interface, Sendable {
         public protocol Interface {
-            func replace(productCatalogProfessionalServicesItemId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProfessionalServicesItemPut
+            func get(offlineConversionDataSetId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Professional.Services.Item: HTTP.Interface {}
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.ServerEventsPermittedBusiness: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Professional.Services.Item.Replace: HTTP.Operation {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.ServerEventsPermittedBusiness.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .put
+        .get
         "v27.0"
-        \.productCatalogProfessionalServicesItemId
+        \.offlineConversionDataSetId
+        "server_events_permitted_business"
     }
 }

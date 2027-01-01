@@ -21,18 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativePostClickConfigurationForm: Hashable, Sendable, Form.Coded {
-        public var postClickItemDescription: String?
-        public var postClickItemHeadline: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PageParking: Hashable, Sendable, JSON.Coded {
+        public var lot: Int64?
+        public var street: Int64?
+        public var valet: Int64?
 
-        public init(postClickItemDescription: String? = nil, postClickItemHeadline: String? = nil) {
-            self.postClickItemDescription = postClickItemDescription
-            self.postClickItemHeadline = postClickItemHeadline
+        public init(lot: Int64? = nil, street: Int64? = nil, valet: Int64? = nil) {
+            self.lot = lot
+            self.street = street
+            self.valet = valet
         }
     }
 }

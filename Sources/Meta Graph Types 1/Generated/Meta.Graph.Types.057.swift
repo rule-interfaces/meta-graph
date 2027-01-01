@@ -26,30 +26,88 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CatalogContentVersionConfig: Hashable, Sendable, JSON.Coded {
+    public struct OpenBridgeConfiguration: Hashable, Sendable, JSON.Coded {
+        public var active: Bool?
+        public var associatedSgwDataSourceId: String?
+        public var blockedEventTypes: [String]?
+        public var blockedWebsites: [String]?
+        public var browserAgent: [String]?
+        public var capiPublishingState: String?
+        public var cloudProvider: String?
+        public var cloudRegion: String?
+        public var destinationId: String?
+        public var endpoint: String?
+        public var eventEnrichmentAdvertiserState: String?
+        public var eventEnrichmentMetaState: String?
+        public var eventEnrichmentState: String?
+        public var fallbackDomain: String?
+        public var hostBusinessId: String?
         public var id: String?
-        public var name: String?
-        public var version: String?
+        public var instanceId: String?
+        public var instanceVersion: String?
+        public var isSgwInstance: Bool?
+        public var isSgwPixelFromMetaPixel: Bool?
+        public var mpcFallbackDomain: String?
+        public var partnerName: String?
+        public var pixelId: String?
+        public var sgwAccountId: String?
+        public var sgwInstanceUrl: String?
+        public var sgwPixelId: String?
 
-        public init(id: String? = nil, name: String? = nil, version: String? = nil) {
+        public init(
+            active: Bool? = nil,
+            associatedSgwDataSourceId: String? = nil,
+            blockedEventTypes: [String]? = nil,
+            blockedWebsites: [String]? = nil,
+            browserAgent: [String]? = nil,
+            capiPublishingState: String? = nil,
+            cloudProvider: String? = nil,
+            cloudRegion: String? = nil,
+            destinationId: String? = nil,
+            endpoint: String? = nil,
+            eventEnrichmentAdvertiserState: String? = nil,
+            eventEnrichmentMetaState: String? = nil,
+            eventEnrichmentState: String? = nil,
+            fallbackDomain: String? = nil,
+            hostBusinessId: String? = nil,
+            id: String? = nil,
+            instanceId: String? = nil,
+            instanceVersion: String? = nil,
+            isSgwInstance: Bool? = nil,
+            isSgwPixelFromMetaPixel: Bool? = nil,
+            mpcFallbackDomain: String? = nil,
+            partnerName: String? = nil,
+            pixelId: String? = nil,
+            sgwAccountId: String? = nil,
+            sgwInstanceUrl: String? = nil,
+            sgwPixelId: String? = nil
+        ) {
+            self.active = active
+            self.associatedSgwDataSourceId = associatedSgwDataSourceId
+            self.blockedEventTypes = blockedEventTypes
+            self.blockedWebsites = blockedWebsites
+            self.browserAgent = browserAgent
+            self.capiPublishingState = capiPublishingState
+            self.cloudProvider = cloudProvider
+            self.cloudRegion = cloudRegion
+            self.destinationId = destinationId
+            self.endpoint = endpoint
+            self.eventEnrichmentAdvertiserState = eventEnrichmentAdvertiserState
+            self.eventEnrichmentMetaState = eventEnrichmentMetaState
+            self.eventEnrichmentState = eventEnrichmentState
+            self.fallbackDomain = fallbackDomain
+            self.hostBusinessId = hostBusinessId
             self.id = id
-            self.name = name
-            self.version = version
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CatalogWebsiteOnboardingSettings: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var qualityBand: String?
-        public var status: String?
-
-        public init(id: String? = nil, qualityBand: String? = nil, status: String? = nil) {
-            self.id = id
-            self.qualityBand = qualityBand
-            self.status = status
+            self.instanceId = instanceId
+            self.instanceVersion = instanceVersion
+            self.isSgwInstance = isSgwInstance
+            self.isSgwPixelFromMetaPixel = isSgwPixelFromMetaPixel
+            self.mpcFallbackDomain = mpcFallbackDomain
+            self.partnerName = partnerName
+            self.pixelId = pixelId
+            self.sgwAccountId = sgwAccountId
+            self.sgwInstanceUrl = sgwInstanceUrl
+            self.sgwPixelId = sgwPixelId
         }
     }
 }

@@ -21,30 +21,103 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Dynamic.Item.Display.Bundle {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Folder: Folder.Interface, Sendable {
+    public struct Subscriptions: Subscriptions.Interface, Sendable {
         public protocol Interface {
-            func get(dynamicItemDisplayBundleFolderId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.DynamicItemDisplayBundleFolder
+            func get(applicationId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(applicationId: String, _ request: MetaGraphContracts5.Application.Subscriptions.Request.Create) async throws(Meta.Graph.Failure) -> JSON
+            func delete(applicationId: String, _ query: MetaGraphContracts5.Application.Subscriptions.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Dynamic.Item.Display.Bundle.Folder: HTTP.Interface {}
+extension MetaGraphContracts5.Application.Subscriptions: HTTP.Interface {}
 
-extension MetaGraphContracts5.Dynamic.Item.Display.Bundle.Folder.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.Subscriptions.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.dynamicItemDisplayBundleFolderId
+        \.applicationId
+        "subscriptions"
+    }
+}
+
+extension MetaGraphContracts5.Application.Subscriptions.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.applicationId
+        "subscriptions"
+        HTTP.Body.form(MetaGraphContracts5.Application.Subscriptions.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts5.Application.Subscriptions.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.applicationId
+        "subscriptions"
+        HTTP.Query.form(MetaGraphContracts5.Application.Subscriptions.Request.DeleteQuery.self).minimum(1, "fields") { $0.fields?.elements.count }
+    }
+}
+
+extension MetaGraphContracts5.Application.Subscriptions {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Application.Subscriptions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var object: String
+        public var callbackUrl: String?
+        public var fields: Meta.Graph.Joined<String>?
+        public var includeClientCertificate: Bool?
+        public var includeValues: Bool?
+        public var verifyToken: String?
+
+        public init(
+            object: String,
+            callbackUrl: String? = nil,
+            fields: Meta.Graph.Joined<String>? = nil,
+            includeClientCertificate: Bool? = nil,
+            includeValues: Bool? = nil,
+            verifyToken: String? = nil
+        ) {
+            self.object = object
+            self.callbackUrl = callbackUrl
+            self.fields = fields
+            self.includeClientCertificate = includeClientCertificate
+            self.includeValues = includeValues
+            self.verifyToken = verifyToken
+        }
+    }
+}
+
+extension MetaGraphContracts5.Application.Subscriptions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: Meta.Graph.Joined<String>?
+        public var object: String?
+
+        public init(fields: Meta.Graph.Joined<String>? = nil, object: String? = nil) {
+            self.fields = fields
+            self.object = object
+        }
     }
 }

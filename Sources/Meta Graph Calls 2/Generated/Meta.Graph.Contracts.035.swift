@@ -24,21 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path {
-    public struct Campaign: Sendable {
+    public struct CalibratorExistingRule: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var campaign: Meta.Graph.Path.Campaign { .init(contract: contract) }
+    public var calibratorExistingRule: Meta.Graph.Path.CalibratorExistingRule { .init(contract: contract) }
 }
 
 extension Meta.Graph.Path {
-    public struct Canvas: Sendable {
+    public struct CallAdsPhoneData: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var canvas: Meta.Graph.Path.Canvas { .init(contract: contract) }
+    public var callAdsPhoneData: Meta.Graph.Path.CallAdsPhoneData { .init(contract: contract) }
 }

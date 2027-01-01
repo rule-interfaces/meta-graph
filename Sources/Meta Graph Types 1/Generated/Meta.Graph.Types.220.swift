@@ -26,23 +26,94 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AppPublisher: Hashable, Sendable, JSON.Coded {
-        public var contentId: String?
-        public var iconUrl: String?
-        public var id: String?
-        public var name: String?
-        public var platform: String?
-        public var storeName: String?
-        public var storeUrl: String?
+    public struct FlexibleTargeting: Hashable, Sendable, JSON.Coded {
+        public var behaviors: [Meta.Graph.IDName]?
+        public var collegeYears: [Int64]?
+        public var connections: [Meta.Graph.IDName]?
+        public var customAudiences: [Meta.Graph.IDName]?
+        public var educationMajors: [Meta.Graph.IDName]?
+        public var educationSchools: [Meta.Graph.IDName]?
+        public var educationStatuses: [Int64]?
+        public var ethnicAffinity: [Meta.Graph.IDName]?
+        public var familyStatuses: [Meta.Graph.IDName]?
+        public var friendsOfConnections: [Meta.Graph.IDName]?
+        public var generation: [Meta.Graph.IDName]?
+        public var homeOwnership: [Meta.Graph.IDName]?
+        public var homeType: [Meta.Graph.IDName]?
+        public var homeValue: [Meta.Graph.IDName]?
+        public var householdComposition: [Meta.Graph.IDName]?
+        public var income: [Meta.Graph.IDName]?
+        public var industries: [Meta.Graph.IDName]?
+        public var interestedIn: [Int64]?
+        public var interests: [Meta.Graph.IDName]?
+        public var lifeEvents: [Meta.Graph.IDName]?
+        public var moms: [Meta.Graph.IDName]?
+        public var netWorth: [Meta.Graph.IDName]?
+        public var officeType: [Meta.Graph.IDName]?
+        public var politics: [Meta.Graph.IDName]?
+        public var relationshipStatuses: [Int64]?
+        public var userAdclusters: [Meta.Graph.IDName]?
+        public var workEmployers: [Meta.Graph.IDName]?
+        public var workPositions: [Meta.Graph.IDName]?
 
-        public init(contentId: String? = nil, iconUrl: String? = nil, id: String? = nil, name: String? = nil, platform: String? = nil, storeName: String? = nil, storeUrl: String? = nil) {
-            self.contentId = contentId
-            self.iconUrl = iconUrl
-            self.id = id
-            self.name = name
-            self.platform = platform
-            self.storeName = storeName
-            self.storeUrl = storeUrl
+        public init(
+            behaviors: [Meta.Graph.IDName]? = nil,
+            collegeYears: [Int64]? = nil,
+            connections: [Meta.Graph.IDName]? = nil,
+            customAudiences: [Meta.Graph.IDName]? = nil,
+            educationMajors: [Meta.Graph.IDName]? = nil,
+            educationSchools: [Meta.Graph.IDName]? = nil,
+            educationStatuses: [Int64]? = nil,
+            ethnicAffinity: [Meta.Graph.IDName]? = nil,
+            familyStatuses: [Meta.Graph.IDName]? = nil,
+            friendsOfConnections: [Meta.Graph.IDName]? = nil,
+            generation: [Meta.Graph.IDName]? = nil,
+            homeOwnership: [Meta.Graph.IDName]? = nil,
+            homeType: [Meta.Graph.IDName]? = nil,
+            homeValue: [Meta.Graph.IDName]? = nil,
+            householdComposition: [Meta.Graph.IDName]? = nil,
+            income: [Meta.Graph.IDName]? = nil,
+            industries: [Meta.Graph.IDName]? = nil,
+            interestedIn: [Int64]? = nil,
+            interests: [Meta.Graph.IDName]? = nil,
+            lifeEvents: [Meta.Graph.IDName]? = nil,
+            moms: [Meta.Graph.IDName]? = nil,
+            netWorth: [Meta.Graph.IDName]? = nil,
+            officeType: [Meta.Graph.IDName]? = nil,
+            politics: [Meta.Graph.IDName]? = nil,
+            relationshipStatuses: [Int64]? = nil,
+            userAdclusters: [Meta.Graph.IDName]? = nil,
+            workEmployers: [Meta.Graph.IDName]? = nil,
+            workPositions: [Meta.Graph.IDName]? = nil
+        ) {
+            self.behaviors = behaviors
+            self.collegeYears = collegeYears
+            self.connections = connections
+            self.customAudiences = customAudiences
+            self.educationMajors = educationMajors
+            self.educationSchools = educationSchools
+            self.educationStatuses = educationStatuses
+            self.ethnicAffinity = ethnicAffinity
+            self.familyStatuses = familyStatuses
+            self.friendsOfConnections = friendsOfConnections
+            self.generation = generation
+            self.homeOwnership = homeOwnership
+            self.homeType = homeType
+            self.homeValue = homeValue
+            self.householdComposition = householdComposition
+            self.income = income
+            self.industries = industries
+            self.interestedIn = interestedIn
+            self.interests = interests
+            self.lifeEvents = lifeEvents
+            self.moms = moms
+            self.netWorth = netWorth
+            self.officeType = officeType
+            self.politics = politics
+            self.relationshipStatuses = relationshipStatuses
+            self.userAdclusters = userAdclusters
+            self.workEmployers = workEmployers
+            self.workPositions = workPositions
         }
     }
 }

@@ -21,20 +21,134 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Partner: Partner.Interface, Sendable {
+    public struct UpcomingEvents: UpcomingEvents.Interface, Sendable {
         public protocol Interface {
-            var accountLinking: MetaGraphContracts7.Partner.AccountLinking { get }
-            var centerExportFile: MetaGraphContracts7.Partner.CenterExportFile { get }
-            var integrationLinked: MetaGraphContracts7.Partner.IntegrationLinked { get }
-            var study: MetaGraphContracts7.Partner.Study { get }
+            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(igUserId: String, _ request: MetaGraphContracts7.Ig.User.UpcomingEvents.Request.Create) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Partner: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.UpcomingEvents: HTTP.Interface {}
+
+extension MetaGraphContracts7.Ig.User.UpcomingEvents.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.igUserId
+        "upcoming_events"
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.UpcomingEvents.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igUserId
+        "upcoming_events"
+        HTTP.Body.form(MetaGraphContracts7.Ig.User.UpcomingEvents.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.UpcomingEvents {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.UpcomingEvents.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var startTime: String
+        public var title: String
+        public var endTime: String?
+        public var notificationSubtypes: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.UpcomingEvents.Request.Create.NotificationSubtypes]>?
+
+        public init(
+            startTime: String,
+            title: String,
+            endTime: String? = nil,
+            notificationSubtypes: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.UpcomingEvents.Request.Create.NotificationSubtypes]>? = nil
+        ) {
+            self.startTime = startTime
+            self.title = title
+            self.endTime = endTime
+            self.notificationSubtypes = notificationSubtypes
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.UpcomingEvents.Request.Create.NotificationSubtypes {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "AFTER_EVENT_1DAY": .afterEvent1Day
+            case "AFTER_EVENT_2DAY": .afterEvent2Day
+            case "AFTER_EVENT_3DAY": .afterEvent3Day
+            case "AFTER_EVENT_4DAY": .afterEvent4Day
+            case "AFTER_EVENT_5DAY": .afterEvent5Day
+            case "AFTER_EVENT_6DAY": .afterEvent6Day
+            case "AFTER_EVENT_7DAY": .afterEvent7Day
+            case "BEFORE_EVENT_15MIN": .beforeEvent15Min
+            case "BEFORE_EVENT_1DAY": .beforeEvent1Day
+            case "BEFORE_EVENT_1HOUR": .beforeEvent1Hour
+            case "BEFORE_EVENT_2DAY": .beforeEvent2Day
+            case "EVENT_START": .eventStart
+            case "RESCHEDULED": .rescheduled
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .afterEvent1Day: "AFTER_EVENT_1DAY"
+        case .afterEvent2Day: "AFTER_EVENT_2DAY"
+        case .afterEvent3Day: "AFTER_EVENT_3DAY"
+        case .afterEvent4Day: "AFTER_EVENT_4DAY"
+        case .afterEvent5Day: "AFTER_EVENT_5DAY"
+        case .afterEvent6Day: "AFTER_EVENT_6DAY"
+        case .afterEvent7Day: "AFTER_EVENT_7DAY"
+        case .beforeEvent15Min: "BEFORE_EVENT_15MIN"
+        case .beforeEvent1Day: "BEFORE_EVENT_1DAY"
+        case .beforeEvent1Hour: "BEFORE_EVENT_1HOUR"
+        case .beforeEvent2Day: "BEFORE_EVENT_2DAY"
+        case .eventStart: "EVENT_START"
+        case .rescheduled: "RESCHEDULED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.UpcomingEvents.Request.Create {
+    public enum NotificationSubtypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case afterEvent1Day
+        case afterEvent2Day
+        case afterEvent3Day
+        case afterEvent4Day
+        case afterEvent5Day
+        case afterEvent6Day
+        case afterEvent7Day
+        case beforeEvent15Min
+        case beforeEvent1Day
+        case beforeEvent1Hour
+        case beforeEvent2Day
+        case eventStart
+        case rescheduled
+        case other(String)
+    }
+}

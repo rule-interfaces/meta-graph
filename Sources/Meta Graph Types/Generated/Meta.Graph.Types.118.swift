@@ -24,20 +24,71 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadGenQuestionOption: Hashable, Sendable, JSON.Coded {
-        public var key: String?
-        public var photo: Meta.Graph.Photo?
-        public var value: String?
+    public struct PageCallToAction: Hashable, Sendable, JSON.Coded {
+        public var androidApp: Meta.Graph.Application?
+        public var androidDeeplink: String?
+        public var androidDestinationType: String?
+        public var androidPackageName: String?
+        public var androidUrl: String?
+        public var createdTime: String?
+        public var emailAddress: String?
+        public var from: Meta.Graph.Indirect<Meta.Graph.Page>?
+        public var id: String?
+        public var intlNumberWithPlus: String?
+        public var iphoneApp: Meta.Graph.Application?
+        public var iphoneDeeplink: String?
+        public var iphoneDestinationType: String?
+        public var iphoneUrl: String?
+        public var status: String?
+        public var type: String?
+        public var updatedTime: String?
+        public var webDestinationType: String?
+        public var webUrl: String?
 
         @inline(never)
-        public init(key: String? = nil, photo: Meta.Graph.Photo? = nil, value: String? = nil) {
-            self.key = key
-            self.photo = photo
-            self.value = value
+        public init(
+            androidApp: Meta.Graph.Application? = nil,
+            androidDeeplink: String? = nil,
+            androidDestinationType: String? = nil,
+            androidPackageName: String? = nil,
+            androidUrl: String? = nil,
+            createdTime: String? = nil,
+            emailAddress: String? = nil,
+            from: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
+            id: String? = nil,
+            intlNumberWithPlus: String? = nil,
+            iphoneApp: Meta.Graph.Application? = nil,
+            iphoneDeeplink: String? = nil,
+            iphoneDestinationType: String? = nil,
+            iphoneUrl: String? = nil,
+            status: String? = nil,
+            type: String? = nil,
+            updatedTime: String? = nil,
+            webDestinationType: String? = nil,
+            webUrl: String? = nil
+        ) {
+            self.androidApp = androidApp
+            self.androidDeeplink = androidDeeplink
+            self.androidDestinationType = androidDestinationType
+            self.androidPackageName = androidPackageName
+            self.androidUrl = androidUrl
+            self.createdTime = createdTime
+            self.emailAddress = emailAddress
+            self.from = from
+            self.id = id
+            self.intlNumberWithPlus = intlNumberWithPlus
+            self.iphoneApp = iphoneApp
+            self.iphoneDeeplink = iphoneDeeplink
+            self.iphoneDestinationType = iphoneDestinationType
+            self.iphoneUrl = iphoneUrl
+            self.status = status
+            self.type = type
+            self.updatedTime = updatedTime
+            self.webDestinationType = webDestinationType
+            self.webUrl = webUrl
         }
     }
 }

@@ -21,41 +21,67 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page.Post {
+extension MetaGraphContracts3.Business.Asset {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Experiment: Experiment.Interface, Sendable {
+    public struct Group: Group.Interface, Sendable {
         public protocol Interface {
-            var videoInsights: MetaGraphContracts3.Page.Post.Experiment.VideoInsights { get }
-            func get(pagePostExperimentId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PagePostExperiment
-            func delete(pagePostExperimentId: String) async throws(Meta.Graph.Failure) -> JSON
+            var assignedUsers: MetaGraphContracts3.Business.Asset.Group.AssignedUsers { get }
+            var containedAdaccounts: MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts { get }
+            var containedApplications: MetaGraphContracts3.Business.Asset.Group.ContainedApplications { get }
+            var containedCustomConversions: MetaGraphContracts3.Business.Asset.Group.ContainedCustomConversions { get }
+            var containedInstagramAccounts: MetaGraphContracts3.Business.Asset.Group.ContainedInstagramAccounts { get }
+            var containedPages: MetaGraphContracts3.Business.Asset.Group.ContainedPages { get }
+            var containedPixels: MetaGraphContracts3.Business.Asset.Group.ContainedPixels { get }
+            var containedProductCatalogs: MetaGraphContracts3.Business.Asset.Group.ContainedProductCatalogs { get }
+            func get(businessAssetGroupId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup
+            func update(businessAssetGroupId: String, _ request: MetaGraphContracts3.Business.Asset.Group.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Experiment: HTTP.Interface {}
+extension MetaGraphContracts3.Business.Asset.Group: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Post.Experiment.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.Asset.Group.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pagePostExperimentId
+        \.businessAssetGroupId
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Experiment.Delete: HTTP.Operation {
+extension MetaGraphContracts3.Business.Asset.Group.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
+        .post
         "v27.0"
-        \.pagePostExperimentId
+        \.businessAssetGroupId
+        HTTP.Body.form(MetaGraphContracts3.Business.Asset.Group.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.Asset.Group {
+    public enum Request {}
+}
+
+extension MetaGraphContracts3.Business.Asset.Group.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var name: String?
+
+        public init(name: String? = nil) {
+            self.name = name
+        }
     }
 }

@@ -21,25 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject {
-    public struct LinkedApplication: Sendable {
+extension Meta.Graph.Path.Offsite {
+    public struct OffsiteSignalContainerBusinessObject: Sendable {
         package let contract: MetaGraphContracts.API
         package let offsiteSignalContainerBusinessObjectId: String
     }
 }
 
-extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject {
-    public var linkedApplication: Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject.LinkedApplication {
+extension Meta.Graph.Path.Offsite {
+    public func offsiteSignalContainerBusinessObject(_ offsiteSignalContainerBusinessObjectId: String) -> Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject {
         .init(contract: contract, offsiteSignalContainerBusinessObjectId: offsiteSignalContainerBusinessObjectId)
     }
 }
 
-extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject.LinkedApplication {
-    public func get() async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.offsite.signalContainerBusinessObject.linkedApplication.get(offsiteSignalContainerBusinessObjectId: self.offsiteSignalContainerBusinessObjectId)
+extension Meta.Graph.Path.Offsite.OffsiteSignalContainerBusinessObject {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.OffsiteSignalContainerBusinessObject {
+        try await self.contract.offsite.signalContainerBusinessObject.get(offsiteSignalContainerBusinessObjectId: self.offsiteSignalContainerBusinessObjectId)
     }
 }

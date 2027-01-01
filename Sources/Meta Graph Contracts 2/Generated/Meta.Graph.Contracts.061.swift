@@ -23,29 +23,16 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OwnedWhatsappBusinessAccounts: OwnedWhatsappBusinessAccounts.Interface, Sendable {
+    public struct Light: Light.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            var adgroup: MetaGraphContracts2.Ad.Light.Adgroup { get }
+            var campaign: MetaGraphContracts2.Ad.Light.Campaign { get }
         }
     }
 }
 
-extension MetaGraphContracts2.Business.OwnedWhatsappBusinessAccounts: HTTP.Interface {}
-
-extension MetaGraphContracts2.Business.OwnedWhatsappBusinessAccounts.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.businessId
-        "owned_whatsapp_business_accounts"
-    }
-}
+extension MetaGraphContracts2.Ad.Light: HTTP.Interface {}

@@ -26,21 +26,40 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsValueAdjustmentRuleCollection: Hashable, Sendable, JSON.Coded {
+    public struct PublisherBlockList: Hashable, Sendable, JSON.Coded {
+        public var appPublishers: [Meta.Graph.AppPublisher]?
+        public var businessOwnerId: String?
         public var id: String?
-        public var isDefaultSetting: Bool?
-        public var lastAttachTime: String?
+        public var isAutoBlockingOn: Bool?
+        public var isEligibleAtCampaignLevel: Bool?
+        public var lastUpdateTime: String?
+        public var lastUpdateUser: String?
         public var name: String?
-        public var productType: String?
-        public var status: String?
+        public var ownerAdAccountId: String?
+        public var webPublishers: [Meta.Graph.WebPublisher]?
 
-        public init(id: String? = nil, isDefaultSetting: Bool? = nil, lastAttachTime: String? = nil, name: String? = nil, productType: String? = nil, status: String? = nil) {
+        public init(
+            appPublishers: [Meta.Graph.AppPublisher]? = nil,
+            businessOwnerId: String? = nil,
+            id: String? = nil,
+            isAutoBlockingOn: Bool? = nil,
+            isEligibleAtCampaignLevel: Bool? = nil,
+            lastUpdateTime: String? = nil,
+            lastUpdateUser: String? = nil,
+            name: String? = nil,
+            ownerAdAccountId: String? = nil,
+            webPublishers: [Meta.Graph.WebPublisher]? = nil
+        ) {
+            self.appPublishers = appPublishers
+            self.businessOwnerId = businessOwnerId
             self.id = id
-            self.isDefaultSetting = isDefaultSetting
-            self.lastAttachTime = lastAttachTime
+            self.isAutoBlockingOn = isAutoBlockingOn
+            self.isEligibleAtCampaignLevel = isEligibleAtCampaignLevel
+            self.lastUpdateTime = lastUpdateTime
+            self.lastUpdateUser = lastUpdateUser
             self.name = name
-            self.productType = productType
-            self.status = status
+            self.ownerAdAccountId = ownerAdAccountId
+            self.webPublishers = webPublishers
         }
     }
 }

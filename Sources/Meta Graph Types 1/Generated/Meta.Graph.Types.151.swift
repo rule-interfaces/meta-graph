@@ -21,30 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeRegionalRegulationDisclaimerForm: Hashable, Sendable, Form.Coded {
-        public var australiaFinserv: [String: String]?
-        public var indiaFinserv: [String: String]?
-        public var singaporeUniversal: [String: String]?
-        public var taiwanFinserv: [String: String]?
-        public var taiwanUniversal: [String: String]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SiteLink: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var linkImageHash: String?
+        public var linkTitle: String?
+        public var linkType: String?
+        public var linkUrl: String?
 
-        public init(
-            australiaFinserv: [String: String]? = nil,
-            indiaFinserv: [String: String]? = nil,
-            singaporeUniversal: [String: String]? = nil,
-            taiwanFinserv: [String: String]? = nil,
-            taiwanUniversal: [String: String]? = nil
-        ) {
-            self.australiaFinserv = australiaFinserv
-            self.indiaFinserv = indiaFinserv
-            self.singaporeUniversal = singaporeUniversal
-            self.taiwanFinserv = taiwanFinserv
-            self.taiwanUniversal = taiwanUniversal
+        public init(id: String? = nil, linkImageHash: String? = nil, linkTitle: String? = nil, linkType: String? = nil, linkUrl: String? = nil) {
+            self.id = id
+            self.linkImageHash = linkImageHash
+            self.linkTitle = linkTitle
+            self.linkType = linkType
+            self.linkUrl = linkUrl
         }
     }
 }

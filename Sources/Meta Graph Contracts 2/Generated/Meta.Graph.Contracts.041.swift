@@ -26,26 +26,27 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Campaign.Group {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Creditcards: Creditcards.Interface, Sendable {
+    public struct BudgetSchedules: BudgetSchedules.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func budgetSchedules(adCampaignGroupBudgetSchedulesId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdCampaignGroupBudgetSchedulesPost
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Creditcards: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Campaign.Group.BudgetSchedules: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Creditcards.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Campaign.Group.BudgetSchedules.BudgetSchedules: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .post
         "v27.0"
-        \.businessId
-        "creditcards"
+        \.adCampaignGroupBudgetSchedulesId
+        "budget_schedules"
     }
 }

@@ -32,39 +32,50 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Likes: Likes.Interface, Sendable {
+    public struct Clients: Clients.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.Likes.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func delete(businessId: String, _ query: MetaGraphContracts3.Business.Clients.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Likes: HTTP.Interface {}
+extension MetaGraphContracts3.Business.Clients: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Likes.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.Clients.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "likes"
-        HTTP.Query.form(MetaGraphContracts3.Page.Likes.Request.GetQuery.self)
+        \.businessId
+        "clients"
     }
 }
 
-extension MetaGraphContracts3.Page.Likes {
+extension MetaGraphContracts3.Business.Clients.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.businessId
+        "clients"
+        HTTP.Query.form(MetaGraphContracts3.Business.Clients.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.Clients {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Likes.Request {
+extension MetaGraphContracts3.Business.Clients.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var targetId: String?
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var business: String
 
-        public init(targetId: String? = nil) {
-            self.targetId = targetId
+        public init(business: String) {
+            self.business = business
         }
     }
 }

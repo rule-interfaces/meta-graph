@@ -23,29 +23,15 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts9.TransactableItem {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ChannelsToIntegrityStatus: ChannelsToIntegrityStatus.Interface, Sendable {
+    public struct MediaTitles: MediaTitles.Interface, Sendable {
         public protocol Interface {
-            func get(transactableItemId: String) async throws(Meta.Graph.Failure) -> JSON
+            var mediaTitles: MetaGraphContracts9.ProductFeed.MediaTitles.MediaTitles { get }
         }
     }
 }
 
-extension MetaGraphContracts9.TransactableItem.ChannelsToIntegrityStatus: HTTP.Interface {}
-
-extension MetaGraphContracts9.TransactableItem.ChannelsToIntegrityStatus.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.transactableItemId
-        "channels_to_integrity_status"
-    }
-}
+extension MetaGraphContracts9.ProductFeed.MediaTitles: HTTP.Interface {}

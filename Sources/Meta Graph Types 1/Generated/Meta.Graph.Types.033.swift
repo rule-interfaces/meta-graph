@@ -26,24 +26,34 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsStartYourDayWidget: Hashable, Sendable, JSON.Coded {
+    public struct AdsConversionGoal: Hashable, Sendable, JSON.Coded {
+        public var adAccountId: String?
+        public var conversionEventValueSource: String?
+        public var description: String?
+        public var goalCreationMethod: String?
         public var id: String?
-        public var widgetId: String?
+        public var name: String?
+        public var performanceGoal: String?
+        public var updateStatus: String?
 
-        public init(id: String? = nil, widgetId: String? = nil) {
+        public init(
+            adAccountId: String? = nil,
+            conversionEventValueSource: String? = nil,
+            description: String? = nil,
+            goalCreationMethod: String? = nil,
+            id: String? = nil,
+            name: String? = nil,
+            performanceGoal: String? = nil,
+            updateStatus: String? = nil
+        ) {
+            self.adAccountId = adAccountId
+            self.conversionEventValueSource = conversionEventValueSource
+            self.description = description
+            self.goalCreationMethod = goalCreationMethod
             self.id = id
-            self.widgetId = widgetId
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsSubscriptionDelete: Hashable, Sendable, JSON.Coded {
-        public var success: Bool?
-
-        public init(success: Bool? = nil) {
-            self.success = success
+            self.name = name
+            self.performanceGoal = performanceGoal
+            self.updateStatus = updateStatus
         }
     }
 }

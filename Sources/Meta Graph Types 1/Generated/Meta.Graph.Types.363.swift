@@ -21,18 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct IGLiveMediaReactionsForm: Hashable, Sendable, Form.Coded {
-        public var reactions: [[String: String]]?
-        public var totalReactions: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct LeadGenPrivacyPolicy: Hashable, Sendable, JSON.Coded {
+        public var linkText: String?
+        public var url: String?
 
-        public init(reactions: [[String: String]]? = nil, totalReactions: Int64? = nil) {
-            self.reactions = reactions
-            self.totalReactions = totalReactions
+        public init(linkText: String? = nil, url: String? = nil) {
+            self.linkText = linkText
+            self.url = url
         }
     }
 }

@@ -26,19 +26,37 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessengerCallSettings: Hashable, Sendable, JSON.Coded {
-        public var audioEnabled: Bool?
-        public var callHours: JSON?
-        public var callRouting: JSON?
-        public var iconEnabled: Bool?
-        public var videoEnabled: Bool?
+    public struct ImageCopyrightDispute: Hashable, Sendable, JSON.Coded {
+        public var appealFormData: String?
+        public var disputeFormData: String?
+        public var expirationTime: String?
+        public var id: String?
+        public var matchId: String?
+        public var status: String?
+        public var timeAppealed: String?
+        public var timeCreated: String?
+        public var timeUpdated: String?
 
-        public init(audioEnabled: Bool? = nil, callHours: JSON? = nil, callRouting: JSON? = nil, iconEnabled: Bool? = nil, videoEnabled: Bool? = nil) {
-            self.audioEnabled = audioEnabled
-            self.callHours = callHours
-            self.callRouting = callRouting
-            self.iconEnabled = iconEnabled
-            self.videoEnabled = videoEnabled
+        public init(
+            appealFormData: String? = nil,
+            disputeFormData: String? = nil,
+            expirationTime: String? = nil,
+            id: String? = nil,
+            matchId: String? = nil,
+            status: String? = nil,
+            timeAppealed: String? = nil,
+            timeCreated: String? = nil,
+            timeUpdated: String? = nil
+        ) {
+            self.appealFormData = appealFormData
+            self.disputeFormData = disputeFormData
+            self.expirationTime = expirationTime
+            self.id = id
+            self.matchId = matchId
+            self.status = status
+            self.timeAppealed = timeAppealed
+            self.timeCreated = timeCreated
+            self.timeUpdated = timeUpdated
         }
     }
 }

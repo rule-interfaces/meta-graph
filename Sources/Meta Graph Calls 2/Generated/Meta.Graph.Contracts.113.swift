@@ -23,27 +23,40 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_7
 
-extension Meta.Graph.Path.Extended.ExtendedCredit {
-    public struct ExtendedCreditInvoiceGroups: Sendable {
+extension Meta.Graph.Path.Extended {
+    public struct ExtendedCredit: Sendable {
         package let contract: MetaGraphContracts.API
         package let extendedCreditId: String
     }
 }
 
-extension Meta.Graph.Path.Extended.ExtendedCredit {
-    public var extendedCreditInvoiceGroups: Meta.Graph.Path.Extended.ExtendedCredit.ExtendedCreditInvoiceGroups { .init(contract: contract, extendedCreditId: extendedCreditId) }
+extension Meta.Graph.Path.Extended {
+    public func extendedCredit(_ extendedCreditId: String) -> Meta.Graph.Path.Extended.ExtendedCredit { .init(contract: contract, extendedCreditId: extendedCreditId) }
 }
 
-extension Meta.Graph.Path.Extended.ExtendedCredit.ExtendedCreditInvoiceGroups {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.extended.credit.extendedCreditInvoiceGroups.get(extendedCreditId: self.extendedCreditId) }
+extension Meta.Graph.Path.Extended.ExtendedCredit {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCredit { try await self.contract.extended.credit.get(extendedCreditId: self.extendedCreditId) }
 
-    public func create(emails: [String], name: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditInvoiceGroup {
-        try await self.contract.extended.credit.extendedCreditInvoiceGroups.create(
+    public func whatsappCreditAttach(wabaCurrency: String, wabaId: String) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.extended.credit.whatsappCreditAttach(
             extendedCreditId: self.extendedCreditId,
-            MetaGraphContracts5.Extended.Credit.ExtendedCreditInvoiceGroups.Request.Create(emails: emails, name: name)
+            MetaGraphContracts7.Extended.Credit.Request.WhatsappCreditAttach(wabaCurrency: wabaCurrency, wabaId: wabaId)
+        )
+    }
+
+    public func whatsappCreditSharing(receivingBusinessId: String) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.extended.credit.whatsappCreditSharing(
+            extendedCreditId: self.extendedCreditId,
+            MetaGraphContracts7.Extended.Credit.Request.WhatsappCreditSharing(receivingBusinessId: receivingBusinessId)
+        )
+    }
+
+    public func whatsappCreditSharingAndAttach(wabaCurrency: String, wabaId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditAllocationConfig {
+        try await self.contract.extended.credit.whatsappCreditSharingAndAttach(
+            extendedCreditId: self.extendedCreditId,
+            MetaGraphContracts7.Extended.Credit.Request.WhatsappCreditSharingAndAttach(wabaCurrency: wabaCurrency, wabaId: wabaId)
         )
     }
 }

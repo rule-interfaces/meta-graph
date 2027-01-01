@@ -26,13 +26,21 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdAsyncRequestSetNotificationResult: Hashable, Sendable, JSON.Coded {
-        public var response: String?
-        public var status: String?
+    public struct AdCampaignIssuesInfo: Hashable, Sendable, JSON.Coded {
+        public var errorCode: Int64?
+        public var errorMessage: String?
+        public var errorSummary: String?
+        public var errorType: String?
+        public var level: String?
+        public var mid: String?
 
-        public init(response: String? = nil, status: String? = nil) {
-            self.response = response
-            self.status = status
+        public init(errorCode: Int64? = nil, errorMessage: String? = nil, errorSummary: String? = nil, errorType: String? = nil, level: String? = nil, mid: String? = nil) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.errorSummary = errorSummary
+            self.errorType = errorType
+            self.level = level
+            self.mid = mid
         }
     }
 }

@@ -28,24 +28,23 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog.Activities {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Item: Item.Interface, Sendable {
+    public struct MailingAddress: MailingAddress.Interface, Sendable {
         public protocol Interface {
-            func delete(productCatalogActivitiesItemId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogActivitiesItemDelete
+            func get(mailingAddressId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MailingAddress
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Activities.Item: HTTP.Interface {}
+extension MetaGraphContracts8.MailingAddress: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Activities.Item.Delete: HTTP.Operation {
+extension MetaGraphContracts8.MailingAddress.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
+        .get
         "v27.0"
-        \.productCatalogActivitiesItemId
+        \.mailingAddressId
     }
 }

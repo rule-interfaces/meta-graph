@@ -23,23 +23,23 @@
 
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.Business {
-    public struct BusinessFranchiseConfig: Sendable {
+    public struct BusinessCreativeFolder: Sendable {
         package let contract: MetaGraphContracts.API
-        package let businessFranchiseConfigId: String
+        package let businessCreativeFolderId: String
     }
 }
 
 extension Meta.Graph.Path.Business {
-    public func businessFranchiseConfig(_ businessFranchiseConfigId: String) -> Meta.Graph.Path.Business.BusinessFranchiseConfig {
-        .init(contract: contract, businessFranchiseConfigId: businessFranchiseConfigId)
+    public func businessCreativeFolder(_ businessCreativeFolderId: String) -> Meta.Graph.Path.Business.BusinessCreativeFolder {
+        .init(contract: contract, businessCreativeFolderId: businessCreativeFolderId)
     }
 }
 
-extension Meta.Graph.Path.Business.BusinessFranchiseConfig {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessFranchiseConfig {
-        try await self.contract.business.franchiseConfig.get(businessFranchiseConfigId: self.businessFranchiseConfigId)
+extension Meta.Graph.Path.Business.BusinessCreativeFolder {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessCreativeFolder {
+        try await self.contract.business.creativeFolder.get(businessCreativeFolderId: self.businessCreativeFolderId)
     }
 }

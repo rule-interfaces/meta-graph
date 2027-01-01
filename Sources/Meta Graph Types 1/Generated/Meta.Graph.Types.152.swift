@@ -21,36 +21,39 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeTemplateURLSpecForm: Hashable, Sendable, Form.Coded {
-        public var android: [String: String]?
-        public var config: [String: String]?
-        public var ios: [String: String]?
-        public var ipad: [String: String]?
-        public var iphone: [String: String]?
-        public var web: [String: String]?
-        public var windowsPhone: [String: String]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct StoreLocation: Hashable, Sendable, JSON.Coded {
+        public var fullAddress: String?
+        public var hours: JSON?
+        public var id: String?
+        public var phoneNumber: String?
+        public var pickupOptions: [String]?
+        public var priceRange: String?
+        public var storeCode: String?
+        public var zipCode: String?
 
         public init(
-            android: [String: String]? = nil,
-            config: [String: String]? = nil,
-            ios: [String: String]? = nil,
-            ipad: [String: String]? = nil,
-            iphone: [String: String]? = nil,
-            web: [String: String]? = nil,
-            windowsPhone: [String: String]? = nil
+            fullAddress: String? = nil,
+            hours: JSON? = nil,
+            id: String? = nil,
+            phoneNumber: String? = nil,
+            pickupOptions: [String]? = nil,
+            priceRange: String? = nil,
+            storeCode: String? = nil,
+            zipCode: String? = nil
         ) {
-            self.android = android
-            self.config = config
-            self.ios = ios
-            self.ipad = ipad
-            self.iphone = iphone
-            self.web = web
-            self.windowsPhone = windowsPhone
+            self.fullAddress = fullAddress
+            self.hours = hours
+            self.id = id
+            self.phoneNumber = phoneNumber
+            self.pickupOptions = pickupOptions
+            self.priceRange = priceRange
+            self.storeCode = storeCode
+            self.zipCode = zipCode
         }
     }
 }

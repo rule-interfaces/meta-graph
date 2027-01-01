@@ -24,48 +24,37 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdRule: Hashable, Sendable, JSON.Coded {
-        public var accountId: String?
-        public var createdBy: Meta.Graph.User?
+    public struct AdLabel: Hashable, Sendable, JSON.Coded {
+        public var account: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
         public var createdTime: String?
-        public var disableErrorCode: Int64?
-        public var evaluationSpec: Meta.Graph.AdRuleEvaluationSpec?
-        public var executionSpec: Meta.Graph.AdRuleExecutionSpec?
         public var id: String?
         public var name: String?
-        public var scheduleSpec: Meta.Graph.AdRuleScheduleSpec?
-        public var status: String?
         public var updatedTime: String?
 
-        @inline(never)
-        public init(
-            accountId: String? = nil,
-            createdBy: Meta.Graph.User? = nil,
-            createdTime: String? = nil,
-            disableErrorCode: Int64? = nil,
-            evaluationSpec: Meta.Graph.AdRuleEvaluationSpec? = nil,
-            executionSpec: Meta.Graph.AdRuleExecutionSpec? = nil,
-            id: String? = nil,
-            name: String? = nil,
-            scheduleSpec: Meta.Graph.AdRuleScheduleSpec? = nil,
-            status: String? = nil,
-            updatedTime: String? = nil
-        ) {
-            self.accountId = accountId
-            self.createdBy = createdBy
+        public init(account: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil, createdTime: String? = nil, id: String? = nil, name: String? = nil, updatedTime: String? = nil) {
+            self.account = account
             self.createdTime = createdTime
-            self.disableErrorCode = disableErrorCode
-            self.evaluationSpec = evaluationSpec
-            self.executionSpec = executionSpec
             self.id = id
             self.name = name
-            self.scheduleSpec = scheduleSpec
-            self.status = status
             self.updatedTime = updatedTime
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PlayableContent: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var name: String?
+        public var owner: Meta.Graph.Profile?
+
+        public init(id: String? = nil, name: String? = nil, owner: Meta.Graph.Profile? = nil) {
+            self.id = id
+            self.name = name
+            self.owner = owner
         }
     }
 }

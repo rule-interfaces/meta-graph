@@ -22,23 +22,19 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.Catalog {
-    public struct CatalogSmartPixelSettings: Sendable {
+    public struct CatalogItemOverride: Sendable {
         package let contract: MetaGraphContracts.API
-        package let catalogSmartPixelSettingsId: String
+        package let catalogItemOverrideId: String
     }
 }
 
 extension Meta.Graph.Path.Catalog {
-    public func catalogSmartPixelSettings(_ catalogSmartPixelSettingsId: String) -> Meta.Graph.Path.Catalog.CatalogSmartPixelSettings {
-        .init(contract: contract, catalogSmartPixelSettingsId: catalogSmartPixelSettingsId)
-    }
+    public func catalogItemOverride(_ catalogItemOverrideId: String) -> Meta.Graph.Path.Catalog.CatalogItemOverride { .init(contract: contract, catalogItemOverrideId: catalogItemOverrideId) }
 }
 
-extension Meta.Graph.Path.Catalog.CatalogSmartPixelSettings {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogSmartPixelSettings {
-        try await self.contract.catalog.smartPixelSettings.get(catalogSmartPixelSettingsId: self.catalogSmartPixelSettingsId)
-    }
+extension Meta.Graph.Path.Catalog.CatalogItemOverride {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogItemOverride { try await self.contract.catalog.itemOverride.get(catalogItemOverrideId: self.catalogItemOverrideId) }
 }

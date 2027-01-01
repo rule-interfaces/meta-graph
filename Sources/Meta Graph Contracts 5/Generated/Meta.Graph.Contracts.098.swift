@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Destination {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ChannelsToIntegrityStatus: ChannelsToIntegrityStatus.Interface, Sendable {
+    public struct Purchases: Purchases.Interface, Sendable {
         public protocol Interface {
-            func get(destinationId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(applicationId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Destination.ChannelsToIntegrityStatus: HTTP.Interface {}
+extension MetaGraphContracts5.Application.Purchases: HTTP.Interface {}
 
-extension MetaGraphContracts5.Destination.ChannelsToIntegrityStatus.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.Purchases.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.destinationId
-        "channels_to_integrity_status"
+        \.applicationId
+        "purchases"
     }
 }

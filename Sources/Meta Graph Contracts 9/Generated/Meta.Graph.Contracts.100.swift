@@ -32,117 +32,49 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.User {
+extension MetaGraphContracts9.ProductFeed.Upload.Errors {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Accounts: Accounts.Interface, Sendable {
+    public struct Errors: Errors.Interface, Sendable {
         public protocol Interface {
-            func list(userId: String, _ query: MetaGraphContracts9.User.Accounts.Request.ListQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.PageList
-            func create(userId: String, _ request: MetaGraphContracts9.User.Accounts.Request.Create) async throws(Meta.Graph.Failure) -> JSON
+            func get(productFeedUploadErrorsId: String, _ query: MetaGraphContracts9.ProductFeed.Upload.Errors.Errors.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.User.Accounts: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Upload.Errors.Errors: HTTP.Interface {}
 
-extension MetaGraphContracts9.User.Accounts.List: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Upload.Errors.Errors.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.userId
-        "accounts"
-        HTTP.Query.form(MetaGraphContracts9.User.Accounts.Request.ListQuery.self)
+        \.productFeedUploadErrorsId
+        "errors"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.Upload.Errors.Errors.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.User.Accounts.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.userId
-        "accounts"
-        HTTP.Body.form(MetaGraphContracts9.User.Accounts.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts9.User.Accounts {
+extension MetaGraphContracts9.ProductFeed.Upload.Errors.Errors {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.User.Accounts.Request {
+extension MetaGraphContracts9.ProductFeed.Upload.Errors.Errors.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var adId: String?
-        public var isPlace: Bool?
-        public var isPromotable: Bool?
-        public var fields: Meta.Graph.Joined<String>?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var errorPriority: String?
+        public var fields: String?
         public var limit: Int64?
+        public var summary: String?
 
-        public init(adId: String? = nil, isPlace: Bool? = nil, isPromotable: Bool? = nil, fields: Meta.Graph.Joined<String>? = nil, limit: Int64? = nil) {
-            self.adId = adId
-            self.isPlace = isPlace
-            self.isPromotable = isPromotable
+        public init(after: String? = nil, before: String? = nil, errorPriority: String? = nil, fields: String? = nil, limit: Int64? = nil, summary: String? = nil) {
+            self.after = after
+            self.before = before
+            self.errorPriority = errorPriority
             self.fields = fields
             self.limit = limit
-        }
-    }
-}
-
-extension MetaGraphContracts9.User.Accounts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var name: String
-        public var about: String?
-        public var address: String?
-        public var category: Int64?
-        public var categoryEnum: String?
-        public var categoryList: [String]?
-        public var cityId: String?
-        public var coordinates: [String: String]?
-        public var coverPhoto: [String: String]?
-        public var description: String?
-        public var ignoreCoordinateWarnings: Bool?
-        public var location: [String: String]?
-        public var phone: String?
-        public var picture: String?
-        public var website: String?
-        public var zip: String?
-
-        public init(
-            name: String,
-            about: String? = nil,
-            address: String? = nil,
-            category: Int64? = nil,
-            categoryEnum: String? = nil,
-            categoryList: [String]? = nil,
-            cityId: String? = nil,
-            coordinates: [String: String]? = nil,
-            coverPhoto: [String: String]? = nil,
-            description: String? = nil,
-            ignoreCoordinateWarnings: Bool? = nil,
-            location: [String: String]? = nil,
-            phone: String? = nil,
-            picture: String? = nil,
-            website: String? = nil,
-            zip: String? = nil
-        ) {
-            self.name = name
-            self.about = about
-            self.address = address
-            self.category = category
-            self.categoryEnum = categoryEnum
-            self.categoryList = categoryList
-            self.cityId = cityId
-            self.coordinates = coordinates
-            self.coverPhoto = coverPhoto
-            self.description = description
-            self.ignoreCoordinateWarnings = ignoreCoordinateWarnings
-            self.location = location
-            self.phone = phone
-            self.picture = picture
-            self.website = website
-            self.zip = zip
+            self.summary = summary
         }
     }
 }

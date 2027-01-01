@@ -21,120 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Account.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AdStudies: AdStudies.Interface, Sendable {
+    public struct Videos: Videos.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(businessId: String, _ request: MetaGraphContracts2.Business.AdStudies.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudy
+            var advideos: MetaGraphContracts2.Ad.Account.Ad.Videos.Advideos { get }
         }
     }
 }
 
-extension MetaGraphContracts2.Business.AdStudies: HTTP.Interface {}
-
-extension MetaGraphContracts2.Business.AdStudies.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.businessId
-        "ad_studies"
-    }
-}
-
-extension MetaGraphContracts2.Business.AdStudies.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessId
-        "ad_studies"
-        HTTP.Body.form(MetaGraphContracts2.Business.AdStudies.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.AdStudies {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.AdStudies.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var cells: [[String: String]]
-        public var endTime: Int64
-        public var name: String
-        public var startTime: Int64
-        public var clientBusiness: String?
-        public var confidenceLevel: Double?
-        public var cooldownStartTime: Int64?
-        public var creativeTestConfig: [String: String]?
-        public var description: String?
-        public var executionOptions: [String]?
-        public var objectives: [[String: String]]?
-        public var observationEndTime: Int64?
-        public var type: MetaGraphContracts2.Business.AdStudies.Request.Create.TypeValue?
-        public var viewers: [Int64]?
-
-        public init(
-            cells: [[String: String]],
-            endTime: Int64,
-            name: String,
-            startTime: Int64,
-            clientBusiness: String? = nil,
-            confidenceLevel: Double? = nil,
-            cooldownStartTime: Int64? = nil,
-            creativeTestConfig: [String: String]? = nil,
-            description: String? = nil,
-            executionOptions: [String]? = nil,
-            objectives: [[String: String]]? = nil,
-            observationEndTime: Int64? = nil,
-            type: MetaGraphContracts2.Business.AdStudies.Request.Create.TypeValue? = nil,
-            viewers: [Int64]? = nil
-        ) {
-            self.cells = cells
-            self.endTime = endTime
-            self.name = name
-            self.startTime = startTime
-            self.clientBusiness = clientBusiness
-            self.confidenceLevel = confidenceLevel
-            self.cooldownStartTime = cooldownStartTime
-            self.creativeTestConfig = creativeTestConfig
-            self.description = description
-            self.executionOptions = executionOptions
-            self.objectives = objectives
-            self.observationEndTime = observationEndTime
-            self.type = type
-            self.viewers = viewers
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.AdStudies.Request.Create.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.AdStudies.Request.Create {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case backendAbTesting = "BACKEND_AB_TESTING"
-        case continuousLiftConfig = "CONTINUOUS_LIFT_CONFIG"
-        case creativeSpendEnforcement = "CREATIVE_SPEND_ENFORCEMENT"
-        case geoLift = "GEO_LIFT"
-        case lift = "LIFT"
-        case portfolioOptimizer = "PORTFOLIO_OPTIMIZER"
-        case splitTest = "SPLIT_TEST"
-        case versionControl = "VERSION_CONTROL"
-    }
-}
+extension MetaGraphContracts2.Ad.Account.Ad.Videos: HTTP.Interface {}

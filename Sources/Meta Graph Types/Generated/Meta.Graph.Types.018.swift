@@ -24,35 +24,119 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdSavedKeywords: Hashable, Sendable, JSON.Coded {
-        public var account: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
+    public struct AdAccountCreationRequest: Hashable, Sendable, JSON.Coded {
+        public var adAccountsCurrency: String?
+        public var adAccountsInfo: [JSON]?
+        public var additionalComment: String?
+        public var addressInChinese: String?
+        public var addressInEnglish: JSON?
+        public var addressInLocalLanguage: String?
+        public var advertiserBusiness: Meta.Graph.Business?
+        public var appealReason: JSON?
+        public var business: Meta.Graph.Business?
+        public var businessRegistrationId: String?
+        public var chineseLegalEntityName: String?
+        public var contact: JSON?
+        public var creator: Meta.Graph.User?
+        public var creditCardId: String?
+        public var disapprovalReasons: [JSON]?
+        public var englishLegalEntityName: String?
+        public var extendedCreditId: String?
         public var id: String?
-        public var keywords: Meta.Graph.AdKeywords?
-        public var name: String?
-        public var runStatus: String?
+        public var isSmb: Bool?
+        public var isTest: Bool?
+        public var legalEntityNameInLocalLanguage: String?
+        public var oeRequestId: String?
+        public var officialWebsiteUrl: String?
+        public var planningAgencyBusiness: Meta.Graph.Business?
+        public var planningAgencyBusinessId: String?
+        public var promotableAppIds: [String]?
+        public var promotablePageIds: [String]?
+        public var promotableUrls: [String]?
+        public var requestChangeReasons: [JSON]?
+        public var status: String?
+        public var subvertical: String?
+        public var subverticalV2: String?
         public var timeCreated: String?
-        public var timeUpdated: String?
+        public var vertical: String?
+        public var verticalV2: String?
 
+        @inline(never)
         public init(
-            account: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil,
+            adAccountsCurrency: String? = nil,
+            adAccountsInfo: [JSON]? = nil,
+            additionalComment: String? = nil,
+            addressInChinese: String? = nil,
+            addressInEnglish: JSON? = nil,
+            addressInLocalLanguage: String? = nil,
+            advertiserBusiness: Meta.Graph.Business? = nil,
+            appealReason: JSON? = nil,
+            business: Meta.Graph.Business? = nil,
+            businessRegistrationId: String? = nil,
+            chineseLegalEntityName: String? = nil,
+            contact: JSON? = nil,
+            creator: Meta.Graph.User? = nil,
+            creditCardId: String? = nil,
+            disapprovalReasons: [JSON]? = nil,
+            englishLegalEntityName: String? = nil,
+            extendedCreditId: String? = nil,
             id: String? = nil,
-            keywords: Meta.Graph.AdKeywords? = nil,
-            name: String? = nil,
-            runStatus: String? = nil,
+            isSmb: Bool? = nil,
+            isTest: Bool? = nil,
+            legalEntityNameInLocalLanguage: String? = nil,
+            oeRequestId: String? = nil,
+            officialWebsiteUrl: String? = nil,
+            planningAgencyBusiness: Meta.Graph.Business? = nil,
+            planningAgencyBusinessId: String? = nil,
+            promotableAppIds: [String]? = nil,
+            promotablePageIds: [String]? = nil,
+            promotableUrls: [String]? = nil,
+            requestChangeReasons: [JSON]? = nil,
+            status: String? = nil,
+            subvertical: String? = nil,
+            subverticalV2: String? = nil,
             timeCreated: String? = nil,
-            timeUpdated: String? = nil
+            vertical: String? = nil,
+            verticalV2: String? = nil
         ) {
-            self.account = account
+            self.adAccountsCurrency = adAccountsCurrency
+            self.adAccountsInfo = adAccountsInfo
+            self.additionalComment = additionalComment
+            self.addressInChinese = addressInChinese
+            self.addressInEnglish = addressInEnglish
+            self.addressInLocalLanguage = addressInLocalLanguage
+            self.advertiserBusiness = advertiserBusiness
+            self.appealReason = appealReason
+            self.business = business
+            self.businessRegistrationId = businessRegistrationId
+            self.chineseLegalEntityName = chineseLegalEntityName
+            self.contact = contact
+            self.creator = creator
+            self.creditCardId = creditCardId
+            self.disapprovalReasons = disapprovalReasons
+            self.englishLegalEntityName = englishLegalEntityName
+            self.extendedCreditId = extendedCreditId
             self.id = id
-            self.keywords = keywords
-            self.name = name
-            self.runStatus = runStatus
+            self.isSmb = isSmb
+            self.isTest = isTest
+            self.legalEntityNameInLocalLanguage = legalEntityNameInLocalLanguage
+            self.oeRequestId = oeRequestId
+            self.officialWebsiteUrl = officialWebsiteUrl
+            self.planningAgencyBusiness = planningAgencyBusiness
+            self.planningAgencyBusinessId = planningAgencyBusinessId
+            self.promotableAppIds = promotableAppIds
+            self.promotablePageIds = promotablePageIds
+            self.promotableUrls = promotableUrls
+            self.requestChangeReasons = requestChangeReasons
+            self.status = status
+            self.subvertical = subvertical
+            self.subverticalV2 = subverticalV2
             self.timeCreated = timeCreated
-            self.timeUpdated = timeUpdated
+            self.vertical = vertical
+            self.verticalV2 = verticalV2
         }
     }
 }

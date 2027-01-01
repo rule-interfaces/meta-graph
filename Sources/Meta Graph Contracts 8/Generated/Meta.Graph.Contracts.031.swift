@@ -21,124 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Live.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductSets: ProductSets.Interface, Sendable {
+    public struct AdCampaignConfig: AdCampaignConfig.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.ProductSets.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(productCatalogId: String, _ request: MetaGraphContracts8.ProductCatalog.ProductSets.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductSet
-            func productSets(
-                productCatalogProductSetsId: String,
-                _ request: MetaGraphContracts8.ProductCatalog.ProductSets.Request.ProductSets
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProductSetsPost
+            func get(liveVideoAdCampaignConfigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.LiveVideoAdCampaignConfig
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.ProductSets: HTTP.Interface {}
+extension MetaGraphContracts8.Live.Video.AdCampaignConfig: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.ProductSets.Get: HTTP.Operation {
+extension MetaGraphContracts8.Live.Video.AdCampaignConfig.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "product_sets"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.ProductSets.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.ProductSets.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productCatalogId
-        "product_sets"
-        HTTP.Body.form(MetaGraphContracts8.ProductCatalog.ProductSets.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.ProductSets.ProductSets: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productCatalogProductSetsId
-        "product_sets"
-        HTTP.Body.form(MetaGraphContracts8.ProductCatalog.ProductSets.Request.ProductSets.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.ProductSets {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.ProductSets.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var ancestorId: String?
-        public var hasChildren: Bool?
-        public var parentId: String?
-        public var retailerId: String?
-
-        public init(ancestorId: String? = nil, hasChildren: Bool? = nil, parentId: String? = nil, retailerId: String? = nil) {
-            self.ancestorId = ancestorId
-            self.hasChildren = hasChildren
-            self.parentId = parentId
-            self.retailerId = retailerId
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.ProductSets.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var name: String
-        public var filter: [String: String]?
-        public var metadata: [String: String]?
-        public var orderingInfo: [Int64]?
-        public var publishToShops: [[String: String]]?
-        public var retailerId: String?
-
-        public init(
-            name: String,
-            filter: [String: String]? = nil,
-            metadata: [String: String]? = nil,
-            orderingInfo: [Int64]? = nil,
-            publishToShops: [[String: String]]? = nil,
-            retailerId: String? = nil
-        ) {
-            self.name = name
-            self.filter = filter
-            self.metadata = metadata
-            self.orderingInfo = orderingInfo
-            self.publishToShops = publishToShops
-            self.retailerId = retailerId
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.ProductSets.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ProductSets: Hashable, Sendable, Form.Coded {
-        public var fields: String?
-
-        public init(fields: String? = nil) {
-            self.fields = fields
-        }
+        \.liveVideoAdCampaignConfigId
     }
 }

@@ -22,8 +22,8 @@
 //
 
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_10
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_11
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Video {
     public struct VideoPoll: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.Video.VideoPoll {
     public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.VideoPoll { try await self.contract.video.poll.get(videoPollId: self.videoPollId) }
 
     public func update(
-        action: MetaGraphContracts10.Video.Poll.Request.Update.Action,
+        action: MetaGraphContracts11.Video.Poll.Request.Update.Action,
         closeAfterVoting: Bool? = nil,
         defaultOpen: Bool? = nil,
         showGradient: Bool? = nil,
@@ -48,7 +48,7 @@ extension Meta.Graph.Path.Video.VideoPoll {
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.VideoPoll {
         try await self.contract.video.poll.update(
             videoPollId: self.videoPollId,
-            MetaGraphContracts10.Video.Poll.Request.Update(action: action, closeAfterVoting: closeAfterVoting, defaultOpen: defaultOpen, showGradient: showGradient, showResults: showResults)
+            MetaGraphContracts11.Video.Poll.Request.Update(action: action, closeAfterVoting: closeAfterVoting, defaultOpen: defaultOpen, showGradient: showGradient, showResults: showResults)
         )
     }
 }

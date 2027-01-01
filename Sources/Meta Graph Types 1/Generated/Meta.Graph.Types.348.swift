@@ -21,42 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct HasLeadAccessForm: Hashable, Sendable, Form.Coded {
-        public var appHasLeadsPermission: Bool?
-        public var canAccessLead: Bool?
-        public var enabledLeadAccessManager: Bool?
-        public var failureReason: String?
-        public var failureResolution: String?
-        public var isPageAdmin: Bool?
-        public var pageId: String?
-        public var userHasLeadsPermission: Bool?
-        public var userId: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdRuleSchedule: Hashable, Sendable, JSON.Coded {
+        public var days: [Int64]?
+        public var endMinute: Int64?
+        public var startMinute: Int64?
 
-        public init(
-            appHasLeadsPermission: Bool? = nil,
-            canAccessLead: Bool? = nil,
-            enabledLeadAccessManager: Bool? = nil,
-            failureReason: String? = nil,
-            failureResolution: String? = nil,
-            isPageAdmin: Bool? = nil,
-            pageId: String? = nil,
-            userHasLeadsPermission: Bool? = nil,
-            userId: String? = nil
-        ) {
-            self.appHasLeadsPermission = appHasLeadsPermission
-            self.canAccessLead = canAccessLead
-            self.enabledLeadAccessManager = enabledLeadAccessManager
-            self.failureReason = failureReason
-            self.failureResolution = failureResolution
-            self.isPageAdmin = isPageAdmin
-            self.pageId = pageId
-            self.userHasLeadsPermission = userHasLeadsPermission
-            self.userId = userId
+        public init(days: [Int64]? = nil, endMinute: Int64? = nil, startMinute: Int64? = nil) {
+            self.days = days
+            self.endMinute = endMinute
+            self.startMinute = startMinute
         }
     }
 }

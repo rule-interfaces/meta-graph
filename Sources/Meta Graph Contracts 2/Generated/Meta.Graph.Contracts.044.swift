@@ -21,50 +21,30 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Extendedcredits: Extendedcredits.Interface, Sendable {
+    public struct ColumnSizes: ColumnSizes.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.Extendedcredits.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adColumnSizesId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdColumnSizes
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Extendedcredits: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.ColumnSizes: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Extendedcredits.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.ColumnSizes.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "extendedcredits"
-        HTTP.Query.form(MetaGraphContracts2.Business.Extendedcredits.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Extendedcredits {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.Extendedcredits.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var orderByIsOwnedCredential: Bool?
-
-        public init(orderByIsOwnedCredential: Bool? = nil) {
-            self.orderByIsOwnedCredential = orderByIsOwnedCredential
-        }
+        \.adColumnSizesId
     }
 }

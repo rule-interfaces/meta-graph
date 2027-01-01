@@ -26,14 +26,14 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductItemOffer: Hashable, Sendable, JSON.Coded {
-        public var availabilityArea: [JSON]?
-        public var availabilityRadius: Double?
+    public struct ProductCatalogLocalizationSettings: Hashable, Sendable, JSON.Coded {
+        public var defaultCountry: String?
+        public var defaultLanguage: String?
         public var id: String?
 
-        public init(availabilityArea: [JSON]? = nil, availabilityRadius: Double? = nil, id: String? = nil) {
-            self.availabilityArea = availabilityArea
-            self.availabilityRadius = availabilityRadius
+        public init(defaultCountry: String? = nil, defaultLanguage: String? = nil, id: String? = nil) {
+            self.defaultCountry = defaultCountry
+            self.defaultLanguage = defaultLanguage
             self.id = id
         }
     }

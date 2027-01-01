@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ad.AdAccount {
@@ -38,7 +40,12 @@ extension Meta.Graph.Path.Ad.AdAccount {
 }
 
 extension Meta.Graph.Path.Ad.AdAccount.Targetingvalidation {
-    public func get(idList: [Int64]? = nil, isExclusion: Bool? = nil, nameList: [String]? = nil, targetingList: [[String: String]]? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func get(
+        idList: JSON.Text<[Int64]>? = nil,
+        isExclusion: Bool? = nil,
+        nameList: JSON.Text<[String]>? = nil,
+        targetingList: JSON.Text<[JSON]>? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.targetingvalidation.get(
             adAccountId: self.adAccountId,
             MetaGraphContracts1.Ad.Account.Targetingvalidation.Request.GetQuery(idList: idList, isExclusion: isExclusion, nameList: nameList, targetingList: targetingList)

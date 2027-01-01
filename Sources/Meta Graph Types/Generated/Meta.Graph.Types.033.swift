@@ -24,39 +24,83 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BusinessCreativeFolder: Hashable, Sendable, JSON.Coded {
-        public var business: Meta.Graph.Business?
-        public var creationTime: String?
-        public var creativeInsightPermissions: [[String: String]]?
+    public struct Album: Hashable, Sendable, JSON.Coded {
+        public var backdatedTime: String?
+        public var backdatedTimeGranularity: String?
+        public var canBackdate: Bool?
+        public var canUpload: Bool?
+        public var count: Int64?
+        public var coverPhoto: Meta.Graph.Photo?
+        public var createdTime: String?
         public var description: String?
+        public var editLink: String?
+        public var event: Meta.Graph.Event?
+        public var from: JSON?
         public var id: String?
-        public var mediaLibraryUrl: String?
+        public var isUserFacing: Bool?
+        public var link: String?
+        public var location: String?
+        public var modifiedMajor: String?
         public var name: String?
-        public var ownerBusiness: Meta.Graph.Business?
+        public var photoCount: Int64?
+        public var place: Meta.Graph.Place?
+        public var privacy: String?
+        public var type: String?
+        public var updatedTime: String?
+        public var videoCount: Int64?
 
         @inline(never)
         public init(
-            business: Meta.Graph.Business? = nil,
-            creationTime: String? = nil,
-            creativeInsightPermissions: [[String: String]]? = nil,
+            backdatedTime: String? = nil,
+            backdatedTimeGranularity: String? = nil,
+            canBackdate: Bool? = nil,
+            canUpload: Bool? = nil,
+            count: Int64? = nil,
+            coverPhoto: Meta.Graph.Photo? = nil,
+            createdTime: String? = nil,
             description: String? = nil,
+            editLink: String? = nil,
+            event: Meta.Graph.Event? = nil,
+            from: JSON? = nil,
             id: String? = nil,
-            mediaLibraryUrl: String? = nil,
+            isUserFacing: Bool? = nil,
+            link: String? = nil,
+            location: String? = nil,
+            modifiedMajor: String? = nil,
             name: String? = nil,
-            ownerBusiness: Meta.Graph.Business? = nil
+            photoCount: Int64? = nil,
+            place: Meta.Graph.Place? = nil,
+            privacy: String? = nil,
+            type: String? = nil,
+            updatedTime: String? = nil,
+            videoCount: Int64? = nil
         ) {
-            self.business = business
-            self.creationTime = creationTime
-            self.creativeInsightPermissions = creativeInsightPermissions
+            self.backdatedTime = backdatedTime
+            self.backdatedTimeGranularity = backdatedTimeGranularity
+            self.canBackdate = canBackdate
+            self.canUpload = canUpload
+            self.count = count
+            self.coverPhoto = coverPhoto
+            self.createdTime = createdTime
             self.description = description
+            self.editLink = editLink
+            self.event = event
+            self.from = from
             self.id = id
-            self.mediaLibraryUrl = mediaLibraryUrl
+            self.isUserFacing = isUserFacing
+            self.link = link
+            self.location = location
+            self.modifiedMajor = modifiedMajor
             self.name = name
-            self.ownerBusiness = ownerBusiness
+            self.photoCount = photoCount
+            self.place = place
+            self.privacy = privacy
+            self.type = type
+            self.updatedTime = updatedTime
+            self.videoCount = videoCount
         }
     }
 }

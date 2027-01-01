@@ -26,13 +26,31 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RawCustomAudience: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var name: String?
+    public struct Engagement: Hashable, Sendable, JSON.Coded {
+        public var count: Int64?
+        public var countString: String?
+        public var countStringWithLike: String?
+        public var countStringWithoutLike: String?
+        public var socialSentence: String?
+        public var socialSentenceWithLike: String?
+        public var socialSentenceWithoutLike: String?
 
-        public init(id: String? = nil, name: String? = nil) {
-            self.id = id
-            self.name = name
+        public init(
+            count: Int64? = nil,
+            countString: String? = nil,
+            countStringWithLike: String? = nil,
+            countStringWithoutLike: String? = nil,
+            socialSentence: String? = nil,
+            socialSentenceWithLike: String? = nil,
+            socialSentenceWithoutLike: String? = nil
+        ) {
+            self.count = count
+            self.countString = countString
+            self.countStringWithLike = countStringWithLike
+            self.countStringWithoutLike = countStringWithoutLike
+            self.socialSentence = socialSentence
+            self.socialSentenceWithLike = socialSentenceWithLike
+            self.socialSentenceWithoutLike = socialSentenceWithoutLike
         }
     }
 }

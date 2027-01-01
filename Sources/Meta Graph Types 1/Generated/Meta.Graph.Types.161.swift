@@ -21,16 +21,42 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeTextDataForm: Hashable, Sendable, Form.Coded {
-        public var message: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VideoList: Hashable, Sendable, JSON.Coded {
+        public var creationTime: String?
+        public var description: String?
+        public var id: String?
+        public var lastModified: String?
+        public var owner: JSON?
+        public var seasonNumber: Int64?
+        public var thumbnail: String?
+        public var title: String?
+        public var videosCount: Int64?
 
-        public init(message: String? = nil) {
-            self.message = message
+        public init(
+            creationTime: String? = nil,
+            description: String? = nil,
+            id: String? = nil,
+            lastModified: String? = nil,
+            owner: JSON? = nil,
+            seasonNumber: Int64? = nil,
+            thumbnail: String? = nil,
+            title: String? = nil,
+            videosCount: Int64? = nil
+        ) {
+            self.creationTime = creationTime
+            self.description = description
+            self.id = id
+            self.lastModified = lastModified
+            self.owner = owner
+            self.seasonNumber = seasonNumber
+            self.thumbnail = thumbnail
+            self.title = title
+            self.videosCount = videosCount
         }
     }
 }

@@ -21,47 +21,71 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ExtendedCreditAllocationConfigForm: Hashable, Sendable, Form.Coded {
-        public var currencyAmount: Meta.Graph.CurrencyAmountForm?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Robot: Hashable, Sendable, JSON.Coded {
+        public var bringupVars: [[String: String]]?
+        public var configurations: [[String: String]]?
+        public var dataCenter: String?
+        public var fwImage: String?
         public var id: String?
-        public var liabilityType: String?
-        public var owningBusiness: Meta.Graph.Looped<Meta.Graph.BusinessForm>?
-        public var owningCredential: Meta.Graph.ExtendedCreditForm?
-        public var partitionType: String?
-        public var receivingBusiness: Meta.Graph.Looped<Meta.Graph.BusinessForm>?
-        public var receivingCredential: Meta.Graph.ExtendedCreditForm?
-        public var requestStatus: String?
-        public var sendBillTo: String?
+        public var initPos: [[String: Double]]?
+        public var lastPos: [[String: Double]]?
+        public var meetupLinkHash: String?
+        public var releaseImage: String?
+        public var robotNotes: String?
+        public var suite: String?
+        public var targetFwImage: String?
+        public var targetFwImageUri: String?
+        public var targetMapImageUri: String?
+        public var targetOsImageUri: String?
+        public var targetReleaseImage: String?
+        public var targetSwImageUri: String?
+        public var user: Meta.Graph.User?
 
         @inline(never)
         public init(
-            currencyAmount: Meta.Graph.CurrencyAmountForm? = nil,
+            bringupVars: [[String: String]]? = nil,
+            configurations: [[String: String]]? = nil,
+            dataCenter: String? = nil,
+            fwImage: String? = nil,
             id: String? = nil,
-            liabilityType: String? = nil,
-            owningBusiness: Meta.Graph.Looped<Meta.Graph.BusinessForm>? = nil,
-            owningCredential: Meta.Graph.ExtendedCreditForm? = nil,
-            partitionType: String? = nil,
-            receivingBusiness: Meta.Graph.Looped<Meta.Graph.BusinessForm>? = nil,
-            receivingCredential: Meta.Graph.ExtendedCreditForm? = nil,
-            requestStatus: String? = nil,
-            sendBillTo: String? = nil
+            initPos: [[String: Double]]? = nil,
+            lastPos: [[String: Double]]? = nil,
+            meetupLinkHash: String? = nil,
+            releaseImage: String? = nil,
+            robotNotes: String? = nil,
+            suite: String? = nil,
+            targetFwImage: String? = nil,
+            targetFwImageUri: String? = nil,
+            targetMapImageUri: String? = nil,
+            targetOsImageUri: String? = nil,
+            targetReleaseImage: String? = nil,
+            targetSwImageUri: String? = nil,
+            user: Meta.Graph.User? = nil
         ) {
-            self.currencyAmount = currencyAmount
+            self.bringupVars = bringupVars
+            self.configurations = configurations
+            self.dataCenter = dataCenter
+            self.fwImage = fwImage
             self.id = id
-            self.liabilityType = liabilityType
-            self.owningBusiness = owningBusiness
-            self.owningCredential = owningCredential
-            self.partitionType = partitionType
-            self.receivingBusiness = receivingBusiness
-            self.receivingCredential = receivingCredential
-            self.requestStatus = requestStatus
-            self.sendBillTo = sendBillTo
+            self.initPos = initPos
+            self.lastPos = lastPos
+            self.meetupLinkHash = meetupLinkHash
+            self.releaseImage = releaseImage
+            self.robotNotes = robotNotes
+            self.suite = suite
+            self.targetFwImage = targetFwImage
+            self.targetFwImageUri = targetFwImageUri
+            self.targetMapImageUri = targetMapImageUri
+            self.targetOsImageUri = targetOsImageUri
+            self.targetReleaseImage = targetReleaseImage
+            self.targetSwImageUri = targetSwImageUri
+            self.user = user
         }
     }
 }

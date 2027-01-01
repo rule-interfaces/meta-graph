@@ -26,17 +26,46 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DayPart: Hashable, Sendable, JSON.Coded {
-        public var days: [Int64]?
-        public var endMinute: Int64?
-        public var startMinute: Int64?
-        public var timezoneType: String?
+    public struct AgencyClientDeclaration: Hashable, Sendable, JSON.Coded {
+        public var agencyRepresentingClient: Int64?
+        public var clientBasedInFrance: Int64?
+        public var clientCity: String?
+        public var clientCountryCode: String?
+        public var clientEmailAddress: String?
+        public var clientName: String?
+        public var clientPostalCode: String?
+        public var clientProvince: String?
+        public var clientStreet: String?
+        public var clientStreet2: String?
+        public var hasWrittenMandateFromAdvertiser: Int64?
+        public var isClientPayingInvoices: Int64?
 
-        public init(days: [Int64]? = nil, endMinute: Int64? = nil, startMinute: Int64? = nil, timezoneType: String? = nil) {
-            self.days = days
-            self.endMinute = endMinute
-            self.startMinute = startMinute
-            self.timezoneType = timezoneType
+        public init(
+            agencyRepresentingClient: Int64? = nil,
+            clientBasedInFrance: Int64? = nil,
+            clientCity: String? = nil,
+            clientCountryCode: String? = nil,
+            clientEmailAddress: String? = nil,
+            clientName: String? = nil,
+            clientPostalCode: String? = nil,
+            clientProvince: String? = nil,
+            clientStreet: String? = nil,
+            clientStreet2: String? = nil,
+            hasWrittenMandateFromAdvertiser: Int64? = nil,
+            isClientPayingInvoices: Int64? = nil
+        ) {
+            self.agencyRepresentingClient = agencyRepresentingClient
+            self.clientBasedInFrance = clientBasedInFrance
+            self.clientCity = clientCity
+            self.clientCountryCode = clientCountryCode
+            self.clientEmailAddress = clientEmailAddress
+            self.clientName = clientName
+            self.clientPostalCode = clientPostalCode
+            self.clientProvince = clientProvince
+            self.clientStreet = clientStreet
+            self.clientStreet2 = clientStreet2
+            self.hasWrittenMandateFromAdvertiser = hasWrittenMandateFromAdvertiser
+            self.isClientPayingInvoices = isClientPayingInvoices
         }
     }
 }

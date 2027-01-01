@@ -26,13 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductItemVideoData: Hashable, Sendable, JSON.Coded {
-        public var tags: [String]?
-        public var url: String?
+    public struct AgeRange: Hashable, Sendable, JSON.Coded {
+        public var max: Int64?
+        public var min: Int64?
 
-        public init(tags: [String]? = nil, url: String? = nil) {
-            self.tags = tags
-            self.url = url
+        public init(max: Int64? = nil, min: Int64? = nil) {
+            self.max = max
+            self.min = min
         }
     }
 }

@@ -21,88 +21,30 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Image {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Categories: Categories.Interface, Sendable {
+    public struct ReferenceMatch: ReferenceMatch.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.Categories.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(productCatalogId: String, _ request: MetaGraphContracts8.ProductCatalog.Categories.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogCategory
+            func get(imageReferenceMatchId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ImageReferenceMatch
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Categories: HTTP.Interface {}
+extension MetaGraphContracts8.Image.ReferenceMatch: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Categories.Get: HTTP.Operation {
+extension MetaGraphContracts8.Image.ReferenceMatch.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "categories"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.Categories.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Categories.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productCatalogId
-        "categories"
-        HTTP.Body.form(MetaGraphContracts8.ProductCatalog.Categories.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Categories {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.Categories.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var categorizationCriteria: MetaGraphContracts8.ProductCatalog.Categories.Request.GetQuery.CategorizationCriteria
-        public var filter: [String: String]?
-
-        public init(categorizationCriteria: MetaGraphContracts8.ProductCatalog.Categories.Request.GetQuery.CategorizationCriteria, filter: [String: String]? = nil) {
-            self.categorizationCriteria = categorizationCriteria
-            self.filter = filter
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Categories.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var data: [[String: String]]
-
-        public init(data: [[String: String]]) {
-            self.data = data
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Categories.Request.GetQuery.CategorizationCriteria {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Categories.Request.GetQuery {
-    public enum CategorizationCriteria: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case brand = "BRAND"
-        case category = "CATEGORY"
-        case productType = "PRODUCT_TYPE"
+        \.imageReferenceMatchId
     }
 }

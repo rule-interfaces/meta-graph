@@ -24,11 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct EventStats: Sendable {
+    public struct Diagnostics: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public var eventStats: Meta.Graph.Path.ProductCatalog.EventStats { .init(contract: contract) }
+    public var diagnostics: Meta.Graph.Path.ProductCatalog.Diagnostics { .init(contract: contract) }
 }

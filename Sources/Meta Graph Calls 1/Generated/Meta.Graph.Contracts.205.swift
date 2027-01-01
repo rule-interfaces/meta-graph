@@ -22,7 +22,8 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ad.AdSet {
@@ -38,6 +39,6 @@ extension Meta.Graph.Path.Ad.AdSet {
 
 extension Meta.Graph.Path.Ad.AdSet.AdrulesGoverned {
     public func get(passEvaluation: Bool? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ad.set.adrulesGoverned.get(adSetId: self.adSetId, MetaGraphContracts11.Ad.Set.AdrulesGoverned.Request.GetQuery(passEvaluation: passEvaluation))
+        try await self.contract.ad.set.adrulesGoverned.get(adSetId: self.adSetId, MetaGraphContracts2.Ad.Set.AdrulesGoverned.Request.GetQuery(passEvaluation: passEvaluation))
     }
 }

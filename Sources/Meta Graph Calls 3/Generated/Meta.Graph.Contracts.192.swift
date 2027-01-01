@@ -23,7 +23,8 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.AdStep {
     public struct Targetingsentencelines: Sendable {

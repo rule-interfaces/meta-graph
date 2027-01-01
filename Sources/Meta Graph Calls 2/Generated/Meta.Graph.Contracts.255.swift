@@ -23,23 +23,23 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload {
-    public struct PullSessions: Sendable {
+    public struct Progress: Sendable {
         package let contract: MetaGraphContracts.API
         package let offlineConversionDataSetUploadId: String
     }
 }
 
 extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload {
-    public var pullSessions: Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload.PullSessions {
+    public var progress: Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload.Progress {
         .init(contract: contract, offlineConversionDataSetUploadId: offlineConversionDataSetUploadId)
     }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload.PullSessions {
+extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload.Progress {
     public func get() async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.offline.conversion.data.set.upload.pullSessions.get(offlineConversionDataSetUploadId: self.offlineConversionDataSetUploadId)
+        try await self.contract.offline.conversion.data.set.upload.progress.get(offlineConversionDataSetUploadId: self.offlineConversionDataSetUploadId)
     }
 }

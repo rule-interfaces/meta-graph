@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,39 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.SystemUser {
+extension MetaGraphContracts9.ProductFeed.Rules {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedBusinessAssetGroups: AssignedBusinessAssetGroups.Interface, Sendable {
+    public struct Rules: Rules.Interface, Sendable {
         public protocol Interface {
-            func get(systemUserId: String, _ query: MetaGraphContracts9.SystemUser.AssignedBusinessAssetGroups.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(productFeedRulesId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.SystemUser.AssignedBusinessAssetGroups: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Rules.Rules: HTTP.Interface {}
 
-extension MetaGraphContracts9.SystemUser.AssignedBusinessAssetGroups.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Rules.Rules.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.systemUserId
-        "assigned_business_asset_groups"
-        HTTP.Query.form(MetaGraphContracts9.SystemUser.AssignedBusinessAssetGroups.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts9.SystemUser.AssignedBusinessAssetGroups {
-    public enum Request {}
-}
-
-extension MetaGraphContracts9.SystemUser.AssignedBusinessAssetGroups.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var containedAssetId: String?
-
-        public init(containedAssetId: String? = nil) {
-            self.containedAssetId = containedAssetId
-        }
+        \.productFeedRulesId
+        "rules"
     }
 }

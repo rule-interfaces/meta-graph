@@ -29,23 +29,23 @@ public import Interface
 import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Franchise {
+extension MetaGraphContracts6.Audio {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Program: Program.Interface, Sendable {
+    public struct Copyright: Copyright.Interface, Sendable {
         public protocol Interface {
-            var member: MetaGraphContracts6.Franchise.Program.Member { get }
-            func get(franchiseProgramId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.FranchiseProgram
+            var updateRecords: MetaGraphContracts6.Audio.Copyright.UpdateRecords { get }
+            func get(audioCopyrightId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AudioCopyright
         }
     }
 }
 
-extension MetaGraphContracts6.Franchise.Program: HTTP.Interface {}
+extension MetaGraphContracts6.Audio.Copyright: HTTP.Interface {}
 
-extension MetaGraphContracts6.Franchise.Program.Get: HTTP.Operation {
+extension MetaGraphContracts6.Audio.Copyright.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.franchiseProgramId
+        \.audioCopyrightId
     }
 }

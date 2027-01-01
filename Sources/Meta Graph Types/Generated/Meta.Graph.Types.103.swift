@@ -21,25 +21,40 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdLabelForm: Hashable, Sendable, Form.Coded {
-        public var account: Meta.Graph.Looped<Meta.Graph.AdAccountForm>?
-        public var createdTime: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct MailingAddress: Hashable, Sendable, JSON.Coded {
+        public var city: String?
+        public var cityPage: Meta.Graph.Indirect<Meta.Graph.Page>?
+        public var country: String?
         public var id: String?
-        public var name: String?
-        public var updatedTime: String?
+        public var postalCode: String?
+        public var region: String?
+        public var street1: String?
+        public var street2: String?
 
-        public init(account: Meta.Graph.Looped<Meta.Graph.AdAccountForm>? = nil, createdTime: String? = nil, id: String? = nil, name: String? = nil, updatedTime: String? = nil) {
-            self.account = account
-            self.createdTime = createdTime
+        public init(
+            city: String? = nil,
+            cityPage: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
+            country: String? = nil,
+            id: String? = nil,
+            postalCode: String? = nil,
+            region: String? = nil,
+            street1: String? = nil,
+            street2: String? = nil
+        ) {
+            self.city = city
+            self.cityPage = cityPage
+            self.country = country
             self.id = id
-            self.name = name
-            self.updatedTime = updatedTime
+            self.postalCode = postalCode
+            self.region = region
+            self.street1 = street1
+            self.street2 = street2
         }
     }
 }

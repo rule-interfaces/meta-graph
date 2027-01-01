@@ -21,20 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct MessagingFeatureStatusForm: Hashable, Sendable, Form.Coded {
-        public var hopV2: Bool?
-        public var igMultiApp: Bool?
-        public var msgrMultiApp: Bool?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TargetingGeoLocationGeoEntities: Hashable, Sendable, JSON.Coded {
+        public var country: String?
+        public var key: String?
+        public var name: String?
+        public var region: String?
+        public var regionId: String?
 
-        public init(hopV2: Bool? = nil, igMultiApp: Bool? = nil, msgrMultiApp: Bool? = nil) {
-            self.hopV2 = hopV2
-            self.igMultiApp = igMultiApp
-            self.msgrMultiApp = msgrMultiApp
+        public init(country: String? = nil, key: String? = nil, name: String? = nil, region: String? = nil, regionId: String? = nil) {
+            self.country = country
+            self.key = key
+            self.name = name
+            self.region = region
+            self.regionId = regionId
         }
     }
 }

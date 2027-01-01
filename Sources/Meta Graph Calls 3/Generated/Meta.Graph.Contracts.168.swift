@@ -23,8 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_10
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct ProductCatalogs: Sendable {
@@ -43,14 +42,14 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.ProductCata
     public func create(catalogId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalog {
         try await self.contract.whats.app.business.account.productCatalogs.create(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.ProductCatalogs.Request.Create(catalogId: catalogId)
+            MetaGraphContracts11.Whats.App.Business.Account.ProductCatalogs.Request.Create(catalogId: catalogId)
         )
     }
 
     public func delete(catalogId: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.productCatalogs.delete(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.ProductCatalogs.Request.DeleteQuery(catalogId: catalogId)
+            MetaGraphContracts11.Whats.App.Business.Account.ProductCatalogs.Request.DeleteQuery(catalogId: catalogId)
         )
     }
 }

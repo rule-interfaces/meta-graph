@@ -24,21 +24,21 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DynamicVideoMetadata: Hashable, Sendable, JSON.Coded {
+    public struct BusinessObjectTransferOwnershipAgreement: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var tags: [String]?
-        public var url: String?
-        public var video: Meta.Graph.Indirect<Meta.Graph.AdVideo>?
+        public var receivingBusiness: Meta.Graph.Business?
+        public var requestingBusiness: Meta.Graph.Business?
+        public var status: String?
 
-        public init(id: String? = nil, tags: [String]? = nil, url: String? = nil, video: Meta.Graph.Indirect<Meta.Graph.AdVideo>? = nil) {
+        @inline(never)
+        public init(id: String? = nil, receivingBusiness: Meta.Graph.Business? = nil, requestingBusiness: Meta.Graph.Business? = nil, status: String? = nil) {
             self.id = id
-            self.tags = tags
-            self.url = url
-            self.video = video
+            self.receivingBusiness = receivingBusiness
+            self.requestingBusiness = requestingBusiness
+            self.status = status
         }
     }
 }

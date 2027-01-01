@@ -24,8 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct ManagedBusinesses: Sendable {
@@ -44,15 +43,15 @@ extension Meta.Graph.Path.BusinessStep.ManagedBusinesses {
         existingClientBusinessId: String? = nil,
         name: String? = nil,
         salesRepEmail: String? = nil,
-        surveyBusinessType: MetaGraphContracts2.Business.ManagedBusinesses.Request.Create.SurveyBusinessType? = nil,
+        surveyBusinessType: MetaGraphContracts3.Business.ManagedBusinesses.Request.Create.SurveyBusinessType? = nil,
         surveyNumAssets: Int64? = nil,
         surveyNumPeople: Int64? = nil,
-        timezoneId: MetaGraphContracts2.Business.ManagedBusinesses.Request.Create.TimezoneId? = nil,
-        vertical: MetaGraphContracts2.Business.ManagedBusinesses.Request.Create.Vertical? = nil
+        timezoneId: MetaGraphContracts3.Business.ManagedBusinesses.Request.Create.TimezoneId? = nil,
+        vertical: MetaGraphContracts3.Business.ManagedBusinesses.Request.Create.Vertical? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
         try await self.contract.business.managedBusinesses.create(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.ManagedBusinesses.Request.Create(
+            MetaGraphContracts3.Business.ManagedBusinesses.Request.Create(
                 childBusinessExternalId: childBusinessExternalId,
                 existingClientBusinessId: existingClientBusinessId,
                 name: name,
@@ -69,7 +68,7 @@ extension Meta.Graph.Path.BusinessStep.ManagedBusinesses {
     public func delete(existingClientBusinessId: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.managedBusinesses.delete(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.ManagedBusinesses.Request.DeleteQuery(existingClientBusinessId: existingClientBusinessId)
+            MetaGraphContracts3.Business.ManagedBusinesses.Request.DeleteQuery(existingClientBusinessId: existingClientBusinessId)
         )
     }
 }

@@ -23,29 +23,16 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts9.Shadow.Ig {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MediaBuilder: MediaBuilder.Interface, Sendable {
+    public struct Media: Media.Interface, Sendable {
         public protocol Interface {
-            func get(shadowIgMediaBuilderId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGMediaBuilder
+            var title: MetaGraphContracts9.ProductCatalog.Media.Title { get }
+            var titles: MetaGraphContracts9.ProductCatalog.Media.Titles { get }
         }
     }
 }
 
-extension MetaGraphContracts9.Shadow.Ig.MediaBuilder: HTTP.Interface {}
-
-extension MetaGraphContracts9.Shadow.Ig.MediaBuilder.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.shadowIgMediaBuilderId
-    }
-}
+extension MetaGraphContracts9.ProductCatalog.Media: HTTP.Interface {}

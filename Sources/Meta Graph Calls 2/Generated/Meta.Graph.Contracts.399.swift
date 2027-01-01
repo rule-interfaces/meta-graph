@@ -22,16 +22,32 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_9
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogCheckBatchRequestStatus: Sendable {
+    public struct ProductCatalogAssignedUsers: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogCheckBatchRequestStatusId: String
+        package let productCatalogAssignedUsersId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogCheckBatchRequestStatus(_ productCatalogCheckBatchRequestStatusId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogCheckBatchRequestStatus {
-        .init(contract: contract, productCatalogCheckBatchRequestStatusId: productCatalogCheckBatchRequestStatusId)
+    public func productCatalogAssignedUsers(_ productCatalogAssignedUsersId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogAssignedUsers {
+        .init(contract: contract, productCatalogAssignedUsersId: productCatalogAssignedUsersId)
+    }
+}
+
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogAssignedUsers {
+    public func assignedUsers(
+        fields: String? = nil,
+        role: String? = nil,
+        tasks: Meta.Graph.Encoded<[String]>? = nil,
+        user: String? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAssignedUsersPost {
+        try await self.contract.productCatalog.assignedUsers.assignedUsers(
+            productCatalogAssignedUsersId: self.productCatalogAssignedUsersId,
+            MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.AssignedUsers(fields: fields, role: role, tasks: tasks, user: user)
+        )
     }
 }

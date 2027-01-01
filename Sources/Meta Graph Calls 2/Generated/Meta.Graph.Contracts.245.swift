@@ -22,23 +22,19 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path {
-    public struct MyTopProducts: Sendable {
+extension Meta.Graph.Path.Music {
+    public struct MusicWorkCopyright: Sendable {
         package let contract: MetaGraphContracts.API
+        package let musicWorkCopyrightId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var myTopProducts: Meta.Graph.Path.MyTopProducts { .init(contract: contract) }
+extension Meta.Graph.Path.Music {
+    public func musicWorkCopyright(_ musicWorkCopyrightId: String) -> Meta.Graph.Path.Music.MusicWorkCopyright { .init(contract: contract, musicWorkCopyrightId: musicWorkCopyrightId) }
 }
 
-extension Meta.Graph.Path {
-    public struct Offline: Sendable {
-        package let contract: MetaGraphContracts.API
-    }
-}
-
-extension Meta.Graph.Path {
-    public var offline: Meta.Graph.Path.Offline { .init(contract: contract) }
+extension Meta.Graph.Path.Music.MusicWorkCopyright {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.MusicWorkCopyright { try await self.contract.music.workCopyright.get(musicWorkCopyrightId: self.musicWorkCopyrightId) }
 }

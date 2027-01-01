@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.Hotel {
+extension MetaGraphContracts6.Cpas {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct HotelRooms: HotelRooms.Interface, Sendable {
+    public struct MerchantConfig: MerchantConfig.Interface, Sendable {
         public protocol Interface {
-            func get(hotelId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(cpasMerchantConfigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CPASMerchantConfig
         }
     }
 }
 
-extension MetaGraphContracts6.Hotel.HotelRooms: HTTP.Interface {}
+extension MetaGraphContracts6.Cpas.MerchantConfig: HTTP.Interface {}
 
-extension MetaGraphContracts6.Hotel.HotelRooms.Get: HTTP.Operation {
+extension MetaGraphContracts6.Cpas.MerchantConfig.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.hotelId
-        "hotel_rooms"
+        \.cpasMerchantConfigId
     }
 }

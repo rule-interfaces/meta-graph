@@ -21,30 +21,21 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ig {
-    public struct IgComment: Sendable {
+    public struct IgBoostMediaAd: Sendable {
         package let contract: MetaGraphContracts.API
-        package let igCommentId: String
+        package let igBoostMediaAdId: String
     }
 }
 
 extension Meta.Graph.Path.Ig {
-    public func igComment(_ igCommentId: String) -> Meta.Graph.Path.Ig.IgComment { .init(contract: contract, igCommentId: igCommentId) }
+    public func igBoostMediaAd(_ igBoostMediaAdId: String) -> Meta.Graph.Path.Ig.IgBoostMediaAd { .init(contract: contract, igBoostMediaAdId: igBoostMediaAdId) }
 }
 
-extension Meta.Graph.Path.Ig.IgComment {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment { try await self.contract.ig.comment.get(igCommentId: self.igCommentId) }
-
-    public func update(hide: Bool, adId: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment {
-        try await self.contract.ig.comment.update(igCommentId: self.igCommentId, MetaGraphContracts6.Ig.Comment.Request.Update(hide: hide, adId: adId))
-    }
-
-    public func delete(adId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.comment.delete(igCommentId: self.igCommentId, MetaGraphContracts6.Ig.Comment.Request.DeleteQuery(adId: adId))
-    }
+extension Meta.Graph.Path.Ig.IgBoostMediaAd {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.IGBoostMediaAd { try await self.contract.ig.boostMediaAd.get(igBoostMediaAdId: self.igBoostMediaAdId) }
 }

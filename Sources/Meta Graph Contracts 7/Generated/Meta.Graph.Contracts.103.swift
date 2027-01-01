@@ -32,97 +32,120 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Photo {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Insights: Insights.Interface, Sendable {
+    public struct Media: Media.Interface, Sendable {
         public protocol Interface {
-            func get(photoId: String, _ query: MetaGraphContracts7.Photo.Insights.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(igUserForIgOnlyApiId: String, _ query: MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(igUserForIgOnlyApiId: String, _ request: MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media.Request.Create) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Photo.Insights: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media: HTTP.Interface {}
 
-extension MetaGraphContracts7.Photo.Insights.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.photoId
-        "insights"
-        HTTP.Query.form(MetaGraphContracts7.Photo.Insights.Request.GetQuery.self)
+        \.igUserForIgOnlyApiId
+        "media"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts7.Photo.Insights {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igUserForIgOnlyApiId
+        "media"
+        HTTP.Body.form(MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Photo.Insights.Request {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var datePreset: MetaGraphContracts7.Photo.Insights.Request.GetQuery.DatePreset?
-        public var metric: [[String: String]]?
-        public var period: MetaGraphContracts7.Photo.Insights.Request.GetQuery.Period?
         public var since: String?
         public var until: String?
 
-        public init(
-            datePreset: MetaGraphContracts7.Photo.Insights.Request.GetQuery.DatePreset? = nil,
-            metric: [[String: String]]? = nil,
-            period: MetaGraphContracts7.Photo.Insights.Request.GetQuery.Period? = nil,
-            since: String? = nil,
-            until: String? = nil
-        ) {
-            self.datePreset = datePreset
-            self.metric = metric
-            self.period = period
+        public init(since: String? = nil, until: String? = nil) {
             self.since = since
             self.until = until
         }
     }
 }
 
-extension MetaGraphContracts7.Photo.Insights.Request.GetQuery.DatePreset {
-    public var description: String { rawValue }
-}
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var altText: String?
+        public var audioConfiguration: String?
+        public var audioName: String?
+        public var caption: String?
+        public var children: Meta.Graph.Encoded<[String]>?
+        public var collaborators: Meta.Graph.Encoded<[String]>?
+        public var coverUrl: String?
+        public var imageUrl: String?
+        public var isAiGenerated: Bool?
+        public var isCarouselItem: Bool?
+        public var locationId: String?
+        public var mediaType: String?
+        public var productTags: Meta.Graph.Encoded<[JSON]>?
+        public var shareToFeed: Bool?
+        public var thumbOffset: String?
+        public var trialParams: Meta.Graph.Encoded<JSON>?
+        public var uploadType: String?
+        public var userTags: Meta.Graph.Encoded<[JSON]>?
+        public var videoUrl: String?
 
-extension MetaGraphContracts7.Photo.Insights.Request.GetQuery.Period {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Photo.Insights.Request.GetQuery {
-    public enum DatePreset: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case dataMaximum = "data_maximum"
-        case last14D = "last_14d"
-        case last28D = "last_28d"
-        case last30D = "last_30d"
-        case last3D = "last_3d"
-        case last7D = "last_7d"
-        case last90D = "last_90d"
-        case lastMonth = "last_month"
-        case lastQuarter = "last_quarter"
-        case lastWeekMonSun = "last_week_mon_sun"
-        case lastWeekSunSat = "last_week_sun_sat"
-        case lastYear = "last_year"
-        case maximum
-        case thisMonth = "this_month"
-        case thisQuarter = "this_quarter"
-        case thisWeekMonToday = "this_week_mon_today"
-        case thisWeekSunToday = "this_week_sun_today"
-        case thisYear = "this_year"
-        case today
-        case yesterday
-    }
-}
-
-extension MetaGraphContracts7.Photo.Insights.Request.GetQuery {
-    public enum Period: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case day
-        case days28 = "days_28"
-        case lifetime
-        case month
-        case totalOverRange = "total_over_range"
-        case week
+        public init(
+            altText: String? = nil,
+            audioConfiguration: String? = nil,
+            audioName: String? = nil,
+            caption: String? = nil,
+            children: Meta.Graph.Encoded<[String]>? = nil,
+            collaborators: Meta.Graph.Encoded<[String]>? = nil,
+            coverUrl: String? = nil,
+            imageUrl: String? = nil,
+            isAiGenerated: Bool? = nil,
+            isCarouselItem: Bool? = nil,
+            locationId: String? = nil,
+            mediaType: String? = nil,
+            productTags: Meta.Graph.Encoded<[JSON]>? = nil,
+            shareToFeed: Bool? = nil,
+            thumbOffset: String? = nil,
+            trialParams: Meta.Graph.Encoded<JSON>? = nil,
+            uploadType: String? = nil,
+            userTags: Meta.Graph.Encoded<[JSON]>? = nil,
+            videoUrl: String? = nil
+        ) {
+            self.altText = altText
+            self.audioConfiguration = audioConfiguration
+            self.audioName = audioName
+            self.caption = caption
+            self.children = children
+            self.collaborators = collaborators
+            self.coverUrl = coverUrl
+            self.imageUrl = imageUrl
+            self.isAiGenerated = isAiGenerated
+            self.isCarouselItem = isCarouselItem
+            self.locationId = locationId
+            self.mediaType = mediaType
+            self.productTags = productTags
+            self.shareToFeed = shareToFeed
+            self.thumbOffset = thumbOffset
+            self.trialParams = trialParams
+            self.uploadType = uploadType
+            self.userTags = userTags
+            self.videoUrl = videoUrl
+        }
     }
 }

@@ -21,18 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PageStartInfoForm: Hashable, Sendable, Form.Coded {
-        public var date: [String: String]?
-        public var type: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VideoCopyrightCheckStatus: Hashable, Sendable, JSON.Coded {
+        public var matchesFound: Bool?
+        public var status: String?
 
-        public init(date: [String: String]? = nil, type: String? = nil) {
-            self.date = date
-            self.type = type
+        public init(matchesFound: Bool? = nil, status: String? = nil) {
+            self.matchesFound = matchesFound
+            self.status = status
         }
     }
 }

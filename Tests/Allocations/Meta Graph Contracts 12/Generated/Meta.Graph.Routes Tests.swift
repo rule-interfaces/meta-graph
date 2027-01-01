@@ -29,6 +29,18 @@
     extension Allocations {
         @Test
         func `Routes 1`() {
+            Self.record("MetaGraphContracts12.Ad.Account.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts12.Ad.Account.Get.route) }
+            Self.record("MetaGraphContracts12.Ad.Account.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts12.Ad.Account.Update.route) }
+            Self.record("MetaGraphContracts12.Ad.Account.AdPlacePageSetsAsync.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Ad.Account.AdPlacePageSetsAsync.route) }
+            Self.record("MetaGraphContracts12.Ad.Account.AsyncBatchRequests.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Ad.Account.AsyncBatchRequests.route) }
+            Self.record("MetaGraphContracts12.Ad.Account.BlockListDrafts.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Ad.Account.BlockListDrafts.route) }
+            Self.record("MetaGraphContracts12.Ad.Account.BrandSafetyContentFilterLevels.route", expected: 3) {
+                Benchmark.consume(MetaGraphContracts12.Ad.Account.BrandSafetyContentFilterLevels.route)
+            }
+            Self.record("MetaGraphContracts12.Ad.Account.MessageCampaign.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Ad.Account.MessageCampaign.route) }
+            Self.record("MetaGraphContracts12.Ad.Account.Messages.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Ad.Account.Messages.route) }
+            Self.record("MetaGraphContracts12.Ad.Account.ProductAudiences.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Ad.Account.ProductAudiences.route) }
+            Self.record("MetaGraphContracts12.Ad.Account.ValueRuleSetTranslation.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Ad.Account.ValueRuleSetTranslation.route) }
             Self.record("MetaGraphContracts12.Business.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts12.Business.Get.route) }
             Self.record("MetaGraphContracts12.Business.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts12.Business.Update.route) }
             Self.record("MetaGraphContracts12.Business.AccessToken.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Business.AccessToken.route) }
@@ -69,6 +81,10 @@
             Self.record("MetaGraphContracts12.Page.RequestThreadControl.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Page.RequestThreadControl.route) }
             Self.record("MetaGraphContracts12.Page.ScheduledLiveVideo.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Page.ScheduledLiveVideo.route) }
             Self.record("MetaGraphContracts12.Page.TakeThreadControl.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Page.TakeThreadControl.route) }
+        }
+
+        @Test
+        func `Routes 2`() {
             Self.record("MetaGraphContracts12.Page.UnlinkAccounts.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Page.UnlinkAccounts.route) }
             Self.record("MetaGraphContracts12.Page.VideoCopyrights.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Page.VideoCopyrights.route) }
             Self.record("MetaGraphContracts12.Page.VideoStories.route", expected: 3) { Benchmark.consume(MetaGraphContracts12.Page.VideoStories.route) }

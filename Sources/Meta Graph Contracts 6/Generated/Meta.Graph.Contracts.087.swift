@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,39 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.CommerceMerchantSettings {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ThreadOwner: ThreadOwner.Interface, Sendable {
+    public struct SetupStatus: SetupStatus.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String, _ query: MetaGraphContracts6.Ig.User.ThreadOwner.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(commerceMerchantSettingsId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ThreadOwner: HTTP.Interface {}
+extension MetaGraphContracts6.CommerceMerchantSettings.SetupStatus: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.ThreadOwner.Get: HTTP.Operation {
+extension MetaGraphContracts6.CommerceMerchantSettings.SetupStatus.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserId
-        "thread_owner"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.ThreadOwner.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ThreadOwner {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.User.ThreadOwner.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var recipient: String
-
-        public init(recipient: String) {
-            self.recipient = recipient
-        }
+        \.commerceMerchantSettingsId
+        "setup_status"
     }
 }

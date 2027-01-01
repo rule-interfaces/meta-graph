@@ -32,53 +32,68 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.TransactableItem {
+extension MetaGraphContracts9.ProductFeed.ProfessionalServices {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OverrideDetails: OverrideDetails.Interface, Sendable {
+    public struct ProfessionalServices: ProfessionalServices.Interface, Sendable {
         public protocol Interface {
-            func get(transactableItemId: String, _ query: MetaGraphContracts9.TransactableItem.OverrideDetails.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(
+                productFeedProfessionalServicesId: String,
+                _ query: MetaGraphContracts9.ProductFeed.ProfessionalServices.ProfessionalServices.Request.GetQuery
+            ) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.TransactableItem.OverrideDetails: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.ProfessionalServices.ProfessionalServices: HTTP.Interface {}
 
-extension MetaGraphContracts9.TransactableItem.OverrideDetails.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.ProfessionalServices.ProfessionalServices.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.transactableItemId
-        "override_details"
-        HTTP.Query.form(MetaGraphContracts9.TransactableItem.OverrideDetails.Request.GetQuery.self)
+        \.productFeedProfessionalServicesId
+        "professional_services"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.ProfessionalServices.ProfessionalServices.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.TransactableItem.OverrideDetails {
+extension MetaGraphContracts9.ProductFeed.ProfessionalServices.ProfessionalServices {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.TransactableItem.OverrideDetails.Request {
+extension MetaGraphContracts9.ProductFeed.ProfessionalServices.ProfessionalServices.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var keys: [String]?
-        public var type: MetaGraphContracts9.TransactableItem.OverrideDetails.Request.GetQuery.TypeValue?
+        public var after: String?
+        public var before: String?
+        public var displayFormat: MetaGraphContracts9.ProductFeed.ProfessionalServices.ProfessionalServices.Request.GetQuery.DisplayFormat?
+        public var limit: Int64?
+        public var summary: Bool?
 
-        public init(keys: [String]? = nil, type: MetaGraphContracts9.TransactableItem.OverrideDetails.Request.GetQuery.TypeValue? = nil) {
-            self.keys = keys
-            self.type = type
+        public init(
+            after: String? = nil,
+            before: String? = nil,
+            displayFormat: MetaGraphContracts9.ProductFeed.ProfessionalServices.ProfessionalServices.Request.GetQuery.DisplayFormat? = nil,
+            limit: Int64? = nil,
+            summary: Bool? = nil
+        ) {
+            self.after = after
+            self.before = before
+            self.displayFormat = displayFormat
+            self.limit = limit
+            self.summary = summary
         }
     }
 }
 
-extension MetaGraphContracts9.TransactableItem.OverrideDetails.Request.GetQuery.TypeValue {
+extension MetaGraphContracts9.ProductFeed.ProfessionalServices.ProfessionalServices.Request.GetQuery.DisplayFormat {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts9.TransactableItem.OverrideDetails.Request.GetQuery {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case country = "COUNTRY"
-        case language = "LANGUAGE"
-        case languageAndCountry = "LANGUAGE_AND_COUNTRY"
+extension MetaGraphContracts9.ProductFeed.ProfessionalServices.ProfessionalServices.Request.GetQuery {
+    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case carouselAd = "CAROUSEL_AD"
+        case shopsPdp = "SHOPS_PDP"
+        case singleAd = "SINGLE_AD"
     }
 }

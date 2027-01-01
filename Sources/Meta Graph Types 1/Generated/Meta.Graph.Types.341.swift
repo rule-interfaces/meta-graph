@@ -21,18 +21,61 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AgeRangeForm: Hashable, Sendable, Form.Coded {
-        public var max: Int64?
-        public var min: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeLinkDataChildAttachment: Hashable, Sendable, JSON.Coded {
+        public var androidUrl: String?
+        public var callToAction: Meta.Graph.AdCreativeLinkDataCallToAction?
+        public var caption: String?
+        public var description: String?
+        public var igMediaId: String?
+        public var imageCrops: Meta.Graph.AdsImageCrops?
+        public var imageHash: String?
+        public var iosUrl: String?
+        public var link: String?
+        public var marketingMessageButtons: [JSON]?
+        public var name: String?
+        public var picture: String?
+        public var placeData: Meta.Graph.AdCreativePlaceData?
+        public var staticCard: Bool?
+        public var videoId: String?
 
-        public init(max: Int64? = nil, min: Int64? = nil) {
-            self.max = max
-            self.min = min
+        @inline(never)
+        public init(
+            androidUrl: String? = nil,
+            callToAction: Meta.Graph.AdCreativeLinkDataCallToAction? = nil,
+            caption: String? = nil,
+            description: String? = nil,
+            igMediaId: String? = nil,
+            imageCrops: Meta.Graph.AdsImageCrops? = nil,
+            imageHash: String? = nil,
+            iosUrl: String? = nil,
+            link: String? = nil,
+            marketingMessageButtons: [JSON]? = nil,
+            name: String? = nil,
+            picture: String? = nil,
+            placeData: Meta.Graph.AdCreativePlaceData? = nil,
+            staticCard: Bool? = nil,
+            videoId: String? = nil
+        ) {
+            self.androidUrl = androidUrl
+            self.callToAction = callToAction
+            self.caption = caption
+            self.description = description
+            self.igMediaId = igMediaId
+            self.imageCrops = imageCrops
+            self.imageHash = imageHash
+            self.iosUrl = iosUrl
+            self.link = link
+            self.marketingMessageButtons = marketingMessageButtons
+            self.name = name
+            self.picture = picture
+            self.placeData = placeData
+            self.staticCard = staticCard
+            self.videoId = videoId
         }
     }
 }

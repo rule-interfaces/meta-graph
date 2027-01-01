@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,42 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed {
+extension MetaGraphContracts8.OmegaCustomerTrx {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VehicleOffers: VehicleOffers.Interface, Sendable {
+    public struct Campaigns: Campaigns.Interface, Sendable {
         public protocol Interface {
-            var vehicleOffers: MetaGraphContracts8.ProductFeed.VehicleOffers.VehicleOffers { get }
-            func get(productFeedId: String, _ query: MetaGraphContracts8.ProductFeed.VehicleOffers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(omegaCustomerTrxId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.VehicleOffers: HTTP.Interface {}
+extension MetaGraphContracts8.OmegaCustomerTrx.Campaigns: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.VehicleOffers.Get: HTTP.Operation {
+extension MetaGraphContracts8.OmegaCustomerTrx.Campaigns.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedId
-        "vehicle_offers"
-        HTTP.Query.form(MetaGraphContracts8.ProductFeed.VehicleOffers.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.VehicleOffers {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductFeed.VehicleOffers.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var bulkPagination: Bool?
-        public var filter: [String: String]?
-
-        public init(bulkPagination: Bool? = nil, filter: [String: String]? = nil) {
-            self.bulkPagination = bulkPagination
-            self.filter = filter
-        }
+        \.omegaCustomerTrxId
+        "campaigns"
     }
 }

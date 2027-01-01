@@ -26,13 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadGenPrivacyPolicy: Hashable, Sendable, JSON.Coded {
-        public var linkText: String?
-        public var url: String?
+    public struct ProductItemLocalInfoLatLongShape: Hashable, Sendable, JSON.Coded {
+        public var latitude: Double?
+        public var longitude: Double?
 
-        public init(linkText: String? = nil, url: String? = nil) {
-            self.linkText = linkText
-            self.url = url
+        public init(latitude: Double? = nil, longitude: Double? = nil) {
+            self.latitude = latitude
+            self.longitude = longitude
         }
     }
 }

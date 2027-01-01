@@ -25,13 +25,14 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension MetaGraphContracts8.ProductFeed {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Activities: Activities.Interface, Sendable {
+    public struct Open: Open.Interface, Sendable {
         public protocol Interface {
-            var activities: MetaGraphContracts8.ProductFeed.Activities.Activities { get }
+            var bridgeConfiguration: MetaGraphContracts8.Open.BridgeConfiguration { get }
+            var graphContext: MetaGraphContracts8.Open.GraphContext { get }
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Activities: HTTP.Interface {}
+extension MetaGraphContracts8.Open: HTTP.Interface {}

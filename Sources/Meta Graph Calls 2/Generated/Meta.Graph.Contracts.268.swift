@@ -22,20 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
-public import Meta_Graph_Types_2
 
 extension Meta.Graph.Path.Offline {
-    public struct OfflineProductItem: Sendable {
+    public struct TermsOfService: Sendable {
         package let contract: MetaGraphContracts.API
-        package let offlineProductItemId: String
     }
 }
 
 extension Meta.Graph.Path.Offline {
-    public func offlineProductItem(_ offlineProductItemId: String) -> Meta.Graph.Path.Offline.OfflineProductItem { .init(contract: contract, offlineProductItemId: offlineProductItemId) }
-}
-
-extension Meta.Graph.Path.Offline.OfflineProductItem {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.OfflineProductItem { try await self.contract.offline.productItem.get(offlineProductItemId: self.offlineProductItemId) }
+    public var termsOfService: Meta.Graph.Path.Offline.TermsOfService { .init(contract: contract) }
 }

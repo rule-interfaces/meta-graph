@@ -26,13 +26,148 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeAutomationSpec: Hashable, Sendable, JSON.Coded {
-        public var decisionType: String?
-        public var enrollmentStatus: String?
+    public struct ThirdPartyPartnerViewabilityRequest: Hashable, Sendable, JSON.Coded {
+        public var createdTime: String?
+        public var description: String?
+        public var ds: String?
+        public var hour: String?
+        public var id: String?
+        public var metric: Meta.Graph.ThirdPartyPartnerViewabilityRequest.Metric?
+        public var modifiedTime: String?
+        public var ownerInstanceId: String?
+        public var platform: Meta.Graph.ThirdPartyPartnerViewabilityRequest.Platform?
+        public var status: Meta.Graph.ThirdPartyPartnerViewabilityRequest.Status?
+        public var totalFileCount: Int64?
 
-        public init(decisionType: String? = nil, enrollmentStatus: String? = nil) {
-            self.decisionType = decisionType
-            self.enrollmentStatus = enrollmentStatus
+        public init(
+            createdTime: String? = nil,
+            description: String? = nil,
+            ds: String? = nil,
+            hour: String? = nil,
+            id: String? = nil,
+            metric: Meta.Graph.ThirdPartyPartnerViewabilityRequest.Metric? = nil,
+            modifiedTime: String? = nil,
+            ownerInstanceId: String? = nil,
+            platform: Meta.Graph.ThirdPartyPartnerViewabilityRequest.Platform? = nil,
+            status: Meta.Graph.ThirdPartyPartnerViewabilityRequest.Status? = nil,
+            totalFileCount: Int64? = nil
+        ) {
+            self.createdTime = createdTime
+            self.description = description
+            self.ds = ds
+            self.hour = hour
+            self.id = id
+            self.metric = metric
+            self.modifiedTime = modifiedTime
+            self.ownerInstanceId = ownerInstanceId
+            self.platform = platform
+            self.status = status
+            self.totalFileCount = totalFileCount
         }
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerViewabilityRequest.Metric {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "DISPLAY_EVENT": .displayEvent
+            case "IMPRESSION": .impression
+            case "VIDEO_EVENT": .videoEvent
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .displayEvent: "DISPLAY_EVENT"
+        case .impression: "IMPRESSION"
+        case .videoEvent: "VIDEO_EVENT"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerViewabilityRequest.Platform {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "AUDIENCE_NETWORK": .audienceNetwork
+            case "FACEBOOK": .facebook
+            case "INSTAGRAM": .instagram
+            case "THREADS": .threads
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .audienceNetwork: "AUDIENCE_NETWORK"
+        case .facebook: "FACEBOOK"
+        case .instagram: "INSTAGRAM"
+        case .threads: "THREADS"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerViewabilityRequest.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "CREATED": .created
+            case "FAILURE": .failure
+            case "IN_PROGRESS": .inProgress
+            case "SCHEDULED": .scheduled
+            case "SUCCESS": .success
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .created: "CREATED"
+        case .failure: "FAILURE"
+        case .inProgress: "IN_PROGRESS"
+        case .scheduled: "SCHEDULED"
+        case .success: "SUCCESS"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerViewabilityRequest {
+    public enum Metric: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case displayEvent
+        case impression
+        case videoEvent
+        case other(String)
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerViewabilityRequest {
+    public enum Platform: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case audienceNetwork
+        case facebook
+        case instagram
+        case threads
+        case other(String)
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerViewabilityRequest {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case created
+        case failure
+        case inProgress
+        case scheduled
+        case success
+        case other(String)
     }
 }

@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Offsite.SignalContainerBusinessObject {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct LinkedApplication: LinkedApplication.Interface, Sendable {
+    public struct ContentPublishingLimit: ContentPublishingLimit.Interface, Sendable {
         public protocol Interface {
-            func get(offsiteSignalContainerBusinessObjectId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(igUserId: String, _ query: MetaGraphContracts7.Ig.User.ContentPublishingLimit.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offsite.SignalContainerBusinessObject.LinkedApplication: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.ContentPublishingLimit: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offsite.SignalContainerBusinessObject.LinkedApplication.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.ContentPublishingLimit.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offsiteSignalContainerBusinessObjectId
-        "linked_application"
+        \.igUserId
+        "content_publishing_limit"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.ContentPublishingLimit.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ContentPublishingLimit {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.ContentPublishingLimit.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var since: String?
+
+        public init(since: String? = nil) {
+            self.since = since
+        }
     }
 }

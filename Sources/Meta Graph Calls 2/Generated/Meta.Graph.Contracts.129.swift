@@ -23,22 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Ig.Media {
-    public struct BoostEligibilityInfo: Sendable {
+extension Meta.Graph.Path.Ig {
+    public struct Comment: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Ig.Media {
-    public var boostEligibilityInfo: Meta.Graph.Path.Ig.Media.BoostEligibilityInfo { .init(contract: contract) }
+extension Meta.Graph.Path.Ig {
+    public var comment: Meta.Graph.Path.Ig.Comment { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Ig.Media {
-    public struct ForIgOnlyApi: Sendable {
+extension Meta.Graph.Path.Ig {
+    public struct Media: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Ig.Media {
-    public var forIgOnlyApi: Meta.Graph.Path.Ig.Media.ForIgOnlyApi { .init(contract: contract) }
+extension Meta.Graph.Path.Ig {
+    public var media: Meta.Graph.Path.Ig.Media { .init(contract: contract) }
 }

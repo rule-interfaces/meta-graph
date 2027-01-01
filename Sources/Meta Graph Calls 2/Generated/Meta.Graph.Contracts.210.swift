@@ -22,19 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Lead.Gen {
-    public struct LeadGenDataDraft: Sendable {
+    public struct DirectCrmIntegrationConfig: Sendable {
         package let contract: MetaGraphContracts.API
-        package let leadGenDataDraftId: String
     }
 }
 
 extension Meta.Graph.Path.Lead.Gen {
-    public func leadGenDataDraft(_ leadGenDataDraftId: String) -> Meta.Graph.Path.Lead.Gen.LeadGenDataDraft { .init(contract: contract, leadGenDataDraftId: leadGenDataDraftId) }
-}
-
-extension Meta.Graph.Path.Lead.Gen.LeadGenDataDraft {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.LeadGenDataDraft { try await self.contract.lead.gen.dataDraft.get(leadGenDataDraftId: self.leadGenDataDraftId) }
+    public var directCrmIntegrationConfig: Meta.Graph.Path.Lead.Gen.DirectCrmIntegrationConfig { .init(contract: contract) }
 }

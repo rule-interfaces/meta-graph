@@ -21,26 +21,40 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public struct Ads: Sendable {
+    public struct Adaccounts: Sendable {
         package let contract: MetaGraphContracts.API
         package let customAudienceId: String
     }
 }
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public var ads: Meta.Graph.Path.Custom.CustomAudience.Ads { .init(contract: contract, customAudienceId: customAudienceId) }
+    public var adaccounts: Meta.Graph.Path.Custom.CustomAudience.Adaccounts { .init(contract: contract, customAudienceId: customAudienceId) }
 }
 
-extension Meta.Graph.Path.Custom.CustomAudience.Ads {
-    public func get(effectiveStatus: [String]? = nil, status: [String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.custom.audience.ads.get(
+extension Meta.Graph.Path.Custom.CustomAudience.Adaccounts {
+    public func get(permissions: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.custom.audience.adaccounts.get(customAudienceId: self.customAudienceId, MetaGraphContracts6.Custom.Audience.Adaccounts.Request.GetQuery(permissions: permissions))
+    }
+
+    public func create(
+        adaccounts: Meta.Graph.Encoded<[String]>? = nil,
+        permissions: String? = nil,
+        relationshipType: Meta.Graph.Encoded<[String]>? = nil,
+        replace: Bool? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomAudience {
+        try await self.contract.custom.audience.adaccounts.create(
             customAudienceId: self.customAudienceId,
-            MetaGraphContracts5.Custom.Audience.Ads.Request.GetQuery(effectiveStatus: effectiveStatus, status: status)
+            MetaGraphContracts6.Custom.Audience.Adaccounts.Request.Create(adaccounts: adaccounts, permissions: permissions, relationshipType: relationshipType, replace: replace)
         )
+    }
+
+    public func delete(adaccounts: JSON.Text<[String]>) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.custom.audience.adaccounts.delete(customAudienceId: self.customAudienceId, MetaGraphContracts6.Custom.Audience.Adaccounts.Request.DeleteQuery(adaccounts: adaccounts))
     }
 }

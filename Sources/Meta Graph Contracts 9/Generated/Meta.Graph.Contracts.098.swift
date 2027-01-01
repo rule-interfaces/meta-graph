@@ -21,32 +21,71 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct UnifiedThread: UnifiedThread.Interface, Sendable {
+    public struct Rule: Rule.Interface, Sendable {
         public protocol Interface {
-            var messages: MetaGraphContracts9.UnifiedThread.Messages { get }
-            func get(unifiedThreadId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.UnifiedThread
+            var previewSamples: MetaGraphContracts9.ProductFeed.Rule.PreviewSamples { get }
+            func get(productFeedRuleId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedRule
+            func update(productFeedRuleId: String, _ request: MetaGraphContracts9.ProductFeed.Rule.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedRule
+            func delete(productFeedRuleId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.UnifiedThread: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Rule: HTTP.Interface {}
 
-extension MetaGraphContracts9.UnifiedThread.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Rule.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.unifiedThreadId
+        \.productFeedRuleId
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.Rule.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productFeedRuleId
+        HTTP.Body.form(MetaGraphContracts9.ProductFeed.Rule.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.Rule.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.productFeedRuleId
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.Rule {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductFeed.Rule.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var params: Meta.Graph.Encoded<JSON>
+
+        public init(params: Meta.Graph.Encoded<JSON>) {
+            self.params = params
+        }
     }
 }

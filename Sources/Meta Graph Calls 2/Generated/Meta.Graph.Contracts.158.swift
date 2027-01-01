@@ -23,24 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgMedia {
-    public struct Comments: Sendable {
+    public struct Collaborators: Sendable {
         package let contract: MetaGraphContracts.API
         package let igMediaId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgMedia {
-    public var comments: Meta.Graph.Path.Ig.IgMedia.Comments { .init(contract: contract, igMediaId: igMediaId) }
+    public var collaborators: Meta.Graph.Path.Ig.IgMedia.Collaborators { .init(contract: contract, igMediaId: igMediaId) }
 }
 
-extension Meta.Graph.Path.Ig.IgMedia.Comments {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.comments.get(igMediaId: self.igMediaId) }
-
-    public func create(adId: String? = nil, message: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment {
-        try await self.contract.ig.media.comments.create(igMediaId: self.igMediaId, MetaGraphContracts6.Ig.Media.Comments.Request.Create(adId: adId, message: message))
-    }
+extension Meta.Graph.Path.Ig.IgMedia.Collaborators {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.collaborators.get(igMediaId: self.igMediaId) }
 }

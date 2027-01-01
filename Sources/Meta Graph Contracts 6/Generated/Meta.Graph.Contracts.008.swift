@@ -26,25 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Franchise.Program {
+extension MetaGraphContracts6.Audio.Copyright {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Member: Member.Interface, Sendable {
+    public struct UpdateRecords: UpdateRecords.Interface, Sendable {
         public protocol Interface {
-            func get(franchiseProgramMemberId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.FranchiseProgramMember
+            func get(audioCopyrightId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Franchise.Program.Member: HTTP.Interface {}
+extension MetaGraphContracts6.Audio.Copyright.UpdateRecords: HTTP.Interface {}
 
-extension MetaGraphContracts6.Franchise.Program.Member.Get: HTTP.Operation {
+extension MetaGraphContracts6.Audio.Copyright.UpdateRecords.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.franchiseProgramMemberId
+        \.audioCopyrightId
+        "update_records"
     }
 }

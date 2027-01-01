@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -31,54 +32,87 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Offline.ProductItem {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OverrideDetails: OverrideDetails.Interface, Sendable {
+    public struct BrandedContentTagApproval: BrandedContentTagApproval.Interface, Sendable {
         public protocol Interface {
-            func get(offlineProductItemId: String, _ query: MetaGraphContracts7.Offline.ProductItem.OverrideDetails.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(igUserId: String, _ query: MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(igUserId: String, _ request: MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.BrandedContentShadowIGUserID
+            func delete(igUserId: String, _ query: MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.ProductItem.OverrideDetails: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.BrandedContentTagApproval: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.ProductItem.OverrideDetails.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineProductItemId
-        "override_details"
-        HTTP.Query.form(MetaGraphContracts7.Offline.ProductItem.OverrideDetails.Request.GetQuery.self)
+        \.igUserId
+        "branded_content_tag_approval"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts7.Offline.ProductItem.OverrideDetails {
+extension MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igUserId
+        "branded_content_tag_approval"
+        HTTP.Body.form(MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.igUserId
+        "branded_content_tag_approval"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request.DeleteQuery.self).minimum(1, "user_ids") { $0.userIds.value.count }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.BrandedContentTagApproval {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Offline.ProductItem.OverrideDetails.Request {
+extension MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var keys: [String]?
-        public var type: MetaGraphContracts7.Offline.ProductItem.OverrideDetails.Request.GetQuery.TypeValue?
+        public var userIds: JSON.Text<[Int64]>
 
-        public init(keys: [String]? = nil, type: MetaGraphContracts7.Offline.ProductItem.OverrideDetails.Request.GetQuery.TypeValue? = nil) {
-            self.keys = keys
-            self.type = type
+        public init(userIds: JSON.Text<[Int64]>) {
+            self.userIds = userIds
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.ProductItem.OverrideDetails.Request.GetQuery.TypeValue {
-    public var description: String { rawValue }
+extension MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var userIds: Meta.Graph.Encoded<[Int64]>
+
+        public init(userIds: Meta.Graph.Encoded<[Int64]>) {
+            self.userIds = userIds
+        }
+    }
 }
 
-extension MetaGraphContracts7.Offline.ProductItem.OverrideDetails.Request.GetQuery {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case country = "COUNTRY"
-        case language = "LANGUAGE"
-        case languageAndCountry = "LANGUAGE_AND_COUNTRY"
+extension MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var userIds: JSON.Text<[Int64]>
+
+        public init(userIds: JSON.Text<[Int64]>) {
+            self.userIds = userIds
+        }
     }
 }

@@ -26,73 +26,34 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BrandRequest: Hashable, Sendable, JSON.Coded {
-        public var adCountries: [String]?
-        public var additionalContacts: [String]?
-        public var approvalLevel: Int64?
-        public var cells: [JSON]?
-        public var countries: [String]?
-        public var denyReason: String?
-        public var endTime: String?
-        public var estimatedReach: Int64?
+    public struct AdsReportBuilderMMMReport: Hashable, Sendable, JSON.Coded {
+        public var asyncStatus: String?
+        public var exportFormat: String?
+        public var exportName: String?
+        public var exportType: String?
+        public var hasSeen: Bool?
         public var id: String?
-        public var isMulticell: Bool?
-        public var locale: String?
-        public var maxAge: Int64?
-        public var minAge: Int64?
-        public var questions: [JSON]?
-        public var region: String?
-        public var requestStatus: String?
-        public var reviewDate: String?
-        public var startTime: String?
-        public var status: String?
-        public var submitDate: String?
-        public var totalBudget: Int64?
+        public var mmmStatus: String?
+        public var timeStart: String?
 
         public init(
-            adCountries: [String]? = nil,
-            additionalContacts: [String]? = nil,
-            approvalLevel: Int64? = nil,
-            cells: [JSON]? = nil,
-            countries: [String]? = nil,
-            denyReason: String? = nil,
-            endTime: String? = nil,
-            estimatedReach: Int64? = nil,
+            asyncStatus: String? = nil,
+            exportFormat: String? = nil,
+            exportName: String? = nil,
+            exportType: String? = nil,
+            hasSeen: Bool? = nil,
             id: String? = nil,
-            isMulticell: Bool? = nil,
-            locale: String? = nil,
-            maxAge: Int64? = nil,
-            minAge: Int64? = nil,
-            questions: [JSON]? = nil,
-            region: String? = nil,
-            requestStatus: String? = nil,
-            reviewDate: String? = nil,
-            startTime: String? = nil,
-            status: String? = nil,
-            submitDate: String? = nil,
-            totalBudget: Int64? = nil
+            mmmStatus: String? = nil,
+            timeStart: String? = nil
         ) {
-            self.adCountries = adCountries
-            self.additionalContacts = additionalContacts
-            self.approvalLevel = approvalLevel
-            self.cells = cells
-            self.countries = countries
-            self.denyReason = denyReason
-            self.endTime = endTime
-            self.estimatedReach = estimatedReach
+            self.asyncStatus = asyncStatus
+            self.exportFormat = exportFormat
+            self.exportName = exportName
+            self.exportType = exportType
+            self.hasSeen = hasSeen
             self.id = id
-            self.isMulticell = isMulticell
-            self.locale = locale
-            self.maxAge = maxAge
-            self.minAge = minAge
-            self.questions = questions
-            self.region = region
-            self.requestStatus = requestStatus
-            self.reviewDate = reviewDate
-            self.startTime = startTime
-            self.status = status
-            self.submitDate = submitDate
-            self.totalBudget = totalBudget
+            self.mmmStatus = mmmStatus
+            self.timeStart = timeStart
         }
     }
 }

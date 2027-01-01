@@ -24,14 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.ProductFeed.Upload.Error {
-    public struct ProductFeedUploadErrorSamples: Sendable {
+    public struct Sample: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productFeedUploadErrorSamplesId: String
     }
 }
 
 extension Meta.Graph.Path.ProductFeed.Upload.Error {
-    public func productFeedUploadErrorSamples(_ productFeedUploadErrorSamplesId: String) -> Meta.Graph.Path.ProductFeed.Upload.Error.ProductFeedUploadErrorSamples {
-        .init(contract: contract, productFeedUploadErrorSamplesId: productFeedUploadErrorSamplesId)
-    }
+    public var sample: Meta.Graph.Path.ProductFeed.Upload.Error.Sample { .init(contract: contract) }
 }

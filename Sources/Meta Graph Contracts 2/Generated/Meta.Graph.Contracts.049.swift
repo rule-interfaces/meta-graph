@@ -21,50 +21,30 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ManagedPartnerAdsFundingSourceDetails: ManagedPartnerAdsFundingSourceDetails.Interface, Sendable {
+    public struct CustomDerivedMetrics: CustomDerivedMetrics.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.ManagedPartnerAdsFundingSourceDetails.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adCustomDerivedMetricsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdCustomDerivedMetrics
         }
     }
 }
 
-extension MetaGraphContracts2.Business.ManagedPartnerAdsFundingSourceDetails: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.CustomDerivedMetrics: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.ManagedPartnerAdsFundingSourceDetails.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.CustomDerivedMetrics.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "managed_partner_ads_funding_source_details"
-        HTTP.Query.form(MetaGraphContracts2.Business.ManagedPartnerAdsFundingSourceDetails.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.ManagedPartnerAdsFundingSourceDetails {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.ManagedPartnerAdsFundingSourceDetails.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var yearQuarter: String?
-
-        public init(yearQuarter: String? = nil) {
-            self.yearQuarter = yearQuarter
-        }
+        \.adCustomDerivedMetricsId
     }
 }

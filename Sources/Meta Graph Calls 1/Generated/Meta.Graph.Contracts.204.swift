@@ -21,10 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension Meta.Graph.Path.Ad.AdSet {
     public struct Adlabels: Sendable {
@@ -38,11 +39,11 @@ extension Meta.Graph.Path.Ad.AdSet {
 }
 
 extension Meta.Graph.Path.Ad.AdSet.Adlabels {
-    public func create(adlabels: [[String: String]], executionOptions: [String]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdSet {
-        try await self.contract.ad.set.adlabels.create(adSetId: self.adSetId, MetaGraphContracts11.Ad.Set.Adlabels.Request.Create(adlabels: adlabels, executionOptions: executionOptions))
+    public func create(adlabels: Meta.Graph.Encoded<[JSON]>, executionOptions: Meta.Graph.Encoded<[String]>? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdSet {
+        try await self.contract.ad.set.adlabels.create(adSetId: self.adSetId, MetaGraphContracts2.Ad.Set.Adlabels.Request.Create(adlabels: adlabels, executionOptions: executionOptions))
     }
 
-    public func delete(adlabels: [[String: String]], executionOptions: [String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ad.set.adlabels.delete(adSetId: self.adSetId, MetaGraphContracts11.Ad.Set.Adlabels.Request.DeleteQuery(adlabels: adlabels, executionOptions: executionOptions))
+    public func delete(adlabels: JSON.Text<[JSON]>, executionOptions: JSON.Text<[String]>? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ad.set.adlabels.delete(adSetId: self.adSetId, MetaGraphContracts2.Ad.Set.Adlabels.Request.DeleteQuery(adlabels: adlabels, executionOptions: executionOptions))
     }
 }

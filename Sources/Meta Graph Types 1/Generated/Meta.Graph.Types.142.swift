@@ -21,18 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeInteractiveComponentsSpecForm: Hashable, Sendable, Form.Coded {
-        public var childAttachments: [[String: String]]?
-        public var components: [[String: String]]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductItemOffer: Hashable, Sendable, JSON.Coded {
+        public var availabilityArea: [JSON]?
+        public var availabilityRadius: Double?
+        public var id: String?
 
-        public init(childAttachments: [[String: String]]? = nil, components: [[String: String]]? = nil) {
-            self.childAttachments = childAttachments
-            self.components = components
+        public init(availabilityArea: [JSON]? = nil, availabilityRadius: Double? = nil, id: String? = nil) {
+            self.availabilityArea = availabilityArea
+            self.availabilityRadius = availabilityRadius
+            self.id = id
         }
     }
 }

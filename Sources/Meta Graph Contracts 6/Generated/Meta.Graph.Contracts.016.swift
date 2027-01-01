@@ -26,26 +26,28 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Group {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Albums: Albums.Interface, Sendable {
+    public struct AutomotiveModel: AutomotiveModel.Interface, Sendable {
         public protocol Interface {
-            func get(groupId: String) async throws(Meta.Graph.Failure) -> JSON
+            var channelsToIntegrityStatus: MetaGraphContracts6.AutomotiveModel.ChannelsToIntegrityStatus { get }
+            var overrideDetails: MetaGraphContracts6.AutomotiveModel.OverrideDetails { get }
+            var videosMetadata: MetaGraphContracts6.AutomotiveModel.VideosMetadata { get }
+            func get(automotiveModelId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AutomotiveModel
         }
     }
 }
 
-extension MetaGraphContracts6.Group.Albums: HTTP.Interface {}
+extension MetaGraphContracts6.AutomotiveModel: HTTP.Interface {}
 
-extension MetaGraphContracts6.Group.Albums.Get: HTTP.Operation {
+extension MetaGraphContracts6.AutomotiveModel.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.groupId
-        "albums"
+        \.automotiveModelId
     }
 }

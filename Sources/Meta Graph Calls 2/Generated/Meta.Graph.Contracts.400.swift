@@ -21,44 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogCheckBatchRequestStatus {
-    public struct CheckBatchRequestStatus: Sendable {
+extension Meta.Graph.Path.ProductCatalog {
+    public struct ProductCatalogCheckBatchRequestStatus: Sendable {
         package let contract: MetaGraphContracts.API
         package let productCatalogCheckBatchRequestStatusId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogCheckBatchRequestStatus {
-    public var checkBatchRequestStatus: Meta.Graph.Path.ProductCatalog.ProductCatalogCheckBatchRequestStatus.CheckBatchRequestStatus {
+extension Meta.Graph.Path.ProductCatalog {
+    public func productCatalogCheckBatchRequestStatus(_ productCatalogCheckBatchRequestStatusId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogCheckBatchRequestStatus {
         .init(contract: contract, productCatalogCheckBatchRequestStatusId: productCatalogCheckBatchRequestStatusId)
-    }
-}
-
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogCheckBatchRequestStatus.CheckBatchRequestStatus {
-    public func get(
-        handle: String,
-        after: String? = nil,
-        before: String? = nil,
-        errorPriority: MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority? = nil,
-        fields: String? = nil,
-        limit: Int64? = nil,
-        loadIdsOfInvalidRequests: Bool? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.productCatalog.checkBatchRequestStatus.checkBatchRequestStatus.get(
-            productCatalogCheckBatchRequestStatusId: self.productCatalogCheckBatchRequestStatusId,
-            MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery(
-                handle: handle,
-                after: after,
-                before: before,
-                errorPriority: errorPriority,
-                fields: fields,
-                limit: limit,
-                loadIdsOfInvalidRequests: loadIdsOfInvalidRequests
-            )
-        )
     }
 }

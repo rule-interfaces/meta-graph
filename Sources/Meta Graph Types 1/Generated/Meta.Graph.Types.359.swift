@@ -21,16 +21,54 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ProductCatalogImageSettingsOperationForm: Hashable, Sendable, Form.Coded {
-        public var transformationType: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FundingSourceDetailsCoupon: Hashable, Sendable, JSON.Coded {
+        public var amount: Int64?
+        public var campaignIds: [Int64]?
+        public var childAdAccountId: String?
+        public var childBmId: String?
+        public var couponId: String?
+        public var couponTiering: Meta.Graph.FundingSourceDetailsCouponTiering?
+        public var currency: String?
+        public var displayAmount: String?
+        public var expiration: String?
+        public var originalAmount: Int64?
+        public var originalDisplayAmount: String?
+        public var startDate: String?
+        public var vendorId: String?
 
-        public init(transformationType: String? = nil) {
-            self.transformationType = transformationType
+        public init(
+            amount: Int64? = nil,
+            campaignIds: [Int64]? = nil,
+            childAdAccountId: String? = nil,
+            childBmId: String? = nil,
+            couponId: String? = nil,
+            couponTiering: Meta.Graph.FundingSourceDetailsCouponTiering? = nil,
+            currency: String? = nil,
+            displayAmount: String? = nil,
+            expiration: String? = nil,
+            originalAmount: Int64? = nil,
+            originalDisplayAmount: String? = nil,
+            startDate: String? = nil,
+            vendorId: String? = nil
+        ) {
+            self.amount = amount
+            self.campaignIds = campaignIds
+            self.childAdAccountId = childAdAccountId
+            self.childBmId = childBmId
+            self.couponId = couponId
+            self.couponTiering = couponTiering
+            self.currency = currency
+            self.displayAmount = displayAmount
+            self.expiration = expiration
+            self.originalAmount = originalAmount
+            self.originalDisplayAmount = originalDisplayAmount
+            self.startDate = startDate
+            self.vendorId = vendorId
         }
     }
 }

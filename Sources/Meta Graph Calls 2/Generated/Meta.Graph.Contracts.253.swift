@@ -21,25 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
-public import Meta_Graph_Types_1
+public import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.Offline.Conversion.Data.Set {
-    public struct OfflineConversionDataSetUpload: Sendable {
+extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUploads {
+    public struct Uploads: Sendable {
         package let contract: MetaGraphContracts.API
-        package let offlineConversionDataSetUploadId: String
+        package let offlineConversionDataSetUploadsId: String
     }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data.Set {
-    public func offlineConversionDataSetUpload(_ offlineConversionDataSetUploadId: String) -> Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload {
-        .init(contract: contract, offlineConversionDataSetUploadId: offlineConversionDataSetUploadId)
+extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUploads {
+    public var uploads: Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUploads.Uploads {
+        .init(contract: contract, offlineConversionDataSetUploadsId: offlineConversionDataSetUploadsId)
     }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.OfflineConversionDataSetUpload {
-        try await self.contract.offline.conversion.data.set.upload.get(offlineConversionDataSetUploadId: self.offlineConversionDataSetUploadId)
+extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUploads.Uploads {
+    public func get(
+        after: String? = nil,
+        before: String? = nil,
+        dateFormat: String? = nil,
+        endTime: String? = nil,
+        fields: String? = nil,
+        limit: Int64? = nil,
+        order: MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery.Order? = nil,
+        sortBy: MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery.SortBy? = nil,
+        startTime: String? = nil,
+        uploadTag: String? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.offline.conversion.data.set.uploads.uploads.get(
+            offlineConversionDataSetUploadsId: self.offlineConversionDataSetUploadsId,
+            MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery(
+                after: after,
+                before: before,
+                dateFormat: dateFormat,
+                endTime: endTime,
+                fields: fields,
+                limit: limit,
+                order: order,
+                sortBy: sortBy,
+                startTime: startTime,
+                uploadTag: uploadTag
+            )
+        )
     }
 }

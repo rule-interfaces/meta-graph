@@ -24,8 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct OwnedBusinesses: Sendable {
@@ -42,26 +41,26 @@ extension Meta.Graph.Path.BusinessStep.OwnedBusinesses {
     public func get(childBusinessExternalId: String? = nil, clientUserId: Int64? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.ownedBusinesses.get(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.OwnedBusinesses.Request.GetQuery(childBusinessExternalId: childBusinessExternalId, clientUserId: clientUserId)
+            MetaGraphContracts3.Business.OwnedBusinesses.Request.GetQuery(childBusinessExternalId: childBusinessExternalId, clientUserId: clientUserId)
         )
     }
 
     public func create(
         name: String,
-        vertical: MetaGraphContracts2.Business.OwnedBusinesses.Request.Create.Vertical,
+        vertical: MetaGraphContracts3.Business.OwnedBusinesses.Request.Create.Vertical,
         childBusinessExternalId: String? = nil,
-        pagePermittedTasks: [MetaGraphContracts2.Business.OwnedBusinesses.Request.Create.PagePermittedTasks]? = nil,
+        pagePermittedTasks: Meta.Graph.Encoded<[MetaGraphContracts3.Business.OwnedBusinesses.Request.Create.PagePermittedTasks]>? = nil,
         salesRepEmail: String? = nil,
         sharedPageId: String? = nil,
         shouldGenerateName: Bool? = nil,
-        surveyBusinessType: MetaGraphContracts2.Business.OwnedBusinesses.Request.Create.SurveyBusinessType? = nil,
+        surveyBusinessType: MetaGraphContracts3.Business.OwnedBusinesses.Request.Create.SurveyBusinessType? = nil,
         surveyNumAssets: Int64? = nil,
         surveyNumPeople: Int64? = nil,
-        timezoneId: MetaGraphContracts2.Business.OwnedBusinesses.Request.Create.TimezoneId? = nil
+        timezoneId: MetaGraphContracts3.Business.OwnedBusinesses.Request.Create.TimezoneId? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
         try await self.contract.business.ownedBusinesses.create(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.OwnedBusinesses.Request.Create(
+            MetaGraphContracts3.Business.OwnedBusinesses.Request.Create(
                 name: name,
                 vertical: vertical,
                 childBusinessExternalId: childBusinessExternalId,
@@ -78,6 +77,6 @@ extension Meta.Graph.Path.BusinessStep.OwnedBusinesses {
     }
 
     public func delete(clientId: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.business.ownedBusinesses.delete(businessId: self.businessId, MetaGraphContracts2.Business.OwnedBusinesses.Request.DeleteQuery(clientId: clientId))
+        try await self.contract.business.ownedBusinesses.delete(businessId: self.businessId, MetaGraphContracts3.Business.OwnedBusinesses.Request.DeleteQuery(clientId: clientId))
     }
 }

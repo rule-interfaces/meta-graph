@@ -61,9 +61,9 @@ extension MetaGraphContracts1.Ad.Account.AdSavedKeywords {
 extension MetaGraphContracts1.Ad.Account.AdSavedKeywords.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var fields: [String]?
+        public var fields: Meta.Graph.Joined<String>?
 
-        public init(fields: [String]? = nil) {
+        public init(fields: Meta.Graph.Joined<String>? = nil) {
             self.fields = fields
         }
     }

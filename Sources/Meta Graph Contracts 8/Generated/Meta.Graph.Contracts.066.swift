@@ -21,31 +21,92 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8 {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductDeliveryPreference: ProductDeliveryPreference.Interface, Sendable {
+    public struct Uploads: Uploads.Interface, Sendable {
         public protocol Interface {
-            func get(productDeliveryPreferenceId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductDeliveryPreference
+            var uploads: MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Uploads { get }
+            func get(offlineConversionDataSetId: String, _ query: MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductDeliveryPreference: HTTP.Interface {}
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductDeliveryPreference.Get: HTTP.Operation {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productDeliveryPreferenceId
+        \.offlineConversionDataSetId
+        "uploads"
+        HTTP.Query.form(MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads {
+    public enum Request {}
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var endTime: String?
+        public var order: MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.Order?
+        public var sortBy: MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.SortBy?
+        public var startTime: String?
+        public var uploadTag: String?
+
+        public init(
+            endTime: String? = nil,
+            order: MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.Order? = nil,
+            sortBy: MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.SortBy? = nil,
+            startTime: String? = nil,
+            uploadTag: String? = nil
+        ) {
+            self.endTime = endTime
+            self.order = order
+            self.sortBy = sortBy
+            self.startTime = startTime
+            self.uploadTag = uploadTag
+        }
+    }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.Order {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.SortBy {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery {
+    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case ascending = "ASCENDING"
+        case descending = "DESCENDING"
+    }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery {
+    public enum SortBy: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case apiCalls = "API_CALLS"
+        case creationTime = "CREATION_TIME"
+        case eventTimeMax = "EVENT_TIME_MAX"
+        case eventTimeMin = "EVENT_TIME_MIN"
+        case firstUploadTime = "FIRST_UPLOAD_TIME"
+        case isExcludedForLift = "IS_EXCLUDED_FOR_LIFT"
+        case lastUploadTime = "LAST_UPLOAD_TIME"
     }
 }

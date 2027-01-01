@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -62,10 +63,10 @@ extension MetaGraphContracts1.Ad.Account.SavedAudiences.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var businessId: String?
-        public var fields: [String]?
-        public var filtering: [[String: String]]?
+        public var fields: Meta.Graph.Joined<String>?
+        public var filtering: JSON.Text<[JSON]>?
 
-        public init(businessId: String? = nil, fields: [String]? = nil, filtering: [[String: String]]? = nil) {
+        public init(businessId: String? = nil, fields: Meta.Graph.Joined<String>? = nil, filtering: JSON.Text<[JSON]>? = nil) {
             self.businessId = businessId
             self.fields = fields
             self.filtering = filtering

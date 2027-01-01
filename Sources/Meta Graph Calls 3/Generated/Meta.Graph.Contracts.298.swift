@@ -24,8 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct OwnedPages: Sendable {
@@ -42,6 +41,6 @@ extension Meta.Graph.Path.BusinessStep.OwnedPages {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.business.ownedPages.get(businessId: self.businessId) }
 
     public func create(pageId: Int64, code: String? = nil, entryPoint: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
-        try await self.contract.business.ownedPages.create(businessId: self.businessId, MetaGraphContracts2.Business.OwnedPages.Request.Create(pageId: pageId, code: code, entryPoint: entryPoint))
+        try await self.contract.business.ownedPages.create(businessId: self.businessId, MetaGraphContracts3.Business.OwnedPages.Request.Create(pageId: pageId, code: code, entryPoint: entryPoint))
     }
 }

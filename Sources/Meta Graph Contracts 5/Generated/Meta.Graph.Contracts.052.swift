@@ -28,24 +28,23 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Catalog.Website {
+extension MetaGraphContracts5.Ads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OnboardingSettings: OnboardingSettings.Interface, Sendable {
+    public struct UserSettings: UserSettings.Interface, Sendable {
         public protocol Interface {
-            func get(catalogWebsiteOnboardingSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogWebsiteOnboardingSettings
+            func get(adsUserSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsUserSettings
         }
     }
 }
 
-extension MetaGraphContracts5.Catalog.Website.OnboardingSettings: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.UserSettings: HTTP.Interface {}
 
-extension MetaGraphContracts5.Catalog.Website.OnboardingSettings.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.UserSettings.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.catalogWebsiteOnboardingSettingsId
+        \.adsUserSettingsId
     }
 }

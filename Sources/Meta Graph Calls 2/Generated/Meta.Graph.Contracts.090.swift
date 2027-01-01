@@ -22,23 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path.Dynamic.Item.Display {
-    public struct DynamicItemDisplayBundle: Sendable {
+extension Meta.Graph.Path.Dynamic.Item.Display.Bundle {
+    public struct DynamicItemDisplayBundleFolder: Sendable {
         package let contract: MetaGraphContracts.API
-        package let dynamicItemDisplayBundleId: String
+        package let dynamicItemDisplayBundleFolderId: String
     }
 }
 
-extension Meta.Graph.Path.Dynamic.Item.Display {
-    public func dynamicItemDisplayBundle(_ dynamicItemDisplayBundleId: String) -> Meta.Graph.Path.Dynamic.Item.Display.DynamicItemDisplayBundle {
-        .init(contract: contract, dynamicItemDisplayBundleId: dynamicItemDisplayBundleId)
+extension Meta.Graph.Path.Dynamic.Item.Display.Bundle {
+    public func dynamicItemDisplayBundleFolder(_ dynamicItemDisplayBundleFolderId: String) -> Meta.Graph.Path.Dynamic.Item.Display.Bundle.DynamicItemDisplayBundleFolder {
+        .init(contract: contract, dynamicItemDisplayBundleFolderId: dynamicItemDisplayBundleFolderId)
     }
 }
 
-extension Meta.Graph.Path.Dynamic.Item.Display.DynamicItemDisplayBundle {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.DynamicItemDisplayBundle {
-        try await self.contract.dynamic.item.display.bundle.get(dynamicItemDisplayBundleId: self.dynamicItemDisplayBundleId)
+extension Meta.Graph.Path.Dynamic.Item.Display.Bundle.DynamicItemDisplayBundleFolder {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.DynamicItemDisplayBundleFolder {
+        try await self.contract.dynamic.item.display.bundle.folder.get(dynamicItemDisplayBundleFolderId: self.dynamicItemDisplayBundleFolderId)
     }
 }

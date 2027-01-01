@@ -22,20 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Dynamic {
-    public struct DynamicArMetadata: Sendable {
+    public struct PriceConfigByDate: Sendable {
         package let contract: MetaGraphContracts.API
-        package let dynamicArMetadataId: String
     }
 }
 
 extension Meta.Graph.Path.Dynamic {
-    public func dynamicArMetadata(_ dynamicArMetadataId: String) -> Meta.Graph.Path.Dynamic.DynamicArMetadata { .init(contract: contract, dynamicArMetadataId: dynamicArMetadataId) }
+    public var priceConfigByDate: Meta.Graph.Path.Dynamic.PriceConfigByDate { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Dynamic.DynamicArMetadata {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.DynamicARMetadata { try await self.contract.dynamic.arMetadata.get(dynamicArMetadataId: self.dynamicArMetadataId) }
+extension Meta.Graph.Path.Dynamic {
+    public struct VideoMetadata: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path.Dynamic {
+    public var videoMetadata: Meta.Graph.Path.Dynamic.VideoMetadata { .init(contract: contract) }
 }

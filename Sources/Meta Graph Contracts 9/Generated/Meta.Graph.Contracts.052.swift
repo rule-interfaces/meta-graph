@@ -23,29 +23,16 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct RightsManagerDataExport: RightsManagerDataExport.Interface, Sendable {
+    public struct Data: Data.Interface, Sendable {
         public protocol Interface {
-            func get(rightsManagerDataExportId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.RightsManagerDataExport
+            var sourcePriorities: MetaGraphContracts9.ProductCatalog.Data.SourcePriorities { get }
+            var sources: MetaGraphContracts9.ProductCatalog.Data.Sources { get }
         }
     }
 }
 
-extension MetaGraphContracts9.RightsManagerDataExport: HTTP.Interface {}
-
-extension MetaGraphContracts9.RightsManagerDataExport.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.rightsManagerDataExportId
-    }
-}
+extension MetaGraphContracts9.ProductCatalog.Data: HTTP.Interface {}

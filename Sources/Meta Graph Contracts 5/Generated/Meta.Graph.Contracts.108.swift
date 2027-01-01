@@ -29,22 +29,22 @@ public import Interface
 import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Dynamic {
+extension MetaGraphContracts5.Page {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VideoMetadata: VideoMetadata.Interface, Sendable {
+    public struct LeadsAccessConfig: LeadsAccessConfig.Interface, Sendable {
         public protocol Interface {
-            func get(dynamicVideoMetadataId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.DynamicVideoMetadata
+            func get(pageLeadsAccessConfigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PageLeadsAccessConfig
         }
     }
 }
 
-extension MetaGraphContracts5.Dynamic.VideoMetadata: HTTP.Interface {}
+extension MetaGraphContracts5.Page.LeadsAccessConfig: HTTP.Interface {}
 
-extension MetaGraphContracts5.Dynamic.VideoMetadata.Get: HTTP.Operation {
+extension MetaGraphContracts5.Page.LeadsAccessConfig.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.dynamicVideoMetadataId
+        \.pageLeadsAccessConfigId
     }
 }

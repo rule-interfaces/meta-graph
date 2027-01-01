@@ -22,20 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_6
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Catalog {
-    public struct CatalogItemOverride: Sendable {
+    public struct CatalogContentVersionConfig: Sendable {
         package let contract: MetaGraphContracts.API
-        package let catalogItemOverrideId: String
+        package let catalogContentVersionConfigId: String
     }
 }
 
 extension Meta.Graph.Path.Catalog {
-    public func catalogItemOverride(_ catalogItemOverrideId: String) -> Meta.Graph.Path.Catalog.CatalogItemOverride { .init(contract: contract, catalogItemOverrideId: catalogItemOverrideId) }
+    public func catalogContentVersionConfig(_ catalogContentVersionConfigId: String) -> Meta.Graph.Path.Catalog.CatalogContentVersionConfig {
+        .init(contract: contract, catalogContentVersionConfigId: catalogContentVersionConfigId)
+    }
 }
 
-extension Meta.Graph.Path.Catalog.CatalogItemOverride {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogItemOverride { try await self.contract.catalog.itemOverride.get(catalogItemOverrideId: self.catalogItemOverrideId) }
+extension Meta.Graph.Path.Catalog.CatalogContentVersionConfig {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogContentVersionConfig {
+        try await self.contract.catalog.contentVersionConfig.get(catalogContentVersionConfigId: self.catalogContentVersionConfigId)
+    }
 }

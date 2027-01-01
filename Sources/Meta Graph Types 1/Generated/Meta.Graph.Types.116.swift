@@ -21,20 +21,38 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogLocalizationSettings: Hashable, Sendable, JSON.Coded {
-        public var defaultCountry: String?
-        public var defaultLanguage: String?
-        public var id: String?
+    public struct ProductCatalogExternalEventSourcesPost: Hashable, Sendable, JSON.Coded {
+        @Named("__firstOneOf")
+        public var firstOneOf: JSON?
+        @Named("__secondOneOf")
+        public var secondOneOf: JSON?
 
-        public init(defaultCountry: String? = nil, defaultLanguage: String? = nil, id: String? = nil) {
-            self.defaultCountry = defaultCountry
-            self.defaultLanguage = defaultLanguage
-            self.id = id
+        public init(firstOneOf: JSON? = nil, secondOneOf: JSON? = nil) {
+            self.firstOneOf = firstOneOf
+            self.secondOneOf = secondOneOf
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductCatalogHotelRoomsBatch: Hashable, Sendable, JSON.Coded {
+        public var errors: [JSON]?
+        public var errorsTotalCount: Int64?
+        public var handle: String?
+        public var status: String?
+
+        public init(errors: [JSON]? = nil, errorsTotalCount: Int64? = nil, handle: String? = nil, status: String? = nil) {
+            self.errors = errors
+            self.errorsTotalCount = errorsTotalCount
+            self.handle = handle
+            self.status = status
         }
     }
 }

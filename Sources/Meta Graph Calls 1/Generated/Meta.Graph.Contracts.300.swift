@@ -22,7 +22,7 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Ads.AdsPixel {
     public struct Stats: Sendable {
@@ -38,7 +38,7 @@ extension Meta.Graph.Path.Ads.AdsPixel {
 extension Meta.Graph.Path.Ads.AdsPixel.Stats {
     public func get(
         agent: String? = nil,
-        aggregation: MetaGraphContracts4.Ads.Pixel.Stats.Request.GetQuery.Aggregation? = nil,
+        aggregation: MetaGraphContracts5.Ads.Pixel.Stats.Request.GetQuery.Aggregation? = nil,
         endTime: String? = nil,
         event: String? = nil,
         eventSource: String? = nil,
@@ -46,7 +46,7 @@ extension Meta.Graph.Path.Ads.AdsPixel.Stats {
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ads.pixel.stats.get(
             adsPixelId: self.adsPixelId,
-            MetaGraphContracts4.Ads.Pixel.Stats.Request.GetQuery(agent: agent, aggregation: aggregation, endTime: endTime, event: event, eventSource: eventSource, startTime: startTime)
+            MetaGraphContracts5.Ads.Pixel.Stats.Request.GetQuery(agent: agent, aggregation: aggregation, endTime: endTime, event: event, eventSource: eventSource, startTime: startTime)
         )
     }
 }

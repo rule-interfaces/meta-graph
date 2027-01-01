@@ -27,37 +27,31 @@ public import Meta_Graph_Types_1
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadGenQuestion: Hashable, Sendable, JSON.Coded {
-        public var conditionalQuestionsChoices: [Meta.Graph.LeadGenConditionalQuestionsGroupChoices]?
-        public var conditionalQuestionsGroupId: String?
-        public var dependentConditionalQuestions: [Meta.Graph.LeadGenConditionalQuestionsGroupQuestions]?
+    public struct OffsiteSignalContainerBusinessObject: Hashable, Sendable, JSON.Coded {
+        public var business: Meta.Graph.Business?
         public var id: String?
-        public var inlineContext: String?
-        public var key: String?
-        public var label: String?
-        public var options: [Meta.Graph.LeadGenQuestionOption]?
-        public var type: String?
+        public var isEligibleForSharingToAdAccount: Bool?
+        public var isEligibleForSharingToBusiness: Bool?
+        public var isUnavailable: Bool?
+        public var name: String?
+        public var primaryContainerId: String?
 
         public init(
-            conditionalQuestionsChoices: [Meta.Graph.LeadGenConditionalQuestionsGroupChoices]? = nil,
-            conditionalQuestionsGroupId: String? = nil,
-            dependentConditionalQuestions: [Meta.Graph.LeadGenConditionalQuestionsGroupQuestions]? = nil,
+            business: Meta.Graph.Business? = nil,
             id: String? = nil,
-            inlineContext: String? = nil,
-            key: String? = nil,
-            label: String? = nil,
-            options: [Meta.Graph.LeadGenQuestionOption]? = nil,
-            type: String? = nil
+            isEligibleForSharingToAdAccount: Bool? = nil,
+            isEligibleForSharingToBusiness: Bool? = nil,
+            isUnavailable: Bool? = nil,
+            name: String? = nil,
+            primaryContainerId: String? = nil
         ) {
-            self.conditionalQuestionsChoices = conditionalQuestionsChoices
-            self.conditionalQuestionsGroupId = conditionalQuestionsGroupId
-            self.dependentConditionalQuestions = dependentConditionalQuestions
+            self.business = business
             self.id = id
-            self.inlineContext = inlineContext
-            self.key = key
-            self.label = label
-            self.options = options
-            self.type = type
+            self.isEligibleForSharingToAdAccount = isEligibleForSharingToAdAccount
+            self.isEligibleForSharingToBusiness = isEligibleForSharingToBusiness
+            self.isUnavailable = isUnavailable
+            self.name = name
+            self.primaryContainerId = primaryContainerId
         }
     }
 }

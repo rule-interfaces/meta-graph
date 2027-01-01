@@ -32,76 +32,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business.Asset.Group {
+extension MetaGraphContracts2.Ad.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ContainedApplications: ContainedApplications.Interface, Sendable {
+    public struct AdrulesGoverned: AdrulesGoverned.Interface, Sendable {
         public protocol Interface {
-            func get(businessAssetGroupId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(
-                businessAssetGroupId: String,
-                _ request: MetaGraphContracts2.Business.Asset.Group.ContainedApplications.Request.Create
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup
-            func delete(businessAssetGroupId: String, _ query: MetaGraphContracts2.Business.Asset.Group.ContainedApplications.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adSetId: String, _ query: MetaGraphContracts2.Ad.Set.AdrulesGoverned.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedApplications: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Set.AdrulesGoverned: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedApplications.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Set.AdrulesGoverned.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessAssetGroupId
-        "contained_applications"
+        \.adSetId
+        "adrules_governed"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Set.AdrulesGoverned.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedApplications.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessAssetGroupId
-        "contained_applications"
-        HTTP.Body.form(MetaGraphContracts2.Business.Asset.Group.ContainedApplications.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.ContainedApplications.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.businessAssetGroupId
-        "contained_applications"
-        HTTP.Query.form(MetaGraphContracts2.Business.Asset.Group.ContainedApplications.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.ContainedApplications {
+extension MetaGraphContracts2.Ad.Set.AdrulesGoverned {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedApplications.Request {
+extension MetaGraphContracts2.Ad.Set.AdrulesGoverned.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var assetId: String
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var passEvaluation: Bool?
 
-        public init(assetId: String) {
-            self.assetId = assetId
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.ContainedApplications.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var assetId: String
-
-        public init(assetId: String) {
-            self.assetId = assetId
+        public init(passEvaluation: Bool? = nil) {
+            self.passEvaluation = passEvaluation
         }
     }
 }

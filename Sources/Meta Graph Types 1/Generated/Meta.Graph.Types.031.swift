@@ -26,19 +26,63 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsReportBuilderMMMReportScheduler: Hashable, Sendable, JSON.Coded {
-        public var adAccountIds: [String]?
-        public var filtering: [JSON]?
+    public struct VideoPoll: Hashable, Sendable, JSON.Coded {
+        public var closeAfterVoting: Bool?
+        public var defaultOpen: Bool?
         public var id: String?
-        public var reportName: String?
-        public var scheduleFrequency: String?
+        public var question: String?
+        public var showGradient: Bool?
+        public var showResults: Bool?
+        public var status: Meta.Graph.VideoPoll.Status?
 
-        public init(adAccountIds: [String]? = nil, filtering: [JSON]? = nil, id: String? = nil, reportName: String? = nil, scheduleFrequency: String? = nil) {
-            self.adAccountIds = adAccountIds
-            self.filtering = filtering
+        public init(
+            closeAfterVoting: Bool? = nil,
+            defaultOpen: Bool? = nil,
+            id: String? = nil,
+            question: String? = nil,
+            showGradient: Bool? = nil,
+            showResults: Bool? = nil,
+            status: Meta.Graph.VideoPoll.Status? = nil
+        ) {
+            self.closeAfterVoting = closeAfterVoting
+            self.defaultOpen = defaultOpen
             self.id = id
-            self.reportName = reportName
-            self.scheduleFrequency = scheduleFrequency
+            self.question = question
+            self.showGradient = showGradient
+            self.showResults = showResults
+            self.status = status
         }
+    }
+}
+
+extension Meta.Graph.VideoPoll.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "closed": .closed
+            case "results_open": .resultsOpen
+            case "voting_open": .votingOpen
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .closed: "closed"
+        case .resultsOpen: "results_open"
+        case .votingOpen: "voting_open"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.VideoPoll {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case closed
+        case resultsOpen
+        case votingOpen
+        case other(String)
     }
 }

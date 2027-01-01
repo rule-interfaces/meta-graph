@@ -22,19 +22,42 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+public import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Image {
-    public struct ImageReferenceMatch: Sendable {
+    public struct ImageCopyright: Sendable {
         package let contract: MetaGraphContracts.API
-        package let imageReferenceMatchId: String
+        package let imageCopyrightId: String
     }
 }
 
 extension Meta.Graph.Path.Image {
-    public func imageReferenceMatch(_ imageReferenceMatchId: String) -> Meta.Graph.Path.Image.ImageReferenceMatch { .init(contract: contract, imageReferenceMatchId: imageReferenceMatchId) }
+    public func imageCopyright(_ imageCopyrightId: String) -> Meta.Graph.Path.Image.ImageCopyright { .init(contract: contract, imageCopyrightId: imageCopyrightId) }
 }
 
-extension Meta.Graph.Path.Image.ImageReferenceMatch {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ImageReferenceMatch { try await self.contract.image.referenceMatch.get(imageReferenceMatchId: self.imageReferenceMatchId) }
+extension Meta.Graph.Path.Image.ImageCopyright {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ImageCopyright { try await self.contract.image.copyright.get(imageCopyrightId: self.imageCopyrightId) }
+
+    public func update(
+        artist: String? = nil,
+        creator: String? = nil,
+        customId: String? = nil,
+        description: String? = nil,
+        geoOwnership: Meta.Graph.Encoded<[MetaGraphContracts8.Image.Copyright.Request.Update.GeoOwnership]>? = nil,
+        originalContentCreationDate: Int64? = nil,
+        title: String? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ImageCopyright {
+        try await self.contract.image.copyright.update(
+            imageCopyrightId: self.imageCopyrightId,
+            MetaGraphContracts8.Image.Copyright.Request.Update(
+                artist: artist,
+                creator: creator,
+                customId: customId,
+                description: description,
+                geoOwnership: geoOwnership,
+                originalContentCreationDate: originalContentCreationDate,
+                title: title
+            )
+        )
+    }
 }

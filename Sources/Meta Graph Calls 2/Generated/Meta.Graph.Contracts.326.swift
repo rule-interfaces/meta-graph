@@ -22,19 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Partner {
-    public struct PartnerStudy: Sendable {
+    public struct PartnerIntegrationLinked: Sendable {
         package let contract: MetaGraphContracts.API
-        package let partnerStudyId: String
+        package let partnerIntegrationLinkedId: String
     }
 }
 
 extension Meta.Graph.Path.Partner {
-    public func partnerStudy(_ partnerStudyId: String) -> Meta.Graph.Path.Partner.PartnerStudy { .init(contract: contract, partnerStudyId: partnerStudyId) }
+    public func partnerIntegrationLinked(_ partnerIntegrationLinkedId: String) -> Meta.Graph.Path.Partner.PartnerIntegrationLinked {
+        .init(contract: contract, partnerIntegrationLinkedId: partnerIntegrationLinkedId)
+    }
 }
 
-extension Meta.Graph.Path.Partner.PartnerStudy {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PartnerStudy { try await self.contract.partner.study.get(partnerStudyId: self.partnerStudyId) }
+extension Meta.Graph.Path.Partner.PartnerIntegrationLinked {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PartnerIntegrationLinked {
+        try await self.contract.partner.integrationLinked.get(partnerIntegrationLinkedId: self.partnerIntegrationLinkedId)
+    }
 }

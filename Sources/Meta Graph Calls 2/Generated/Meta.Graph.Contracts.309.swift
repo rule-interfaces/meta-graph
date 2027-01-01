@@ -24,30 +24,19 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Page.PagePost {
-    public struct Insights: Sendable {
+    public struct DynamicPosts: Sendable {
         package let contract: MetaGraphContracts.API
         package let pagePostId: String
     }
 }
 
 extension Meta.Graph.Path.Page.PagePost {
-    public var insights: Meta.Graph.Path.Page.PagePost.Insights { .init(contract: contract, pagePostId: pagePostId) }
+    public var dynamicPosts: Meta.Graph.Path.Page.PagePost.DynamicPosts { .init(contract: contract, pagePostId: pagePostId) }
 }
 
-extension Meta.Graph.Path.Page.PagePost.Insights {
-    public func get(
-        datePreset: MetaGraphContracts3.Page.Post.Insights.Request.GetQuery.DatePreset? = nil,
-        metric: [[String: String]]? = nil,
-        period: MetaGraphContracts3.Page.Post.Insights.Request.GetQuery.Period? = nil,
-        since: String? = nil,
-        until: String? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.page.post.insights.get(
-            pagePostId: self.pagePostId,
-            MetaGraphContracts3.Page.Post.Insights.Request.GetQuery(datePreset: datePreset, metric: metric, period: period, since: since, until: until)
-        )
-    }
+extension Meta.Graph.Path.Page.PagePost.DynamicPosts {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.dynamicPosts.get(pagePostId: self.pagePostId) }
 }

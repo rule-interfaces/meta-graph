@@ -21,30 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Partner {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Study: Study.Interface, Sendable {
+    public struct ThreadOwner: ThreadOwner.Interface, Sendable {
         public protocol Interface {
-            func get(partnerStudyId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PartnerStudy
+            func get(igUserId: String, _ query: MetaGraphContracts7.Ig.User.ThreadOwner.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Partner.Study: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.ThreadOwner: HTTP.Interface {}
 
-extension MetaGraphContracts7.Partner.Study.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.ThreadOwner.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.partnerStudyId
+        \.igUserId
+        "thread_owner"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.ThreadOwner.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ThreadOwner {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.ThreadOwner.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var recipient: String
+
+        public init(recipient: String) {
+            self.recipient = recipient
+        }
     }
 }

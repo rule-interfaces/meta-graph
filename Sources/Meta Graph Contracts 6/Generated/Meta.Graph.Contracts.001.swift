@@ -32,20 +32,20 @@ public import Meta_Graph_Types_1
 
 extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct FameKumo: FameKumo.Interface, Sendable {
+    public struct ArticlesAndPublicationsItem: ArticlesAndPublicationsItem.Interface, Sendable {
         public protocol Interface {
-            func get(fameKumoId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.FAMEKumo
+            func delete(articlesAndPublicationsItemId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ArticlesAndPublicationsItemDelete
         }
     }
 }
 
-extension MetaGraphContracts6.FameKumo: HTTP.Interface {}
+extension MetaGraphContracts6.ArticlesAndPublicationsItem: HTTP.Interface {}
 
-extension MetaGraphContracts6.FameKumo.Get: HTTP.Operation {
+extension MetaGraphContracts6.ArticlesAndPublicationsItem.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .delete
         "v27.0"
-        \.fameKumoId
+        \.articlesAndPublicationsItemId
     }
 }

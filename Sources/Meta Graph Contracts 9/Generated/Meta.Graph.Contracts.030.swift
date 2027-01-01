@@ -31,66 +31,86 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.ProductSet.AppsAndSoftware {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AppsAndSoftware: AppsAndSoftware.Interface, Sendable {
+    public struct ProductGroups: ProductGroups.Interface, Sendable {
         public protocol Interface {
-            func get(productSetAppsAndSoftwareId: String, _ query: MetaGraphContracts9.ProductSet.AppsAndSoftware.AppsAndSoftware.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(productCatalogId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(productCatalogId: String, _ request: MetaGraphContracts9.ProductCatalog.ProductGroups.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductGroup
+            func productGroups(
+                productCatalogProductGroupsId: String,
+                _ request: MetaGraphContracts9.ProductCatalog.ProductGroups.Request.ProductGroups
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProductGroupsPost
         }
     }
 }
 
-extension MetaGraphContracts9.ProductSet.AppsAndSoftware.AppsAndSoftware: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.ProductGroups: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductSet.AppsAndSoftware.AppsAndSoftware.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.ProductGroups.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productSetAppsAndSoftwareId
-        "apps_and_software"
-        HTTP.Query.form(MetaGraphContracts9.ProductSet.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.self)
+        \.productCatalogId
+        "product_groups"
     }
 }
 
-extension MetaGraphContracts9.ProductSet.AppsAndSoftware.AppsAndSoftware {
+extension MetaGraphContracts9.ProductCatalog.ProductGroups.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productCatalogId
+        "product_groups"
+        HTTP.Body.form(MetaGraphContracts9.ProductCatalog.ProductGroups.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.ProductGroups.ProductGroups: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productCatalogProductGroupsId
+        "product_groups"
+        HTTP.Body.form(MetaGraphContracts9.ProductCatalog.ProductGroups.Request.ProductGroups.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.ProductGroups {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductSet.AppsAndSoftware.AppsAndSoftware.Request {
+extension MetaGraphContracts9.ProductCatalog.ProductGroups.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var displayFormat: MetaGraphContracts9.ProductSet.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.DisplayFormat?
-        public var limit: Int64?
-        public var summary: Bool?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var retailerId: String?
+        public var variants: Meta.Graph.Encoded<[JSON]>?
 
-        public init(
-            after: String? = nil,
-            before: String? = nil,
-            displayFormat: MetaGraphContracts9.ProductSet.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.DisplayFormat? = nil,
-            limit: Int64? = nil,
-            summary: Bool? = nil
-        ) {
-            self.after = after
-            self.before = before
-            self.displayFormat = displayFormat
-            self.limit = limit
-            self.summary = summary
+        public init(retailerId: String? = nil, variants: Meta.Graph.Encoded<[JSON]>? = nil) {
+            self.retailerId = retailerId
+            self.variants = variants
         }
     }
 }
 
-extension MetaGraphContracts9.ProductSet.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.DisplayFormat {
-    public var description: String { rawValue }
-}
+extension MetaGraphContracts9.ProductCatalog.ProductGroups.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ProductGroups: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+        public var retailerId: String?
+        public var retailerIdMode: String?
+        public var variants: String?
 
-extension MetaGraphContracts9.ProductSet.AppsAndSoftware.AppsAndSoftware.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
+        public init(fields: String? = nil, retailerId: String? = nil, retailerIdMode: String? = nil, variants: String? = nil) {
+            self.fields = fields
+            self.retailerId = retailerId
+            self.retailerIdMode = retailerIdMode
+            self.variants = variants
+        }
     }
 }

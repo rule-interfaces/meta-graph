@@ -21,8 +21,9 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.App {
@@ -39,7 +40,7 @@ extension Meta.Graph.Path.App {
 extension Meta.Graph.Path.App.AppRequest {
     public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.AppRequest { try await self.contract.app.requestNode.get(appRequestId: self.appRequestId) }
 
-    public func delete(ids: [String]) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.app.requestNode.delete(appRequestId: self.appRequestId, MetaGraphContracts4.App.RequestNode.Request.DeleteQuery(ids: ids))
+    public func delete(ids: JSON.Text<[String]>) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.app.requestNode.delete(appRequestId: self.appRequestId, MetaGraphContracts5.App.RequestNode.Request.DeleteQuery(ids: ids))
     }
 }

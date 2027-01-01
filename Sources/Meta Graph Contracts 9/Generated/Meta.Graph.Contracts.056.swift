@@ -23,16 +23,29 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Saved: Saved.Interface, Sendable {
+    public struct LocalizationSettings: LocalizationSettings.Interface, Sendable {
         public protocol Interface {
-            var audience: MetaGraphContracts9.Saved.Audience { get }
-            var messageResponse: MetaGraphContracts9.Saved.MessageResponse { get }
+            func get(productCatalogLocalizationSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogLocalizationSettings
         }
     }
 }
 
-extension MetaGraphContracts9.Saved: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.LocalizationSettings: HTTP.Interface {}
+
+extension MetaGraphContracts9.ProductCatalog.LocalizationSettings.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.productCatalogLocalizationSettingsId
+    }
+}

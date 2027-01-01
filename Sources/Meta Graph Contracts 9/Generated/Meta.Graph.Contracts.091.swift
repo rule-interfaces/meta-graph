@@ -25,14 +25,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension MetaGraphContracts9.Third {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Party: Party.Interface, Sendable {
+    public struct ArticlesAndPublications: ArticlesAndPublications.Interface, Sendable {
         public protocol Interface {
-            var measurementReportDataset: MetaGraphContracts9.Third.Party.MeasurementReportDataset { get }
-            var partner: MetaGraphContracts9.Third.Party.Partner { get }
+            var articlesAndPublications: MetaGraphContracts9.ProductFeed.ArticlesAndPublications.ArticlesAndPublications { get }
         }
     }
 }
 
-extension MetaGraphContracts9.Third.Party: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.ArticlesAndPublications: HTTP.Interface {}

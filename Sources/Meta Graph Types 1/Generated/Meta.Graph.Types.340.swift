@@ -26,21 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativePlaceData: Hashable, Sendable, JSON.Coded {
-        public var addressString: String?
-        public var label: String?
-        public var latitude: Double?
-        public var locationSourceId: String?
-        public var longitude: Double?
-        public var type: String?
+    public struct AdCreativeLinkDataAppLinkSpec: Hashable, Sendable, JSON.Coded {
+        public var android: [Meta.Graph.AndroidAppLink]?
+        public var ios: [Meta.Graph.IosAppLink]?
+        public var ipad: [Meta.Graph.IosAppLink]?
+        public var iphone: [Meta.Graph.IosAppLink]?
 
-        public init(addressString: String? = nil, label: String? = nil, latitude: Double? = nil, locationSourceId: String? = nil, longitude: Double? = nil, type: String? = nil) {
-            self.addressString = addressString
-            self.label = label
-            self.latitude = latitude
-            self.locationSourceId = locationSourceId
-            self.longitude = longitude
-            self.type = type
+        public init(android: [Meta.Graph.AndroidAppLink]? = nil, ios: [Meta.Graph.IosAppLink]? = nil, ipad: [Meta.Graph.IosAppLink]? = nil, iphone: [Meta.Graph.IosAppLink]? = nil) {
+            self.android = android
+            self.ios = ios
+            self.ipad = ipad
+            self.iphone = iphone
         }
     }
 }

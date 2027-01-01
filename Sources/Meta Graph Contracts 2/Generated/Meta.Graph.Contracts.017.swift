@@ -21,50 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AdsReportingMmmReports: AdsReportingMmmReports.Interface, Sendable {
+    public struct CreationRequest: CreationRequest.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.AdsReportingMmmReports.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var adaccounts: MetaGraphContracts2.Ad.Account.CreationRequest.Adaccounts { get }
+            func get(adAccountCreationRequestId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccountCreationRequest
         }
     }
 }
 
-extension MetaGraphContracts2.Business.AdsReportingMmmReports: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Account.CreationRequest: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.AdsReportingMmmReports.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Account.CreationRequest.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "ads_reporting_mmm_reports"
-        HTTP.Query.form(MetaGraphContracts2.Business.AdsReportingMmmReports.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.AdsReportingMmmReports {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.AdsReportingMmmReports.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var filtering: [[String: String]]?
-
-        public init(filtering: [[String: String]]? = nil) {
-            self.filtering = filtering
-        }
+        \.adAccountCreationRequestId
     }
 }

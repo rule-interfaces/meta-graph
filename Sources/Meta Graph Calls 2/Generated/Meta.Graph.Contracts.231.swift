@@ -24,11 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Media.Copyright {
-    public struct UpdateRecord: Sendable {
+    public struct Attribution: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Media.Copyright {
-    public var updateRecord: Meta.Graph.Path.Media.Copyright.UpdateRecord { .init(contract: contract) }
+    public var attribution: Meta.Graph.Path.Media.Copyright.Attribution { .init(contract: contract) }
 }

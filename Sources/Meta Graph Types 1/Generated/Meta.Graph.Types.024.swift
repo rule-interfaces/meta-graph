@@ -26,34 +26,40 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsConversionGoal: Hashable, Sendable, JSON.Coded {
-        public var adAccountId: String?
-        public var conversionEventValueSource: String?
-        public var description: String?
-        public var goalCreationMethod: String?
+    public struct AdSavedLocation: Hashable, Sendable, JSON.Coded {
+        public var cities: [Meta.Graph.TargetingGeoLocationCity]?
+        public var countries: [String]?
+        public var countryGroups: [String]?
+        public var customLocations: [Meta.Graph.TargetingGeoLocationCustomLocation]?
+        public var geoMarkets: [Meta.Graph.TargetingGeoLocationMarket]?
         public var id: String?
+        public var locationSentences: [String]?
         public var name: String?
-        public var performanceGoal: String?
-        public var updateStatus: String?
+        public var regions: [Meta.Graph.TargetingGeoLocationRegion]?
+        public var zips: [Meta.Graph.TargetingGeoLocationZip]?
 
         public init(
-            adAccountId: String? = nil,
-            conversionEventValueSource: String? = nil,
-            description: String? = nil,
-            goalCreationMethod: String? = nil,
+            cities: [Meta.Graph.TargetingGeoLocationCity]? = nil,
+            countries: [String]? = nil,
+            countryGroups: [String]? = nil,
+            customLocations: [Meta.Graph.TargetingGeoLocationCustomLocation]? = nil,
+            geoMarkets: [Meta.Graph.TargetingGeoLocationMarket]? = nil,
             id: String? = nil,
+            locationSentences: [String]? = nil,
             name: String? = nil,
-            performanceGoal: String? = nil,
-            updateStatus: String? = nil
+            regions: [Meta.Graph.TargetingGeoLocationRegion]? = nil,
+            zips: [Meta.Graph.TargetingGeoLocationZip]? = nil
         ) {
-            self.adAccountId = adAccountId
-            self.conversionEventValueSource = conversionEventValueSource
-            self.description = description
-            self.goalCreationMethod = goalCreationMethod
+            self.cities = cities
+            self.countries = countries
+            self.countryGroups = countryGroups
+            self.customLocations = customLocations
+            self.geoMarkets = geoMarkets
             self.id = id
+            self.locationSentences = locationSentences
             self.name = name
-            self.performanceGoal = performanceGoal
-            self.updateStatus = updateStatus
+            self.regions = regions
+            self.zips = zips
         }
     }
 }

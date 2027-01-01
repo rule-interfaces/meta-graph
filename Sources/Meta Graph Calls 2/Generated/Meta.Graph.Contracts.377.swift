@@ -24,14 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.ProductCatalog.Data {
-    public struct ProductCatalogDataSourcePriorities: Sendable {
+    public struct Sources: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogDataSourcePrioritiesId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog.Data {
-    public func productCatalogDataSourcePriorities(_ productCatalogDataSourcePrioritiesId: String) -> Meta.Graph.Path.ProductCatalog.Data.ProductCatalogDataSourcePriorities {
-        .init(contract: contract, productCatalogDataSourcePrioritiesId: productCatalogDataSourcePrioritiesId)
-    }
+    public var sources: Meta.Graph.Path.ProductCatalog.Data.Sources { .init(contract: contract) }
 }

@@ -24,21 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path {
-    public struct CommerceMerchantSettings: Sendable {
+    public struct CollaborativeAdsShareSettings: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var commerceMerchantSettings: Meta.Graph.Path.CommerceMerchantSettings { .init(contract: contract) }
+    public var collaborativeAdsShareSettings: Meta.Graph.Path.CollaborativeAdsShareSettings { .init(contract: contract) }
 }
 
 extension Meta.Graph.Path {
-    public struct ContentBlockList: Sendable {
+    public struct Comment: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var contentBlockList: Meta.Graph.Path.ContentBlockList { .init(contract: contract) }
+    public var comment: Meta.Graph.Path.Comment { .init(contract: contract) }
 }

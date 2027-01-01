@@ -24,134 +24,47 @@
 public import Form
 public import Form_Macros
 public import HTTP
-public import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import HTTP_Router_Multipart
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Live.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct HotelRoomsBatch: HotelRoomsBatch.Interface, Sendable {
+    public struct BlockedUsers: BlockedUsers.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(
-                productCatalogId: String,
-                _ request: MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request.Create
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogHotelRoomsBatch
+            func get(liveVideoId: String, _ query: MetaGraphContracts8.Live.Video.BlockedUsers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.HotelRoomsBatch: HTTP.Interface {}
+extension MetaGraphContracts8.Live.Video.BlockedUsers: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Get: HTTP.Operation {
+extension MetaGraphContracts8.Live.Video.BlockedUsers.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "hotel_rooms_batch"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request.GetQuery.self)
+        \.liveVideoId
+        "blocked_users"
+        HTTP.Query.form(MetaGraphContracts8.Live.Video.BlockedUsers.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productCatalogId
-        "hotel_rooms_batch"
-        HTTP.Body.multipart(MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.HotelRoomsBatch {
+extension MetaGraphContracts8.Live.Video.BlockedUsers {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request {
+extension MetaGraphContracts8.Live.Video.BlockedUsers.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var handle: String
+        public var uid: String?
 
-        public init(handle: String) {
-            self.handle = handle
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request {
-    public struct Create: Hashable, Sendable, HTTP.Body.Multipart.Upload {
-        public var file: HTTP.Body.Multipart.File?
-        public var password: String?
-        public var updateOnly: Bool?
-        public var url: String?
-        public var username: String?
-
-        public init(file: HTTP.Body.Multipart.File? = nil, password: String? = nil, updateOnly: Bool? = nil, url: String? = nil, username: String? = nil) {
-            self.file = file
-            self.password = password
-            self.updateOnly = updateOnly
-            self.url = url
-            self.username = username
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request.Create.Values.Standard {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request.Create.Values {
-    public enum Standard: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case google
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request.Create {
-    public init?(values: Values, files: [String: [HTTP.Body.Multipart.File]]) {
-        self.init(file: files["file"]?.first, password: values.password, updateOnly: values.updateOnly, url: values.url, username: values.username)
-    }
-
-    public var values: Values { .init(password: password, updateOnly: updateOnly, url: url, username: username) }
-
-    public var files: [String: [HTTP.Body.Multipart.File]] {
-        var parts: [String: [HTTP.Body.Multipart.File]] = [:]
-        parts["file"] = file.map { [$0] }
-        return parts
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request.Create {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        public let standard: MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request.Create.Values.Standard
-        public var password: String?
-        public var updateOnly: Bool?
-        public var url: String?
-        public var username: String?
-
-        public init(password: String? = nil, updateOnly: Bool? = nil, url: String? = nil, username: String? = nil) {
-            self.password = password
-            self.updateOnly = updateOnly
-            self.url = url
-            self.username = username
-            self.standard = .google
-        }
-
-        private init(standard: MetaGraphContracts8.ProductCatalog.HotelRoomsBatch.Request.Create.Values.Standard, password: String?, updateOnly: Bool?, url: String?, username: String?) {
-            self.standard = standard
-            self.password = password
-            self.updateOnly = updateOnly
-            self.url = url
-            self.username = username
+        public init(uid: String? = nil) {
+            self.uid = uid
         }
     }
 }

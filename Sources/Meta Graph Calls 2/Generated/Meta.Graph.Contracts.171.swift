@@ -21,23 +21,33 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct CatalogProductSearch: Sendable {
+    public struct BrandedContentTagApproval: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var catalogProductSearch: Meta.Graph.Path.Ig.IgUser.CatalogProductSearch { .init(contract: contract, igUserId: igUserId) }
+    public var brandedContentTagApproval: Meta.Graph.Path.Ig.IgUser.BrandedContentTagApproval { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.CatalogProductSearch {
-    public func get(catalogId: String, q: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.catalogProductSearch.get(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.CatalogProductSearch.Request.GetQuery(catalogId: catalogId, q: q))
+extension Meta.Graph.Path.Ig.IgUser.BrandedContentTagApproval {
+    public func get(userIds: JSON.Text<[Int64]>) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.brandedContentTagApproval.get(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request.GetQuery(userIds: userIds))
+    }
+
+    public func create(userIds: Meta.Graph.Encoded<[Int64]>) async throws(Meta.Graph.Failure) -> Meta.Graph.BrandedContentShadowIGUserID {
+        try await self.contract.ig.user.brandedContentTagApproval.create(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request.Create(userIds: userIds))
+    }
+
+    public func delete(userIds: JSON.Text<[Int64]>) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.brandedContentTagApproval.delete(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.BrandedContentTagApproval.Request.DeleteQuery(userIds: userIds))
     }
 }

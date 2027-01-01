@@ -21,24 +21,14 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.Page.Post {
-    public struct PagePostExperiment: Sendable {
+    public struct Experiment: Sendable {
         package let contract: MetaGraphContracts.API
-        package let pagePostExperimentId: String
     }
 }
 
 extension Meta.Graph.Path.Page.Post {
-    public func pagePostExperiment(_ pagePostExperimentId: String) -> Meta.Graph.Path.Page.Post.PagePostExperiment { .init(contract: contract, pagePostExperimentId: pagePostExperimentId) }
-}
-
-extension Meta.Graph.Path.Page.Post.PagePostExperiment {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PagePostExperiment { try await self.contract.page.post.experiment.get(pagePostExperimentId: self.pagePostExperimentId) }
-
-    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.experiment.delete(pagePostExperimentId: self.pagePostExperimentId) }
+    public var experiment: Meta.Graph.Path.Page.Post.Experiment { .init(contract: contract) }
 }

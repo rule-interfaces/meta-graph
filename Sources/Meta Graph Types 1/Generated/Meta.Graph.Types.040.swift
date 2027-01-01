@@ -26,61 +26,61 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BCPCampaign: Hashable, Sendable, JSON.Coded {
-        public var adsPermissionRequired: Bool?
-        public var applicationDeadline: String?
-        public var campaignGoal: String?
-        public var campaignGoalOther: String?
-        public var contentDeliveryDeadline: String?
-        public var contentDeliveryStartDate: String?
-        public var contentRequirements: [[String: Int64]]?
-        public var contentRequirementsDescription: String?
-        public var currency: String?
-        public var dealNegotiationType: String?
+    public struct AdsQuickViews: Hashable, Sendable, JSON.Coded {
+        public var attributionWindows: [String]?
+        public var breakdowns: [String]?
+        public var columnFields: [String]?
         public var description: String?
-        public var hasFreeProduct: Bool?
+        public var grouping: String?
         public var id: String?
+        public var isAttributionWindowsDisabled: Bool?
+        public var isBreakdownsDisabled: Bool?
+        public var isColumnsAndSortDisabled: Bool?
+        public var isFiltersDisabled: Bool?
+        public var isGroupingDisabled: Bool?
         public var name: String?
-        public var paymentAmountForAds: Int64?
-        public var paymentAmountForContent: Int64?
-        public var paymentDescription: String?
+        public var owner: Meta.Graph.Profile?
+        public var permission: String?
+        public var quickViewType: String?
+        public var sort: [JSON]?
+        public var timeStampLastUsedByOwner: String?
 
         public init(
-            adsPermissionRequired: Bool? = nil,
-            applicationDeadline: String? = nil,
-            campaignGoal: String? = nil,
-            campaignGoalOther: String? = nil,
-            contentDeliveryDeadline: String? = nil,
-            contentDeliveryStartDate: String? = nil,
-            contentRequirements: [[String: Int64]]? = nil,
-            contentRequirementsDescription: String? = nil,
-            currency: String? = nil,
-            dealNegotiationType: String? = nil,
+            attributionWindows: [String]? = nil,
+            breakdowns: [String]? = nil,
+            columnFields: [String]? = nil,
             description: String? = nil,
-            hasFreeProduct: Bool? = nil,
+            grouping: String? = nil,
             id: String? = nil,
+            isAttributionWindowsDisabled: Bool? = nil,
+            isBreakdownsDisabled: Bool? = nil,
+            isColumnsAndSortDisabled: Bool? = nil,
+            isFiltersDisabled: Bool? = nil,
+            isGroupingDisabled: Bool? = nil,
             name: String? = nil,
-            paymentAmountForAds: Int64? = nil,
-            paymentAmountForContent: Int64? = nil,
-            paymentDescription: String? = nil
+            owner: Meta.Graph.Profile? = nil,
+            permission: String? = nil,
+            quickViewType: String? = nil,
+            sort: [JSON]? = nil,
+            timeStampLastUsedByOwner: String? = nil
         ) {
-            self.adsPermissionRequired = adsPermissionRequired
-            self.applicationDeadline = applicationDeadline
-            self.campaignGoal = campaignGoal
-            self.campaignGoalOther = campaignGoalOther
-            self.contentDeliveryDeadline = contentDeliveryDeadline
-            self.contentDeliveryStartDate = contentDeliveryStartDate
-            self.contentRequirements = contentRequirements
-            self.contentRequirementsDescription = contentRequirementsDescription
-            self.currency = currency
-            self.dealNegotiationType = dealNegotiationType
+            self.attributionWindows = attributionWindows
+            self.breakdowns = breakdowns
+            self.columnFields = columnFields
             self.description = description
-            self.hasFreeProduct = hasFreeProduct
+            self.grouping = grouping
             self.id = id
+            self.isAttributionWindowsDisabled = isAttributionWindowsDisabled
+            self.isBreakdownsDisabled = isBreakdownsDisabled
+            self.isColumnsAndSortDisabled = isColumnsAndSortDisabled
+            self.isFiltersDisabled = isFiltersDisabled
+            self.isGroupingDisabled = isGroupingDisabled
             self.name = name
-            self.paymentAmountForAds = paymentAmountForAds
-            self.paymentAmountForContent = paymentAmountForContent
-            self.paymentDescription = paymentDescription
+            self.owner = owner
+            self.permission = permission
+            self.quickViewType = quickViewType
+            self.sort = sort
+            self.timeStampLastUsedByOwner = timeStampLastUsedByOwner
         }
     }
 }

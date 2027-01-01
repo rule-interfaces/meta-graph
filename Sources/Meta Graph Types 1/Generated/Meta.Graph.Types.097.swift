@@ -26,19 +26,37 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersonalAdsPersona: Hashable, Sendable, JSON.Coded {
-        public var email: String?
-        public var firstName: String?
+    public struct ManagementSiteLink: Hashable, Sendable, JSON.Coded {
+        public var adAccountId: String?
         public var id: String?
-        public var lastName: String?
-        public var pendingEmail: String?
+        public var linkDomain: String?
+        public var linkHash: String?
+        public var linkImageHash: String?
+        public var linkImageUrl: String?
+        public var linkTitle: String?
+        public var linkType: String?
+        public var linkUrl: String?
 
-        public init(email: String? = nil, firstName: String? = nil, id: String? = nil, lastName: String? = nil, pendingEmail: String? = nil) {
-            self.email = email
-            self.firstName = firstName
+        public init(
+            adAccountId: String? = nil,
+            id: String? = nil,
+            linkDomain: String? = nil,
+            linkHash: String? = nil,
+            linkImageHash: String? = nil,
+            linkImageUrl: String? = nil,
+            linkTitle: String? = nil,
+            linkType: String? = nil,
+            linkUrl: String? = nil
+        ) {
+            self.adAccountId = adAccountId
             self.id = id
-            self.lastName = lastName
-            self.pendingEmail = pendingEmail
+            self.linkDomain = linkDomain
+            self.linkHash = linkHash
+            self.linkImageHash = linkImageHash
+            self.linkImageUrl = linkImageUrl
+            self.linkTitle = linkTitle
+            self.linkType = linkType
+            self.linkUrl = linkUrl
         }
     }
 }

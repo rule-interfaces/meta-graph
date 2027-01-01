@@ -22,23 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Partner {
-    public struct PartnerIntegrationLinked: Sendable {
+    public struct PartnerCenterExportFile: Sendable {
         package let contract: MetaGraphContracts.API
-        package let partnerIntegrationLinkedId: String
+        package let partnerCenterExportFileId: String
     }
 }
 
 extension Meta.Graph.Path.Partner {
-    public func partnerIntegrationLinked(_ partnerIntegrationLinkedId: String) -> Meta.Graph.Path.Partner.PartnerIntegrationLinked {
-        .init(contract: contract, partnerIntegrationLinkedId: partnerIntegrationLinkedId)
+    public func partnerCenterExportFile(_ partnerCenterExportFileId: String) -> Meta.Graph.Path.Partner.PartnerCenterExportFile {
+        .init(contract: contract, partnerCenterExportFileId: partnerCenterExportFileId)
     }
 }
 
-extension Meta.Graph.Path.Partner.PartnerIntegrationLinked {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PartnerIntegrationLinked {
-        try await self.contract.partner.integrationLinked.get(partnerIntegrationLinkedId: self.partnerIntegrationLinkedId)
+extension Meta.Graph.Path.Partner.PartnerCenterExportFile {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PartnerCenterExportFile {
+        try await self.contract.partner.centerExportFile.get(partnerCenterExportFileId: self.partnerCenterExportFileId)
     }
 }

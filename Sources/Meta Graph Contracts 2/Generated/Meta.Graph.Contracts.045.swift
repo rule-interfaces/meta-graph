@@ -21,73 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct InitiatedAudienceSharingRequests: InitiatedAudienceSharingRequests.Interface, Sendable {
+    public struct CreationPackageConfig: CreationPackageConfig.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.InitiatedAudienceSharingRequests.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adCreationPackageConfigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdCreationPackageConfig
         }
     }
 }
 
-extension MetaGraphContracts2.Business.InitiatedAudienceSharingRequests: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.CreationPackageConfig: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.InitiatedAudienceSharingRequests.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.CreationPackageConfig.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "initiated_audience_sharing_requests"
-        HTTP.Query.form(MetaGraphContracts2.Business.InitiatedAudienceSharingRequests.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.InitiatedAudienceSharingRequests {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.InitiatedAudienceSharingRequests.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var recipientId: String?
-        public var requestStatus: MetaGraphContracts2.Business.InitiatedAudienceSharingRequests.Request.GetQuery.RequestStatus?
-
-        public init(recipientId: String? = nil, requestStatus: MetaGraphContracts2.Business.InitiatedAudienceSharingRequests.Request.GetQuery.RequestStatus? = nil) {
-            self.recipientId = recipientId
-            self.requestStatus = requestStatus
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.InitiatedAudienceSharingRequests.Request.GetQuery.RequestStatus {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.InitiatedAudienceSharingRequests.Request.GetQuery {
-    public enum RequestStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case approve = "APPROVE"
-        case canceled = "CANCELED"
-        case decline = "DECLINE"
-        case expired = "EXPIRED"
-        case inProgress = "IN_PROGRESS"
-        case mmaDirectAssetsApproved = "MMA_DIRECT_ASSETS_APPROVED"
-        case mmaDirectAssetsDeclined = "MMA_DIRECT_ASSETS_DECLINED"
-        case mmaDirectAssetsExpired = "MMA_DIRECT_ASSETS_EXPIRED"
-        case mmaDirectAssetsPending = "MMA_DIRECT_ASSETS_PENDING"
-        case pending = "PENDING"
-        case pendingEmailVerification = "PENDING_EMAIL_VERIFICATION"
-        case pendingIntegrityReview = "PENDING_INTEGRITY_REVIEW"
+        \.adCreationPackageConfigId
     }
 }

@@ -22,27 +22,43 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogAssignedUsers: Sendable {
+    public struct ProductCatalogAgencies: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogAssignedUsersId: String
+        package let productCatalogAgenciesId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogAssignedUsers(_ productCatalogAssignedUsersId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogAssignedUsers {
-        .init(contract: contract, productCatalogAssignedUsersId: productCatalogAssignedUsersId)
+    public func productCatalogAgencies(_ productCatalogAgenciesId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogAgencies {
+        .init(contract: contract, productCatalogAgenciesId: productCatalogAgenciesId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogAssignedUsers {
-    public func assignedUsers(fields: String? = nil, role: String? = nil, tasks: [String]? = nil, user: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAssignedUsersPost {
-        try await self.contract.productCatalog.assignedUsers.assignedUsers(
-            productCatalogAssignedUsersId: self.productCatalogAssignedUsersId,
-            MetaGraphContracts8.ProductCatalog.AssignedUsers.Request.AssignedUsers(fields: fields, role: role, tasks: tasks, user: user)
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogAgencies {
+    public func agencies(
+        business: String? = nil,
+        enabledCollabTerms: String? = nil,
+        fields: String? = nil,
+        permittedRoles: String? = nil,
+        permittedTasks: String? = nil,
+        skipDefaults: String? = nil,
+        utmSettings: String? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAgenciesPost {
+        try await self.contract.productCatalog.agencies.agencies(
+            productCatalogAgenciesId: self.productCatalogAgenciesId,
+            MetaGraphContracts9.ProductCatalog.Agencies.Request.Agencies(
+                business: business,
+                enabledCollabTerms: enabledCollabTerms,
+                fields: fields,
+                permittedRoles: permittedRoles,
+                permittedTasks: permittedTasks,
+                skipDefaults: skipDefaults,
+                utmSettings: utmSettings
+            )
         )
     }
 }

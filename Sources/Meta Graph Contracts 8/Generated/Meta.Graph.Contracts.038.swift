@@ -26,26 +26,27 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VersionConfigs: VersionConfigs.Interface, Sendable {
+    public struct LocalServiceBusiness: LocalServiceBusiness.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String) async throws(Meta.Graph.Failure) -> JSON
+            var channelsToIntegrityStatus: MetaGraphContracts8.LocalServiceBusiness.ChannelsToIntegrityStatus { get }
+            var overrideDetails: MetaGraphContracts8.LocalServiceBusiness.OverrideDetails { get }
+            func get(localServiceBusinessId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.LocalServiceBusiness
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.VersionConfigs: HTTP.Interface {}
+extension MetaGraphContracts8.LocalServiceBusiness: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.VersionConfigs.Get: HTTP.Operation {
+extension MetaGraphContracts8.LocalServiceBusiness.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "version_configs"
+        \.localServiceBusinessId
     }
 }

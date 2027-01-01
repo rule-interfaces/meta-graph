@@ -21,50 +21,36 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CalibratorExistingRule: Hashable, Sendable, JSON.Coded {
-        @Named("7d_volume")
-        public var _7DVolume: Int64?
-        public var creationSource: String?
-        public var creationTime: String?
-        public var creator: String?
-        public var eventType: String?
+    public struct BrandSafetyDownloadable: Hashable, Sendable, JSON.Coded {
+        public var accountContextId: String?
+        public var asyncJobPercentComplete: Int64?
+        public var asyncJobStatus: String?
+        public var fileName: String?
         public var id: String?
-        public var rule: String?
-        public var ruleType: String?
-        public var sampleUrls: [String]?
-        public var status: String?
-        public var transforms: [String]?
+        public var requestSurface: String?
+        public var url: String?
 
         public init(
-            _7DVolume: Int64? = nil,
-            creationSource: String? = nil,
-            creationTime: String? = nil,
-            creator: String? = nil,
-            eventType: String? = nil,
+            accountContextId: String? = nil,
+            asyncJobPercentComplete: Int64? = nil,
+            asyncJobStatus: String? = nil,
+            fileName: String? = nil,
             id: String? = nil,
-            rule: String? = nil,
-            ruleType: String? = nil,
-            sampleUrls: [String]? = nil,
-            status: String? = nil,
-            transforms: [String]? = nil
+            requestSurface: String? = nil,
+            url: String? = nil
         ) {
-            self._7DVolume = _7DVolume
-            self.creationSource = creationSource
-            self.creationTime = creationTime
-            self.creator = creator
-            self.eventType = eventType
+            self.accountContextId = accountContextId
+            self.asyncJobPercentComplete = asyncJobPercentComplete
+            self.asyncJobStatus = asyncJobStatus
+            self.fileName = fileName
             self.id = id
-            self.rule = rule
-            self.ruleType = ruleType
-            self.sampleUrls = sampleUrls
-            self.status = status
-            self.transforms = transforms
+            self.requestSurface = requestSurface
+            self.url = url
         }
     }
 }

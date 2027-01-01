@@ -23,26 +23,43 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+public import Meta_Graph_Contracts_7
 
-extension Meta.Graph.Path.Ig {
-    public struct IgAccessTokenForIgOnlyApi: Sendable {
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
+    public struct WelcomeMessageFlows: Sendable {
         package let contract: MetaGraphContracts.API
-        package let igAccessTokenForIgOnlyApiId: String
+        package let igUserForIgOnlyApiId: String
     }
 }
 
-extension Meta.Graph.Path.Ig {
-    public func igAccessTokenForIgOnlyApi(_ igAccessTokenForIgOnlyApiId: String) -> Meta.Graph.Path.Ig.IgAccessTokenForIgOnlyApi {
-        .init(contract: contract, igAccessTokenForIgOnlyApiId: igAccessTokenForIgOnlyApiId)
-    }
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
+    public var welcomeMessageFlows: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.WelcomeMessageFlows { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.IgAccessTokenForIgOnlyApi {
-    public func get(accessToken: String, clientSecret: String, grantType: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.accessTokenForIgOnlyApi.get(
-            igAccessTokenForIgOnlyApiId: self.igAccessTokenForIgOnlyApiId,
-            MetaGraphContracts6.Ig.AccessTokenForIgOnlyApi.Request.GetQuery(accessToken: accessToken, clientSecret: clientSecret, grantType: grantType)
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.WelcomeMessageFlows {
+    public func get(appId: String? = nil, flowId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.welcomeMessageFlows.get(
+            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.GetQuery(appId: appId, flowId: flowId)
+        )
+    }
+
+    public func create(
+        eligiblePlatforms: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create.EligiblePlatforms]>? = nil,
+        flowId: String? = nil,
+        name: String? = nil,
+        welcomeMessageFlow: Meta.Graph.Encoded<[JSON]>? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.welcomeMessageFlows.create(
+            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create(eligiblePlatforms: eligiblePlatforms, flowId: flowId, name: name, welcomeMessageFlow: welcomeMessageFlow)
+        )
+    }
+
+    public func delete(flowId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.welcomeMessageFlows.delete(
+            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.DeleteQuery(flowId: flowId)
         )
     }
 }

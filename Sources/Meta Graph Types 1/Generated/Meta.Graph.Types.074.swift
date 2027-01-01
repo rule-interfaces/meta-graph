@@ -26,13 +26,46 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IGMediaBoostEligibilityInfo: Hashable, Sendable, JSON.Coded {
-        public var boostIneligibleReason: String?
-        public var eligibleToBoost: Bool?
+    public struct DynamicARMetadata: Hashable, Sendable, JSON.Coded {
+        public var anchorPoint: [Double]?
+        public var containerEffectEnum: Int64?
+        public var effectIconUrl: String?
+        public var effectId: String?
+        public var id: String?
+        public var platforms: [String]?
+        public var scaleFactor: [Double]?
+        public var shadowTextureUrl: String?
+        public var sourceUrl: String?
+        public var state: String?
+        public var tags: [String]?
+        public var variantPickerUrl: String?
 
-        public init(boostIneligibleReason: String? = nil, eligibleToBoost: Bool? = nil) {
-            self.boostIneligibleReason = boostIneligibleReason
-            self.eligibleToBoost = eligibleToBoost
+        public init(
+            anchorPoint: [Double]? = nil,
+            containerEffectEnum: Int64? = nil,
+            effectIconUrl: String? = nil,
+            effectId: String? = nil,
+            id: String? = nil,
+            platforms: [String]? = nil,
+            scaleFactor: [Double]? = nil,
+            shadowTextureUrl: String? = nil,
+            sourceUrl: String? = nil,
+            state: String? = nil,
+            tags: [String]? = nil,
+            variantPickerUrl: String? = nil
+        ) {
+            self.anchorPoint = anchorPoint
+            self.containerEffectEnum = containerEffectEnum
+            self.effectIconUrl = effectIconUrl
+            self.effectId = effectId
+            self.id = id
+            self.platforms = platforms
+            self.scaleFactor = scaleFactor
+            self.shadowTextureUrl = shadowTextureUrl
+            self.sourceUrl = sourceUrl
+            self.state = state
+            self.tags = tags
+            self.variantPickerUrl = variantPickerUrl
         }
     }
 }

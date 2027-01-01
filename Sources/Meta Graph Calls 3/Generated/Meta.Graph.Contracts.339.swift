@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.CommentStep {
     public struct Likes: Sendable {
@@ -42,14 +42,14 @@ extension Meta.Graph.Path.CommentStep.Likes {
     public func create(attributionIdV2: String? = nil, feedbackSource: String? = nil, nectarModule: String? = nil, tracking: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment {
         try await self.contract.comment.likes.create(
             commentId: self.commentId,
-            MetaGraphContracts5.Comment.Likes.Request.Create(attributionIdV2: attributionIdV2, feedbackSource: feedbackSource, nectarModule: nectarModule, tracking: tracking)
+            MetaGraphContracts6.Comment.Likes.Request.Create(attributionIdV2: attributionIdV2, feedbackSource: feedbackSource, nectarModule: nectarModule, tracking: tracking)
         )
     }
 
     public func delete(attributionIdV2: String? = nil, feedbackSource: String? = nil, nectarModule: String? = nil, tracking: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.comment.likes.delete(
             commentId: self.commentId,
-            MetaGraphContracts5.Comment.Likes.Request.DeleteQuery(attributionIdV2: attributionIdV2, feedbackSource: feedbackSource, nectarModule: nectarModule, tracking: tracking)
+            MetaGraphContracts6.Comment.Likes.Request.DeleteQuery(attributionIdV2: attributionIdV2, feedbackSource: feedbackSource, nectarModule: nectarModule, tracking: tracking)
         )
     }
 }

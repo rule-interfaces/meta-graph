@@ -23,31 +23,21 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct UpcomingEvents: Sendable {
+    public struct ThreadOwner: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var upcomingEvents: Meta.Graph.Path.Ig.IgUser.UpcomingEvents { .init(contract: contract, igUserId: igUserId) }
+    public var threadOwner: Meta.Graph.Path.Ig.IgUser.ThreadOwner { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.UpcomingEvents {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.upcomingEvents.get(igUserId: self.igUserId) }
-
-    public func create(
-        startTime: String,
-        title: String,
-        endTime: String? = nil,
-        notificationSubtypes: [MetaGraphContracts6.Ig.User.UpcomingEvents.Request.Create.NotificationSubtypes]? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.upcomingEvents.create(
-            igUserId: self.igUserId,
-            MetaGraphContracts6.Ig.User.UpcomingEvents.Request.Create(startTime: startTime, title: title, endTime: endTime, notificationSubtypes: notificationSubtypes)
-        )
+extension Meta.Graph.Path.Ig.IgUser.ThreadOwner {
+    public func get(recipient: String) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.threadOwner.get(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.ThreadOwner.Request.GetQuery(recipient: recipient))
     }
 }

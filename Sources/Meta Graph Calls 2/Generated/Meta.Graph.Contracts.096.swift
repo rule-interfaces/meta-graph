@@ -23,22 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Event {
-    public struct ExternalTicketInfo: Sendable {
+extension Meta.Graph.Path {
+    public struct EducationExperience: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Event {
-    public var externalTicketInfo: Meta.Graph.Path.Event.ExternalTicketInfo { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var educationExperience: Meta.Graph.Path.EducationExperience { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Event {
-    public struct RegistrationSetting: Sendable {
+extension Meta.Graph.Path {
+    public struct Event: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Event {
-    public var registrationSetting: Meta.Graph.Path.Event.RegistrationSetting { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var event: Meta.Graph.Path.Event { .init(contract: contract) }
 }

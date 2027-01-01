@@ -21,30 +21,65 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Media.Copyright {
+extension MetaGraphContracts7.Hotel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct UpdateRecord: UpdateRecord.Interface, Sendable {
+    public struct OverrideDetails: OverrideDetails.Interface, Sendable {
         public protocol Interface {
-            func get(mediaCopyrightUpdateRecordId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MediaCopyrightUpdateRecord
+            func get(hotelId: String, _ query: MetaGraphContracts7.Hotel.OverrideDetails.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Media.Copyright.UpdateRecord: HTTP.Interface {}
+extension MetaGraphContracts7.Hotel.OverrideDetails: HTTP.Interface {}
 
-extension MetaGraphContracts7.Media.Copyright.UpdateRecord.Get: HTTP.Operation {
+extension MetaGraphContracts7.Hotel.OverrideDetails.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.mediaCopyrightUpdateRecordId
+        \.hotelId
+        "override_details"
+        HTTP.Query.form(MetaGraphContracts7.Hotel.OverrideDetails.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Hotel.OverrideDetails {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Hotel.OverrideDetails.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var keys: JSON.Text<[String]>?
+        public var type: MetaGraphContracts7.Hotel.OverrideDetails.Request.GetQuery.TypeValue?
+
+        public init(keys: JSON.Text<[String]>? = nil, type: MetaGraphContracts7.Hotel.OverrideDetails.Request.GetQuery.TypeValue? = nil) {
+            self.keys = keys
+            self.type = type
+        }
+    }
+}
+
+extension MetaGraphContracts7.Hotel.OverrideDetails.Request.GetQuery.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts7.Hotel.OverrideDetails.Request.GetQuery {
+    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case country = "COUNTRY"
+        case language = "LANGUAGE"
+        case languageAndCountry = "LANGUAGE_AND_COUNTRY"
     }
 }

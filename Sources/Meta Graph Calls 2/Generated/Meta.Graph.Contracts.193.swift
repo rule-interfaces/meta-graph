@@ -23,38 +23,31 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct WelcomeMessageFlows: Sendable {
+    public struct UpcomingEvents: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var welcomeMessageFlows: Meta.Graph.Path.Ig.IgUser.WelcomeMessageFlows { .init(contract: contract, igUserId: igUserId) }
+    public var upcomingEvents: Meta.Graph.Path.Ig.IgUser.UpcomingEvents { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.WelcomeMessageFlows {
-    public func get(appId: String? = nil, flowId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.welcomeMessageFlows.get(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.GetQuery(appId: appId, flowId: flowId))
-    }
+extension Meta.Graph.Path.Ig.IgUser.UpcomingEvents {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.upcomingEvents.get(igUserId: self.igUserId) }
 
     public func create(
-        eligiblePlatforms: [MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.Create.EligiblePlatforms]? = nil,
-        flowId: String? = nil,
-        name: String? = nil,
-        welcomeMessageFlow: [[String: String]]? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGUserCTXPartnerAppWelcomeMessageFlow {
-        try await self.contract.ig.user.welcomeMessageFlows.create(
+        startTime: String,
+        title: String,
+        endTime: String? = nil,
+        notificationSubtypes: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.UpcomingEvents.Request.Create.NotificationSubtypes]>? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.upcomingEvents.create(
             igUserId: self.igUserId,
-            MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.Create(eligiblePlatforms: eligiblePlatforms, flowId: flowId, name: name, welcomeMessageFlow: welcomeMessageFlow)
+            MetaGraphContracts7.Ig.User.UpcomingEvents.Request.Create(startTime: startTime, title: title, endTime: endTime, notificationSubtypes: notificationSubtypes)
         )
-    }
-
-    public func delete(flowId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.welcomeMessageFlows.delete(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.DeleteQuery(flowId: flowId))
     }
 }

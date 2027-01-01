@@ -26,15 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeFacebookBrandedContent: Hashable, Sendable, JSON.Coded {
-        public var sharedToSponsorStatus: String?
-        public var sponsorPageId: String?
-        public var sponsorRelationship: String?
+    public struct WebsiteCreativeAssetSuggestions: Hashable, Sendable, JSON.Coded {
+        public var adAccountId: String?
+        public var extractionStatus: String?
+        public var id: String?
+        public var linkUrl: String?
 
-        public init(sharedToSponsorStatus: String? = nil, sponsorPageId: String? = nil, sponsorRelationship: String? = nil) {
-            self.sharedToSponsorStatus = sharedToSponsorStatus
-            self.sponsorPageId = sponsorPageId
-            self.sponsorRelationship = sponsorRelationship
+        public init(adAccountId: String? = nil, extractionStatus: String? = nil, id: String? = nil, linkUrl: String? = nil) {
+            self.adAccountId = adAccountId
+            self.extractionStatus = extractionStatus
+            self.id = id
+            self.linkUrl = linkUrl
         }
     }
 }

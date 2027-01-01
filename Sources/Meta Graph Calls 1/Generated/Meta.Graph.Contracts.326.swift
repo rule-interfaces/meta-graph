@@ -21,8 +21,9 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Application.ApplicationDaChecks {
     public struct DaChecks: Sendable {
@@ -37,18 +38,18 @@ extension Meta.Graph.Path.Application.ApplicationDaChecks {
 
 extension Meta.Graph.Path.Application.ApplicationDaChecks.DaChecks {
     public func get(
-        capabilities: [MetaGraphContracts4.Application.DaChecks.DaChecks.Request.GetQuery.Capabilities]? = nil,
+        capabilities: JSON.Text<[MetaGraphContracts5.Application.DaChecks.DaChecks.Request.GetQuery.Capabilities]>? = nil,
         catalogId: Int64? = nil,
-        categories: [MetaGraphContracts4.Application.DaChecks.DaChecks.Request.GetQuery.Categories]? = nil,
-        checks: [String]? = nil,
-        connectionMethod: MetaGraphContracts4.Application.DaChecks.DaChecks.Request.GetQuery.ConnectionMethod? = nil,
-        features: [MetaGraphContracts4.Application.DaChecks.DaChecks.Request.GetQuery.Features]? = nil,
+        categories: JSON.Text<[MetaGraphContracts5.Application.DaChecks.DaChecks.Request.GetQuery.Categories]>? = nil,
+        checks: JSON.Text<[String]>? = nil,
+        connectionMethod: MetaGraphContracts5.Application.DaChecks.DaChecks.Request.GetQuery.ConnectionMethod? = nil,
+        features: JSON.Text<[MetaGraphContracts5.Application.DaChecks.DaChecks.Request.GetQuery.Features]>? = nil,
         fields: String? = nil,
         withIssueOnly: Bool? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.daChecks.daChecks.get(
             applicationDaChecksId: self.applicationDaChecksId,
-            MetaGraphContracts4.Application.DaChecks.DaChecks.Request.GetQuery(
+            MetaGraphContracts5.Application.DaChecks.DaChecks.Request.GetQuery(
                 capabilities: capabilities,
                 catalogId: catalogId,
                 categories: categories,

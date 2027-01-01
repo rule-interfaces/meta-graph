@@ -26,19 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdAssetOnsiteDestinations: Hashable, Sendable, JSON.Coded {
-        public var autoOptimization: String?
-        public var detailsPageProductId: String?
-        public var shopCollectionProductSetId: String?
-        public var source: String?
-        public var storefrontShopId: String?
+    public struct PageStartInfo: Hashable, Sendable, JSON.Coded {
+        public var date: JSON?
+        public var type: String?
 
-        public init(autoOptimization: String? = nil, detailsPageProductId: String? = nil, shopCollectionProductSetId: String? = nil, source: String? = nil, storefrontShopId: String? = nil) {
-            self.autoOptimization = autoOptimization
-            self.detailsPageProductId = detailsPageProductId
-            self.shopCollectionProductSetId = shopCollectionProductSetId
-            self.source = source
-            self.storefrontShopId = storefrontShopId
+        public init(date: JSON? = nil, type: String? = nil) {
+            self.date = date
+            self.type = type
         }
     }
 }

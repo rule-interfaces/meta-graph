@@ -21,7 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
@@ -38,6 +38,6 @@ extension Meta.Graph.Path.App {
 
 extension Meta.Graph.Path.App.AppEventConfig {
     public func get(eventName: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AppEventConfig {
-        try await self.contract.app.eventConfig.get(appEventConfigId: self.appEventConfigId, MetaGraphContracts4.App.EventConfig.Request.GetQuery(eventName: eventName))
+        try await self.contract.app.eventConfig.get(appEventConfigId: self.appEventConfigId, MetaGraphContracts5.App.EventConfig.Request.GetQuery(eventName: eventName))
     }
 }

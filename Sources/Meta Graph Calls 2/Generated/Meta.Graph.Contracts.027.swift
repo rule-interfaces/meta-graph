@@ -21,21 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path.Cpas.CpasBusinessSetupConfig {
-    public struct AdAccounts: Sendable {
+extension Meta.Graph.Path.Cpas {
+    public struct CpasBusinessSetupConfig: Sendable {
         package let contract: MetaGraphContracts.API
         package let cpasBusinessSetupConfigId: String
     }
 }
 
-extension Meta.Graph.Path.Cpas.CpasBusinessSetupConfig {
-    public var adAccounts: Meta.Graph.Path.Cpas.CpasBusinessSetupConfig.AdAccounts { .init(contract: contract, cpasBusinessSetupConfigId: cpasBusinessSetupConfigId) }
+extension Meta.Graph.Path.Cpas {
+    public func cpasBusinessSetupConfig(_ cpasBusinessSetupConfigId: String) -> Meta.Graph.Path.Cpas.CpasBusinessSetupConfig {
+        .init(contract: contract, cpasBusinessSetupConfigId: cpasBusinessSetupConfigId)
+    }
 }
 
-extension Meta.Graph.Path.Cpas.CpasBusinessSetupConfig.AdAccounts {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.cpas.businessSetupConfig.adAccounts.get(cpasBusinessSetupConfigId: self.cpasBusinessSetupConfigId) }
+extension Meta.Graph.Path.Cpas.CpasBusinessSetupConfig {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CPASBusinessSetupConfig {
+        try await self.contract.cpas.businessSetupConfig.get(cpasBusinessSetupConfigId: self.cpasBusinessSetupConfigId)
+    }
 }

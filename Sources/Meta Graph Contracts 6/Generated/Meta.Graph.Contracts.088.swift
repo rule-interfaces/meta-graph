@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,78 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.CommerceMerchantSettings {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct UpcomingEvents: UpcomingEvents.Interface, Sendable {
+    public struct Shops: Shops.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(igUserId: String, _ request: MetaGraphContracts6.Ig.User.UpcomingEvents.Request.Create) async throws(Meta.Graph.Failure) -> JSON
+            func get(commerceMerchantSettingsId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.UpcomingEvents: HTTP.Interface {}
+extension MetaGraphContracts6.CommerceMerchantSettings.Shops: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.UpcomingEvents.Get: HTTP.Operation {
+extension MetaGraphContracts6.CommerceMerchantSettings.Shops.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserId
-        "upcoming_events"
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.UpcomingEvents.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igUserId
-        "upcoming_events"
-        HTTP.Body.form(MetaGraphContracts6.Ig.User.UpcomingEvents.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.UpcomingEvents {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.User.UpcomingEvents.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var startTime: String
-        public var title: String
-        public var endTime: String?
-        public var notificationSubtypes: [MetaGraphContracts6.Ig.User.UpcomingEvents.Request.Create.NotificationSubtypes]?
-
-        public init(startTime: String, title: String, endTime: String? = nil, notificationSubtypes: [MetaGraphContracts6.Ig.User.UpcomingEvents.Request.Create.NotificationSubtypes]? = nil) {
-            self.startTime = startTime
-            self.title = title
-            self.endTime = endTime
-            self.notificationSubtypes = notificationSubtypes
-        }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.UpcomingEvents.Request.Create.NotificationSubtypes {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts6.Ig.User.UpcomingEvents.Request.Create {
-    public enum NotificationSubtypes: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case afterEvent1Day = "AFTER_EVENT_1DAY"
-        case afterEvent2Day = "AFTER_EVENT_2DAY"
-        case afterEvent3Day = "AFTER_EVENT_3DAY"
-        case afterEvent4Day = "AFTER_EVENT_4DAY"
-        case afterEvent5Day = "AFTER_EVENT_5DAY"
-        case afterEvent6Day = "AFTER_EVENT_6DAY"
-        case afterEvent7Day = "AFTER_EVENT_7DAY"
-        case beforeEvent15Min = "BEFORE_EVENT_15MIN"
-        case beforeEvent1Day = "BEFORE_EVENT_1DAY"
-        case beforeEvent1Hour = "BEFORE_EVENT_1HOUR"
-        case beforeEvent2Day = "BEFORE_EVENT_2DAY"
-        case eventStart = "EVENT_START"
-        case rescheduled = "RESCHEDULED"
+        \.commerceMerchantSettingsId
+        "shops"
     }
 }

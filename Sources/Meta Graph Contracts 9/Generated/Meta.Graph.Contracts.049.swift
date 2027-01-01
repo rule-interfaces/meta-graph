@@ -25,13 +25,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductCatalog.Data {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Rtb: Rtb.Interface, Sendable {
+    public struct SourcePriorities: SourcePriorities.Interface, Sendable {
         public protocol Interface {
-            var dynamic: MetaGraphContracts9.Rtb.Dynamic { get }
+            var dataSourcePriorities: MetaGraphContracts9.ProductCatalog.Data.SourcePriorities.DataSourcePriorities { get }
         }
     }
 }
 
-extension MetaGraphContracts9.Rtb: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Data.SourcePriorities: HTTP.Interface {}

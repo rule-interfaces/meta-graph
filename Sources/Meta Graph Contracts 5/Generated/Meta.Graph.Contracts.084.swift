@@ -21,18 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Copyright: Copyright.Interface, Sendable {
+    public struct ButtonAutoDetectionDeviceSelection: ButtonAutoDetectionDeviceSelection.Interface, Sendable {
         public protocol Interface {
-            var mediaMisuse: MetaGraphContracts5.Copyright.MediaMisuse { get }
-            var ownershipTransfer: MetaGraphContracts5.Copyright.OwnershipTransfer { get }
+            func get(applicationId: String, _ query: MetaGraphContracts5.Application.ButtonAutoDetectionDeviceSelection.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Copyright: HTTP.Interface {}
+extension MetaGraphContracts5.Application.ButtonAutoDetectionDeviceSelection: HTTP.Interface {}
+
+extension MetaGraphContracts5.Application.ButtonAutoDetectionDeviceSelection.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.applicationId
+        "button_auto_detection_device_selection"
+        HTTP.Query.form(MetaGraphContracts5.Application.ButtonAutoDetectionDeviceSelection.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Application.ButtonAutoDetectionDeviceSelection {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Application.ButtonAutoDetectionDeviceSelection.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var deviceId: String?
+
+        public init(deviceId: String? = nil) {
+            self.deviceId = deviceId
+        }
+    }
+}

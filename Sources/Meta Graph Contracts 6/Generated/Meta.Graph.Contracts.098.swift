@@ -21,103 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SubscribedApps: SubscribedApps.Interface, Sendable {
+    public struct CreditCard: CreditCard.Interface, Sendable {
         public protocol Interface {
-            func get(igUserForIgOnlyApiId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(igUserForIgOnlyApiId: String, _ request: MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Request.Create) async throws(Meta.Graph.Failure) -> JSON
-            func delete(igUserForIgOnlyApiId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(creditCardId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CreditCard
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps: HTTP.Interface {}
+extension MetaGraphContracts6.CreditCard: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Get: HTTP.Operation {
+extension MetaGraphContracts6.CreditCard.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserForIgOnlyApiId
-        "subscribed_apps"
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igUserForIgOnlyApiId
-        "subscribed_apps"
-        HTTP.Body.form(MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.igUserForIgOnlyApiId
-        "subscribed_apps"
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var subscribedFields: [MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Request.Create.SubscribedFields]
-
-        public init(subscribedFields: [MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Request.Create.SubscribedFields]) {
-            self.subscribedFields = subscribedFields
-        }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Request.Create.SubscribedFields {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Request.Create {
-    public enum SubscribedFields: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case commentPollResponse = "comment_poll_response"
-        case comments
-        case creatorMarketplaceInvitedCreatorOnboarding = "creator_marketplace_invited_creator_onboarding"
-        case creatorMarketplaceProjects = "creator_marketplace_projects"
-        case delta
-        case follow
-        case liveComments = "live_comments"
-        case mentions
-        case messageEdit = "message_edit"
-        case messageReactions = "message_reactions"
-        case messages
-        case messagingHandover = "messaging_handover"
-        case messagingOptins = "messaging_optins"
-        case messagingPostbacks = "messaging_postbacks"
-        case messagingReferral = "messaging_referral"
-        case messagingSeen = "messaging_seen"
-        case onboardingWelcomeMessageSeries = "onboarding_welcome_message_series"
-        case shareToStory = "share_to_story"
-        case standby
-        case storyInsights = "story_insights"
-        case storyPollResponse = "story_poll_response"
-        case storyReactions = "story_reactions"
+        \.creditCardId
     }
 }

@@ -21,16 +21,22 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CatalogBasedTargetingForm: Hashable, Sendable, Form.Coded {
-        public var geoTargetingType: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct DeliveryCheck: Hashable, Sendable, JSON.Coded {
+        public var checkName: String?
+        public var description: String?
+        public var extraInfo: Meta.Graph.DeliveryCheckExtraInfo?
+        public var summary: String?
 
-        public init(geoTargetingType: String? = nil) {
-            self.geoTargetingType = geoTargetingType
+        public init(checkName: String? = nil, description: String? = nil, extraInfo: Meta.Graph.DeliveryCheckExtraInfo? = nil, summary: String? = nil) {
+            self.checkName = checkName
+            self.description = description
+            self.extraInfo = extraInfo
+            self.summary = summary
         }
     }
 }

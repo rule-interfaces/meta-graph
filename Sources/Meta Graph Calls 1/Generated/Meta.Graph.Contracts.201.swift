@@ -22,7 +22,8 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad.AdSet {
     public struct Activities: Sendable {
@@ -39,7 +40,7 @@ extension Meta.Graph.Path.Ad.AdSet.Activities {
     public func get(
         after: String? = nil,
         businessId: String? = nil,
-        category: MetaGraphContracts11.Ad.Set.Activities.Request.GetQuery.Category? = nil,
+        category: MetaGraphContracts2.Ad.Set.Activities.Request.GetQuery.Category? = nil,
         limit: Int64? = nil,
         since: String? = nil,
         uid: Int64? = nil,
@@ -47,7 +48,7 @@ extension Meta.Graph.Path.Ad.AdSet.Activities {
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.set.activities.get(
             adSetId: self.adSetId,
-            MetaGraphContracts11.Ad.Set.Activities.Request.GetQuery(after: after, businessId: businessId, category: category, limit: limit, since: since, uid: uid, until: until)
+            MetaGraphContracts2.Ad.Set.Activities.Request.GetQuery(after: after, businessId: businessId, category: category, limit: limit, since: since, uid: uid, until: until)
         )
     }
 }

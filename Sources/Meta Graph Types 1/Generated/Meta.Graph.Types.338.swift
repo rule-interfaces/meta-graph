@@ -21,63 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeFeatureCustomizationsForm: Hashable, Sendable, Form.Coded {
-        public var aspectRatioConfig: [String: String]?
-        public var backgroundColor: String?
-        public var catalogFeedTagName: String?
-        public var fbFeedTagName: String?
-        public var fbReelsTagName: String?
-        public var fbStoryTagName: String?
-        public var fontName: String?
-        public var igFeedTagName: String?
-        public var igReelsTagName: String?
-        public var igStreamTagName: String?
-        public var imageCropStyle: String?
-        public var peCarousel: [String: String]?
-        public var recompositionType: [String: String]?
-        public var showcaseCardDisplay: String?
-        public var textExtraction: [String: String]?
-        public var textStyle: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct DeliveryCheckExtraInfo: Hashable, Sendable, JSON.Coded {
+        public var adgroupIds: [String]?
+        public var campaignIds: [String]?
+        public var countries: [String]?
 
-        public init(
-            aspectRatioConfig: [String: String]? = nil,
-            backgroundColor: String? = nil,
-            catalogFeedTagName: String? = nil,
-            fbFeedTagName: String? = nil,
-            fbReelsTagName: String? = nil,
-            fbStoryTagName: String? = nil,
-            fontName: String? = nil,
-            igFeedTagName: String? = nil,
-            igReelsTagName: String? = nil,
-            igStreamTagName: String? = nil,
-            imageCropStyle: String? = nil,
-            peCarousel: [String: String]? = nil,
-            recompositionType: [String: String]? = nil,
-            showcaseCardDisplay: String? = nil,
-            textExtraction: [String: String]? = nil,
-            textStyle: String? = nil
-        ) {
-            self.aspectRatioConfig = aspectRatioConfig
-            self.backgroundColor = backgroundColor
-            self.catalogFeedTagName = catalogFeedTagName
-            self.fbFeedTagName = fbFeedTagName
-            self.fbReelsTagName = fbReelsTagName
-            self.fbStoryTagName = fbStoryTagName
-            self.fontName = fontName
-            self.igFeedTagName = igFeedTagName
-            self.igReelsTagName = igReelsTagName
-            self.igStreamTagName = igStreamTagName
-            self.imageCropStyle = imageCropStyle
-            self.peCarousel = peCarousel
-            self.recompositionType = recompositionType
-            self.showcaseCardDisplay = showcaseCardDisplay
-            self.textExtraction = textExtraction
-            self.textStyle = textStyle
+        public init(adgroupIds: [String]? = nil, campaignIds: [String]? = nil, countries: [String]? = nil) {
+            self.adgroupIds = adgroupIds
+            self.campaignIds = campaignIds
+            self.countries = countries
         }
     }
 }

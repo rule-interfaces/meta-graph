@@ -26,28 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdAssetFeedAdditionalData: Hashable, Sendable, JSON.Coded {
-        public var automatedProductTags: Bool?
-        public var brandPageId: String?
-        public var isClickToMessage: Bool?
-        public var multiShareEndCard: Bool?
-        public var pageWelcomeMessage: String?
-        public var partnerAppWelcomeMessageFlowId: String?
+    public struct PagePaymentOptions: Hashable, Sendable, JSON.Coded {
+        public var amex: Int64?
+        public var cashOnly: Int64?
+        public var discover: Int64?
+        public var mastercard: Int64?
+        public var visa: Int64?
 
-        public init(
-            automatedProductTags: Bool? = nil,
-            brandPageId: String? = nil,
-            isClickToMessage: Bool? = nil,
-            multiShareEndCard: Bool? = nil,
-            pageWelcomeMessage: String? = nil,
-            partnerAppWelcomeMessageFlowId: String? = nil
-        ) {
-            self.automatedProductTags = automatedProductTags
-            self.brandPageId = brandPageId
-            self.isClickToMessage = isClickToMessage
-            self.multiShareEndCard = multiShareEndCard
-            self.pageWelcomeMessage = pageWelcomeMessage
-            self.partnerAppWelcomeMessageFlowId = partnerAppWelcomeMessageFlowId
+        public init(amex: Int64? = nil, cashOnly: Int64? = nil, discover: Int64? = nil, mastercard: Int64? = nil, visa: Int64? = nil) {
+            self.amex = amex
+            self.cashOnly = cashOnly
+            self.discover = discover
+            self.mastercard = mastercard
+            self.visa = visa
         }
     }
 }

@@ -26,13 +26,11 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeOmnichannelLinkSpec: Hashable, Sendable, JSON.Coded {
-        public var app: JSON?
-        public var web: JSON?
+    public struct AdCreativeContextualMultiAds: Hashable, Sendable, JSON.Coded {
+        public var enrollStatus: String?
 
-        public init(app: JSON? = nil, web: JSON? = nil) {
-            self.app = app
-            self.web = web
+        public init(enrollStatus: String? = nil) {
+            self.enrollStatus = enrollStatus
         }
     }
 }

@@ -21,50 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Offsite {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Pixel: Pixel.Interface, Sendable {
+    public struct ConnectedThreadsUser: ConnectedThreadsUser.Interface, Sendable {
         public protocol Interface {
-            func get(offsitePixelId: String, _ query: MetaGraphContracts7.Offsite.Pixel.Request.GetQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.OffsitePixel
+            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offsite.Pixel: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.ConnectedThreadsUser: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offsite.Pixel.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.ConnectedThreadsUser.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offsitePixelId
-        HTTP.Query.form(MetaGraphContracts7.Offsite.Pixel.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts7.Offsite.Pixel {
-    public enum Request {}
-}
-
-extension MetaGraphContracts7.Offsite.Pixel.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var value: Int64?
-
-        public init(value: Int64? = nil) {
-            self.value = value
-        }
+        \.igUserId
+        "connected_threads_user"
     }
 }

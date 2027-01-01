@@ -21,66 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CreatorAssetCreatives: CreatorAssetCreatives.Interface, Sendable {
+    public struct Instagram: Instagram.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.CreatorAssetCreatives.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var businessAsset: MetaGraphContracts8.Instagram.BusinessAsset { get }
+            var user: MetaGraphContracts8.Instagram.User { get }
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.CreatorAssetCreatives: HTTP.Interface {}
-
-extension MetaGraphContracts8.ProductCatalog.CreatorAssetCreatives.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.productCatalogId
-        "creator_asset_creatives"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.CreatorAssetCreatives.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.CreatorAssetCreatives {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.CreatorAssetCreatives.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var moderationStatus: MetaGraphContracts8.ProductCatalog.CreatorAssetCreatives.Request.GetQuery.ModerationStatus?
-
-        public init(moderationStatus: MetaGraphContracts8.ProductCatalog.CreatorAssetCreatives.Request.GetQuery.ModerationStatus? = nil) {
-            self.moderationStatus = moderationStatus
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.CreatorAssetCreatives.Request.GetQuery.ModerationStatus {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductCatalog.CreatorAssetCreatives.Request.GetQuery {
-    public enum ModerationStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case archived = "ARCHIVED"
-        case eligible = "ELIGIBLE"
-        case expired = "EXPIRED"
-        case ineligible = "INELIGIBLE"
-        case inReview = "IN_REVIEW"
-        case paused = "PAUSED"
-        case unknown = "UNKNOWN"
-    }
-}
+extension MetaGraphContracts8.Instagram: HTTP.Interface {}

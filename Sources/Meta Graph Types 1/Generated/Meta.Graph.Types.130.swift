@@ -26,11 +26,24 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RTBDynamicPostCommentsPost: Hashable, Sendable, JSON.Coded {
-        public var id: String?
+    public struct ProductCatalogLocalizedItemsBatchPost: Hashable, Sendable, JSON.Coded {
+        public var handles: [String]?
+        public var validationStatus: [JSON]?
 
-        public init(id: String? = nil) {
-            self.id = id
+        public init(handles: [String]? = nil, validationStatus: [JSON]? = nil) {
+            self.handles = handles
+            self.validationStatus = validationStatus
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductCatalogMediaTitleDelete: Hashable, Sendable, JSON.Coded {
+        public var success: Bool?
+
+        public init(success: Bool? = nil) {
+            self.success = success
         }
     }
 }

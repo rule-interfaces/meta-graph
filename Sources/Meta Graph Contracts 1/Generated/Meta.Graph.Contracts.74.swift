@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -62,10 +63,10 @@ extension MetaGraphContracts1.Ad.Account.Usersofanyaudience.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
         public var namespace: String?
-        public var payload: [String: String]?
-        public var session: [String: String]?
+        public var payload: JSON.Text<JSON>?
+        public var session: JSON.Text<JSON>?
 
-        public init(namespace: String? = nil, payload: [String: String]? = nil, session: [String: String]? = nil) {
+        public init(namespace: String? = nil, payload: JSON.Text<JSON>? = nil, session: JSON.Text<JSON>? = nil) {
             self.namespace = namespace
             self.payload = payload
             self.session = session

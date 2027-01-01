@@ -23,12 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
+extension Meta.Graph.Path {
+    public struct Music: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path {
+    public var music: Meta.Graph.Path.Music { .init(contract: contract) }
+}
+
 extension Meta.Graph.Path.Music {
-    public struct WorkCopyright: Sendable {
+    public struct VideoCopyright: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Music {
-    public var workCopyright: Meta.Graph.Path.Music.WorkCopyright { .init(contract: contract) }
+    public var videoCopyright: Meta.Graph.Path.Music.VideoCopyright { .init(contract: contract) }
 }

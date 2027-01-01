@@ -21,43 +21,61 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct PageBackedInstagramAccounts: PageBackedInstagramAccounts.Interface, Sendable {
+    public struct InstagramAccounts: InstagramAccounts.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUser
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func delete(businessId: String, _ query: MetaGraphContracts3.Business.InstagramAccounts.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.PageBackedInstagramAccounts: HTTP.Interface {}
+extension MetaGraphContracts3.Business.InstagramAccounts: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.PageBackedInstagramAccounts.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.InstagramAccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "page_backed_instagram_accounts"
+        \.businessId
+        "instagram_accounts"
     }
 }
 
-extension MetaGraphContracts3.Page.PageBackedInstagramAccounts.Create: HTTP.Operation {
+extension MetaGraphContracts3.Business.InstagramAccounts.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .delete
         "v27.0"
-        \.pageId
-        "page_backed_instagram_accounts"
+        \.businessId
+        "instagram_accounts"
+        HTTP.Query.form(MetaGraphContracts3.Business.InstagramAccounts.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.InstagramAccounts {
+    public enum Request {}
+}
+
+extension MetaGraphContracts3.Business.InstagramAccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var instagramAccount: String
+
+        public init(instagramAccount: String) {
+            self.instagramAccount = instagramAccount
+        }
     }
 }

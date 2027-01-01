@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,43 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.OpportunityScoreChangelog {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OpportunityScoreHistory: OpportunityScoreHistory.Interface, Sendable {
+    public struct NotificationMessageTokens: NotificationMessageTokens.Interface, Sendable {
         public protocol Interface {
-            func get(opportunityScoreChangelogId: String, _ query: MetaGraphContracts7.OpportunityScoreChangelog.OpportunityScoreHistory.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.OpportunityScoreChangelog.OpportunityScoreHistory: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.NotificationMessageTokens: HTTP.Interface {}
 
-extension MetaGraphContracts7.OpportunityScoreChangelog.OpportunityScoreHistory.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.NotificationMessageTokens.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.opportunityScoreChangelogId
-        "opportunity_score_history"
-        HTTP.Query.form(MetaGraphContracts7.OpportunityScoreChangelog.OpportunityScoreHistory.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts7.OpportunityScoreChangelog.OpportunityScoreHistory {
-    public enum Request {}
-}
-
-extension MetaGraphContracts7.OpportunityScoreChangelog.OpportunityScoreHistory.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var fromDate: String?
-        public var getReason: Bool?
-        public var toDate: String?
-
-        public init(fromDate: String? = nil, getReason: Bool? = nil, toDate: String? = nil) {
-            self.fromDate = fromDate
-            self.getReason = getReason
-            self.toDate = toDate
-        }
+        \.igUserId
+        "notification_message_tokens"
     }
 }

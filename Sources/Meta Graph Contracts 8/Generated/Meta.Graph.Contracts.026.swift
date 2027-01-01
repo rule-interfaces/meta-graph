@@ -21,65 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog.Hotels {
+extension MetaGraphContracts8.Live.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Item: Item.Interface, Sendable {
+    public struct CrosspostSharedPages: CrosspostSharedPages.Interface, Sendable {
         public protocol Interface {
-            func get(
-                productCatalogHotelsItemId: String,
-                _ query: MetaGraphContracts8.ProductCatalog.Hotels.Item.Request.GetQuery
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogHotelsItemGet
+            func get(liveVideoId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Hotels.Item: HTTP.Interface {}
+extension MetaGraphContracts8.Live.Video.CrosspostSharedPages: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Hotels.Item.Get: HTTP.Operation {
+extension MetaGraphContracts8.Live.Video.CrosspostSharedPages.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogHotelsItemId
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.Hotels.Item.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Hotels.Item {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.Hotels.Item.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var displayFormat: MetaGraphContracts8.ProductCatalog.Hotels.Item.Request.GetQuery.DisplayFormat?
-
-        public init(displayFormat: MetaGraphContracts8.ProductCatalog.Hotels.Item.Request.GetQuery.DisplayFormat? = nil) {
-            self.displayFormat = displayFormat
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Hotels.Item.Request.GetQuery.DisplayFormat {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Hotels.Item.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
+        \.liveVideoId
+        "crosspost_shared_pages"
     }
 }

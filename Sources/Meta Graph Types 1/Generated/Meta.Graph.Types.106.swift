@@ -26,23 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogProductSetsPost: Hashable, Sendable, JSON.Coded {
-        public var filter: String?
-        public var id: Int64?
+    public struct Persona: Hashable, Sendable, JSON.Coded {
+        public var id: String?
         public var name: String?
-        public var parentId: Int64?
-        public var productCatalog: JSON?
-        public var productCount: Int64?
-        public var retailerId: String?
+        public var profilePictureUrl: String?
 
-        public init(filter: String? = nil, id: Int64? = nil, name: String? = nil, parentId: Int64? = nil, productCatalog: JSON? = nil, productCount: Int64? = nil, retailerId: String? = nil) {
-            self.filter = filter
+        public init(id: String? = nil, name: String? = nil, profilePictureUrl: String? = nil) {
             self.id = id
             self.name = name
-            self.parentId = parentId
-            self.productCatalog = productCatalog
-            self.productCount = productCount
-            self.retailerId = retailerId
+            self.profilePictureUrl = profilePictureUrl
         }
     }
 }

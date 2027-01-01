@@ -21,31 +21,67 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Extended.Credit {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct IgbcAdsPermission: IgbcAdsPermission.Interface, Sendable {
+    public struct ExtendedCreditInvoiceGroups: ExtendedCreditInvoiceGroups.Interface, Sendable {
         public protocol Interface {
-            func get(igbcAdsPermissionId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.IGBCAdsPermission
+            func get(extendedCreditId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(
+                extendedCreditId: String,
+                _ request: MetaGraphContracts7.Extended.Credit.ExtendedCreditInvoiceGroups.Request.Create
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditInvoiceGroup
         }
     }
 }
 
-extension MetaGraphContracts7.IgbcAdsPermission: HTTP.Interface {}
+extension MetaGraphContracts7.Extended.Credit.ExtendedCreditInvoiceGroups: HTTP.Interface {}
 
-extension MetaGraphContracts7.IgbcAdsPermission.Get: HTTP.Operation {
+extension MetaGraphContracts7.Extended.Credit.ExtendedCreditInvoiceGroups.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igbcAdsPermissionId
+        \.extendedCreditId
+        "extended_credit_invoice_groups"
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.ExtendedCreditInvoiceGroups.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.extendedCreditId
+        "extended_credit_invoice_groups"
+        HTTP.Body.form(MetaGraphContracts7.Extended.Credit.ExtendedCreditInvoiceGroups.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.ExtendedCreditInvoiceGroups {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Extended.Credit.ExtendedCreditInvoiceGroups.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var emails: Meta.Graph.Encoded<[String]>
+        public var name: String
+
+        public init(emails: Meta.Graph.Encoded<[String]>, name: String) {
+            self.emails = emails
+            self.name = name
+        }
     }
 }

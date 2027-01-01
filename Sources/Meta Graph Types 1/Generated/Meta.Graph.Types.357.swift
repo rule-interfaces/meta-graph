@@ -21,18 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct FundingSourceDetailsCouponTieringForm: Hashable, Sendable, Form.Coded {
-        public var couponTieringNew: [String: String]?
-        public var couponTieringReactivation: [String: String]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VideoStatusPublishingPhase: Hashable, Sendable, JSON.Coded {
+        public var errors: [Meta.Graph.VideoStatusError]?
+        public var publishStatus: String?
+        public var publishTime: String?
+        public var status: String?
+        public var error: Meta.Graph.VideoPhaseError?
 
-        public init(couponTieringNew: [String: String]? = nil, couponTieringReactivation: [String: String]? = nil) {
-            self.couponTieringNew = couponTieringNew
-            self.couponTieringReactivation = couponTieringReactivation
+        public init(errors: [Meta.Graph.VideoStatusError]? = nil, publishStatus: String? = nil, publishTime: String? = nil, status: String? = nil, error: Meta.Graph.VideoPhaseError? = nil) {
+            self.errors = errors
+            self.publishStatus = publishStatus
+            self.publishTime = publishTime
+            self.status = status
+            self.error = error
         }
     }
 }

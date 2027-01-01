@@ -22,19 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Canvas {
-    public struct CanvasDynamicSetting: Sendable {
+    public struct DynamicSetting: Sendable {
         package let contract: MetaGraphContracts.API
-        package let canvasDynamicSettingId: String
     }
 }
 
 extension Meta.Graph.Path.Canvas {
-    public func canvasDynamicSetting(_ canvasDynamicSettingId: String) -> Meta.Graph.Path.Canvas.CanvasDynamicSetting { .init(contract: contract, canvasDynamicSettingId: canvasDynamicSettingId) }
+    public var dynamicSetting: Meta.Graph.Path.Canvas.DynamicSetting { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Canvas.CanvasDynamicSetting {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CanvasDynamicSetting { try await self.contract.canvas.dynamicSetting.get(canvasDynamicSettingId: self.canvasDynamicSettingId) }
+extension Meta.Graph.Path.Canvas {
+    public struct Template: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path.Canvas {
+    public var template: Meta.Graph.Path.Canvas.Template { .init(contract: contract) }
 }

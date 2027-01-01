@@ -21,61 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Clients: Clients.Interface, Sendable {
+    public struct Async: Async.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
-            func delete(businessId: String, _ query: MetaGraphContracts2.Business.Clients.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            var requestNode: MetaGraphContracts2.Ad.Async.RequestNode { get }
+            var requestSet: MetaGraphContracts2.Ad.Async.RequestSet { get }
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Clients: HTTP.Interface {}
-
-extension MetaGraphContracts2.Business.Clients.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.businessId
-        "clients"
-    }
-}
-
-extension MetaGraphContracts2.Business.Clients.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.businessId
-        "clients"
-        HTTP.Query.form(MetaGraphContracts2.Business.Clients.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Clients {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.Clients.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var business: String
-
-        public init(business: String) {
-            self.business = business
-        }
-    }
-}
+extension MetaGraphContracts2.Ad.Async: HTTP.Interface {}

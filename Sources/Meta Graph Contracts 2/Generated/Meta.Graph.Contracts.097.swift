@@ -26,25 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business.Owned {
+extension MetaGraphContracts2.Ad.Study.Cell {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ObjectOnBehalfOfRequest: ObjectOnBehalfOfRequest.Interface, Sendable {
+    public struct Campaigns: Campaigns.Interface, Sendable {
         public protocol Interface {
-            func get(businessOwnedObjectOnBehalfOfRequestId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessOwnedObjectOnBehalfOfRequest
+            func get(adStudyCellId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Owned.ObjectOnBehalfOfRequest: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Study.Cell.Campaigns: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Owned.ObjectOnBehalfOfRequest.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Study.Cell.Campaigns.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessOwnedObjectOnBehalfOfRequestId
+        \.adStudyCellId
+        "campaigns"
     }
 }

@@ -26,37 +26,46 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ManagementSiteLink: Hashable, Sendable, JSON.Coded {
-        public var adAccountId: String?
-        public var id: String?
-        public var linkDomain: String?
-        public var linkHash: String?
-        public var linkImageHash: String?
-        public var linkImageUrl: String?
-        public var linkTitle: String?
-        public var linkType: String?
-        public var linkUrl: String?
+    public struct ShadowIGMediaProductTags: Hashable, Sendable, JSON.Coded {
+        public var imageUrl: String?
+        public var isCheckout: Bool?
+        public var merchantId: Int64?
+        public var name: String?
+        public var priceString: String?
+        public var productId: Int64?
+        public var productUrl: String?
+        public var reviewStatus: String?
+        public var strippedPriceString: String?
+        public var strippedSalePriceString: String?
+        public var x: Double?
+        public var y: Double?
 
         public init(
-            adAccountId: String? = nil,
-            id: String? = nil,
-            linkDomain: String? = nil,
-            linkHash: String? = nil,
-            linkImageHash: String? = nil,
-            linkImageUrl: String? = nil,
-            linkTitle: String? = nil,
-            linkType: String? = nil,
-            linkUrl: String? = nil
+            imageUrl: String? = nil,
+            isCheckout: Bool? = nil,
+            merchantId: Int64? = nil,
+            name: String? = nil,
+            priceString: String? = nil,
+            productId: Int64? = nil,
+            productUrl: String? = nil,
+            reviewStatus: String? = nil,
+            strippedPriceString: String? = nil,
+            strippedSalePriceString: String? = nil,
+            x: Double? = nil,
+            y: Double? = nil
         ) {
-            self.adAccountId = adAccountId
-            self.id = id
-            self.linkDomain = linkDomain
-            self.linkHash = linkHash
-            self.linkImageHash = linkImageHash
-            self.linkImageUrl = linkImageUrl
-            self.linkTitle = linkTitle
-            self.linkType = linkType
-            self.linkUrl = linkUrl
+            self.imageUrl = imageUrl
+            self.isCheckout = isCheckout
+            self.merchantId = merchantId
+            self.name = name
+            self.priceString = priceString
+            self.productId = productId
+            self.productUrl = productUrl
+            self.reviewStatus = reviewStatus
+            self.strippedPriceString = strippedPriceString
+            self.strippedSalePriceString = strippedSalePriceString
+            self.x = x
+            self.y = y
         }
     }
 }

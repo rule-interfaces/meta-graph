@@ -25,13 +25,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Shadow: Shadow.Interface, Sendable {
+    public struct Professional: Professional.Interface, Sendable {
         public protocol Interface {
-            var ig: MetaGraphContracts9.Shadow.Ig { get }
+            var services: MetaGraphContracts9.ProductCatalog.Professional.Services { get }
         }
     }
 }
 
-extension MetaGraphContracts9.Shadow: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Professional: HTTP.Interface {}

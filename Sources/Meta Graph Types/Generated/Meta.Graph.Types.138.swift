@@ -21,76 +21,65 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AudioAssetForm: Hashable, Sendable, Form.Coded {
-        public var allDdexFeaturedArtists: String?
-        public var allDdexMainArtists: String?
-        public var audioClusterId: String?
-        public var coverImageSource: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SavedAudience: Hashable, Sendable, JSON.Coded {
+        public var account: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
+        public var approximateCountLowerBound: Int64?
+        public var approximateCountUpperBound: Int64?
+        public var deleteTime: Int64?
         public var description: String?
-        public var displayArtist: String?
-        public var downloadHdUrl: String?
-        public var downloadSdUrl: String?
-        public var durationInMs: Int64?
-        public var freeformGenre: String?
-        public var grid: String?
         public var id: String?
-        public var isTest: Bool?
-        public var originalReleaseDate: String?
-        public var owner: Meta.Graph.Looped<Meta.Graph.PageForm>?
-        public var parentalWarningType: String?
-        public var subtitle: String?
-        public var title: String?
-        public var titleWithFeaturedArtists: String?
-        public var upc: String?
+        public var name: String?
+        public var operationStatus: Meta.Graph.CustomAudienceStatus?
+        public var ownerBusiness: Meta.Graph.Business?
+        public var pageDeletionMarkedDeleteTime: Int64?
+        public var permissionForActions: Meta.Graph.AudiencePermissionForActions?
+        public var runStatus: String?
+        public var sentenceLines: [JSON]?
+        public var targeting: Meta.Graph.Targeting?
+        public var timeCreated: String?
+        public var timeUpdated: String?
 
+        @inline(never)
         public init(
-            allDdexFeaturedArtists: String? = nil,
-            allDdexMainArtists: String? = nil,
-            audioClusterId: String? = nil,
-            coverImageSource: String? = nil,
+            account: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil,
+            approximateCountLowerBound: Int64? = nil,
+            approximateCountUpperBound: Int64? = nil,
+            deleteTime: Int64? = nil,
             description: String? = nil,
-            displayArtist: String? = nil,
-            downloadHdUrl: String? = nil,
-            downloadSdUrl: String? = nil,
-            durationInMs: Int64? = nil,
-            freeformGenre: String? = nil,
-            grid: String? = nil,
             id: String? = nil,
-            isTest: Bool? = nil,
-            originalReleaseDate: String? = nil,
-            owner: Meta.Graph.Looped<Meta.Graph.PageForm>? = nil,
-            parentalWarningType: String? = nil,
-            subtitle: String? = nil,
-            title: String? = nil,
-            titleWithFeaturedArtists: String? = nil,
-            upc: String? = nil
+            name: String? = nil,
+            operationStatus: Meta.Graph.CustomAudienceStatus? = nil,
+            ownerBusiness: Meta.Graph.Business? = nil,
+            pageDeletionMarkedDeleteTime: Int64? = nil,
+            permissionForActions: Meta.Graph.AudiencePermissionForActions? = nil,
+            runStatus: String? = nil,
+            sentenceLines: [JSON]? = nil,
+            targeting: Meta.Graph.Targeting? = nil,
+            timeCreated: String? = nil,
+            timeUpdated: String? = nil
         ) {
-            self.allDdexFeaturedArtists = allDdexFeaturedArtists
-            self.allDdexMainArtists = allDdexMainArtists
-            self.audioClusterId = audioClusterId
-            self.coverImageSource = coverImageSource
+            self.account = account
+            self.approximateCountLowerBound = approximateCountLowerBound
+            self.approximateCountUpperBound = approximateCountUpperBound
+            self.deleteTime = deleteTime
             self.description = description
-            self.displayArtist = displayArtist
-            self.downloadHdUrl = downloadHdUrl
-            self.downloadSdUrl = downloadSdUrl
-            self.durationInMs = durationInMs
-            self.freeformGenre = freeformGenre
-            self.grid = grid
             self.id = id
-            self.isTest = isTest
-            self.originalReleaseDate = originalReleaseDate
-            self.owner = owner
-            self.parentalWarningType = parentalWarningType
-            self.subtitle = subtitle
-            self.title = title
-            self.titleWithFeaturedArtists = titleWithFeaturedArtists
-            self.upc = upc
+            self.name = name
+            self.operationStatus = operationStatus
+            self.ownerBusiness = ownerBusiness
+            self.pageDeletionMarkedDeleteTime = pageDeletionMarkedDeleteTime
+            self.permissionForActions = permissionForActions
+            self.runStatus = runStatus
+            self.sentenceLines = sentenceLines
+            self.targeting = targeting
+            self.timeCreated = timeCreated
+            self.timeUpdated = timeUpdated
         }
     }
 }

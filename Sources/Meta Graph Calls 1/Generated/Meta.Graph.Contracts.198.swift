@@ -22,7 +22,8 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad {
     public struct AdRule: Sendable {
@@ -39,15 +40,15 @@ extension Meta.Graph.Path.Ad.AdRule {
     public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.AdRule { try await self.contract.ad.rule.get(adRuleId: self.adRuleId) }
 
     public func update(
-        evaluationSpec: [String: String]? = nil,
-        executionSpec: [String: String]? = nil,
+        evaluationSpec: Meta.Graph.Encoded<JSON>? = nil,
+        executionSpec: Meta.Graph.Encoded<JSON>? = nil,
         name: String? = nil,
-        scheduleSpec: [String: String]? = nil,
-        status: MetaGraphContracts11.Ad.Rule.Request.Update.Status? = nil
+        scheduleSpec: Meta.Graph.Encoded<JSON>? = nil,
+        status: MetaGraphContracts2.Ad.Rule.Request.Update.Status? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdRule {
         try await self.contract.ad.rule.update(
             adRuleId: self.adRuleId,
-            MetaGraphContracts11.Ad.Rule.Request.Update(evaluationSpec: evaluationSpec, executionSpec: executionSpec, name: name, scheduleSpec: scheduleSpec, status: status)
+            MetaGraphContracts2.Ad.Rule.Request.Update(evaluationSpec: evaluationSpec, executionSpec: executionSpec, name: name, scheduleSpec: scheduleSpec, status: status)
         )
     }
 

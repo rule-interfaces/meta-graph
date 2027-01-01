@@ -21,42 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogHomeListings {
-    public struct HomeListings: Sendable {
+extension Meta.Graph.Path.ProductCatalog {
+    public struct ProductCatalogHomeListings: Sendable {
         package let contract: MetaGraphContracts.API
         package let productCatalogHomeListingsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogHomeListings {
-    public var homeListings: Meta.Graph.Path.ProductCatalog.ProductCatalogHomeListings.HomeListings { .init(contract: contract, productCatalogHomeListingsId: productCatalogHomeListingsId) }
-}
-
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogHomeListings.HomeListings {
-    public func get(
-        after: String? = nil,
-        before: String? = nil,
-        displayFormat: MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings.Request.GetQuery.DisplayFormat? = nil,
-        fields: String? = nil,
-        filter: String? = nil,
-        limit: Int64? = nil,
-        summary: Bool? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.productCatalog.homeListings.homeListings.get(
-            productCatalogHomeListingsId: self.productCatalogHomeListingsId,
-            MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings.Request.GetQuery(
-                after: after,
-                before: before,
-                displayFormat: displayFormat,
-                fields: fields,
-                filter: filter,
-                limit: limit,
-                summary: summary
-            )
-        )
+extension Meta.Graph.Path.ProductCatalog {
+    public func productCatalogHomeListings(_ productCatalogHomeListingsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogHomeListings {
+        .init(contract: contract, productCatalogHomeListingsId: productCatalogHomeListingsId)
     }
 }

@@ -26,17 +26,31 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveVideoAdCampaignConfig: Hashable, Sendable, JSON.Coded {
-        public var declaredLiveSeconds: Int64?
+    public struct GeoGatingPolicy: Hashable, Sendable, JSON.Coded {
+        public var afterSchedule: String?
+        public var excludeCountry: [String]?
         public var id: String?
-        public var liveCadence: String?
-        public var liveVideoAdType: String?
+        public var includeCountry: [String]?
+        public var name: String?
+        public var validFrom: String?
+        public var validUntil: String?
 
-        public init(declaredLiveSeconds: Int64? = nil, id: String? = nil, liveCadence: String? = nil, liveVideoAdType: String? = nil) {
-            self.declaredLiveSeconds = declaredLiveSeconds
+        public init(
+            afterSchedule: String? = nil,
+            excludeCountry: [String]? = nil,
+            id: String? = nil,
+            includeCountry: [String]? = nil,
+            name: String? = nil,
+            validFrom: String? = nil,
+            validUntil: String? = nil
+        ) {
+            self.afterSchedule = afterSchedule
+            self.excludeCountry = excludeCountry
             self.id = id
-            self.liveCadence = liveCadence
-            self.liveVideoAdType = liveVideoAdType
+            self.includeCountry = includeCountry
+            self.name = name
+            self.validFrom = validFrom
+            self.validUntil = validUntil
         }
     }
 }

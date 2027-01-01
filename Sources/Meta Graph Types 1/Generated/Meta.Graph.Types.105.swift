@@ -26,19 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogProductGroupsPost: Hashable, Sendable, JSON.Coded {
-        public var id: Int64?
-        public var productCatalog: JSON?
-        public var products: JSON?
-        public var retailerId: String?
-        public var variants: [JSON]?
+    public struct MessengerCallSettings: Hashable, Sendable, JSON.Coded {
+        public var audioEnabled: Bool?
+        public var callHours: JSON?
+        public var callRouting: JSON?
+        public var iconEnabled: Bool?
+        public var videoEnabled: Bool?
 
-        public init(id: Int64? = nil, productCatalog: JSON? = nil, products: JSON? = nil, retailerId: String? = nil, variants: [JSON]? = nil) {
-            self.id = id
-            self.productCatalog = productCatalog
-            self.products = products
-            self.retailerId = retailerId
-            self.variants = variants
+        public init(audioEnabled: Bool? = nil, callHours: JSON? = nil, callRouting: JSON? = nil, iconEnabled: Bool? = nil, videoEnabled: Bool? = nil) {
+            self.audioEnabled = audioEnabled
+            self.callHours = callHours
+            self.callRouting = callRouting
+            self.iconEnabled = iconEnabled
+            self.videoEnabled = videoEnabled
         }
     }
 }

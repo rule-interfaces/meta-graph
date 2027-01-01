@@ -22,13 +22,41 @@
 //
 
 public import Meta_Graph_Calls_1
+public import Meta_Graph_Contracts_9
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path {
-    public struct ProductDeliveryPreference: Sendable {
+extension Meta.Graph.Path.ProductCatalog {
+    public struct ProductCatalogVersionItemsBatch: Sendable {
         package let contract: MetaGraphContracts.API
+        package let productCatalogVersionItemsBatchId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var productDeliveryPreference: Meta.Graph.Path.ProductDeliveryPreference { .init(contract: contract) }
+extension Meta.Graph.Path.ProductCatalog {
+    public func productCatalogVersionItemsBatch(_ productCatalogVersionItemsBatchId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogVersionItemsBatch {
+        .init(contract: contract, productCatalogVersionItemsBatchId: productCatalogVersionItemsBatchId)
+    }
+}
+
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogVersionItemsBatch {
+    public func versionItemsBatch(
+        allowUpsert: Bool? = nil,
+        itemSubType: MetaGraphContracts9.ProductCatalog.VersionItemsBatch.Request.VersionItemsBatch.ItemSubType? = nil,
+        itemType: String? = nil,
+        itemVersion: String? = nil,
+        requests: String? = nil,
+        version: Int64? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogVersionItemsBatchPost {
+        try await self.contract.productCatalog.versionItemsBatch.versionItemsBatch(
+            productCatalogVersionItemsBatchId: self.productCatalogVersionItemsBatchId,
+            MetaGraphContracts9.ProductCatalog.VersionItemsBatch.Request.VersionItemsBatch(
+                allowUpsert: allowUpsert,
+                itemSubType: itemSubType,
+                itemType: itemType,
+                itemVersion: itemVersion,
+                requests: requests,
+                version: version
+            )
+        )
+    }
 }

@@ -32,79 +32,46 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Adspixels: Adspixels.Interface, Sendable {
+    public struct ListFeatures: ListFeatures.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.Adspixels.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(businessId: String, _ request: MetaGraphContracts2.Business.Adspixels.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel
+            func get(
+                adAccountInsightsFeatureSettingsId: String,
+                _ query: MetaGraphContracts2.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.ListFeatures.Request.GetQuery
+            ) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Adspixels: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.ListFeatures: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Adspixels.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.ListFeatures.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "adspixels"
-        HTTP.Query.form(MetaGraphContracts2.Business.Adspixels.Request.GetQuery.self)
+        \.adAccountInsightsFeatureSettingsId
+        "insights/feature-settings/list-features"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.ListFeatures.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts2.Business.Adspixels.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessId
-        "adspixels"
-        HTTP.Body.form(MetaGraphContracts2.Business.Adspixels.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Adspixels {
+extension MetaGraphContracts2.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.ListFeatures {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Business.Adspixels.Request {
+extension MetaGraphContracts2.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.ListFeatures.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var idFilter: String?
-        public var nameFilter: String?
-        public var sortBy: MetaGraphContracts2.Business.Adspixels.Request.GetQuery.SortBy?
+        public var after: String?
+        public var before: String?
+        public var limit: Int64?
 
-        public init(idFilter: String? = nil, nameFilter: String? = nil, sortBy: MetaGraphContracts2.Business.Adspixels.Request.GetQuery.SortBy? = nil) {
-            self.idFilter = idFilter
-            self.nameFilter = nameFilter
-            self.sortBy = sortBy
+        public init(after: String? = nil, before: String? = nil, limit: Int64? = nil) {
+            self.after = after
+            self.before = before
+            self.limit = limit
         }
-    }
-}
-
-extension MetaGraphContracts2.Business.Adspixels.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var name: String
-        public var isCrm: Bool?
-
-        public init(name: String, isCrm: Bool? = nil) {
-            self.name = name
-            self.isCrm = isCrm
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.Adspixels.Request.GetQuery.SortBy {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.Adspixels.Request.GetQuery {
-    public enum SortBy: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case lastFiredTime = "LAST_FIRED_TIME"
-        case name = "NAME"
     }
 }

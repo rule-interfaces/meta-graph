@@ -21,30 +21,64 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Offline {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct TermsOfService: TermsOfService.Interface, Sendable {
+    public struct CollaborationInvites: CollaborationInvites.Interface, Sendable {
         public protocol Interface {
-            func get(offlineTermsOfServiceId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.OfflineTermsOfService
+            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(igUserId: String, _ request: MetaGraphContracts7.Ig.User.CollaborationInvites.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGUserCollaborationInvites
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.TermsOfService: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.CollaborationInvites: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.TermsOfService.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.CollaborationInvites.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineTermsOfServiceId
+        \.igUserId
+        "collaboration_invites"
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.CollaborationInvites.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igUserId
+        "collaboration_invites"
+        HTTP.Body.form(MetaGraphContracts7.Ig.User.CollaborationInvites.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.CollaborationInvites {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.CollaborationInvites.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var accept: Bool
+        public var mediaId: String
+
+        public init(accept: Bool, mediaId: String) {
+            self.accept = accept
+            self.mediaId = mediaId
+        }
     }
 }

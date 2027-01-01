@@ -23,27 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgMedia {
-    public struct BrandedContentPartnerPromote: Sendable {
+    public struct BoostAdsList: Sendable {
         package let contract: MetaGraphContracts.API
         package let igMediaId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgMedia {
-    public var brandedContentPartnerPromote: Meta.Graph.Path.Ig.IgMedia.BrandedContentPartnerPromote { .init(contract: contract, igMediaId: igMediaId) }
+    public var boostAdsList: Meta.Graph.Path.Ig.IgMedia.BoostAdsList { .init(contract: contract, igMediaId: igMediaId) }
 }
 
-extension Meta.Graph.Path.Ig.IgMedia.BrandedContentPartnerPromote {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.brandedContentPartnerPromote.get(igMediaId: self.igMediaId) }
-
-    public func create(permission: Bool, sponsorId: Int64) async throws(Meta.Graph.Failure) -> Meta.Graph.BrandedContentShadowIGUserID {
-        try await self.contract.ig.media.brandedContentPartnerPromote.create(
-            igMediaId: self.igMediaId,
-            MetaGraphContracts6.Ig.Media.BrandedContentPartnerPromote.Request.Create(permission: permission, sponsorId: sponsorId)
-        )
-    }
+extension Meta.Graph.Path.Ig.IgMedia.BoostAdsList {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.boostAdsList.get(igMediaId: self.igMediaId) }
 }

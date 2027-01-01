@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct MatchedSearchApplications: Sendable {
@@ -45,7 +47,7 @@ extension Meta.Graph.Path.Ad.AdAccount.MatchedSearchApplications {
         businessId: String? = nil,
         isSkadnetworkSearch: Bool? = nil,
         onlyAppsWithPermission: Bool? = nil,
-        storesToFilter: [MetaGraphContracts1.Ad.Account.MatchedSearchApplications.Request.GetQuery.StoresToFilter]? = nil
+        storesToFilter: JSON.Text<[MetaGraphContracts1.Ad.Account.MatchedSearchApplications.Request.GetQuery.StoresToFilter]>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.matchedSearchApplications.get(
             adAccountId: self.adAccountId,

@@ -32,83 +32,76 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page.Post {
+extension MetaGraphContracts3.Business.Asset.Group {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Likes: Likes.Interface, Sendable {
+    public struct ContainedApplications: ContainedApplications.Interface, Sendable {
         public protocol Interface {
-            func get(pagePostId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(pagePostId: String, _ request: MetaGraphContracts3.Page.Post.Likes.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.PagePost
-            func delete(pagePostId: String, _ query: MetaGraphContracts3.Page.Post.Likes.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessAssetGroupId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(
+                businessAssetGroupId: String,
+                _ request: MetaGraphContracts3.Business.Asset.Group.ContainedApplications.Request.Create
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup
+            func delete(businessAssetGroupId: String, _ query: MetaGraphContracts3.Business.Asset.Group.ContainedApplications.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Likes: HTTP.Interface {}
+extension MetaGraphContracts3.Business.Asset.Group.ContainedApplications: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Post.Likes.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedApplications.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pagePostId
-        "likes"
+        \.businessAssetGroupId
+        "contained_applications"
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Likes.Create: HTTP.Operation {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedApplications.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pagePostId
-        "likes"
-        HTTP.Body.form(MetaGraphContracts3.Page.Post.Likes.Request.Create.self)
+        \.businessAssetGroupId
+        "contained_applications"
+        HTTP.Body.form(MetaGraphContracts3.Business.Asset.Group.ContainedApplications.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Likes.Delete: HTTP.Operation {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedApplications.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
         "v27.0"
-        \.pagePostId
-        "likes"
-        HTTP.Query.form(MetaGraphContracts3.Page.Post.Likes.Request.DeleteQuery.self)
+        \.businessAssetGroupId
+        "contained_applications"
+        HTTP.Query.form(MetaGraphContracts3.Business.Asset.Group.ContainedApplications.Request.DeleteQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Likes {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedApplications {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Post.Likes.Request {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedApplications.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var attributionIdV2: String?
-        public var feedbackSource: String?
-        public var nectarModule: String?
-        public var tracking: String?
+        public var assetId: String
 
-        public init(attributionIdV2: String? = nil, feedbackSource: String? = nil, nectarModule: String? = nil, tracking: String? = nil) {
-            self.attributionIdV2 = attributionIdV2
-            self.feedbackSource = feedbackSource
-            self.nectarModule = nectarModule
-            self.tracking = tracking
+        public init(assetId: String) {
+            self.assetId = assetId
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Likes.Request {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedApplications.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var attributionIdV2: String?
-        public var nectarModule: String?
-        public var tracking: String?
+        public var assetId: String
 
-        public init(attributionIdV2: String? = nil, nectarModule: String? = nil, tracking: String? = nil) {
-            self.attributionIdV2 = attributionIdV2
-            self.nectarModule = nectarModule
-            self.tracking = tracking
+        public init(assetId: String) {
+            self.assetId = assetId
         }
     }
 }

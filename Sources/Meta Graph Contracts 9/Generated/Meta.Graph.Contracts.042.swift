@@ -28,25 +28,26 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductCatalog.Apps.And {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Profile: Profile.Interface, Sendable {
+    public struct Software: Software.Interface, Sendable {
         public protocol Interface {
-            var picture: MetaGraphContracts9.Profile.Picture { get }
-            func get(profileId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Profile
+            var item: MetaGraphContracts9.ProductCatalog.Apps.And.Software.Item { get }
+            func appsAndSoftware(productCatalogAppsAndSoftwareId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAppsAndSoftwarePost
         }
     }
 }
 
-extension MetaGraphContracts9.Profile: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Apps.And.Software: HTTP.Interface {}
 
-extension MetaGraphContracts9.Profile.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.Apps.And.Software.AppsAndSoftware: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .post
         "v27.0"
-        \.profileId
+        \.productCatalogAppsAndSoftwareId
+        "apps_and_software"
     }
 }

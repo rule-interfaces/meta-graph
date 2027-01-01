@@ -21,26 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PrivacyForm: Hashable, Sendable, Form.Coded {
-        public var allow: String?
-        public var deny: String?
-        public var description: String?
-        public var friends: String?
-        public var networks: String?
-        public var value: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VideoStatusUploadingPhase: Hashable, Sendable, JSON.Coded {
+        public var bytesTransferred: Int64?
+        public var errors: [Meta.Graph.VideoStatusError]?
+        public var sourceFileSize: Int64?
+        public var status: String?
+        public var error: Meta.Graph.VideoPhaseError?
 
-        public init(allow: String? = nil, deny: String? = nil, description: String? = nil, friends: String? = nil, networks: String? = nil, value: String? = nil) {
-            self.allow = allow
-            self.deny = deny
-            self.description = description
-            self.friends = friends
-            self.networks = networks
-            self.value = value
+        public init(bytesTransferred: Int64? = nil, errors: [Meta.Graph.VideoStatusError]? = nil, sourceFileSize: Int64? = nil, status: String? = nil, error: Meta.Graph.VideoPhaseError? = nil) {
+            self.bytesTransferred = bytesTransferred
+            self.errors = errors
+            self.sourceFileSize = sourceFileSize
+            self.status = status
+            self.error = error
         }
     }
 }

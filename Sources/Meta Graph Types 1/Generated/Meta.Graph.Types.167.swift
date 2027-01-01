@@ -26,11 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeGenerativeAssetSpec: Hashable, Sendable, JSON.Coded {
-        public var transparencyMetadata: JSON?
+    public struct WhatsAppBusinessProfile: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var nameVerification: JSON?
+        public var whatsappBusinessApiData: JSON?
 
-        public init(transparencyMetadata: JSON? = nil) {
-            self.transparencyMetadata = transparencyMetadata
+        public init(id: String? = nil, nameVerification: JSON? = nil, whatsappBusinessApiData: JSON? = nil) {
+            self.id = id
+            self.nameVerification = nameVerification
+            self.whatsappBusinessApiData = whatsappBusinessApiData
         }
     }
 }

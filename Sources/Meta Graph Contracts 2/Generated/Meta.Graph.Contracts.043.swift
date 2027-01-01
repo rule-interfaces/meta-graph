@@ -29,42 +29,45 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Extendedcreditapplications: Extendedcreditapplications.Interface, Sendable {
+    public struct Campaign: Campaign.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.Extendedcreditapplications.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var ads: MetaGraphContracts2.Ad.Campaign.Ads { get }
+            var budgetSchedules: MetaGraphContracts2.Ad.Campaign.BudgetSchedules { get }
+            var group: MetaGraphContracts2.Ad.Campaign.Group { get }
+            func get(adCampaignId: String, _ query: MetaGraphContracts2.Ad.Campaign.Request.GetQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.AdCampaignGet
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Extendedcreditapplications: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Campaign: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Extendedcreditapplications.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Campaign.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "extendedcreditapplications"
-        HTTP.Query.form(MetaGraphContracts2.Business.Extendedcreditapplications.Request.GetQuery.self)
+        \.adCampaignId
+        HTTP.Query.form(MetaGraphContracts2.Ad.Campaign.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts2.Business.Extendedcreditapplications {
+extension MetaGraphContracts2.Ad.Campaign {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Business.Extendedcreditapplications.Request {
+extension MetaGraphContracts2.Ad.Campaign.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var onlyShowPending: Bool?
+        public var fields: String?
 
-        public init(onlyShowPending: Bool? = nil) {
-            self.onlyShowPending = onlyShowPending
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

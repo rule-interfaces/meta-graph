@@ -26,21 +26,11 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DynamicPostChildAttachment: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        public var imageUrl: String?
-        public var link: String?
-        public var placeId: String?
-        public var productId: String?
-        public var title: String?
+    public struct PaymentPricepoints: Hashable, Sendable, JSON.Coded {
+        public var mobile: [JSON]?
 
-        public init(description: String? = nil, imageUrl: String? = nil, link: String? = nil, placeId: String? = nil, productId: String? = nil, title: String? = nil) {
-            self.description = description
-            self.imageUrl = imageUrl
-            self.link = link
-            self.placeId = placeId
-            self.productId = productId
-            self.title = title
+        public init(mobile: [JSON]? = nil) {
+            self.mobile = mobile
         }
     }
 }

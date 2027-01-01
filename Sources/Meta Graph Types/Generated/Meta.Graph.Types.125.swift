@@ -21,25 +21,65 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ExperienceForm: Hashable, Sendable, Form.Coded {
-        public var description: String?
-        public var from: [String: String]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PartnerIntegrationLinked: Hashable, Sendable, JSON.Coded {
+        public var adsPixel: Meta.Graph.AdsPixel?
+        public var application: Meta.Graph.Application?
+        public var completedIntegrationTypes: [String]?
+        public var externalBusinessConnectionId: String?
+        public var externalId: String?
+        public var hasOauthToken: Bool?
         public var id: String?
+        public var mbeAppId: String?
+        public var mbeAssetId: String?
+        public var mbeExternalBusinessId: String?
         public var name: String?
-        public var with: [Meta.Graph.UserForm]?
+        public var offlineConversionDataSet: Meta.Graph.Indirect<Meta.Graph.OfflineConversionDataSet>?
+        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
+        public var partner: String?
+        public var productCatalog: Meta.Graph.ProductCatalog?
+        public var setupStatus: String?
 
-        public init(description: String? = nil, from: [String: String]? = nil, id: String? = nil, name: String? = nil, with: [Meta.Graph.UserForm]? = nil) {
-            self.description = description
-            self.from = from
+        @inline(never)
+        public init(
+            adsPixel: Meta.Graph.AdsPixel? = nil,
+            application: Meta.Graph.Application? = nil,
+            completedIntegrationTypes: [String]? = nil,
+            externalBusinessConnectionId: String? = nil,
+            externalId: String? = nil,
+            hasOauthToken: Bool? = nil,
+            id: String? = nil,
+            mbeAppId: String? = nil,
+            mbeAssetId: String? = nil,
+            mbeExternalBusinessId: String? = nil,
+            name: String? = nil,
+            offlineConversionDataSet: Meta.Graph.Indirect<Meta.Graph.OfflineConversionDataSet>? = nil,
+            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
+            partner: String? = nil,
+            productCatalog: Meta.Graph.ProductCatalog? = nil,
+            setupStatus: String? = nil
+        ) {
+            self.adsPixel = adsPixel
+            self.application = application
+            self.completedIntegrationTypes = completedIntegrationTypes
+            self.externalBusinessConnectionId = externalBusinessConnectionId
+            self.externalId = externalId
+            self.hasOauthToken = hasOauthToken
             self.id = id
+            self.mbeAppId = mbeAppId
+            self.mbeAssetId = mbeAssetId
+            self.mbeExternalBusinessId = mbeExternalBusinessId
             self.name = name
-            self.with = with
+            self.offlineConversionDataSet = offlineConversionDataSet
+            self.page = page
+            self.partner = partner
+            self.productCatalog = productCatalog
+            self.setupStatus = setupStatus
         }
     }
 }

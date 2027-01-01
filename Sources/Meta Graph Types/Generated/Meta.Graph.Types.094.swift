@@ -24,63 +24,67 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SavedAudience: Hashable, Sendable, JSON.Coded {
-        public var account: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
-        public var approximateCountLowerBound: Int64?
-        public var approximateCountUpperBound: Int64?
-        public var deleteTime: Int64?
-        public var description: String?
+    public struct ImageReferenceMatch: Hashable, Sendable, JSON.Coded {
+        public var conflictStatus: String?
+        public var conflictingCountries: [String]?
+        public var countryResolutionHistory: [[String: [JSON]]]?
+        public var creationTime: String?
+        public var currentConflictResolvedCountries: [[String: JSON]]?
+        public var displayedMatchState: String?
+        public var disputeFormDataEntriesWithTranslations: [JSON]?
+        public var expirationTime: String?
         public var id: String?
-        public var name: String?
-        public var operationStatus: Meta.Graph.CustomAudienceStatus?
-        public var ownerBusiness: Meta.Graph.Business?
-        public var pageDeletionMarkedDeleteTime: Int64?
-        public var permissionForActions: Meta.Graph.AudiencePermissionForActions?
-        public var runStatus: String?
-        public var sentenceLines: [JSON]?
-        public var targeting: Meta.Graph.Targeting?
-        public var timeCreated: String?
-        public var timeUpdated: String?
+        public var matchState: String?
+        public var matchedReferenceCopyright: Meta.Graph.Indirect<Meta.Graph.ImageCopyright>?
+        public var matchedReferenceOwnerRhOwner: JSON?
+        public var modificationHistory: [JSON]?
+        public var referenceCopyright: Meta.Graph.Indirect<Meta.Graph.ImageCopyright>?
+        public var referenceOwnerRhOwner: JSON?
+        public var rejectionFormDataEntriesWithTranslations: [JSON]?
+        public var resolutionReason: String?
+        public var updateTime: String?
 
-        @inline(never)
         public init(
-            account: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil,
-            approximateCountLowerBound: Int64? = nil,
-            approximateCountUpperBound: Int64? = nil,
-            deleteTime: Int64? = nil,
-            description: String? = nil,
+            conflictStatus: String? = nil,
+            conflictingCountries: [String]? = nil,
+            countryResolutionHistory: [[String: [JSON]]]? = nil,
+            creationTime: String? = nil,
+            currentConflictResolvedCountries: [[String: JSON]]? = nil,
+            displayedMatchState: String? = nil,
+            disputeFormDataEntriesWithTranslations: [JSON]? = nil,
+            expirationTime: String? = nil,
             id: String? = nil,
-            name: String? = nil,
-            operationStatus: Meta.Graph.CustomAudienceStatus? = nil,
-            ownerBusiness: Meta.Graph.Business? = nil,
-            pageDeletionMarkedDeleteTime: Int64? = nil,
-            permissionForActions: Meta.Graph.AudiencePermissionForActions? = nil,
-            runStatus: String? = nil,
-            sentenceLines: [JSON]? = nil,
-            targeting: Meta.Graph.Targeting? = nil,
-            timeCreated: String? = nil,
-            timeUpdated: String? = nil
+            matchState: String? = nil,
+            matchedReferenceCopyright: Meta.Graph.Indirect<Meta.Graph.ImageCopyright>? = nil,
+            matchedReferenceOwnerRhOwner: JSON? = nil,
+            modificationHistory: [JSON]? = nil,
+            referenceCopyright: Meta.Graph.Indirect<Meta.Graph.ImageCopyright>? = nil,
+            referenceOwnerRhOwner: JSON? = nil,
+            rejectionFormDataEntriesWithTranslations: [JSON]? = nil,
+            resolutionReason: String? = nil,
+            updateTime: String? = nil
         ) {
-            self.account = account
-            self.approximateCountLowerBound = approximateCountLowerBound
-            self.approximateCountUpperBound = approximateCountUpperBound
-            self.deleteTime = deleteTime
-            self.description = description
+            self.conflictStatus = conflictStatus
+            self.conflictingCountries = conflictingCountries
+            self.countryResolutionHistory = countryResolutionHistory
+            self.creationTime = creationTime
+            self.currentConflictResolvedCountries = currentConflictResolvedCountries
+            self.displayedMatchState = displayedMatchState
+            self.disputeFormDataEntriesWithTranslations = disputeFormDataEntriesWithTranslations
+            self.expirationTime = expirationTime
             self.id = id
-            self.name = name
-            self.operationStatus = operationStatus
-            self.ownerBusiness = ownerBusiness
-            self.pageDeletionMarkedDeleteTime = pageDeletionMarkedDeleteTime
-            self.permissionForActions = permissionForActions
-            self.runStatus = runStatus
-            self.sentenceLines = sentenceLines
-            self.targeting = targeting
-            self.timeCreated = timeCreated
-            self.timeUpdated = timeUpdated
+            self.matchState = matchState
+            self.matchedReferenceCopyright = matchedReferenceCopyright
+            self.matchedReferenceOwnerRhOwner = matchedReferenceOwnerRhOwner
+            self.modificationHistory = modificationHistory
+            self.referenceCopyright = referenceCopyright
+            self.referenceOwnerRhOwner = referenceOwnerRhOwner
+            self.rejectionFormDataEntriesWithTranslations = rejectionFormDataEntriesWithTranslations
+            self.resolutionReason = resolutionReason
+            self.updateTime = updateTime
         }
     }
 }

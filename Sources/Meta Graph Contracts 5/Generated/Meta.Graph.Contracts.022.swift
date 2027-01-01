@@ -23,29 +23,18 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Cpas {
+extension MetaGraphContracts5.Ads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MerchantConfig: MerchantConfig.Interface, Sendable {
+    public struct Insights: Insights.Interface, Sendable {
         public protocol Interface {
-            func get(cpasMerchantConfigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CPASMerchantConfig
+            var account: MetaGraphContracts5.Ads.Insights.Account { get }
+            var adgroup: MetaGraphContracts5.Ads.Insights.Adgroup { get }
+            var campaign: MetaGraphContracts5.Ads.Insights.Campaign { get }
+            var report: MetaGraphContracts5.Ads.Insights.Report { get }
         }
     }
 }
 
-extension MetaGraphContracts5.Cpas.MerchantConfig: HTTP.Interface {}
-
-extension MetaGraphContracts5.Cpas.MerchantConfig.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.cpasMerchantConfigId
-    }
-}
+extension MetaGraphContracts5.Ads.Insights: HTTP.Interface {}

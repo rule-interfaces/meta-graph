@@ -21,59 +21,21 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct MusicVideoCopyrightForm: Hashable, Sendable, Form.Coded {
-        public var creationTime: String?
-        public var displayedMatchesCount: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ResearchPollStudy: Hashable, Sendable, JSON.Coded {
+        public var account: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
         public var id: String?
-        public var inConflict: Bool?
-        public var isrc: String?
-        public var matchRule: Meta.Graph.VideoCopyrightRuleForm?
-        public var ownershipCountries: [String]?
-        public var referenceFileStatus: String?
-        public var ridgeMonitoringStatus: String?
-        public var tags: [String]?
-        public var updateTime: String?
-        public var videoAsset: Meta.Graph.CopyrightReferenceContainerForm?
-        public var whitelistedFbUsers: [[String: String]]?
-        public var whitelistedIgUsers: [String]?
+        public var name: String?
 
-        @inline(never)
-        public init(
-            creationTime: String? = nil,
-            displayedMatchesCount: Int64? = nil,
-            id: String? = nil,
-            inConflict: Bool? = nil,
-            isrc: String? = nil,
-            matchRule: Meta.Graph.VideoCopyrightRuleForm? = nil,
-            ownershipCountries: [String]? = nil,
-            referenceFileStatus: String? = nil,
-            ridgeMonitoringStatus: String? = nil,
-            tags: [String]? = nil,
-            updateTime: String? = nil,
-            videoAsset: Meta.Graph.CopyrightReferenceContainerForm? = nil,
-            whitelistedFbUsers: [[String: String]]? = nil,
-            whitelistedIgUsers: [String]? = nil
-        ) {
-            self.creationTime = creationTime
-            self.displayedMatchesCount = displayedMatchesCount
+        public init(account: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil, id: String? = nil, name: String? = nil) {
+            self.account = account
             self.id = id
-            self.inConflict = inConflict
-            self.isrc = isrc
-            self.matchRule = matchRule
-            self.ownershipCountries = ownershipCountries
-            self.referenceFileStatus = referenceFileStatus
-            self.ridgeMonitoringStatus = ridgeMonitoringStatus
-            self.tags = tags
-            self.updateTime = updateTime
-            self.videoAsset = videoAsset
-            self.whitelistedFbUsers = whitelistedFbUsers
-            self.whitelistedIgUsers = whitelistedIgUsers
+            self.name = name
         }
     }
 }

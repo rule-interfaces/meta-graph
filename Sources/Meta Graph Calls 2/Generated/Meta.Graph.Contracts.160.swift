@@ -21,23 +21,28 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgMedia {
-    public struct PartnershipAdCode: Sendable {
+    public struct Insights: Sendable {
         package let contract: MetaGraphContracts.API
         package let igMediaId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgMedia {
-    public var partnershipAdCode: Meta.Graph.Path.Ig.IgMedia.PartnershipAdCode { .init(contract: contract, igMediaId: igMediaId) }
+    public var insights: Meta.Graph.Path.Ig.IgMedia.Insights { .init(contract: contract, igMediaId: igMediaId) }
 }
 
-extension Meta.Graph.Path.Ig.IgMedia.PartnershipAdCode {
-    public func create() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.partnershipAdCode.create(igMediaId: self.igMediaId) }
-
-    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.partnershipAdCode.delete(igMediaId: self.igMediaId) }
+extension Meta.Graph.Path.Ig.IgMedia.Insights {
+    public func get(
+        metric: JSON.Text<[MetaGraphContracts7.Ig.Media.Insights.Request.GetQuery.Metric]>,
+        breakdown: JSON.Text<[MetaGraphContracts7.Ig.Media.Insights.Request.GetQuery.Breakdown]>? = nil,
+        period: JSON.Text<[MetaGraphContracts7.Ig.Media.Insights.Request.GetQuery.Period]>? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.media.insights.get(igMediaId: self.igMediaId, MetaGraphContracts7.Ig.Media.Insights.Request.GetQuery(metric: metric, breakdown: breakdown, period: period))
+    }
 }

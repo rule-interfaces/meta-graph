@@ -24,60 +24,16 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageCopyright: Hashable, Sendable, JSON.Coded {
-        public var artist: String?
-        public var copyrightMonitoringStatus: String?
-        public var creationTime: String?
-        public var creator: String?
-        public var customId: String?
-        public var description: String?
-        public var filename: String?
-        public var id: String?
-        public var image: Meta.Graph.Photo?
-        public var matchesCount: Int64?
-        public var originalContentCreationDate: String?
-        public var ownershipCountries: Meta.Graph.VideoCopyrightGeoGate?
-        public var tags: [String]?
-        public var title: String?
-        public var updateTime: String?
+    public struct CanvasDynamicSetting: Hashable, Sendable, JSON.Coded {
+        public var childDocuments: [Meta.Graph.Canvas]?
+        public var productSetId: String?
 
-        @inline(never)
-        public init(
-            artist: String? = nil,
-            copyrightMonitoringStatus: String? = nil,
-            creationTime: String? = nil,
-            creator: String? = nil,
-            customId: String? = nil,
-            description: String? = nil,
-            filename: String? = nil,
-            id: String? = nil,
-            image: Meta.Graph.Photo? = nil,
-            matchesCount: Int64? = nil,
-            originalContentCreationDate: String? = nil,
-            ownershipCountries: Meta.Graph.VideoCopyrightGeoGate? = nil,
-            tags: [String]? = nil,
-            title: String? = nil,
-            updateTime: String? = nil
-        ) {
-            self.artist = artist
-            self.copyrightMonitoringStatus = copyrightMonitoringStatus
-            self.creationTime = creationTime
-            self.creator = creator
-            self.customId = customId
-            self.description = description
-            self.filename = filename
-            self.id = id
-            self.image = image
-            self.matchesCount = matchesCount
-            self.originalContentCreationDate = originalContentCreationDate
-            self.ownershipCountries = ownershipCountries
-            self.tags = tags
-            self.title = title
-            self.updateTime = updateTime
+        public init(childDocuments: [Meta.Graph.Canvas]? = nil, productSetId: String? = nil) {
+            self.childDocuments = childDocuments
+            self.productSetId = productSetId
         }
     }
 }

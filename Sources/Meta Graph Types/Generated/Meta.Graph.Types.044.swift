@@ -27,13 +27,32 @@ public import Meta_Graph_Types_1
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CanvasDynamicSetting: Hashable, Sendable, JSON.Coded {
-        public var childDocuments: [Meta.Graph.Canvas]?
-        public var productSetId: String?
+    public struct ManagedPartnerBusiness: Hashable, Sendable, JSON.Coded {
+        public var adAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
+        public var catalogSegment: Meta.Graph.ProductCatalog?
+        public var extendedCredit: Meta.Graph.ManagedPartnerExtendedCredit?
+        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
+        public var sellerBusinessInfo: JSON?
+        public var sellerBusinessStatus: String?
+        public var template: [JSON]?
 
-        public init(childDocuments: [Meta.Graph.Canvas]? = nil, productSetId: String? = nil) {
-            self.childDocuments = childDocuments
-            self.productSetId = productSetId
+        @inline(never)
+        public init(
+            adAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil,
+            catalogSegment: Meta.Graph.ProductCatalog? = nil,
+            extendedCredit: Meta.Graph.ManagedPartnerExtendedCredit? = nil,
+            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
+            sellerBusinessInfo: JSON? = nil,
+            sellerBusinessStatus: String? = nil,
+            template: [JSON]? = nil
+        ) {
+            self.adAccount = adAccount
+            self.catalogSegment = catalogSegment
+            self.extendedCredit = extendedCredit
+            self.page = page
+            self.sellerBusinessInfo = sellerBusinessInfo
+            self.sellerBusinessStatus = sellerBusinessStatus
+            self.template = template
         }
     }
 }

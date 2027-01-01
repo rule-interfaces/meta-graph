@@ -22,26 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog.Professional.Services {
-    public struct ProductCatalogProfessionalServicesItem: Sendable {
+    public struct Item: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogProfessionalServicesItemId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog.Professional.Services {
-    public func productCatalogProfessionalServicesItem(
-        _ productCatalogProfessionalServicesItemId: String
-    ) -> Meta.Graph.Path.ProductCatalog.Professional.Services.ProductCatalogProfessionalServicesItem {
-        .init(contract: contract, productCatalogProfessionalServicesItemId: productCatalogProfessionalServicesItemId)
-    }
-}
-
-extension Meta.Graph.Path.ProductCatalog.Professional.Services.ProductCatalogProfessionalServicesItem {
-    public func replace() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProfessionalServicesItemPut {
-        try await self.contract.productCatalog.professional.services.item.replace(productCatalogProfessionalServicesItemId: self.productCatalogProfessionalServicesItemId)
-    }
+    public var item: Meta.Graph.Path.ProductCatalog.Professional.Services.Item { .init(contract: contract) }
 }

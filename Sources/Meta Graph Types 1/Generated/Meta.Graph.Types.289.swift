@@ -26,11 +26,46 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdRecommendationData: Hashable, Sendable, JSON.Coded {
-        public var link: String?
+    public struct LeadGenThankYouPage: Hashable, Sendable, JSON.Coded {
+        public var body: String?
+        public var businessPhoneNumber: String?
+        public var buttonText: String?
+        public var buttonType: String?
+        public var countryCode: String?
+        public var enableMessenger: Bool?
+        public var gatedFile: Meta.Graph.LeadGenThankYouPageGatedFile?
+        public var id: String?
+        public var leadGenUseCase: String?
+        public var status: String?
+        public var title: String?
+        public var websiteUrl: String?
 
-        public init(link: String? = nil) {
-            self.link = link
+        public init(
+            body: String? = nil,
+            businessPhoneNumber: String? = nil,
+            buttonText: String? = nil,
+            buttonType: String? = nil,
+            countryCode: String? = nil,
+            enableMessenger: Bool? = nil,
+            gatedFile: Meta.Graph.LeadGenThankYouPageGatedFile? = nil,
+            id: String? = nil,
+            leadGenUseCase: String? = nil,
+            status: String? = nil,
+            title: String? = nil,
+            websiteUrl: String? = nil
+        ) {
+            self.body = body
+            self.businessPhoneNumber = businessPhoneNumber
+            self.buttonText = buttonText
+            self.buttonType = buttonType
+            self.countryCode = countryCode
+            self.enableMessenger = enableMessenger
+            self.gatedFile = gatedFile
+            self.id = id
+            self.leadGenUseCase = leadGenUseCase
+            self.status = status
+            self.title = title
+            self.websiteUrl = websiteUrl
         }
     }
 }

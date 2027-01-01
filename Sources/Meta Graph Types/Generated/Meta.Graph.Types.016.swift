@@ -24,15 +24,154 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdMonetizationProperty: Hashable, Sendable, JSON.Coded {
-        public var ownerBusiness: Meta.Graph.Business?
+    public struct CustomConversion: Hashable, Sendable, JSON.Coded {
+        public var accountId: String?
+        public var aggregationRule: String?
+        public var business: Meta.Graph.Business?
+        public var creationTime: String?
+        public var customEventType: Meta.Graph.CustomConversion.CustomEventType?
+        public var dataSources: [Meta.Graph.ExternalEventSource]?
+        public var defaultConversionValue: Int64?
+        public var description: String?
+        public var eventSourceType: String?
+        public var firstFiredTime: String?
+        public var id: String?
+        public var isArchived: Bool?
+        public var isUnavailable: Bool?
+        public var lastFiredTime: String?
+        public var name: String?
+        public var offlineConversionDataSet: Meta.Graph.Indirect<Meta.Graph.OfflineConversionDataSet>?
+        public var pixel: Meta.Graph.AdsPixel?
+        public var retentionDays: Int64?
+        public var rule: String?
 
-        public init(ownerBusiness: Meta.Graph.Business? = nil) {
-            self.ownerBusiness = ownerBusiness
+        @inline(never)
+        public init(
+            accountId: String? = nil,
+            aggregationRule: String? = nil,
+            business: Meta.Graph.Business? = nil,
+            creationTime: String? = nil,
+            customEventType: Meta.Graph.CustomConversion.CustomEventType? = nil,
+            dataSources: [Meta.Graph.ExternalEventSource]? = nil,
+            defaultConversionValue: Int64? = nil,
+            description: String? = nil,
+            eventSourceType: String? = nil,
+            firstFiredTime: String? = nil,
+            id: String? = nil,
+            isArchived: Bool? = nil,
+            isUnavailable: Bool? = nil,
+            lastFiredTime: String? = nil,
+            name: String? = nil,
+            offlineConversionDataSet: Meta.Graph.Indirect<Meta.Graph.OfflineConversionDataSet>? = nil,
+            pixel: Meta.Graph.AdsPixel? = nil,
+            retentionDays: Int64? = nil,
+            rule: String? = nil
+        ) {
+            self.accountId = accountId
+            self.aggregationRule = aggregationRule
+            self.business = business
+            self.creationTime = creationTime
+            self.customEventType = customEventType
+            self.dataSources = dataSources
+            self.defaultConversionValue = defaultConversionValue
+            self.description = description
+            self.eventSourceType = eventSourceType
+            self.firstFiredTime = firstFiredTime
+            self.id = id
+            self.isArchived = isArchived
+            self.isUnavailable = isUnavailable
+            self.lastFiredTime = lastFiredTime
+            self.name = name
+            self.offlineConversionDataSet = offlineConversionDataSet
+            self.pixel = pixel
+            self.retentionDays = retentionDays
+            self.rule = rule
         }
+    }
+}
+
+extension Meta.Graph.CustomConversion.CustomEventType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ADD_PAYMENT_INFO": .addPaymentInfo
+            case "ADD_TO_CART": .addToCart
+            case "ADD_TO_WISHLIST": .addToWishlist
+            case "COMPLETE_REGISTRATION": .completeRegistration
+            case "CONTACT": .contact
+            case "CONTENT_VIEW": .contentView
+            case "CUSTOMIZE_PRODUCT": .customizeProduct
+            case "DONATE": .donate
+            case "FACEBOOK_SELECTED": .facebookSelected
+            case "FIND_LOCATION": .findLocation
+            case "INITIATED_CHECKOUT": .initiatedCheckout
+            case "LEAD": .lead
+            case "LISTING_INTERACTION": .listingInteraction
+            case "OTHER": .other
+            case "PURCHASE": .purchase
+            case "SCHEDULE": .schedule
+            case "SEARCH": .search
+            case "START_TRIAL": .startTrial
+            case "SUBMIT_APPLICATION": .submitApplication
+            case "SUBSCRIBE": .subscribe
+            default: .otherValue(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .addPaymentInfo: "ADD_PAYMENT_INFO"
+        case .addToCart: "ADD_TO_CART"
+        case .addToWishlist: "ADD_TO_WISHLIST"
+        case .completeRegistration: "COMPLETE_REGISTRATION"
+        case .contact: "CONTACT"
+        case .contentView: "CONTENT_VIEW"
+        case .customizeProduct: "CUSTOMIZE_PRODUCT"
+        case .donate: "DONATE"
+        case .facebookSelected: "FACEBOOK_SELECTED"
+        case .findLocation: "FIND_LOCATION"
+        case .initiatedCheckout: "INITIATED_CHECKOUT"
+        case .lead: "LEAD"
+        case .listingInteraction: "LISTING_INTERACTION"
+        case .other: "OTHER"
+        case .purchase: "PURCHASE"
+        case .schedule: "SCHEDULE"
+        case .search: "SEARCH"
+        case .startTrial: "START_TRIAL"
+        case .submitApplication: "SUBMIT_APPLICATION"
+        case .subscribe: "SUBSCRIBE"
+        case .otherValue(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.CustomConversion {
+    public enum CustomEventType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case addPaymentInfo
+        case addToCart
+        case addToWishlist
+        case completeRegistration
+        case contact
+        case contentView
+        case customizeProduct
+        case donate
+        case facebookSelected
+        case findLocation
+        case initiatedCheckout
+        case lead
+        case listingInteraction
+        case other
+        case purchase
+        case schedule
+        case search
+        case startTrial
+        case submitApplication
+        case subscribe
+        case otherValue(String)
     }
 }

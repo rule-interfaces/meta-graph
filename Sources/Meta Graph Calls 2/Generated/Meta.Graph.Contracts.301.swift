@@ -24,54 +24,31 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_4
 
-extension Meta.Graph.Path.Page {
-    public struct PageCallToAction: Sendable {
+extension Meta.Graph.Path.Page.PageProductCatalogs {
+    public struct ProductCatalogs: Sendable {
         package let contract: MetaGraphContracts.API
-        package let pageCallToActionId: String
+        package let pageProductCatalogsId: String
     }
 }
 
-extension Meta.Graph.Path.Page {
-    public func pageCallToAction(_ pageCallToActionId: String) -> Meta.Graph.Path.Page.PageCallToAction { .init(contract: contract, pageCallToActionId: pageCallToActionId) }
+extension Meta.Graph.Path.Page.PageProductCatalogs {
+    public var productCatalogs: Meta.Graph.Path.Page.PageProductCatalogs.ProductCatalogs { .init(contract: contract, pageProductCatalogsId: pageProductCatalogsId) }
 }
 
-extension Meta.Graph.Path.Page.PageCallToAction {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PageCallToAction { try await self.contract.page.callToAction.get(pageCallToActionId: self.pageCallToActionId) }
-
-    public func update(
-        androidAppId: Int64? = nil,
-        androidDestinationType: MetaGraphContracts3.Page.CallToAction.Request.Update.AndroidDestinationType? = nil,
-        androidPackageName: String? = nil,
-        androidUrl: String? = nil,
-        emailAddress: String? = nil,
-        intlNumberWithPlus: String? = nil,
-        iphoneAppId: Int64? = nil,
-        iphoneDestinationType: MetaGraphContracts3.Page.CallToAction.Request.Update.IphoneDestinationType? = nil,
-        iphoneUrl: String? = nil,
-        type: MetaGraphContracts3.Page.CallToAction.Request.Update.TypeValue? = nil,
-        webDestinationType: MetaGraphContracts3.Page.CallToAction.Request.Update.WebDestinationType? = nil,
-        webUrl: String? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.PageCallToAction {
-        try await self.contract.page.callToAction.update(
-            pageCallToActionId: self.pageCallToActionId,
-            MetaGraphContracts3.Page.CallToAction.Request.Update(
-                androidAppId: androidAppId,
-                androidDestinationType: androidDestinationType,
-                androidPackageName: androidPackageName,
-                androidUrl: androidUrl,
-                emailAddress: emailAddress,
-                intlNumberWithPlus: intlNumberWithPlus,
-                iphoneAppId: iphoneAppId,
-                iphoneDestinationType: iphoneDestinationType,
-                iphoneUrl: iphoneUrl,
-                type: type,
-                webDestinationType: webDestinationType,
-                webUrl: webUrl
-            )
+extension Meta.Graph.Path.Page.PageProductCatalogs.ProductCatalogs {
+    public func get(
+        after: String? = nil,
+        before: String? = nil,
+        dateFormat: String? = nil,
+        fields: String? = nil,
+        limit: Int64? = nil,
+        summary: String? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.page.productCatalogs.productCatalogs.get(
+            pageProductCatalogsId: self.pageProductCatalogsId,
+            MetaGraphContracts4.Page.ProductCatalogs.ProductCatalogs.Request.GetQuery(after: after, before: before, dateFormat: dateFormat, fields: fields, limit: limit, summary: summary)
         )
     }
-
-    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.callToAction.delete(pageCallToActionId: self.pageCallToActionId) }
 }

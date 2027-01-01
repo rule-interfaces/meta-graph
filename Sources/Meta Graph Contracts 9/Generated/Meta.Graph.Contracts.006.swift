@@ -32,45 +32,56 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductItem.ProductSets {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductSets: ProductSets.Interface, Sendable {
+    public struct CheckBatchRequestStatus: CheckBatchRequestStatus.Interface, Sendable {
         public protocol Interface {
-            func get(productItemProductSetsId: String, _ query: MetaGraphContracts9.ProductItem.ProductSets.ProductSets.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var checkBatchRequestStatus: MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus { get }
+            func get(productCatalogId: String, _ query: MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductItem.ProductSets.ProductSets: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductItem.ProductSets.ProductSets.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productItemProductSetsId
-        "product_sets"
-        HTTP.Query.form(MetaGraphContracts9.ProductItem.ProductSets.ProductSets.Request.GetQuery.self)
+        \.productCatalogId
+        "check_batch_request_status"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.ProductItem.ProductSets.ProductSets {
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductItem.ProductSets.ProductSets.Request {
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var fields: String?
-        public var limit: Int64?
+        public var handle: String
+        public var errorPriority: MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority?
+        public var loadIdsOfInvalidRequests: Bool?
 
-        public init(after: String? = nil, before: String? = nil, fields: String? = nil, limit: Int64? = nil) {
-            self.after = after
-            self.before = before
-            self.fields = fields
-            self.limit = limit
+        public init(handle: String, errorPriority: MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority? = nil, loadIdsOfInvalidRequests: Bool? = nil) {
+            self.handle = handle
+            self.errorPriority = errorPriority
+            self.loadIdsOfInvalidRequests = loadIdsOfInvalidRequests
         }
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery {
+    public enum ErrorPriority: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case high = "HIGH"
+        case low = "LOW"
+        case medium = "MEDIUM"
     }
 }

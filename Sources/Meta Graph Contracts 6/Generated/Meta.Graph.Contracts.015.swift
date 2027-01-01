@@ -21,74 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts6.Group {
+extension MetaGraphContracts6.AutomotiveModel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Admins: Admins.Interface, Sendable {
+    public struct VideosMetadata: VideosMetadata.Interface, Sendable {
         public protocol Interface {
-            func create(groupId: String, _ request: MetaGraphContracts6.Group.Admins.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.User
-            func delete(groupId: String, _ query: MetaGraphContracts6.Group.Admins.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(automotiveModelId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Group.Admins: HTTP.Interface {}
+extension MetaGraphContracts6.AutomotiveModel.VideosMetadata: HTTP.Interface {}
 
-extension MetaGraphContracts6.Group.Admins.Create: HTTP.Operation {
+extension MetaGraphContracts6.AutomotiveModel.VideosMetadata.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .get
         "v27.0"
-        \.groupId
-        "admins"
-        HTTP.Body.form(MetaGraphContracts6.Group.Admins.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Group.Admins.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.groupId
-        "admins"
-        HTTP.Query.form(MetaGraphContracts6.Group.Admins.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Group.Admins {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Group.Admins.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var uid: Int64
-
-        public init(uid: Int64) {
-            self.uid = uid
-        }
-    }
-}
-
-extension MetaGraphContracts6.Group.Admins.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var uid: Int64
-
-        public init(uid: Int64) {
-            self.uid = uid
-        }
+        \.automotiveModelId
+        "videos_metadata"
     }
 }

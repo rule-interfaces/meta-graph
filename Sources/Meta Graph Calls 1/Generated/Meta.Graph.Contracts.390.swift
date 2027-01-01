@@ -23,7 +23,7 @@
 
 public import JSON
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_4
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Business.User.BusinessUserAssignedAdAccounts {
@@ -51,7 +51,7 @@ extension Meta.Graph.Path.Business.User.BusinessUserAssignedAdAccounts.AssignedA
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.user.assignedAdAccounts.assignedAdAccounts.get(
             businessUserAssignedAdAccountsId: self.businessUserAssignedAdAccountsId,
-            MetaGraphContracts3.Business.User.AssignedAdAccounts.AssignedAdAccounts.Request.GetQuery(
+            MetaGraphContracts4.Business.User.AssignedAdAccounts.AssignedAdAccounts.Request.GetQuery(
                 after: after,
                 before: before,
                 fields: fields,

@@ -21,30 +21,113 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Ads.Pixel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CallAdsPhoneData: CallAdsPhoneData.Interface, Sendable {
+    public struct AssignedUsers: AssignedUsers.Interface, Sendable {
         public protocol Interface {
-            func get(callAdsPhoneDataId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CallAdsPhoneData
+            func get(adsPixelId: String, _ query: MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(adsPixelId: String, _ request: MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel
         }
     }
 }
 
-extension MetaGraphContracts5.CallAdsPhoneData: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Pixel.AssignedUsers: HTTP.Interface {}
 
-extension MetaGraphContracts5.CallAdsPhoneData.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Pixel.AssignedUsers.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.callAdsPhoneDataId
+        \.adsPixelId
+        "assigned_users"
+        HTTP.Query.form(MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.AssignedUsers.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adsPixelId
+        "assigned_users"
+        HTTP.Body.form(MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.AssignedUsers {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var business: String
+
+        public init(business: String) {
+            self.business = business
+        }
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var tasks: Meta.Graph.Encoded<[MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request.Create.Tasks]>
+        public var user: Int64
+
+        public init(tasks: Meta.Graph.Encoded<[MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request.Create.Tasks]>, user: Int64) {
+            self.tasks = tasks
+            self.user = user
+        }
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request.Create.Tasks {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "AA_ANALYZE": .aaAnalyze
+            case "ADVERTISE": .advertise
+            case "ANALYZE": .analyze
+            case "EDIT": .edit
+            case "UPLOAD": .upload
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .aaAnalyze: "AA_ANALYZE"
+        case .advertise: "ADVERTISE"
+        case .analyze: "ANALYZE"
+        case .edit: "EDIT"
+        case .upload: "UPLOAD"
+        case .other(let value): value
+        }
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.AssignedUsers.Request.Create {
+    public enum Tasks: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case aaAnalyze
+        case advertise
+        case analyze
+        case edit
+        case upload
+        case other(String)
     }
 }

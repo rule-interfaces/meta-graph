@@ -22,16 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.Catalog {
-    public struct CatalogSubscribedApps: Sendable {
+    public struct CatalogSmartPixelSettings: Sendable {
         package let contract: MetaGraphContracts.API
-        package let catalogSubscribedAppsId: String
+        package let catalogSmartPixelSettingsId: String
     }
 }
 
 extension Meta.Graph.Path.Catalog {
-    public func catalogSubscribedApps(_ catalogSubscribedAppsId: String) -> Meta.Graph.Path.Catalog.CatalogSubscribedApps {
-        .init(contract: contract, catalogSubscribedAppsId: catalogSubscribedAppsId)
+    public func catalogSmartPixelSettings(_ catalogSmartPixelSettingsId: String) -> Meta.Graph.Path.Catalog.CatalogSmartPixelSettings {
+        .init(contract: contract, catalogSmartPixelSettingsId: catalogSmartPixelSettingsId)
+    }
+}
+
+extension Meta.Graph.Path.Catalog.CatalogSmartPixelSettings {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogSmartPixelSettings {
+        try await self.contract.catalog.smartPixelSettings.get(catalogSmartPixelSettingsId: self.catalogSmartPixelSettingsId)
     }
 }

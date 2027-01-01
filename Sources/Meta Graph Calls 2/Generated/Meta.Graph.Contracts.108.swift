@@ -21,37 +21,14 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_2
 
 extension Meta.Graph.Path.Extended.Credit {
-    public struct ExtendedCreditAllocationConfig: Sendable {
+    public struct InvoiceGroup: Sendable {
         package let contract: MetaGraphContracts.API
-        package let extendedCreditAllocationConfigId: String
     }
 }
 
 extension Meta.Graph.Path.Extended.Credit {
-    public func extendedCreditAllocationConfig(_ extendedCreditAllocationConfigId: String) -> Meta.Graph.Path.Extended.Credit.ExtendedCreditAllocationConfig {
-        .init(contract: contract, extendedCreditAllocationConfigId: extendedCreditAllocationConfigId)
-    }
-}
-
-extension Meta.Graph.Path.Extended.Credit.ExtendedCreditAllocationConfig {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditAllocationConfig {
-        try await self.contract.extended.credit.allocationConfig.get(extendedCreditAllocationConfigId: self.extendedCreditAllocationConfigId)
-    }
-
-    public func update(amount: [String: String]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditAllocationConfig {
-        try await self.contract.extended.credit.allocationConfig.update(
-            extendedCreditAllocationConfigId: self.extendedCreditAllocationConfigId,
-            MetaGraphContracts5.Extended.Credit.AllocationConfig.Request.Update(amount: amount)
-        )
-    }
-
-    public func delete() async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.extended.credit.allocationConfig.delete(extendedCreditAllocationConfigId: self.extendedCreditAllocationConfigId)
-    }
+    public var invoiceGroup: Meta.Graph.Path.Extended.Credit.InvoiceGroup { .init(contract: contract) }
 }

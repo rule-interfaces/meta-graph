@@ -21,31 +21,54 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts9.Store {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Location: Location.Interface, Sendable {
+    public struct HomeListings: HomeListings.Interface, Sendable {
         public protocol Interface {
-            func get(storeLocationId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.StoreLocation
+            var homeListings: MetaGraphContracts9.ProductFeed.HomeListings.HomeListings { get }
+            func get(productFeedId: String, _ query: MetaGraphContracts9.ProductFeed.HomeListings.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.Store.Location: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.HomeListings: HTTP.Interface {}
 
-extension MetaGraphContracts9.Store.Location.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.HomeListings.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.storeLocationId
+        \.productFeedId
+        "home_listings"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.HomeListings.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.HomeListings {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductFeed.HomeListings.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var bulkPagination: Bool?
+        public var filter: JSON.Text<JSON>?
+
+        public init(bulkPagination: Bool? = nil, filter: JSON.Text<JSON>? = nil) {
+            self.bulkPagination = bulkPagination
+            self.filter = filter
+        }
     }
 }

@@ -26,26 +26,25 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct PendingClientApps: PendingClientApps.Interface, Sendable {
+    public struct PlacePageSet: PlacePageSet.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adPlacePageSetId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdPlacePageSet
         }
     }
 }
 
-extension MetaGraphContracts2.Business.PendingClientApps: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.PlacePageSet: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.PendingClientApps.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.PlacePageSet.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "pending_client_apps"
+        \.adPlacePageSetId
     }
 }

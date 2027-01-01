@@ -21,38 +21,48 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DynamicItemDisplayBundle: Hashable, Sendable, JSON.Coded {
-        public var additionalUrls: [[String: String]]?
-        public var description: String?
+    public struct BusinessImage: Hashable, Sendable, JSON.Coded {
+        public var business: Meta.Graph.Business?
+        public var creationTime: String?
+        public var hash: String?
+        public var height: Int64?
         public var id: String?
+        public var mediaLibraryUrl: String?
         public var name: String?
-        public var productSet: Meta.Graph.Indirect<Meta.Graph.ProductSet>?
-        public var textTokens: [[String: String]]?
         public var url: String?
+        @Named("url_128")
+        public var url128: String?
+        public var width: Int64?
 
         public init(
-            additionalUrls: [[String: String]]? = nil,
-            description: String? = nil,
+            business: Meta.Graph.Business? = nil,
+            creationTime: String? = nil,
+            hash: String? = nil,
+            height: Int64? = nil,
             id: String? = nil,
+            mediaLibraryUrl: String? = nil,
             name: String? = nil,
-            productSet: Meta.Graph.Indirect<Meta.Graph.ProductSet>? = nil,
-            textTokens: [[String: String]]? = nil,
-            url: String? = nil
+            url: String? = nil,
+            url128: String? = nil,
+            width: Int64? = nil
         ) {
-            self.additionalUrls = additionalUrls
-            self.description = description
+            self.business = business
+            self.creationTime = creationTime
+            self.hash = hash
+            self.height = height
             self.id = id
+            self.mediaLibraryUrl = mediaLibraryUrl
             self.name = name
-            self.productSet = productSet
-            self.textTokens = textTokens
             self.url = url
+            self.url128 = url128
+            self.width = width
         }
     }
 }

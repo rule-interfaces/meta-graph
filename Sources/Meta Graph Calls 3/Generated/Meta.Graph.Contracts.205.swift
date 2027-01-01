@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct AdnetworkanalyticsResults: Sendable {
@@ -37,10 +38,10 @@ extension Meta.Graph.Path.ApplicationStep {
 }
 
 extension Meta.Graph.Path.ApplicationStep.AdnetworkanalyticsResults {
-    public func get(queryIds: [String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func get(queryIds: JSON.Text<[String]>? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.adnetworkanalyticsResults.get(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.AdnetworkanalyticsResults.Request.GetQuery(queryIds: queryIds)
+            MetaGraphContracts5.Application.AdnetworkanalyticsResults.Request.GetQuery(queryIds: queryIds)
         )
     }
 }

@@ -22,7 +22,7 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Ads.AdsPixel {
     public struct Agencies: Sendable {
@@ -38,11 +38,14 @@ extension Meta.Graph.Path.Ads.AdsPixel {
 extension Meta.Graph.Path.Ads.AdsPixel.Agencies {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ads.pixel.agencies.get(adsPixelId: self.adsPixelId) }
 
-    public func create(business: String, permittedTasks: [MetaGraphContracts4.Ads.Pixel.Agencies.Request.Create.PermittedTasks]) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel {
-        try await self.contract.ads.pixel.agencies.create(adsPixelId: self.adsPixelId, MetaGraphContracts4.Ads.Pixel.Agencies.Request.Create(business: business, permittedTasks: permittedTasks))
+    public func create(
+        business: String,
+        permittedTasks: Meta.Graph.Encoded<[MetaGraphContracts5.Ads.Pixel.Agencies.Request.Create.PermittedTasks]>
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel {
+        try await self.contract.ads.pixel.agencies.create(adsPixelId: self.adsPixelId, MetaGraphContracts5.Ads.Pixel.Agencies.Request.Create(business: business, permittedTasks: permittedTasks))
     }
 
     public func delete(business: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ads.pixel.agencies.delete(adsPixelId: self.adsPixelId, MetaGraphContracts4.Ads.Pixel.Agencies.Request.DeleteQuery(business: business))
+        try await self.contract.ads.pixel.agencies.delete(adsPixelId: self.adsPixelId, MetaGraphContracts5.Ads.Pixel.Agencies.Request.DeleteQuery(business: business))
     }
 }

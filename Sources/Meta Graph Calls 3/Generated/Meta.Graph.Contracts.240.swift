@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.AutomotiveModelStep {
     public struct ChannelsToIntegrityStatus: Sendable {

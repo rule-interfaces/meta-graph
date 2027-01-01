@@ -22,24 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Event {
-    public struct EventRegistrationSetting: Sendable {
+    public struct EventExternalTicketInfo: Sendable {
         package let contract: MetaGraphContracts.API
-        package let eventRegistrationSettingId: String
+        package let eventExternalTicketInfoId: String
     }
 }
 
 extension Meta.Graph.Path.Event {
-    public func eventRegistrationSetting(_ eventRegistrationSettingId: String) -> Meta.Graph.Path.Event.EventRegistrationSetting {
-        .init(contract: contract, eventRegistrationSettingId: eventRegistrationSettingId)
+    public func eventExternalTicketInfo(_ eventExternalTicketInfoId: String) -> Meta.Graph.Path.Event.EventExternalTicketInfo {
+        .init(contract: contract, eventExternalTicketInfoId: eventExternalTicketInfoId)
     }
 }
 
-extension Meta.Graph.Path.Event.EventRegistrationSetting {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.EventRegistrationSetting {
-        try await self.contract.event.registrationSetting.get(eventRegistrationSettingId: self.eventRegistrationSettingId)
+extension Meta.Graph.Path.Event.EventExternalTicketInfo {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.EventExternalTicketInfo {
+        try await self.contract.event.externalTicketInfo.get(eventExternalTicketInfoId: self.eventExternalTicketInfoId)
     }
 }

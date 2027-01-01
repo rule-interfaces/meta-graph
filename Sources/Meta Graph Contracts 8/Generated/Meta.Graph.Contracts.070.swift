@@ -21,82 +21,40 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed.Flights {
+extension MetaGraphContracts8.Offline.Conversion.Data {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Flights: Flights.Interface, Sendable {
+    public struct Set: MetaGraphContracts8.Offline.Conversion.Data.Set.Interface, Sendable {
         public protocol Interface {
-            func get(productFeedFlightsId: String, _ query: MetaGraphContracts8.ProductFeed.Flights.Flights.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var adaccounts: MetaGraphContracts8.Offline.Conversion.Data.Set.Adaccounts { get }
+            var agencies: MetaGraphContracts8.Offline.Conversion.Data.Set.Agencies { get }
+            var audiences: MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences { get }
+            var customconversions: MetaGraphContracts8.Offline.Conversion.Data.Set.Customconversions { get }
+            var serverEventsPermittedBusiness: MetaGraphContracts8.Offline.Conversion.Data.Set.ServerEventsPermittedBusiness { get }
+            var sharedAccounts: MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts { get }
+            var sharedAgencies: MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies { get }
+            var stats: MetaGraphContracts8.Offline.Conversion.Data.Set.Stats { get }
+            var uploads: MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads { get }
+            var upload: MetaGraphContracts8.Offline.Conversion.Data.Set.Upload { get }
+            func get(offlineConversionDataSetId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.OfflineConversionDataSet
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Flights.Flights: HTTP.Interface {}
+extension MetaGraphContracts8.Offline.Conversion.Data.Set: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Flights.Flights.Get: HTTP.Operation {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedFlightsId
-        "flights"
-        HTTP.Query.form(MetaGraphContracts8.ProductFeed.Flights.Flights.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Flights.Flights {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductFeed.Flights.Flights.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var displayFormat: MetaGraphContracts8.ProductFeed.Flights.Flights.Request.GetQuery.DisplayFormat?
-        public var fields: String?
-        public var filter: String?
-        public var limit: Int64?
-        public var summary: Bool?
-
-        public init(
-            after: String? = nil,
-            before: String? = nil,
-            displayFormat: MetaGraphContracts8.ProductFeed.Flights.Flights.Request.GetQuery.DisplayFormat? = nil,
-            fields: String? = nil,
-            filter: String? = nil,
-            limit: Int64? = nil,
-            summary: Bool? = nil
-        ) {
-            self.after = after
-            self.before = before
-            self.displayFormat = displayFormat
-            self.fields = fields
-            self.filter = filter
-            self.limit = limit
-            self.summary = summary
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Flights.Flights.Request.GetQuery.DisplayFormat {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductFeed.Flights.Flights.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
+        \.offlineConversionDataSetId
     }
 }

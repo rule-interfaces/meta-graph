@@ -22,23 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_6
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path {
-    public struct CreatorAssetCreative: Sendable {
+extension Meta.Graph.Path.Copyright {
+    public struct CopyrightOwnershipTransfer: Sendable {
         package let contract: MetaGraphContracts.API
+        package let copyrightOwnershipTransferId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var creatorAssetCreative: Meta.Graph.Path.CreatorAssetCreative { .init(contract: contract) }
-}
-
-extension Meta.Graph.Path {
-    public struct CreditCard: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Copyright {
+    public func copyrightOwnershipTransfer(_ copyrightOwnershipTransferId: String) -> Meta.Graph.Path.Copyright.CopyrightOwnershipTransfer {
+        .init(contract: contract, copyrightOwnershipTransferId: copyrightOwnershipTransferId)
     }
 }
 
-extension Meta.Graph.Path {
-    public var creditCard: Meta.Graph.Path.CreditCard { .init(contract: contract) }
+extension Meta.Graph.Path.Copyright.CopyrightOwnershipTransfer {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CopyrightOwnershipTransfer {
+        try await self.contract.copyright.ownershipTransfer.get(copyrightOwnershipTransferId: self.copyrightOwnershipTransferId)
+    }
 }

@@ -21,17 +21,54 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductSet {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct DaChecks: DaChecks.Interface, Sendable {
+    public struct VehicleOffers: VehicleOffers.Interface, Sendable {
         public protocol Interface {
-            var daChecks: MetaGraphContracts9.ProductSet.DaChecks.DaChecks { get }
+            var vehicleOffers: MetaGraphContracts9.ProductCatalog.VehicleOffers.VehicleOffers { get }
+            func get(productCatalogId: String, _ query: MetaGraphContracts9.ProductCatalog.VehicleOffers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductSet.DaChecks: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.VehicleOffers: HTTP.Interface {}
+
+extension MetaGraphContracts9.ProductCatalog.VehicleOffers.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.productCatalogId
+        "vehicle_offers"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.VehicleOffers.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.VehicleOffers {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductCatalog.VehicleOffers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var bulkPagination: Bool?
+        public var filter: JSON.Text<JSON>?
+
+        public init(bulkPagination: Bool? = nil, filter: JSON.Text<JSON>? = nil) {
+            self.bulkPagination = bulkPagination
+            self.filter = filter
+        }
+    }
+}

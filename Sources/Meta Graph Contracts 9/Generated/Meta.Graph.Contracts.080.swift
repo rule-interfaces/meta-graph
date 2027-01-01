@@ -32,39 +32,50 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.SystemUser {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedPages: AssignedPages.Interface, Sendable {
+    public struct UploadSchedules: UploadSchedules.Interface, Sendable {
         public protocol Interface {
-            func get(systemUserId: String, _ query: MetaGraphContracts9.SystemUser.AssignedPages.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(productFeedId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(productFeedId: String, _ request: MetaGraphContracts9.ProductFeed.UploadSchedules.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeed
         }
     }
 }
 
-extension MetaGraphContracts9.SystemUser.AssignedPages: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.UploadSchedules: HTTP.Interface {}
 
-extension MetaGraphContracts9.SystemUser.AssignedPages.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.UploadSchedules.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.systemUserId
-        "assigned_pages"
-        HTTP.Query.form(MetaGraphContracts9.SystemUser.AssignedPages.Request.GetQuery.self)
+        \.productFeedId
+        "upload_schedules"
     }
 }
 
-extension MetaGraphContracts9.SystemUser.AssignedPages {
+extension MetaGraphContracts9.ProductFeed.UploadSchedules.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productFeedId
+        "upload_schedules"
+        HTTP.Body.form(MetaGraphContracts9.ProductFeed.UploadSchedules.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.UploadSchedules {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.SystemUser.AssignedPages.Request {
+extension MetaGraphContracts9.ProductFeed.UploadSchedules.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var pages: [Int64]?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var uploadSchedule: String?
 
-        public init(pages: [Int64]? = nil) {
-            self.pages = pages
+        public init(uploadSchedule: String? = nil) {
+            self.uploadSchedule = uploadSchedule
         }
     }
 }

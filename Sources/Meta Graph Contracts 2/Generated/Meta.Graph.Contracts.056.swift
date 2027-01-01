@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Label {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OwnedInstagramAssets: OwnedInstagramAssets.Interface, Sendable {
+    public struct Campaigns: Campaigns.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adLabelId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.OwnedInstagramAssets: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Label.Campaigns: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.OwnedInstagramAssets.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Label.Campaigns.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "owned_instagram_assets"
+        \.adLabelId
+        "campaigns"
     }
 }

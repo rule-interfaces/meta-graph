@@ -21,15 +21,32 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+public import Meta_Graph_Contracts_9
 
-extension Meta.Graph.Path.ProductFeed {
-    public struct ProductFeedProducts: Sendable {
+extension Meta.Graph.Path.ProductFeed.ProductFeedHotels {
+    public struct Hotels: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productFeedProductsId: String
+        package let productFeedHotelsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductFeed {
-    public func productFeedProducts(_ productFeedProductsId: String) -> Meta.Graph.Path.ProductFeed.ProductFeedProducts { .init(contract: contract, productFeedProductsId: productFeedProductsId) }
+extension Meta.Graph.Path.ProductFeed.ProductFeedHotels {
+    public var hotels: Meta.Graph.Path.ProductFeed.ProductFeedHotels.Hotels { .init(contract: contract, productFeedHotelsId: productFeedHotelsId) }
+}
+
+extension Meta.Graph.Path.ProductFeed.ProductFeedHotels.Hotels {
+    public func get(
+        after: String? = nil,
+        before: String? = nil,
+        displayFormat: MetaGraphContracts9.ProductFeed.Hotels.Hotels.Request.GetQuery.DisplayFormat? = nil,
+        limit: Int64? = nil,
+        summary: Bool? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.productFeed.hotels.hotels.get(
+            productFeedHotelsId: self.productFeedHotelsId,
+            MetaGraphContracts9.ProductFeed.Hotels.Hotels.Request.GetQuery(after: after, before: before, displayFormat: displayFormat, limit: limit, summary: summary)
+        )
+    }
 }

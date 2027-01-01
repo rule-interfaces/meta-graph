@@ -28,24 +28,24 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Messenger {
+extension MetaGraphContracts7 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AdsPartialAutomatedStepList: AdsPartialAutomatedStepList.Interface, Sendable {
+    public struct Hours: Hours.Interface, Sendable {
         public protocol Interface {
-            var steps: MetaGraphContracts7.Messenger.AdsPartialAutomatedStepList.Steps { get }
-            func get(messengerAdsPartialAutomatedStepListId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerAdsPartialAutomatedStepList
+            func get(hoursId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Hours
         }
     }
 }
 
-extension MetaGraphContracts7.Messenger.AdsPartialAutomatedStepList: HTTP.Interface {}
+extension MetaGraphContracts7.Hours: HTTP.Interface {}
 
-extension MetaGraphContracts7.Messenger.AdsPartialAutomatedStepList.Get: HTTP.Operation {
+extension MetaGraphContracts7.Hours.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.messengerAdsPartialAutomatedStepListId
+        \.hoursId
     }
 }

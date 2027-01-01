@@ -26,13 +26,22 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReachFrequencyAdFormat: Hashable, Sendable, JSON.Coded {
-        public var details: JSON?
-        public var type: String?
+    public struct TargetingSubscriberUniverse: Hashable, Sendable, JSON.Coded {
+        public var messagingCustomerBaseForWhatsapp: Meta.Graph.IDName?
+        public var messengerSubscriberPool: Meta.Graph.IDName?
+        public var messengerSubscriberSource: Meta.Graph.IDName?
+        public var whatsappSubscriberSource: Meta.Graph.IDName?
 
-        public init(details: JSON? = nil, type: String? = nil) {
-            self.details = details
-            self.type = type
+        public init(
+            messagingCustomerBaseForWhatsapp: Meta.Graph.IDName? = nil,
+            messengerSubscriberPool: Meta.Graph.IDName? = nil,
+            messengerSubscriberSource: Meta.Graph.IDName? = nil,
+            whatsappSubscriberSource: Meta.Graph.IDName? = nil
+        ) {
+            self.messagingCustomerBaseForWhatsapp = messagingCustomerBaseForWhatsapp
+            self.messengerSubscriberPool = messengerSubscriberPool
+            self.messengerSubscriberSource = messengerSubscriberSource
+            self.whatsappSubscriberSource = whatsappSubscriberSource
         }
     }
 }

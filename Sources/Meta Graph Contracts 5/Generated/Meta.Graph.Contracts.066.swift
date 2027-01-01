@@ -30,22 +30,22 @@ import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.App {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ChinaBusinessOnboardingVettingRequest: ChinaBusinessOnboardingVettingRequest.Interface, Sendable {
+    public struct Links: Links.Interface, Sendable {
         public protocol Interface {
-            func get(chinaBusinessOnboardingVettingRequestId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ChinaBusinessOnboardingVettingRequest
+            func get(appLinksId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AppLinks
         }
     }
 }
 
-extension MetaGraphContracts5.ChinaBusinessOnboardingVettingRequest: HTTP.Interface {}
+extension MetaGraphContracts5.App.Links: HTTP.Interface {}
 
-extension MetaGraphContracts5.ChinaBusinessOnboardingVettingRequest.Get: HTTP.Operation {
+extension MetaGraphContracts5.App.Links.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.chinaBusinessOnboardingVettingRequestId
+        \.appLinksId
     }
 }

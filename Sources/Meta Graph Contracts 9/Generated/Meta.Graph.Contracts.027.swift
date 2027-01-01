@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,42 +33,104 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductSet {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Vehicles: Vehicles.Interface, Sendable {
+    public struct Hotels: Hotels.Interface, Sendable {
         public protocol Interface {
-            var vehicles: MetaGraphContracts9.ProductSet.Vehicles.Vehicles { get }
-            func get(productSetId: String, _ query: MetaGraphContracts9.ProductSet.Vehicles.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var hotels: MetaGraphContracts9.ProductCatalog.Hotels.Hotels { get }
+            var item: MetaGraphContracts9.ProductCatalog.Hotels.Item { get }
+            func get(productCatalogId: String, _ query: MetaGraphContracts9.ProductCatalog.Hotels.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(productCatalogId: String, _ request: MetaGraphContracts9.ProductCatalog.Hotels.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Hotel
         }
     }
 }
 
-extension MetaGraphContracts9.ProductSet.Vehicles: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Hotels: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductSet.Vehicles.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.Hotels.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productSetId
-        "vehicles"
-        HTTP.Query.form(MetaGraphContracts9.ProductSet.Vehicles.Request.GetQuery.self)
+        \.productCatalogId
+        "hotels"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.Hotels.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.ProductSet.Vehicles {
+extension MetaGraphContracts9.ProductCatalog.Hotels.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productCatalogId
+        "hotels"
+        HTTP.Body.form(MetaGraphContracts9.ProductCatalog.Hotels.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.Hotels {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductSet.Vehicles.Request {
+extension MetaGraphContracts9.ProductCatalog.Hotels.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var bulkPagination: Bool?
-        public var filter: [String: String]?
+        public var filter: JSON.Text<JSON>?
 
-        public init(bulkPagination: Bool? = nil, filter: [String: String]? = nil) {
+        public init(bulkPagination: Bool? = nil, filter: JSON.Text<JSON>? = nil) {
             self.bulkPagination = bulkPagination
             self.filter = filter
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.Hotels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var address: Meta.Graph.Encoded<JSON>
+        public var description: String
+        public var images: Meta.Graph.Encoded<[JSON]>
+        public var name: String
+        public var url: String
+        public var applinks: Meta.Graph.Encoded<JSON>?
+        public var basePrice: Int64?
+        public var brand: String?
+        public var currency: String?
+        public var guestRatings: Meta.Graph.Encoded<[JSON]>?
+        public var hotelId: String?
+        public var phone: String?
+        public var starRating: Double?
+
+        public init(
+            address: Meta.Graph.Encoded<JSON>,
+            description: String,
+            images: Meta.Graph.Encoded<[JSON]>,
+            name: String,
+            url: String,
+            applinks: Meta.Graph.Encoded<JSON>? = nil,
+            basePrice: Int64? = nil,
+            brand: String? = nil,
+            currency: String? = nil,
+            guestRatings: Meta.Graph.Encoded<[JSON]>? = nil,
+            hotelId: String? = nil,
+            phone: String? = nil,
+            starRating: Double? = nil
+        ) {
+            self.address = address
+            self.description = description
+            self.images = images
+            self.name = name
+            self.url = url
+            self.applinks = applinks
+            self.basePrice = basePrice
+            self.brand = brand
+            self.currency = currency
+            self.guestRatings = guestRatings
+            self.hotelId = hotelId
+            self.phone = phone
+            self.starRating = starRating
         }
     }
 }

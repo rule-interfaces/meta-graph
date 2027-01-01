@@ -23,12 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
+extension Meta.Graph.Path {
+    public struct Messenger: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path {
+    public var messenger: Meta.Graph.Path.Messenger { .init(contract: contract) }
+}
+
 extension Meta.Graph.Path.Messenger {
-    public struct BusinessTemplate: Sendable {
+    public struct AdsPartialAutomatedStepList: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Messenger {
-    public var businessTemplate: Meta.Graph.Path.Messenger.BusinessTemplate { .init(contract: contract) }
+    public var adsPartialAutomatedStepList: Meta.Graph.Path.Messenger.AdsPartialAutomatedStepList { .init(contract: contract) }
 }

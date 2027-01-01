@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_9
+public import Meta_Graph_Contracts_10
 
 extension Meta.Graph.Path.User.UserExportForCam {
     public struct Insights: Sendable {
@@ -38,15 +39,15 @@ extension Meta.Graph.Path.User.UserExportForCam {
 
 extension Meta.Graph.Path.User.UserExportForCam.Insights {
     public func get(
-        breakdown: MetaGraphContracts9.User.ExportForCam.Insights.Request.GetQuery.Breakdown? = nil,
-        metrics: [MetaGraphContracts9.User.ExportForCam.Insights.Request.GetQuery.Metrics]? = nil,
-        period: MetaGraphContracts9.User.ExportForCam.Insights.Request.GetQuery.Period? = nil,
-        platform: [MetaGraphContracts9.User.ExportForCam.Insights.Request.GetQuery.Platform]? = nil,
-        timeRange: MetaGraphContracts9.User.ExportForCam.Insights.Request.GetQuery.TimeRange? = nil
+        breakdown: MetaGraphContracts10.User.ExportForCam.Insights.Request.GetQuery.Breakdown? = nil,
+        metrics: JSON.Text<[MetaGraphContracts10.User.ExportForCam.Insights.Request.GetQuery.Metrics]>? = nil,
+        period: MetaGraphContracts10.User.ExportForCam.Insights.Request.GetQuery.Period? = nil,
+        platform: JSON.Text<[MetaGraphContracts10.User.ExportForCam.Insights.Request.GetQuery.Platform]>? = nil,
+        timeRange: MetaGraphContracts10.User.ExportForCam.Insights.Request.GetQuery.TimeRange? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.user.exportForCam.insights.get(
             userExportForCamId: self.userExportForCamId,
-            MetaGraphContracts9.User.ExportForCam.Insights.Request.GetQuery(breakdown: breakdown, metrics: metrics, period: period, platform: platform, timeRange: timeRange)
+            MetaGraphContracts10.User.ExportForCam.Insights.Request.GetQuery(breakdown: breakdown, metrics: metrics, period: period, platform: platform, timeRange: timeRange)
         )
     }
 }

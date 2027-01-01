@@ -23,19 +23,26 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
-extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi {
-    public struct Children: Sendable {
+extension Meta.Graph.Path.Ig.Media {
+    public struct IgMediaForIgOnlyApi: Sendable {
         package let contract: MetaGraphContracts.API
         package let igMediaForIgOnlyApiId: String
     }
 }
 
-extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi {
-    public var children: Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi.Children { .init(contract: contract, igMediaForIgOnlyApiId: igMediaForIgOnlyApiId) }
+extension Meta.Graph.Path.Ig.Media {
+    public func igMediaForIgOnlyApi(_ igMediaForIgOnlyApiId: String) -> Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi { .init(contract: contract, igMediaForIgOnlyApiId: igMediaForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi.Children {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.forIgOnlyApi.children.get(igMediaForIgOnlyApiId: self.igMediaForIgOnlyApiId) }
+extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.forIgOnlyApi.get(igMediaForIgOnlyApiId: self.igMediaForIgOnlyApiId) }
+
+    public func update(commentEnabled: Bool) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.media.forIgOnlyApi.update(
+            igMediaForIgOnlyApiId: self.igMediaForIgOnlyApiId,
+            MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Request.Update(commentEnabled: commentEnabled)
+        )
+    }
 }

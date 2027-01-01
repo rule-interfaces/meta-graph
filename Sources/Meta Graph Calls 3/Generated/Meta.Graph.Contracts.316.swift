@@ -24,8 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct SharePreverifiedNumbers: Sendable {
@@ -42,14 +41,14 @@ extension Meta.Graph.Path.BusinessStep.SharePreverifiedNumbers {
     public func create(partnerBusinessId: String, preverifiedId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
         try await self.contract.business.sharePreverifiedNumbers.create(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.SharePreverifiedNumbers.Request.Create(partnerBusinessId: partnerBusinessId, preverifiedId: preverifiedId)
+            MetaGraphContracts3.Business.SharePreverifiedNumbers.Request.Create(partnerBusinessId: partnerBusinessId, preverifiedId: preverifiedId)
         )
     }
 
     public func delete(partnerBusinessId: String, preverifiedId: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.sharePreverifiedNumbers.delete(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.SharePreverifiedNumbers.Request.DeleteQuery(partnerBusinessId: partnerBusinessId, preverifiedId: preverifiedId)
+            MetaGraphContracts3.Business.SharePreverifiedNumbers.Request.DeleteQuery(partnerBusinessId: partnerBusinessId, preverifiedId: preverifiedId)
         )
     }
 }

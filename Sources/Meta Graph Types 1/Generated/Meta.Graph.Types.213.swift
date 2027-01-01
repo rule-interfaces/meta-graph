@@ -26,21 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCampaignIssuesInfo: Hashable, Sendable, JSON.Coded {
-        public var errorCode: Int64?
-        public var errorMessage: String?
-        public var errorSummary: String?
-        public var errorType: String?
-        public var level: String?
-        public var mid: String?
+    public struct TrendingTopicsSpec: Hashable, Sendable, JSON.Coded {
+        public var isAllTrending: Bool?
+        public var isSpecialBudgetAlloc: Bool?
+        public var programId: String?
+        public var trendingTopics: [String]?
 
-        public init(errorCode: Int64? = nil, errorMessage: String? = nil, errorSummary: String? = nil, errorType: String? = nil, level: String? = nil, mid: String? = nil) {
-            self.errorCode = errorCode
-            self.errorMessage = errorMessage
-            self.errorSummary = errorSummary
-            self.errorType = errorType
-            self.level = level
-            self.mid = mid
+        public init(isAllTrending: Bool? = nil, isSpecialBudgetAlloc: Bool? = nil, programId: String? = nil, trendingTopics: [String]? = nil) {
+            self.isAllTrending = isAllTrending
+            self.isSpecialBudgetAlloc = isSpecialBudgetAlloc
+            self.programId = programId
+            self.trendingTopics = trendingTopics
         }
     }
 }

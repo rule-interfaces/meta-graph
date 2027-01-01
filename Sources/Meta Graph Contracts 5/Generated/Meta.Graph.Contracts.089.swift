@@ -32,56 +32,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Custom.Audience {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Health: Health.Interface, Sendable {
+    public struct IapPurchases: IapPurchases.Interface, Sendable {
         public protocol Interface {
-            func get(customAudienceId: String, _ query: MetaGraphContracts5.Custom.Audience.Health.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(applicationId: String, _ query: MetaGraphContracts5.Application.IapPurchases.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Custom.Audience.Health: HTTP.Interface {}
+extension MetaGraphContracts5.Application.IapPurchases: HTTP.Interface {}
 
-extension MetaGraphContracts5.Custom.Audience.Health.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.IapPurchases.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.customAudienceId
-        "health"
-        HTTP.Query.form(MetaGraphContracts5.Custom.Audience.Health.Request.GetQuery.self)
+        \.applicationId
+        "iap_purchases"
+        HTTP.Query.form(MetaGraphContracts5.Application.IapPurchases.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts5.Custom.Audience.Health {
+extension MetaGraphContracts5.Application.IapPurchases {
     public enum Request {}
 }
 
-extension MetaGraphContracts5.Custom.Audience.Health.Request {
+extension MetaGraphContracts5.Application.IapPurchases.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var calculatedDate: String?
-        public var processedDate: String?
-        public var valueAggregationDuration: Int64?
-        public var valueCountry: String?
-        public var valueCurrency: String?
-        public var valueVersion: Int64?
+        public var orderId: String
 
-        public init(
-            calculatedDate: String? = nil,
-            processedDate: String? = nil,
-            valueAggregationDuration: Int64? = nil,
-            valueCountry: String? = nil,
-            valueCurrency: String? = nil,
-            valueVersion: Int64? = nil
-        ) {
-            self.calculatedDate = calculatedDate
-            self.processedDate = processedDate
-            self.valueAggregationDuration = valueAggregationDuration
-            self.valueCountry = valueCountry
-            self.valueCurrency = valueCurrency
-            self.valueVersion = valueVersion
+        public init(orderId: String) {
+            self.orderId = orderId
         }
     }
 }

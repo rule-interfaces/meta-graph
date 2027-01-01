@@ -22,38 +22,36 @@
 //
 
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
+public import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogVersionItemsBatch: Sendable {
+    public struct ProductCatalogLocalizedItemsBatch: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogVersionItemsBatchId: String
+        package let productCatalogLocalizedItemsBatchId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogVersionItemsBatch(_ productCatalogVersionItemsBatchId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogVersionItemsBatch {
-        .init(contract: contract, productCatalogVersionItemsBatchId: productCatalogVersionItemsBatchId)
+    public func productCatalogLocalizedItemsBatch(_ productCatalogLocalizedItemsBatchId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogLocalizedItemsBatch {
+        .init(contract: contract, productCatalogLocalizedItemsBatchId: productCatalogLocalizedItemsBatchId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogVersionItemsBatch {
-    public func versionItemsBatch(
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogLocalizedItemsBatch {
+    public func localizedItemsBatch(
         allowUpsert: Bool? = nil,
-        itemSubType: MetaGraphContracts8.ProductCatalog.VersionItemsBatch.Request.VersionItemsBatch.ItemSubType? = nil,
+        itemSubType: MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch.Request.LocalizedItemsBatch.ItemSubType? = nil,
         itemType: String? = nil,
-        itemVersion: String? = nil,
         requests: String? = nil,
         version: Int64? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogVersionItemsBatchPost {
-        try await self.contract.productCatalog.versionItemsBatch.versionItemsBatch(
-            productCatalogVersionItemsBatchId: self.productCatalogVersionItemsBatchId,
-            MetaGraphContracts8.ProductCatalog.VersionItemsBatch.Request.VersionItemsBatch(
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogLocalizedItemsBatchPost {
+        try await self.contract.productCatalog.localizedItemsBatch.localizedItemsBatch(
+            productCatalogLocalizedItemsBatchId: self.productCatalogLocalizedItemsBatchId,
+            MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch.Request.LocalizedItemsBatch(
                 allowUpsert: allowUpsert,
                 itemSubType: itemSubType,
                 itemType: itemType,
-                itemVersion: itemVersion,
                 requests: requests,
                 version: version
             )

@@ -21,18 +21,139 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct RawCustomAudienceForm: Hashable, Sendable, Form.Coded {
-        public var id: String?
-        public var name: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Placement: Hashable, Sendable, JSON.Coded {
+        public var audienceNetworkPositions: [String]?
+        public var devicePlatforms: [Meta.Graph.Placement.DevicePlatforms]?
+        public var effectiveAudienceNetworkPositions: [String]?
+        public var effectiveDevicePlatforms: [Meta.Graph.Placement.EffectiveDevicePlatforms]?
+        public var effectiveFacebookPositions: [String]?
+        public var effectiveInstagramPositions: [String]?
+        public var effectiveMessengerPositions: [String]?
+        public var effectiveOculusPositions: [String]?
+        public var effectivePublisherPlatforms: [String]?
+        public var effectiveStreamingServicesPositions: [String]?
+        public var effectiveThreadsPositions: [String]?
+        public var effectiveWhatsappPositions: [String]?
+        public var facebookPositions: [String]?
+        public var instagramPositions: [String]?
+        public var messengerPositions: [String]?
+        public var oculusPositions: [String]?
+        public var publisherPlatforms: [String]?
+        public var streamingServicesPositions: [String]?
+        public var threadsPositions: [String]?
+        public var whatsappPositions: [String]?
 
-        public init(id: String? = nil, name: String? = nil) {
-            self.id = id
-            self.name = name
+        public init(
+            audienceNetworkPositions: [String]? = nil,
+            devicePlatforms: [Meta.Graph.Placement.DevicePlatforms]? = nil,
+            effectiveAudienceNetworkPositions: [String]? = nil,
+            effectiveDevicePlatforms: [Meta.Graph.Placement.EffectiveDevicePlatforms]? = nil,
+            effectiveFacebookPositions: [String]? = nil,
+            effectiveInstagramPositions: [String]? = nil,
+            effectiveMessengerPositions: [String]? = nil,
+            effectiveOculusPositions: [String]? = nil,
+            effectivePublisherPlatforms: [String]? = nil,
+            effectiveStreamingServicesPositions: [String]? = nil,
+            effectiveThreadsPositions: [String]? = nil,
+            effectiveWhatsappPositions: [String]? = nil,
+            facebookPositions: [String]? = nil,
+            instagramPositions: [String]? = nil,
+            messengerPositions: [String]? = nil,
+            oculusPositions: [String]? = nil,
+            publisherPlatforms: [String]? = nil,
+            streamingServicesPositions: [String]? = nil,
+            threadsPositions: [String]? = nil,
+            whatsappPositions: [String]? = nil
+        ) {
+            self.audienceNetworkPositions = audienceNetworkPositions
+            self.devicePlatforms = devicePlatforms
+            self.effectiveAudienceNetworkPositions = effectiveAudienceNetworkPositions
+            self.effectiveDevicePlatforms = effectiveDevicePlatforms
+            self.effectiveFacebookPositions = effectiveFacebookPositions
+            self.effectiveInstagramPositions = effectiveInstagramPositions
+            self.effectiveMessengerPositions = effectiveMessengerPositions
+            self.effectiveOculusPositions = effectiveOculusPositions
+            self.effectivePublisherPlatforms = effectivePublisherPlatforms
+            self.effectiveStreamingServicesPositions = effectiveStreamingServicesPositions
+            self.effectiveThreadsPositions = effectiveThreadsPositions
+            self.effectiveWhatsappPositions = effectiveWhatsappPositions
+            self.facebookPositions = facebookPositions
+            self.instagramPositions = instagramPositions
+            self.messengerPositions = messengerPositions
+            self.oculusPositions = oculusPositions
+            self.publisherPlatforms = publisherPlatforms
+            self.streamingServicesPositions = streamingServicesPositions
+            self.threadsPositions = threadsPositions
+            self.whatsappPositions = whatsappPositions
         }
+    }
+}
+
+extension Meta.Graph.Placement.DevicePlatforms {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "connected_tv": .connectedTv
+            case "desktop": .desktop
+            case "mobile": .mobile
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .connectedTv: "connected_tv"
+        case .desktop: "desktop"
+        case .mobile: "mobile"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.Placement.EffectiveDevicePlatforms {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "connected_tv": .connectedTv
+            case "desktop": .desktop
+            case "mobile": .mobile
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .connectedTv: "connected_tv"
+        case .desktop: "desktop"
+        case .mobile: "mobile"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.Placement {
+    public enum DevicePlatforms: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case connectedTv
+        case desktop
+        case mobile
+        case other(String)
+    }
+}
+
+extension Meta.Graph.Placement {
+    public enum EffectiveDevicePlatforms: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case connectedTv
+        case desktop
+        case mobile
+        case other(String)
     }
 }

@@ -24,66 +24,310 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCustomDerivedMetrics: Hashable, Sendable, JSON.Coded {
-        public var adAccountId: String?
-        public var business: Meta.Graph.Business?
-        public var creationTime: String?
-        public var creator: Meta.Graph.Profile?
-        public var customDerivedMetricType: String?
-        public var deletionTime: String?
-        public var deletor: Meta.Graph.Profile?
-        public var description: String?
-        public var formatType: String?
-        public var formula: String?
-        public var hasAttributionWindows: Bool?
-        public var hasInlineAttributionWindow: Bool?
+    public struct Campaign: Hashable, Sendable, JSON.Coded {
+        public var accountId: String?
+        public var adlabels: [Meta.Graph.AdLabel]?
+        public var advantageStateInfo: Meta.Graph.AdCampaignGroupAdvantageState?
+        public var bidConstraints: Meta.Graph.AdCampaignGroupBidConstraints?
+        public var bidStrategy: Meta.Graph.Campaign.BidStrategy?
+        public var boostedObjectId: String?
+        public var brandLiftStudies: [Meta.Graph.AdStudy]?
+        public var budgetRebalanceFlag: Bool?
+        public var budgetRemaining: String?
+        public var buyingType: String?
+        public var campaignGroupActiveTime: String?
+        public var canCreateBrandLiftStudy: Bool?
+        public var canUseSpendCap: Bool?
+        public var configuredStatus: Meta.Graph.Campaign.ConfiguredStatus?
+        public var createdTime: String?
+        public var dailyBudget: String?
+        public var effectiveStatus: Meta.Graph.Campaign.EffectiveStatus?
+        public var frequencyControlSpecs: [Meta.Graph.AdCampaignFrequencyControlSpecs]?
+        public var hasSecondarySkadnetworkReporting: Bool?
         public var id: String?
+        public var isAdsetBudgetSharingEnabled: Bool?
+        public var isBudgetScheduleEnabled: Bool?
+        public var isDirectSendCampaign: Bool?
+        public var isMessageCampaign: Bool?
+        public var isMetaMomentMakerEnabled: Bool?
+        public var isPcaUnified: Bool?
+        public var isReelsTrendingAdsEnabled: Bool?
+        public var isSkadnetworkAttribution: Bool?
+        public var issuesInfo: [Meta.Graph.AdCampaignIssuesInfo]?
+        public var lastBudgetTogglingTime: String?
+        public var lifetimeBudget: String?
         public var name: String?
-        public var permission: String?
-        public var savedReportId: String?
-        public var scope: String?
+        public var objective: String?
+        public var pacingType: [String]?
+        public var primaryAttribution: String?
+        public var promotedObject: Meta.Graph.AdPromotedObject?
+        public var recommendations: [Meta.Graph.AdRecommendation]?
+        public var smartPromotionType: String?
+        public var sourceCampaign: Meta.Graph.Indirect<Meta.Graph.Campaign>?
+        public var sourceCampaignId: String?
+        public var sourceRecommendationType: String?
+        public var specialAdCategories: [String]?
+        public var specialAdCategory: String?
+        public var specialAdCategoryCountry: [String]?
+        public var spendCap: String?
+        public var startTime: String?
+        public var status: Meta.Graph.Campaign.Status?
+        public var stopTime: String?
+        public var toplineId: String?
+        public var updatedTime: String?
 
         @inline(never)
         public init(
-            adAccountId: String? = nil,
-            business: Meta.Graph.Business? = nil,
-            creationTime: String? = nil,
-            creator: Meta.Graph.Profile? = nil,
-            customDerivedMetricType: String? = nil,
-            deletionTime: String? = nil,
-            deletor: Meta.Graph.Profile? = nil,
-            description: String? = nil,
-            formatType: String? = nil,
-            formula: String? = nil,
-            hasAttributionWindows: Bool? = nil,
-            hasInlineAttributionWindow: Bool? = nil,
+            accountId: String? = nil,
+            adlabels: [Meta.Graph.AdLabel]? = nil,
+            advantageStateInfo: Meta.Graph.AdCampaignGroupAdvantageState? = nil,
+            bidConstraints: Meta.Graph.AdCampaignGroupBidConstraints? = nil,
+            bidStrategy: Meta.Graph.Campaign.BidStrategy? = nil,
+            boostedObjectId: String? = nil,
+            brandLiftStudies: [Meta.Graph.AdStudy]? = nil,
+            budgetRebalanceFlag: Bool? = nil,
+            budgetRemaining: String? = nil,
+            buyingType: String? = nil,
+            campaignGroupActiveTime: String? = nil,
+            canCreateBrandLiftStudy: Bool? = nil,
+            canUseSpendCap: Bool? = nil,
+            configuredStatus: Meta.Graph.Campaign.ConfiguredStatus? = nil,
+            createdTime: String? = nil,
+            dailyBudget: String? = nil,
+            effectiveStatus: Meta.Graph.Campaign.EffectiveStatus? = nil,
+            frequencyControlSpecs: [Meta.Graph.AdCampaignFrequencyControlSpecs]? = nil,
+            hasSecondarySkadnetworkReporting: Bool? = nil,
             id: String? = nil,
+            isAdsetBudgetSharingEnabled: Bool? = nil,
+            isBudgetScheduleEnabled: Bool? = nil,
+            isDirectSendCampaign: Bool? = nil,
+            isMessageCampaign: Bool? = nil,
+            isMetaMomentMakerEnabled: Bool? = nil,
+            isPcaUnified: Bool? = nil,
+            isReelsTrendingAdsEnabled: Bool? = nil,
+            isSkadnetworkAttribution: Bool? = nil,
+            issuesInfo: [Meta.Graph.AdCampaignIssuesInfo]? = nil,
+            lastBudgetTogglingTime: String? = nil,
+            lifetimeBudget: String? = nil,
             name: String? = nil,
-            permission: String? = nil,
-            savedReportId: String? = nil,
-            scope: String? = nil
+            objective: String? = nil,
+            pacingType: [String]? = nil,
+            primaryAttribution: String? = nil,
+            promotedObject: Meta.Graph.AdPromotedObject? = nil,
+            recommendations: [Meta.Graph.AdRecommendation]? = nil,
+            smartPromotionType: String? = nil,
+            sourceCampaign: Meta.Graph.Indirect<Meta.Graph.Campaign>? = nil,
+            sourceCampaignId: String? = nil,
+            sourceRecommendationType: String? = nil,
+            specialAdCategories: [String]? = nil,
+            specialAdCategory: String? = nil,
+            specialAdCategoryCountry: [String]? = nil,
+            spendCap: String? = nil,
+            startTime: String? = nil,
+            status: Meta.Graph.Campaign.Status? = nil,
+            stopTime: String? = nil,
+            toplineId: String? = nil,
+            updatedTime: String? = nil
         ) {
-            self.adAccountId = adAccountId
-            self.business = business
-            self.creationTime = creationTime
-            self.creator = creator
-            self.customDerivedMetricType = customDerivedMetricType
-            self.deletionTime = deletionTime
-            self.deletor = deletor
-            self.description = description
-            self.formatType = formatType
-            self.formula = formula
-            self.hasAttributionWindows = hasAttributionWindows
-            self.hasInlineAttributionWindow = hasInlineAttributionWindow
+            self.accountId = accountId
+            self.adlabels = adlabels
+            self.advantageStateInfo = advantageStateInfo
+            self.bidConstraints = bidConstraints
+            self.bidStrategy = bidStrategy
+            self.boostedObjectId = boostedObjectId
+            self.brandLiftStudies = brandLiftStudies
+            self.budgetRebalanceFlag = budgetRebalanceFlag
+            self.budgetRemaining = budgetRemaining
+            self.buyingType = buyingType
+            self.campaignGroupActiveTime = campaignGroupActiveTime
+            self.canCreateBrandLiftStudy = canCreateBrandLiftStudy
+            self.canUseSpendCap = canUseSpendCap
+            self.configuredStatus = configuredStatus
+            self.createdTime = createdTime
+            self.dailyBudget = dailyBudget
+            self.effectiveStatus = effectiveStatus
+            self.frequencyControlSpecs = frequencyControlSpecs
+            self.hasSecondarySkadnetworkReporting = hasSecondarySkadnetworkReporting
             self.id = id
+            self.isAdsetBudgetSharingEnabled = isAdsetBudgetSharingEnabled
+            self.isBudgetScheduleEnabled = isBudgetScheduleEnabled
+            self.isDirectSendCampaign = isDirectSendCampaign
+            self.isMessageCampaign = isMessageCampaign
+            self.isMetaMomentMakerEnabled = isMetaMomentMakerEnabled
+            self.isPcaUnified = isPcaUnified
+            self.isReelsTrendingAdsEnabled = isReelsTrendingAdsEnabled
+            self.isSkadnetworkAttribution = isSkadnetworkAttribution
+            self.issuesInfo = issuesInfo
+            self.lastBudgetTogglingTime = lastBudgetTogglingTime
+            self.lifetimeBudget = lifetimeBudget
             self.name = name
-            self.permission = permission
-            self.savedReportId = savedReportId
-            self.scope = scope
+            self.objective = objective
+            self.pacingType = pacingType
+            self.primaryAttribution = primaryAttribution
+            self.promotedObject = promotedObject
+            self.recommendations = recommendations
+            self.smartPromotionType = smartPromotionType
+            self.sourceCampaign = sourceCampaign
+            self.sourceCampaignId = sourceCampaignId
+            self.sourceRecommendationType = sourceRecommendationType
+            self.specialAdCategories = specialAdCategories
+            self.specialAdCategory = specialAdCategory
+            self.specialAdCategoryCountry = specialAdCategoryCountry
+            self.spendCap = spendCap
+            self.startTime = startTime
+            self.status = status
+            self.stopTime = stopTime
+            self.toplineId = toplineId
+            self.updatedTime = updatedTime
         }
+    }
+}
+
+extension Meta.Graph.Campaign.BidStrategy {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "COST_CAP": .costCap
+            case "LOWEST_COST_WITHOUT_CAP": .lowestCostWithoutCap
+            case "LOWEST_COST_WITH_BID_CAP": .lowestCostWithBidCap
+            case "LOWEST_COST_WITH_MIN_ROAS": .lowestCostWithMinRoas
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .costCap: "COST_CAP"
+        case .lowestCostWithoutCap: "LOWEST_COST_WITHOUT_CAP"
+        case .lowestCostWithBidCap: "LOWEST_COST_WITH_BID_CAP"
+        case .lowestCostWithMinRoas: "LOWEST_COST_WITH_MIN_ROAS"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.Campaign.ConfiguredStatus {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ACTIVE": .active
+            case "ARCHIVED": .archived
+            case "DELETED": .deleted
+            case "PAUSED": .paused
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .active: "ACTIVE"
+        case .archived: "ARCHIVED"
+        case .deleted: "DELETED"
+        case .paused: "PAUSED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.Campaign.EffectiveStatus {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ACTIVE": .active
+            case "ARCHIVED": .archived
+            case "DELETED": .deleted
+            case "IN_PROCESS": .inProcess
+            case "PAUSED": .paused
+            case "WITH_ISSUES": .withIssues
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .active: "ACTIVE"
+        case .archived: "ARCHIVED"
+        case .deleted: "DELETED"
+        case .inProcess: "IN_PROCESS"
+        case .paused: "PAUSED"
+        case .withIssues: "WITH_ISSUES"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.Campaign.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ACTIVE": .active
+            case "ARCHIVED": .archived
+            case "DELETED": .deleted
+            case "PAUSED": .paused
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .active: "ACTIVE"
+        case .archived: "ARCHIVED"
+        case .deleted: "DELETED"
+        case .paused: "PAUSED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.Campaign {
+    public enum BidStrategy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case costCap
+        case lowestCostWithoutCap
+        case lowestCostWithBidCap
+        case lowestCostWithMinRoas
+        case other(String)
+    }
+}
+
+extension Meta.Graph.Campaign {
+    public enum ConfiguredStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case archived
+        case deleted
+        case paused
+        case other(String)
+    }
+}
+
+extension Meta.Graph.Campaign {
+    public enum EffectiveStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case archived
+        case deleted
+        case inProcess
+        case paused
+        case withIssues
+        case other(String)
+    }
+}
+
+extension Meta.Graph.Campaign {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case archived
+        case deleted
+        case paused
+        case other(String)
     }
 }

@@ -21,66 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Light {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OwnedPages: OwnedPages.Interface, Sendable {
+    public struct Adgroup: Adgroup.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(businessId: String, _ request: MetaGraphContracts2.Business.OwnedPages.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func get(adLightAdgroupId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdLightAdgroup
         }
     }
 }
 
-extension MetaGraphContracts2.Business.OwnedPages: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Light.Adgroup: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.OwnedPages.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Light.Adgroup.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "owned_pages"
-    }
-}
-
-extension MetaGraphContracts2.Business.OwnedPages.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessId
-        "owned_pages"
-        HTTP.Body.form(MetaGraphContracts2.Business.OwnedPages.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.OwnedPages {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.OwnedPages.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var pageId: Int64
-        public var code: String?
-        public var entryPoint: String?
-
-        public init(pageId: Int64, code: String? = nil, entryPoint: String? = nil) {
-            self.pageId = pageId
-            self.code = code
-            self.entryPoint = entryPoint
-        }
+        \.adLightAdgroupId
     }
 }

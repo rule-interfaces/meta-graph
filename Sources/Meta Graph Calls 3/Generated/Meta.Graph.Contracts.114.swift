@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_9
+import Meta_Graph_Contracts_10
 
 extension Meta.Graph.Path.User.UserAdAccounts {
     public struct Adaccounts: Sendable {
@@ -50,7 +50,7 @@ extension Meta.Graph.Path.User.UserAdAccounts.Adaccounts {
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.user.adAccounts.adaccounts.get(
             userAdAccountsId: self.userAdAccountsId,
-            MetaGraphContracts9.User.AdAccounts.Adaccounts.Request.GetQuery(
+            MetaGraphContracts10.User.AdAccounts.Adaccounts.Request.GetQuery(
                 after: after,
                 before: before,
                 dateFormat: dateFormat,

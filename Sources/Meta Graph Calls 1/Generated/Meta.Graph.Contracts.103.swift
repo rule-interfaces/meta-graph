@@ -23,7 +23,8 @@
 
 public import JSON
 import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
@@ -42,9 +43,9 @@ extension Meta.Graph.Path.Ad.AdAccount.AccountControls {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ad.account.accountControls.get(adAccountId: self.adAccountId) }
 
     public func create(
-        audienceControls: [String: String],
-        placementControls: [String: String]? = nil,
-        placementControlsPerObjective: [String: String]? = nil
+        audienceControls: Meta.Graph.Encoded<JSON>,
+        placementControls: Meta.Graph.Encoded<JSON>? = nil,
+        placementControlsPerObjective: Meta.Graph.Encoded<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccountBusinessConstraints {
         try await self.contract.ad.account.accountControls.create(
             adAccountId: self.adAccountId,

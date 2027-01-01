@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -29,54 +30,126 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business.Asset {
+extension MetaGraphContracts2.Ad.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SharingAgreement: SharingAgreement.Interface, Sendable {
+    public struct MessageDeliveryEstimate: MessageDeliveryEstimate.Interface, Sendable {
         public protocol Interface {
-            func get(businessAssetSharingAgreementId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetSharingAgreement
-            func update(
-                businessAssetSharingAgreementId: String,
-                _ request: MetaGraphContracts2.Business.Asset.SharingAgreement.Request.Update
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetSharingAgreement
+            func get(adSetId: String, _ query: MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.SharingAgreement: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Asset.SharingAgreement.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessAssetSharingAgreementId
+        \.adSetId
+        "message_delivery_estimate"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.SharingAgreement.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessAssetSharingAgreementId
-        HTTP.Body.form(MetaGraphContracts2.Business.Asset.SharingAgreement.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.SharingAgreement {
+extension MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Business.Asset.SharingAgreement.Request {
+extension MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var requestResponse: String?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var bidAmount: Int64?
+        public var dailyBudget: Int64?
+        public var isDirectSendCampaign: Bool?
+        public var lifetimeBudget: Int64?
+        public var lifetimeInDays: Int64?
+        public var optimizationGoal: MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery.OptimizationGoal?
+        public var pacingType: MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery.PacingType?
+        public var promotedObject: JSON.Text<JSON>?
+        public var targetingSpec: JSON.Text<Meta.Graph.Targeting>?
 
-        public init(requestResponse: String? = nil) {
-            self.requestResponse = requestResponse
+        @inline(never)
+        public init(
+            bidAmount: Int64? = nil,
+            dailyBudget: Int64? = nil,
+            isDirectSendCampaign: Bool? = nil,
+            lifetimeBudget: Int64? = nil,
+            lifetimeInDays: Int64? = nil,
+            optimizationGoal: MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery.OptimizationGoal? = nil,
+            pacingType: MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery.PacingType? = nil,
+            promotedObject: JSON.Text<JSON>? = nil,
+            targetingSpec: JSON.Text<Meta.Graph.Targeting>? = nil
+        ) {
+            self.bidAmount = bidAmount
+            self.dailyBudget = dailyBudget
+            self.isDirectSendCampaign = isDirectSendCampaign
+            self.lifetimeBudget = lifetimeBudget
+            self.lifetimeInDays = lifetimeInDays
+            self.optimizationGoal = optimizationGoal
+            self.pacingType = pacingType
+            self.promotedObject = promotedObject
+            self.targetingSpec = targetingSpec
         }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery.OptimizationGoal {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery.PacingType {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery {
+    public enum OptimizationGoal: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case advertiserSiloedValue = "ADVERTISER_SILOED_VALUE"
+        case adRecallLift = "AD_RECALL_LIFT"
+        case appInstalls = "APP_INSTALLS"
+        case appInstallsAndOffsiteConversions = "APP_INSTALLS_AND_OFFSITE_CONVERSIONS"
+        case automaticObjective = "AUTOMATIC_OBJECTIVE"
+        case conversations = "CONVERSATIONS"
+        case derivedEvents = "DERIVED_EVENTS"
+        case engagedPageViews = "ENGAGED_PAGE_VIEWS"
+        case engagedUsers = "ENGAGED_USERS"
+        case eventResponses = "EVENT_RESPONSES"
+        case impressions = "IMPRESSIONS"
+        case inAppValue = "IN_APP_VALUE"
+        case landingPageViews = "LANDING_PAGE_VIEWS"
+        case leadGeneration = "LEAD_GENERATION"
+        case linkClicks = "LINK_CLICKS"
+        case meaningfulCallAttempt = "MEANINGFUL_CALL_ATTEMPT"
+        case messagingAppointmentConversion = "MESSAGING_APPOINTMENT_CONVERSION"
+        case messagingDeepConversationAndFollow = "MESSAGING_DEEP_CONVERSATION_AND_FOLLOW"
+        case messagingPurchaseConversion = "MESSAGING_PURCHASE_CONVERSION"
+        case none = "NONE"
+        case offsiteConversions = "OFFSITE_CONVERSIONS"
+        case pageLikes = "PAGE_LIKES"
+        case postEngagement = "POST_ENGAGEMENT"
+        case profileAndPageEngagement = "PROFILE_AND_PAGE_ENGAGEMENT"
+        case profileVisit = "PROFILE_VISIT"
+        case qualityCall = "QUALITY_CALL"
+        case qualityLead = "QUALITY_LEAD"
+        case reach = "REACH"
+        case remindersSet = "REMINDERS_SET"
+        case subscribers = "SUBSCRIBERS"
+        case thruplay = "THRUPLAY"
+        case value = "VALUE"
+        case visitInstagramProfile = "VISIT_INSTAGRAM_PROFILE"
+    }
+}
+
+extension MetaGraphContracts2.Ad.Set.MessageDeliveryEstimate.Request.GetQuery {
+    public enum PacingType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case dayParting = "DAY_PARTING"
+        case disabled = "DISABLED"
+        case noPacing = "NO_PACING"
+        case probabilisticPacing = "PROBABILISTIC_PACING"
+        case probabilisticPacingV2 = "PROBABILISTIC_PACING_V2"
+        case standard = "STANDARD"
     }
 }

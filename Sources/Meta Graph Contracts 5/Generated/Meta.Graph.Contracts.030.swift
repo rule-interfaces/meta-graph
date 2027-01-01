@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,39 +33,55 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Campaign {
+extension MetaGraphContracts5.Ads.Pixel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AdrulesGoverned: AdrulesGoverned.Interface, Sendable {
+    public struct DaChecks: DaChecks.Interface, Sendable {
         public protocol Interface {
-            func get(campaignId: String, _ query: MetaGraphContracts5.Campaign.AdrulesGoverned.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var daChecks: MetaGraphContracts5.Ads.Pixel.DaChecks.DaChecks { get }
+            func get(adsPixelId: String, _ query: MetaGraphContracts5.Ads.Pixel.DaChecks.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Campaign.AdrulesGoverned: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Pixel.DaChecks: HTTP.Interface {}
 
-extension MetaGraphContracts5.Campaign.AdrulesGoverned.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Pixel.DaChecks.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.campaignId
-        "adrules_governed"
-        HTTP.Query.form(MetaGraphContracts5.Campaign.AdrulesGoverned.Request.GetQuery.self)
+        \.adsPixelId
+        "da_checks"
+        HTTP.Query.form(MetaGraphContracts5.Ads.Pixel.DaChecks.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts5.Campaign.AdrulesGoverned {
+extension MetaGraphContracts5.Ads.Pixel.DaChecks {
     public enum Request {}
 }
 
-extension MetaGraphContracts5.Campaign.AdrulesGoverned.Request {
+extension MetaGraphContracts5.Ads.Pixel.DaChecks.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var passEvaluation: Bool?
+        public var checks: JSON.Text<[String]>?
+        public var connectionMethod: MetaGraphContracts5.Ads.Pixel.DaChecks.Request.GetQuery.ConnectionMethod?
 
-        public init(passEvaluation: Bool? = nil) {
-            self.passEvaluation = passEvaluation
+        public init(checks: JSON.Text<[String]>? = nil, connectionMethod: MetaGraphContracts5.Ads.Pixel.DaChecks.Request.GetQuery.ConnectionMethod? = nil) {
+            self.checks = checks
+            self.connectionMethod = connectionMethod
         }
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.DaChecks.Request.GetQuery.ConnectionMethod {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.DaChecks.Request.GetQuery {
+    public enum ConnectionMethod: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case all = "ALL"
+        case app = "APP"
+        case browser = "BROWSER"
+        case server = "SERVER"
     }
 }

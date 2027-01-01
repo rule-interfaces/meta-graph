@@ -29,106 +29,66 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ExternalEventSources: ExternalEventSources.Interface, Sendable {
+    public struct LeadgenForm: LeadgenForm.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(productCatalogId: String, _ request: MetaGraphContracts8.ProductCatalog.ExternalEventSources.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalog
-            func delete(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.ExternalEventSources.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
-            func externalEventSources(
-                productCatalogExternalEventSourcesId: String,
-                _ request: MetaGraphContracts8.ProductCatalog.ExternalEventSources.Request.ExternalEventSources
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogExternalEventSourcesPost
+            var leads: MetaGraphContracts8.LeadgenForm.Leads { get }
+            var testLeads: MetaGraphContracts8.LeadgenForm.TestLeads { get }
+            func get(leadgenFormId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.LeadgenForm
+            func update(leadgenFormId: String, _ request: MetaGraphContracts8.LeadgenForm.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.LeadgenForm
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.ExternalEventSources: HTTP.Interface {}
+extension MetaGraphContracts8.LeadgenForm: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.ExternalEventSources.Get: HTTP.Operation {
+extension MetaGraphContracts8.LeadgenForm.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "external_event_sources"
+        \.leadgenFormId
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.ExternalEventSources.Create: HTTP.Operation {
+extension MetaGraphContracts8.LeadgenForm.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.productCatalogId
-        "external_event_sources"
-        HTTP.Body.form(MetaGraphContracts8.ProductCatalog.ExternalEventSources.Request.Create.self)
+        \.leadgenFormId
+        HTTP.Body.form(MetaGraphContracts8.LeadgenForm.Request.Update.self)
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.ExternalEventSources.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.productCatalogId
-        "external_event_sources"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.ExternalEventSources.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.ExternalEventSources.ExternalEventSources: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productCatalogExternalEventSourcesId
-        "external_event_sources"
-        HTTP.Body.form(MetaGraphContracts8.ProductCatalog.ExternalEventSources.Request.ExternalEventSources.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.ExternalEventSources {
+extension MetaGraphContracts8.LeadgenForm {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductCatalog.ExternalEventSources.Request {
+extension MetaGraphContracts8.LeadgenForm.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var externalEventSources: [String: String]?
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var status: MetaGraphContracts8.LeadgenForm.Request.Update.Status?
 
-        public init(externalEventSources: [String: String]? = nil) {
-            self.externalEventSources = externalEventSources
+        public init(status: MetaGraphContracts8.LeadgenForm.Request.Update.Status? = nil) {
+            self.status = status
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.ExternalEventSources.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var externalEventSources: [String: String]?
-
-        public init(externalEventSources: [String: String]? = nil) {
-            self.externalEventSources = externalEventSources
-        }
-    }
+extension MetaGraphContracts8.LeadgenForm.Request.Update.Status {
+    public var description: String { rawValue }
 }
 
-extension MetaGraphContracts8.ProductCatalog.ExternalEventSources.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ExternalEventSources: Hashable, Sendable, Form.Coded {
-        public var externalEventSources: String?
-        public var fields: String?
-
-        public init(externalEventSources: String? = nil, fields: String? = nil) {
-            self.externalEventSources = externalEventSources
-            self.fields = fields
-        }
+extension MetaGraphContracts8.LeadgenForm.Request.Update {
+    public enum Status: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case active = "ACTIVE"
+        case archived = "ARCHIVED"
+        case deleted = "DELETED"
+        case draft = "DRAFT"
     }
 }

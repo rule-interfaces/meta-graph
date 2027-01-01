@@ -21,24 +21,45 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+public import Meta_Graph_Contracts_7
 
-extension Meta.Graph.Path {
-    public struct FameKumo: Sendable {
+extension Meta.Graph.Path.Extended.ExtendedCredit {
+    public struct OwningCreditAllocationConfigs: Sendable {
         package let contract: MetaGraphContracts.API
+        package let extendedCreditId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var fameKumo: Meta.Graph.Path.FameKumo { .init(contract: contract) }
+extension Meta.Graph.Path.Extended.ExtendedCredit {
+    public var owningCreditAllocationConfigs: Meta.Graph.Path.Extended.ExtendedCredit.OwningCreditAllocationConfigs { .init(contract: contract, extendedCreditId: extendedCreditId) }
 }
 
-extension Meta.Graph.Path {
-    public struct FbImageCopyrightMatch: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Extended.ExtendedCredit.OwningCreditAllocationConfigs {
+    public func get(receivingBusinessId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.extended.credit.owningCreditAllocationConfigs.get(
+            extendedCreditId: self.extendedCreditId,
+            MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.GetQuery(receivingBusinessId: receivingBusinessId)
+        )
     }
-}
 
-extension Meta.Graph.Path {
-    public var fbImageCopyrightMatch: Meta.Graph.Path.FbImageCopyrightMatch { .init(contract: contract) }
+    public func create(
+        receivingBusinessId: String,
+        amount: Meta.Graph.Encoded<JSON>? = nil,
+        liabilityType: Meta.Graph.Change<MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.LiabilityType>? = nil,
+        partitionType: MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.PartitionType? = nil,
+        sendBillTo: Meta.Graph.Change<MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.SendBillTo>? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditAllocationConfig {
+        try await self.contract.extended.credit.owningCreditAllocationConfigs.create(
+            extendedCreditId: self.extendedCreditId,
+            MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs.Request.Create(
+                receivingBusinessId: receivingBusinessId,
+                amount: amount,
+                liabilityType: liabilityType,
+                partitionType: partitionType,
+                sendBillTo: sendBillTo
+            )
+        )
+    }
 }

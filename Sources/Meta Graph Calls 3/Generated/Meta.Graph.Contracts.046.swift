@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_9
+public import Meta_Graph_Contracts_10
 
 extension Meta.Graph.Path.ProductSet.ProductSetHomeListings {
     public struct HomeListings: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.ProductSet.ProductSetHomeListings.HomeListings {
     public func get(
         after: String? = nil,
         before: String? = nil,
-        displayFormat: MetaGraphContracts9.ProductSet.HomeListings.HomeListings.Request.GetQuery.DisplayFormat? = nil,
+        displayFormat: MetaGraphContracts10.ProductSet.HomeListings.HomeListings.Request.GetQuery.DisplayFormat? = nil,
         fields: String? = nil,
         filter: String? = nil,
         limit: Int64? = nil,
@@ -48,7 +48,7 @@ extension Meta.Graph.Path.ProductSet.ProductSetHomeListings.HomeListings {
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.productSet.homeListings.homeListings.get(
             productSetHomeListingsId: self.productSetHomeListingsId,
-            MetaGraphContracts9.ProductSet.HomeListings.HomeListings.Request.GetQuery(
+            MetaGraphContracts10.ProductSet.HomeListings.HomeListings.Request.GetQuery(
                 after: after,
                 before: before,
                 displayFormat: displayFormat,

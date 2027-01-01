@@ -22,8 +22,9 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ad.Account.Ad {
@@ -39,6 +40,6 @@ extension Meta.Graph.Path.Ad.Account.Ad {
 
 extension Meta.Graph.Path.Ad.Account.Ad.AdAccountAdSets {
     public func adsets(fields: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ad.account.ad.sets.adsets(adAccountAdSetsId: self.adAccountAdSetsId, MetaGraphContracts1.Ad.Account.Ad.Sets.Request.Adsets(fields: fields))
+        try await self.contract.ad.account.ad.sets.adsets(adAccountAdSetsId: self.adAccountAdSetsId, MetaGraphContracts2.Ad.Account.Ad.Sets.Request.Adsets(fields: fields))
     }
 }

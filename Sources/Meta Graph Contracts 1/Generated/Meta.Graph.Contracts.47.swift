@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -62,36 +63,36 @@ extension MetaGraphContracts1.Ad.Account.Generatepreviews.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var adFormat: MetaGraphContracts1.Ad.Account.Generatepreviews.Request.GetQuery.AdFormat
-        public var creative: Meta.Graph.Looped<Meta.Graph.AdCreativeForm>
+        public var creative: JSON.Text<Meta.Graph.AdCreative>
         public var creativeFeature: MetaGraphContracts1.Ad.Account.Generatepreviews.Request.GetQuery.CreativeFeature?
         public var dynamicAssetLabel: String?
-        public var dynamicCreativeSpec: [String: String]?
-        public var dynamicCustomization: [String: String]?
+        public var dynamicCreativeSpec: JSON.Text<JSON>?
+        public var dynamicCustomization: JSON.Text<JSON>?
         public var endDate: String?
         public var height: Int64?
         public var locale: String?
-        public var message: [String: String]?
+        public var message: JSON.Text<JSON>?
         public var placePageId: Int64?
-        public var post: [String: String]?
-        public var productItemIds: [String]?
+        public var post: JSON.Text<JSON>?
+        public var productItemIds: JSON.Text<[String]>?
         public var renderType: String?
         public var startDate: String?
         public var width: Int64?
 
         public init(
             adFormat: MetaGraphContracts1.Ad.Account.Generatepreviews.Request.GetQuery.AdFormat,
-            creative: Meta.Graph.Looped<Meta.Graph.AdCreativeForm>,
+            creative: JSON.Text<Meta.Graph.AdCreative>,
             creativeFeature: MetaGraphContracts1.Ad.Account.Generatepreviews.Request.GetQuery.CreativeFeature? = nil,
             dynamicAssetLabel: String? = nil,
-            dynamicCreativeSpec: [String: String]? = nil,
-            dynamicCustomization: [String: String]? = nil,
+            dynamicCreativeSpec: JSON.Text<JSON>? = nil,
+            dynamicCustomization: JSON.Text<JSON>? = nil,
             endDate: String? = nil,
             height: Int64? = nil,
             locale: String? = nil,
-            message: [String: String]? = nil,
+            message: JSON.Text<JSON>? = nil,
             placePageId: Int64? = nil,
-            post: [String: String]? = nil,
-            productItemIds: [String]? = nil,
+            post: JSON.Text<JSON>? = nil,
+            productItemIds: JSON.Text<[String]>? = nil,
             renderType: String? = nil,
             startDate: String? = nil,
             width: Int64? = nil

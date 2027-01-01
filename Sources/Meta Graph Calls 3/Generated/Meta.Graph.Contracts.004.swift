@@ -23,7 +23,7 @@
 
 public import Meta_Graph_Calls_1
 public import Meta_Graph_Calls_2
-import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductFeed {
@@ -51,7 +51,7 @@ extension Meta.Graph.Path.ProductFeed.ProductFeedUploads {
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedUploadsPost {
         try await self.contract.productFeed.uploads.uploads(
             productFeedUploadsId: self.productFeedUploadsId,
-            MetaGraphContracts8.ProductFeed.Uploads.Request.Uploads(
+            MetaGraphContracts9.ProductFeed.Uploads.Request.Uploads(
                 fbeExternalBusinessId: fbeExternalBusinessId,
                 fields: fields,
                 file: file,

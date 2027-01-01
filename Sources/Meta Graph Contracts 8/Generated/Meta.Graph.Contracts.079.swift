@@ -21,81 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductFeed {
+extension MetaGraphContracts8.Offsite.SignalContainerBusinessObject {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Rules: Rules.Interface, Sendable {
+    public struct LinkedApplication: LinkedApplication.Interface, Sendable {
         public protocol Interface {
-            var rules: MetaGraphContracts8.ProductFeed.Rules.Rules { get }
-            func get(productFeedId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(productFeedId: String, _ request: MetaGraphContracts8.ProductFeed.Rules.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedRule
+            func get(offsiteSignalContainerBusinessObjectId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Rules: HTTP.Interface {}
+extension MetaGraphContracts8.Offsite.SignalContainerBusinessObject.LinkedApplication: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Rules.Get: HTTP.Operation {
+extension MetaGraphContracts8.Offsite.SignalContainerBusinessObject.LinkedApplication.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedId
-        "rules"
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Rules.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productFeedId
-        "rules"
-        HTTP.Body.form(MetaGraphContracts8.ProductFeed.Rules.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Rules {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductFeed.Rules.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var attribute: String
-        public var ruleType: MetaGraphContracts8.ProductFeed.Rules.Request.Create.RuleType
-        public var params: [String: String]?
-
-        public init(attribute: String, ruleType: MetaGraphContracts8.ProductFeed.Rules.Request.Create.RuleType, params: [String: String]? = nil) {
-            self.attribute = attribute
-            self.ruleType = ruleType
-            self.params = params
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Rules.Request.Create.RuleType {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductFeed.Rules.Request.Create {
-    public enum RuleType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case fallbackRule = "fallback_rule"
-        case letterCaseRule = "letter_case_rule"
-        case mappingRule = "mapping_rule"
-        case regexReplaceRule = "regex_replace_rule"
-        case valueMappingRule = "value_mapping_rule"
+        \.offsiteSignalContainerBusinessObjectId
+        "linked_application"
     }
 }

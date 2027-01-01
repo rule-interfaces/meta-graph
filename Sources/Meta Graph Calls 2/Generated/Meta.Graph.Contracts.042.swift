@@ -21,21 +21,25 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
 
-extension Meta.Graph.Path.Catalog.Generic.CatalogGenericFeeds {
-    public struct Uploads: Sendable {
+extension Meta.Graph.Path.Catalog.Generic {
+    public struct IngestionSessionErrors: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path.Catalog.Generic {
+    public var ingestionSessionErrors: Meta.Graph.Path.Catalog.Generic.IngestionSessionErrors { .init(contract: contract) }
+}
+
+extension Meta.Graph.Path.Catalog.Generic {
+    public struct CatalogGenericFeeds: Sendable {
         package let contract: MetaGraphContracts.API
         package let catalogGenericFeedsId: String
     }
 }
 
-extension Meta.Graph.Path.Catalog.Generic.CatalogGenericFeeds {
-    public var uploads: Meta.Graph.Path.Catalog.Generic.CatalogGenericFeeds.Uploads { .init(contract: contract, catalogGenericFeedsId: catalogGenericFeedsId) }
-}
-
-extension Meta.Graph.Path.Catalog.Generic.CatalogGenericFeeds.Uploads {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.catalog.generic.feeds.uploads.get(catalogGenericFeedsId: self.catalogGenericFeedsId) }
+extension Meta.Graph.Path.Catalog.Generic {
+    public func catalogGenericFeeds(_ catalogGenericFeedsId: String) -> Meta.Graph.Path.Catalog.Generic.CatalogGenericFeeds { .init(contract: contract, catalogGenericFeedsId: catalogGenericFeedsId) }
 }

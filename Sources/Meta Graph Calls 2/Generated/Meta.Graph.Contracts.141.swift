@@ -21,41 +21,40 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
+public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public struct Insights: Sendable {
+    public struct Conversations: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public var insights: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Insights { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
+    public var conversations: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Conversations { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Insights {
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Conversations {
     public func get(
-        metric: [MetaGraphContracts6.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery.Metric],
-        period: [MetaGraphContracts6.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery.Period],
-        breakdown: [MetaGraphContracts6.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery.Breakdown]? = nil,
-        metricType: MetaGraphContracts6.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery.MetricType? = nil,
-        since: String? = nil,
-        timeframe: MetaGraphContracts6.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery.Timeframe? = nil,
-        until: String? = nil
+        folder: String? = nil,
+        platform: MetaGraphContracts7.Ig.User.ForIgOnlyApi.Conversations.Request.GetQuery.Platform? = nil,
+        tags: JSON.Text<[String]>? = nil,
+        updatedAfterMs: Int64? = nil,
+        updatedBeforeMs: Int64? = nil,
+        userId: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.insights.get(
+        try await self.contract.ig.user.forIgOnlyApi.conversations.get(
             igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.Insights.Request.GetQuery(
-                metric: metric,
-                period: period,
-                breakdown: breakdown,
-                metricType: metricType,
-                since: since,
-                timeframe: timeframe,
-                until: until
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.Conversations.Request.GetQuery(
+                folder: folder,
+                platform: platform,
+                tags: tags,
+                updatedAfterMs: updatedAfterMs,
+                updatedBeforeMs: updatedBeforeMs,
+                userId: userId
             )
         )
     }

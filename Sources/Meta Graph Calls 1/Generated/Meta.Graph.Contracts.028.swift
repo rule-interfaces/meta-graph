@@ -21,8 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad.Account.Light.AdAccountLightAds {
@@ -44,7 +46,7 @@ extension Meta.Graph.Path.Ad.Account.Light.AdAccountLightAds.Lightads {
         before: String? = nil,
         comparisonTimeRanges: String? = nil,
         datePreset: MetaGraphContracts2.Ad.Account.Light.Ads.Lightads.Request.GetQuery.DatePreset? = nil,
-        effectiveStatus: [String]? = nil,
+        effectiveStatus: JSON.Text<[String]>? = nil,
         fields: String? = nil,
         filtering: String? = nil,
         fromAdtable: Bool? = nil,
@@ -52,7 +54,7 @@ extension Meta.Graph.Path.Ad.Account.Light.AdAccountLightAds.Lightads {
         includeDrafts: Bool? = nil,
         limit: Int64? = nil,
         offset: Int64? = nil,
-        sort: [String]? = nil,
+        sort: JSON.Text<[String]>? = nil,
         summary: String? = nil,
         timeRange: String? = nil,
         updatedSince: Int64? = nil,

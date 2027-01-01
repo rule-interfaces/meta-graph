@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_9
+public import Meta_Graph_Contracts_10
 
 extension Meta.Graph.Path.ProductSet.ProductSetFlights {
     public struct Flights: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.ProductSet.ProductSetFlights.Flights {
     public func get(
         after: String? = nil,
         before: String? = nil,
-        displayFormat: MetaGraphContracts9.ProductSet.Flights.Flights.Request.GetQuery.DisplayFormat? = nil,
+        displayFormat: MetaGraphContracts10.ProductSet.Flights.Flights.Request.GetQuery.DisplayFormat? = nil,
         fields: String? = nil,
         filter: String? = nil,
         limit: Int64? = nil,
@@ -48,7 +48,7 @@ extension Meta.Graph.Path.ProductSet.ProductSetFlights.Flights {
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.productSet.flights.flights.get(
             productSetFlightsId: self.productSetFlightsId,
-            MetaGraphContracts9.ProductSet.Flights.Flights.Request.GetQuery(after: after, before: before, displayFormat: displayFormat, fields: fields, filter: filter, limit: limit, summary: summary)
+            MetaGraphContracts10.ProductSet.Flights.Flights.Request.GetQuery(after: after, before: before, displayFormat: displayFormat, fields: fields, filter: filter, limit: limit, summary: summary)
         )
     }
 }

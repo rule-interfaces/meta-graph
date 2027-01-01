@@ -29,68 +29,45 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Messenger {
+extension MetaGraphContracts7.Ig {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BusinessTemplate: BusinessTemplate.Interface, Sendable {
+    public struct AccessTokenForIgOnlyApi: AccessTokenForIgOnlyApi.Interface, Sendable {
         public protocol Interface {
-            func get(messengerBusinessTemplateId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerBusinessTemplate
-            func update(
-                messengerBusinessTemplateId: String,
-                _ request: MetaGraphContracts7.Messenger.BusinessTemplate.Request.Update
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerBusinessTemplate
+            func get(igAccessTokenForIgOnlyApiId: String, _ query: MetaGraphContracts7.Ig.AccessTokenForIgOnlyApi.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Messenger.BusinessTemplate: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.AccessTokenForIgOnlyApi: HTTP.Interface {}
 
-extension MetaGraphContracts7.Messenger.BusinessTemplate.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.AccessTokenForIgOnlyApi.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.messengerBusinessTemplateId
+        \.igAccessTokenForIgOnlyApiId
+        HTTP.Query.form(MetaGraphContracts7.Ig.AccessTokenForIgOnlyApi.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts7.Messenger.BusinessTemplate.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.messengerBusinessTemplateId
-        HTTP.Body.form(MetaGraphContracts7.Messenger.BusinessTemplate.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts7.Messenger.BusinessTemplate {
+extension MetaGraphContracts7.Ig.AccessTokenForIgOnlyApi {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Messenger.BusinessTemplate.Request {
+extension MetaGraphContracts7.Ig.AccessTokenForIgOnlyApi.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var components: [[String: String]]?
-        public var parameterFormat: MetaGraphContracts7.Messenger.BusinessTemplate.Request.Update.ParameterFormat?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var accessToken: String
+        public var clientSecret: String
+        public var grantType: String
 
-        public init(components: [[String: String]]? = nil, parameterFormat: MetaGraphContracts7.Messenger.BusinessTemplate.Request.Update.ParameterFormat? = nil) {
-            self.components = components
-            self.parameterFormat = parameterFormat
+        public init(accessToken: String, clientSecret: String, grantType: String) {
+            self.accessToken = accessToken
+            self.clientSecret = clientSecret
+            self.grantType = grantType
         }
-    }
-}
-
-extension MetaGraphContracts7.Messenger.BusinessTemplate.Request.Update.ParameterFormat {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Messenger.BusinessTemplate.Request.Update {
-    public enum ParameterFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case named = "NAMED"
-        case positional = "POSITIONAL"
     }
 }

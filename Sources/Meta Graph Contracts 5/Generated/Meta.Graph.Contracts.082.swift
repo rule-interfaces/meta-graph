@@ -26,25 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Copyright {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MediaMisuse: MediaMisuse.Interface, Sendable {
+    public struct Appassets: Appassets.Interface, Sendable {
         public protocol Interface {
-            func get(copyrightMediaMisuseId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CopyrightMediaMisuse
+            func get(applicationId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Copyright.MediaMisuse: HTTP.Interface {}
+extension MetaGraphContracts5.Application.Appassets: HTTP.Interface {}
 
-extension MetaGraphContracts5.Copyright.MediaMisuse.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.Appassets.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.copyrightMediaMisuseId
+        \.applicationId
+        "appassets"
     }
 }

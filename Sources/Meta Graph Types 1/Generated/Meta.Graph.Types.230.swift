@@ -26,52 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCampaignGoal: Hashable, Sendable, JSON.Coded {
-        public var engagedAudiencesAudienceLabelExclusions: [String]?
-        public var engagedAudiencesAudienceLabelInclusions: [String]?
-        public var engagedAudiencesExclusions: [String]?
-        public var engagedAudiencesInclusions: [String]?
-        public var existingCustomersAudienceLabelExclusions: [String]?
-        public var existingCustomersAudienceLabelInclusions: [String]?
-        public var existingCustomersAutoExclusionRetentionDays: Int64?
-        public var existingCustomersExclusionAutoSelectionState: Int64?
-        public var existingCustomersExclusions: [String]?
-        public var existingCustomersInclusions: [String]?
-        public var isCaExpansionEnabled: Bool?
-        public var isLookalikeInclusionEnabled: Bool?
-        public var lookalikeInclusions: [String]?
-        public var type: Int64?
+    public struct AdAccountPromotableObjects: Hashable, Sendable, JSON.Coded {
+        public var promotableAppIds: [String]?
+        public var promotablePageIds: [String]?
+        public var promotableUrls: [String]?
 
-        public init(
-            engagedAudiencesAudienceLabelExclusions: [String]? = nil,
-            engagedAudiencesAudienceLabelInclusions: [String]? = nil,
-            engagedAudiencesExclusions: [String]? = nil,
-            engagedAudiencesInclusions: [String]? = nil,
-            existingCustomersAudienceLabelExclusions: [String]? = nil,
-            existingCustomersAudienceLabelInclusions: [String]? = nil,
-            existingCustomersAutoExclusionRetentionDays: Int64? = nil,
-            existingCustomersExclusionAutoSelectionState: Int64? = nil,
-            existingCustomersExclusions: [String]? = nil,
-            existingCustomersInclusions: [String]? = nil,
-            isCaExpansionEnabled: Bool? = nil,
-            isLookalikeInclusionEnabled: Bool? = nil,
-            lookalikeInclusions: [String]? = nil,
-            type: Int64? = nil
-        ) {
-            self.engagedAudiencesAudienceLabelExclusions = engagedAudiencesAudienceLabelExclusions
-            self.engagedAudiencesAudienceLabelInclusions = engagedAudiencesAudienceLabelInclusions
-            self.engagedAudiencesExclusions = engagedAudiencesExclusions
-            self.engagedAudiencesInclusions = engagedAudiencesInclusions
-            self.existingCustomersAudienceLabelExclusions = existingCustomersAudienceLabelExclusions
-            self.existingCustomersAudienceLabelInclusions = existingCustomersAudienceLabelInclusions
-            self.existingCustomersAutoExclusionRetentionDays = existingCustomersAutoExclusionRetentionDays
-            self.existingCustomersExclusionAutoSelectionState = existingCustomersExclusionAutoSelectionState
-            self.existingCustomersExclusions = existingCustomersExclusions
-            self.existingCustomersInclusions = existingCustomersInclusions
-            self.isCaExpansionEnabled = isCaExpansionEnabled
-            self.isLookalikeInclusionEnabled = isLookalikeInclusionEnabled
-            self.lookalikeInclusions = lookalikeInclusions
-            self.type = type
+        public init(promotableAppIds: [String]? = nil, promotablePageIds: [String]? = nil, promotableUrls: [String]? = nil) {
+            self.promotableAppIds = promotableAppIds
+            self.promotablePageIds = promotablePageIds
+            self.promotableUrls = promotableUrls
         }
     }
 }

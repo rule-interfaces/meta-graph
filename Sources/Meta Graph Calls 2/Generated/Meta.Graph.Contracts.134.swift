@@ -23,28 +23,26 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi {
-    public struct Insights: Sendable {
+    public struct Comments: Sendable {
         package let contract: MetaGraphContracts.API
         package let igMediaForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi {
-    public var insights: Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi.Insights { .init(contract: contract, igMediaForIgOnlyApiId: igMediaForIgOnlyApiId) }
+    public var comments: Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi.Comments { .init(contract: contract, igMediaForIgOnlyApiId: igMediaForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi.Insights {
-    public func get(
-        metric: [MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Insights.Request.GetQuery.Metric],
-        breakdown: [MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Insights.Request.GetQuery.Breakdown]? = nil,
-        period: [MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Insights.Request.GetQuery.Period]? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.media.forIgOnlyApi.insights.get(
+extension Meta.Graph.Path.Ig.Media.IgMediaForIgOnlyApi.Comments {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.forIgOnlyApi.comments.get(igMediaForIgOnlyApiId: self.igMediaForIgOnlyApiId) }
+
+    public func create(message: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.media.forIgOnlyApi.comments.create(
             igMediaForIgOnlyApiId: self.igMediaForIgOnlyApiId,
-            MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Insights.Request.GetQuery(metric: metric, breakdown: breakdown, period: period)
+            MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Comments.Request.Create(message: message)
         )
     }
 }

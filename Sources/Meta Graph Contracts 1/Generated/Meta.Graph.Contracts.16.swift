@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -88,14 +89,14 @@ extension MetaGraphContracts1.Ad.Account.Ads.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var datePreset: MetaGraphContracts1.Ad.Account.Ads.Request.GetQuery.DatePreset?
-        public var effectiveStatus: [String]?
-        public var timeRange: [String: String]?
+        public var effectiveStatus: JSON.Text<[String]>?
+        public var timeRange: JSON.Text<JSON>?
         public var updatedSince: Int64?
 
         public init(
             datePreset: MetaGraphContracts1.Ad.Account.Ads.Request.GetQuery.DatePreset? = nil,
-            effectiveStatus: [String]? = nil,
-            timeRange: [String: String]? = nil,
+            effectiveStatus: JSON.Text<[String]>? = nil,
+            timeRange: JSON.Text<JSON>? = nil,
             updatedSince: Int64? = nil
         ) {
             self.datePreset = datePreset
@@ -109,56 +110,56 @@ extension MetaGraphContracts1.Ad.Account.Ads.Request {
 extension MetaGraphContracts1.Ad.Account.Ads.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var creative: Meta.Graph.Looped<Meta.Graph.AdCreativeForm>
+        public var creative: Meta.Graph.Encoded<Meta.Graph.AdCreative>
         public var name: String
         public var adScheduleEndTime: String?
         public var adScheduleStartTime: String?
-        public var adlabels: [[String: String]]?
+        public var adlabels: Meta.Graph.Encoded<[JSON]>?
         public var adsetId: Int64?
-        public var adsetSpec: Meta.Graph.Looped<Meta.Graph.AdSetForm>?
+        public var adsetSpec: Meta.Graph.Encoded<Meta.Graph.AdSet>?
         public var audienceId: String?
         public var bidAmount: Int64?
         public var conversionDomain: String?
-        public var creativeAssetGroupsSpec: [String: String]?
-        public var creativeAudiencePairingPersona: [String: String]?
-        public var creativeAutomationSpec: [String: String]?
-        public var datasetSplitSpecs: [[String: String]]?
+        public var creativeAssetGroupsSpec: Meta.Graph.Encoded<JSON>?
+        public var creativeAudiencePairingPersona: Meta.Graph.Encoded<JSON>?
+        public var creativeAutomationSpec: Meta.Graph.Encoded<JSON>?
+        public var datasetSplitSpecs: Meta.Graph.Encoded<[JSON]>?
         public var dateFormat: String?
         public var displaySequence: Int64?
         public var draftAdgroupId: String?
         public var engagementAudience: Bool?
-        public var executionOptions: [MetaGraphContracts1.Ad.Account.Ads.Request.Create.ExecutionOptions]?
+        public var executionOptions: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Ads.Request.Create.ExecutionOptions]>?
         public var includeDemolinkHashes: Bool?
         public var priority: Int64?
         public var sourceAdId: String?
         public var status: MetaGraphContracts1.Ad.Account.Ads.Request.Create.Status?
-        public var trackingSpecs: [String: String]?
+        public var trackingSpecs: Meta.Graph.Encoded<JSON>?
 
         public init(
-            creative: Meta.Graph.Looped<Meta.Graph.AdCreativeForm>,
+            creative: Meta.Graph.Encoded<Meta.Graph.AdCreative>,
             name: String,
             adScheduleEndTime: String? = nil,
             adScheduleStartTime: String? = nil,
-            adlabels: [[String: String]]? = nil,
+            adlabels: Meta.Graph.Encoded<[JSON]>? = nil,
             adsetId: Int64? = nil,
-            adsetSpec: Meta.Graph.Looped<Meta.Graph.AdSetForm>? = nil,
+            adsetSpec: Meta.Graph.Encoded<Meta.Graph.AdSet>? = nil,
             audienceId: String? = nil,
             bidAmount: Int64? = nil,
             conversionDomain: String? = nil,
-            creativeAssetGroupsSpec: [String: String]? = nil,
-            creativeAudiencePairingPersona: [String: String]? = nil,
-            creativeAutomationSpec: [String: String]? = nil,
-            datasetSplitSpecs: [[String: String]]? = nil,
+            creativeAssetGroupsSpec: Meta.Graph.Encoded<JSON>? = nil,
+            creativeAudiencePairingPersona: Meta.Graph.Encoded<JSON>? = nil,
+            creativeAutomationSpec: Meta.Graph.Encoded<JSON>? = nil,
+            datasetSplitSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
             dateFormat: String? = nil,
             displaySequence: Int64? = nil,
             draftAdgroupId: String? = nil,
             engagementAudience: Bool? = nil,
-            executionOptions: [MetaGraphContracts1.Ad.Account.Ads.Request.Create.ExecutionOptions]? = nil,
+            executionOptions: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Ads.Request.Create.ExecutionOptions]>? = nil,
             includeDemolinkHashes: Bool? = nil,
             priority: Int64? = nil,
             sourceAdId: String? = nil,
             status: MetaGraphContracts1.Ad.Account.Ads.Request.Create.Status? = nil,
-            trackingSpecs: [String: String]? = nil
+            trackingSpecs: Meta.Graph.Encoded<JSON>? = nil
         ) {
             self.creative = creative
             self.name = name
@@ -229,7 +230,26 @@ extension MetaGraphContracts1.Ad.Account.Ads.Request.GetQuery {
 }
 
 extension MetaGraphContracts1.Ad.Account.Ads.Request.Create.ExecutionOptions {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "include_recommendations": .includeRecommendations
+            case "synchronous_ad_review": .synchronousAdReview
+            case "validate_only": .validateOnly
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .includeRecommendations: "include_recommendations"
+        case .synchronousAdReview: "synchronous_ad_review"
+        case .validateOnly: "validate_only"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.Ads.Request.Create.Status {
@@ -237,10 +257,11 @@ extension MetaGraphContracts1.Ad.Account.Ads.Request.Create.Status {
 }
 
 extension MetaGraphContracts1.Ad.Account.Ads.Request.Create {
-    public enum ExecutionOptions: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case includeRecommendations = "include_recommendations"
-        case synchronousAdReview = "synchronous_ad_review"
-        case validateOnly = "validate_only"
+    public enum ExecutionOptions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case includeRecommendations
+        case synchronousAdReview
+        case validateOnly
+        case other(String)
     }
 }
 

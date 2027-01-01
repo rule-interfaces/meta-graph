@@ -31,60 +31,53 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MessengerCallSettings: MessengerCallSettings.Interface, Sendable {
+    public struct EventSourceGroups: EventSourceGroups.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.MessengerCallSettings.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerCallSettings
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.EventSourceGroups.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup
         }
     }
 }
 
-extension MetaGraphContracts3.Page.MessengerCallSettings: HTTP.Interface {}
+extension MetaGraphContracts3.Business.EventSourceGroups: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.MessengerCallSettings.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.EventSourceGroups.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "messenger_call_settings"
+        \.businessId
+        "event_source_groups"
     }
 }
 
-extension MetaGraphContracts3.Page.MessengerCallSettings.Create: HTTP.Operation {
+extension MetaGraphContracts3.Business.EventSourceGroups.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "messenger_call_settings"
-        HTTP.Body.form(MetaGraphContracts3.Page.MessengerCallSettings.Request.Create.self)
+        \.businessId
+        "event_source_groups"
+        HTTP.Body.form(MetaGraphContracts3.Business.EventSourceGroups.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts3.Page.MessengerCallSettings {
+extension MetaGraphContracts3.Business.EventSourceGroups {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.MessengerCallSettings.Request {
+extension MetaGraphContracts3.Business.EventSourceGroups.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var audioEnabled: Bool?
-        public var callHours: [String: String]?
-        public var callRouting: [String: String]?
-        public var iconEnabled: Bool?
-        public var videoEnabled: Bool?
+        public var eventSources: Meta.Graph.Encoded<[String]>
+        public var name: String
 
-        public init(audioEnabled: Bool? = nil, callHours: [String: String]? = nil, callRouting: [String: String]? = nil, iconEnabled: Bool? = nil, videoEnabled: Bool? = nil) {
-            self.audioEnabled = audioEnabled
-            self.callHours = callHours
-            self.callRouting = callRouting
-            self.iconEnabled = iconEnabled
-            self.videoEnabled = videoEnabled
+        public init(eventSources: Meta.Graph.Encoded<[String]>, name: String) {
+            self.eventSources = eventSources
+            self.name = name
         }
     }
 }

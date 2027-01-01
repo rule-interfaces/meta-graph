@@ -23,12 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
+extension Meta.Graph.Path {
+    public struct Offsite: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path {
+    public var offsite: Meta.Graph.Path.Offsite { .init(contract: contract) }
+}
+
 extension Meta.Graph.Path.Offsite {
-    public struct SignalContainerBusinessObject: Sendable {
+    public struct Pixel: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Offsite {
-    public var signalContainerBusinessObject: Meta.Graph.Path.Offsite.SignalContainerBusinessObject { .init(contract: contract) }
+    public var pixel: Meta.Graph.Path.Offsite.Pixel { .init(contract: contract) }
 }

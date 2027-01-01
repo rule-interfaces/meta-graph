@@ -24,9 +24,9 @@
 public enum MetaGraphContracts3 {}
 
 extension MetaGraphContracts3 {
-    public enum Business {}
+    public enum Ad {}
 }
 
 extension MetaGraphContracts3 {
-    public enum Page {}
+    public enum Business {}
 }

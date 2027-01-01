@@ -32,39 +32,52 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set {
+extension MetaGraphContracts7.Ig.Media {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Adaccounts: Adaccounts.Interface, Sendable {
+    public struct Comments: Comments.Interface, Sendable {
         public protocol Interface {
-            func get(offlineConversionDataSetId: String, _ query: MetaGraphContracts7.Offline.Conversion.Data.Set.Adaccounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(igMediaId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(igMediaId: String, _ request: MetaGraphContracts7.Ig.Media.Comments.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Adaccounts: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.Media.Comments: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Adaccounts.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.Media.Comments.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineConversionDataSetId
-        "adaccounts"
-        HTTP.Query.form(MetaGraphContracts7.Offline.Conversion.Data.Set.Adaccounts.Request.GetQuery.self)
+        \.igMediaId
+        "comments"
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Adaccounts {
+extension MetaGraphContracts7.Ig.Media.Comments.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igMediaId
+        "comments"
+        HTTP.Body.form(MetaGraphContracts7.Ig.Media.Comments.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.Media.Comments {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Adaccounts.Request {
+extension MetaGraphContracts7.Ig.Media.Comments.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var business: String
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var adId: String?
+        public var message: String?
 
-        public init(business: String) {
-            self.business = business
+        public init(adId: String? = nil, message: String? = nil) {
+            self.adId = adId
+            self.message = message
         }
     }
 }

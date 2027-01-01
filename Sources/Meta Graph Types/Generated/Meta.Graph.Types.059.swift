@@ -24,15 +24,31 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IGMediaList: Hashable, Sendable, JSON.Coded {
-        public var data: [Meta.Graph.IGMedia]
+    public struct CallAdsPhoneData: Hashable, Sendable, JSON.Coded {
+        public var callAdsPhoneDataUseCase: String?
+        public var callbackVariant: String?
+        public var destinationWebsiteUrl: String?
+        public var id: String?
+        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
+        public var phoneNumber: String?
 
-        public init(data: [Meta.Graph.IGMedia]) {
-            self.data = data
+        public init(
+            callAdsPhoneDataUseCase: String? = nil,
+            callbackVariant: String? = nil,
+            destinationWebsiteUrl: String? = nil,
+            id: String? = nil,
+            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
+            phoneNumber: String? = nil
+        ) {
+            self.callAdsPhoneDataUseCase = callAdsPhoneDataUseCase
+            self.callbackVariant = callbackVariant
+            self.destinationWebsiteUrl = destinationWebsiteUrl
+            self.id = id
+            self.page = page
+            self.phoneNumber = phoneNumber
         }
     }
 }

@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct EventSourceGroups: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.BusinessStep {
 extension Meta.Graph.Path.BusinessStep.EventSourceGroups {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.business.eventSourceGroups.get(businessId: self.businessId) }
 
-    public func create(eventSources: [String], name: String) async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup {
-        try await self.contract.business.eventSourceGroups.create(businessId: self.businessId, MetaGraphContracts2.Business.EventSourceGroups.Request.Create(eventSources: eventSources, name: name))
+    public func create(eventSources: Meta.Graph.Encoded<[String]>, name: String) async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup {
+        try await self.contract.business.eventSourceGroups.create(businessId: self.businessId, MetaGraphContracts3.Business.EventSourceGroups.Request.Create(eventSources: eventSources, name: name))
     }
 }

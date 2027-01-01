@@ -21,84 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.Group {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Members: Members.Interface, Sendable {
+    public struct BlindPig: BlindPig.Interface, Sendable {
         public protocol Interface {
-            func create(groupId: String, _ request: MetaGraphContracts6.Group.Members.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.User
-            func delete(groupId: String, _ query: MetaGraphContracts6.Group.Members.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(blindPigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BlindPig
         }
     }
 }
 
-extension MetaGraphContracts6.Group.Members: HTTP.Interface {}
+extension MetaGraphContracts6.BlindPig: HTTP.Interface {}
 
-extension MetaGraphContracts6.Group.Members.Create: HTTP.Operation {
+extension MetaGraphContracts6.BlindPig.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .get
         "v27.0"
-        \.groupId
-        "members"
-        HTTP.Body.form(MetaGraphContracts6.Group.Members.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Group.Members.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.groupId
-        "members"
-        HTTP.Query.form(MetaGraphContracts6.Group.Members.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Group.Members {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Group.Members.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var email: String?
-        public var from: Int64?
-        public var member: Int64?
-        public var rate: Int64?
-        public var source: String?
-
-        public init(email: String? = nil, from: Int64? = nil, member: Int64? = nil, rate: Int64? = nil, source: String? = nil) {
-            self.email = email
-            self.from = from
-            self.member = member
-            self.rate = rate
-            self.source = source
-        }
-    }
-}
-
-extension MetaGraphContracts6.Group.Members.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var email: String?
-        public var member: Int64?
-
-        public init(email: String? = nil, member: Int64? = nil) {
-            self.email = email
-            self.member = member
-        }
+        \.blindPigId
     }
 }

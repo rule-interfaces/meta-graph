@@ -21,10 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.CampaignStep {
     public struct Copies: Sendable {
@@ -39,14 +39,14 @@ extension Meta.Graph.Path.CampaignStep {
 
 extension Meta.Graph.Path.CampaignStep.Copies {
     public func get(
-        datePreset: MetaGraphContracts5.Campaign.Copies.Request.GetQuery.DatePreset? = nil,
-        effectiveStatus: [MetaGraphContracts5.Campaign.Copies.Request.GetQuery.EffectiveStatus]? = nil,
+        datePreset: MetaGraphContracts6.Campaign.Copies.Request.GetQuery.DatePreset? = nil,
+        effectiveStatus: JSON.Text<[MetaGraphContracts6.Campaign.Copies.Request.GetQuery.EffectiveStatus]>? = nil,
         isCompleted: Bool? = nil,
-        timeRange: [String: String]? = nil
+        timeRange: JSON.Text<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.campaign.copies.get(
             campaignId: self.campaignId,
-            MetaGraphContracts5.Campaign.Copies.Request.GetQuery(datePreset: datePreset, effectiveStatus: effectiveStatus, isCompleted: isCompleted, timeRange: timeRange)
+            MetaGraphContracts6.Campaign.Copies.Request.GetQuery(datePreset: datePreset, effectiveStatus: effectiveStatus, isCompleted: isCompleted, timeRange: timeRange)
         )
     }
 
@@ -54,14 +54,14 @@ extension Meta.Graph.Path.CampaignStep.Copies {
         deepCopy: Bool? = nil,
         endTime: String? = nil,
         migrateToAdvantagePlus: Bool? = nil,
-        parameterOverrides: [String: String]? = nil,
-        renameOptions: [String: String]? = nil,
+        parameterOverrides: Meta.Graph.Encoded<JSON>? = nil,
+        renameOptions: Meta.Graph.Encoded<JSON>? = nil,
         startTime: String? = nil,
-        statusOption: MetaGraphContracts5.Campaign.Copies.Request.Create.StatusOption? = nil
+        statusOption: MetaGraphContracts6.Campaign.Copies.Request.Create.StatusOption? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Campaign {
         try await self.contract.campaign.copies.create(
             campaignId: self.campaignId,
-            MetaGraphContracts5.Campaign.Copies.Request.Create(
+            MetaGraphContracts6.Campaign.Copies.Request.Create(
                 deepCopy: deepCopy,
                 endTime: endTime,
                 migrateToAdvantagePlus: migrateToAdvantagePlus,

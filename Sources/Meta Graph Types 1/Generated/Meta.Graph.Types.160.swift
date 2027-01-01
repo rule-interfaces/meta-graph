@@ -21,33 +21,54 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativePhotoDataForm: Hashable, Sendable, Form.Coded {
-        public var brandedContentSharedToSponsorStatus: String?
-        public var brandedContentSponsorPageId: String?
-        public var caption: String?
-        public var imageHash: String?
-        public var pageWelcomeMessage: String?
-        public var url: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UserPageOneTimeOptInTokenSettings: Hashable, Sendable, JSON.Coded {
+        public var creationTimestamp: Int64?
+        public var customAudienceIds: [String]?
+        public var isPreviouslyMessaged: Bool?
+        public var nextEligibleTime: Int64?
+        public var nextEligibleTimeForPaidMessaging: Int64?
+        public var notificationMessagesFrequency: String?
+        public var notificationMessagesReoptin: String?
+        public var notificationMessagesTimezone: String?
+        public var notificationMessagesToken: String?
+        public var recipientId: String?
+        public var tokenExpiryTimestamp: Int64?
+        public var topicTitle: String?
+        public var userTokenStatus: String?
 
         public init(
-            brandedContentSharedToSponsorStatus: String? = nil,
-            brandedContentSponsorPageId: String? = nil,
-            caption: String? = nil,
-            imageHash: String? = nil,
-            pageWelcomeMessage: String? = nil,
-            url: String? = nil
+            creationTimestamp: Int64? = nil,
+            customAudienceIds: [String]? = nil,
+            isPreviouslyMessaged: Bool? = nil,
+            nextEligibleTime: Int64? = nil,
+            nextEligibleTimeForPaidMessaging: Int64? = nil,
+            notificationMessagesFrequency: String? = nil,
+            notificationMessagesReoptin: String? = nil,
+            notificationMessagesTimezone: String? = nil,
+            notificationMessagesToken: String? = nil,
+            recipientId: String? = nil,
+            tokenExpiryTimestamp: Int64? = nil,
+            topicTitle: String? = nil,
+            userTokenStatus: String? = nil
         ) {
-            self.brandedContentSharedToSponsorStatus = brandedContentSharedToSponsorStatus
-            self.brandedContentSponsorPageId = brandedContentSponsorPageId
-            self.caption = caption
-            self.imageHash = imageHash
-            self.pageWelcomeMessage = pageWelcomeMessage
-            self.url = url
+            self.creationTimestamp = creationTimestamp
+            self.customAudienceIds = customAudienceIds
+            self.isPreviouslyMessaged = isPreviouslyMessaged
+            self.nextEligibleTime = nextEligibleTime
+            self.nextEligibleTimeForPaidMessaging = nextEligibleTimeForPaidMessaging
+            self.notificationMessagesFrequency = notificationMessagesFrequency
+            self.notificationMessagesReoptin = notificationMessagesReoptin
+            self.notificationMessagesTimezone = notificationMessagesTimezone
+            self.notificationMessagesToken = notificationMessagesToken
+            self.recipientId = recipientId
+            self.tokenExpiryTimestamp = tokenExpiryTimestamp
+            self.topicTitle = topicTitle
+            self.userTokenStatus = userTokenStatus
         }
     }
 }

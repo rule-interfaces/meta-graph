@@ -26,31 +26,55 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdStudyCell: Hashable, Sendable, JSON.Coded {
-        public var adEntitiesCount: Int64?
-        public var adIds: [String]?
-        public var controlPercentage: Double?
-        public var exclusionGeo: [String]?
+    public struct AdDraft: Hashable, Sendable, JSON.Coded {
+        public var accountId: String?
+        public var apiVersion: String?
+        public var asyncRequestSet: Meta.Graph.AdAsyncRequestSet?
+        public var authorId: String?
+        public var createdBy: String?
+        public var draftVersion: String?
         public var id: String?
+        public var isActive: Bool?
         public var name: String?
-        public var treatmentPercentage: Double?
+        public var ownershipType: String?
+        public var publishStatus: JSON?
+        public var state: String?
+        public var summary: String?
+        public var timeCreated: String?
+        public var timeUpdated: String?
 
         public init(
-            adEntitiesCount: Int64? = nil,
-            adIds: [String]? = nil,
-            controlPercentage: Double? = nil,
-            exclusionGeo: [String]? = nil,
+            accountId: String? = nil,
+            apiVersion: String? = nil,
+            asyncRequestSet: Meta.Graph.AdAsyncRequestSet? = nil,
+            authorId: String? = nil,
+            createdBy: String? = nil,
+            draftVersion: String? = nil,
             id: String? = nil,
+            isActive: Bool? = nil,
             name: String? = nil,
-            treatmentPercentage: Double? = nil
+            ownershipType: String? = nil,
+            publishStatus: JSON? = nil,
+            state: String? = nil,
+            summary: String? = nil,
+            timeCreated: String? = nil,
+            timeUpdated: String? = nil
         ) {
-            self.adEntitiesCount = adEntitiesCount
-            self.adIds = adIds
-            self.controlPercentage = controlPercentage
-            self.exclusionGeo = exclusionGeo
+            self.accountId = accountId
+            self.apiVersion = apiVersion
+            self.asyncRequestSet = asyncRequestSet
+            self.authorId = authorId
+            self.createdBy = createdBy
+            self.draftVersion = draftVersion
             self.id = id
+            self.isActive = isActive
             self.name = name
-            self.treatmentPercentage = treatmentPercentage
+            self.ownershipType = ownershipType
+            self.publishStatus = publishStatus
+            self.state = state
+            self.summary = summary
+            self.timeCreated = timeCreated
+            self.timeUpdated = timeUpdated
         }
     }
 }

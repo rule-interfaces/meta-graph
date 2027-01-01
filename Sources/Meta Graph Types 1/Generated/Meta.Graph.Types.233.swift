@@ -26,11 +26,11 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCampaignBidConstraint: Hashable, Sendable, JSON.Coded {
-        public var roasAverageFloor: Int64?
+    public struct AdAccountMarketingMessagesSettings: Hashable, Sendable, JSON.Coded {
+        public var whatsappActivationStatus: String?
 
-        public init(roasAverageFloor: Int64? = nil) {
-            self.roasAverageFloor = roasAverageFloor
+        public init(whatsappActivationStatus: String? = nil) {
+            self.whatsappActivationStatus = whatsappActivationStatus
         }
     }
 }

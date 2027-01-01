@@ -22,23 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Dynamic.Item.Display.Bundle {
-    public struct DynamicItemDisplayBundleFolder: Sendable {
+    public struct Folder: Sendable {
         package let contract: MetaGraphContracts.API
-        package let dynamicItemDisplayBundleFolderId: String
     }
 }
 
 extension Meta.Graph.Path.Dynamic.Item.Display.Bundle {
-    public func dynamicItemDisplayBundleFolder(_ dynamicItemDisplayBundleFolderId: String) -> Meta.Graph.Path.Dynamic.Item.Display.Bundle.DynamicItemDisplayBundleFolder {
-        .init(contract: contract, dynamicItemDisplayBundleFolderId: dynamicItemDisplayBundleFolderId)
-    }
-}
-
-extension Meta.Graph.Path.Dynamic.Item.Display.Bundle.DynamicItemDisplayBundleFolder {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.DynamicItemDisplayBundleFolder {
-        try await self.contract.dynamic.item.display.bundle.folder.get(dynamicItemDisplayBundleFolderId: self.dynamicItemDisplayBundleFolderId)
-    }
+    public var folder: Meta.Graph.Path.Dynamic.Item.Display.Bundle.Folder { .init(contract: contract) }
 }

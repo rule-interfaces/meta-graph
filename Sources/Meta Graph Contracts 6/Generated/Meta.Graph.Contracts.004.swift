@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,62 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Flight {
+extension MetaGraphContracts6.Assigned.ProductCatalogs {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ChannelsToIntegrityStatus: ChannelsToIntegrityStatus.Interface, Sendable {
+    public struct AssignedProductCatalogs: AssignedProductCatalogs.Interface, Sendable {
         public protocol Interface {
-            func get(flightId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(assignedProductCatalogsId: String, _ query: MetaGraphContracts6.Assigned.ProductCatalogs.AssignedProductCatalogs.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Flight.ChannelsToIntegrityStatus: HTTP.Interface {}
+extension MetaGraphContracts6.Assigned.ProductCatalogs.AssignedProductCatalogs: HTTP.Interface {}
 
-extension MetaGraphContracts6.Flight.ChannelsToIntegrityStatus.Get: HTTP.Operation {
+extension MetaGraphContracts6.Assigned.ProductCatalogs.AssignedProductCatalogs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.flightId
-        "channels_to_integrity_status"
+        \.assignedProductCatalogsId
+        "assigned_product_catalogs"
+        HTTP.Query.form(MetaGraphContracts6.Assigned.ProductCatalogs.AssignedProductCatalogs.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts6.Assigned.ProductCatalogs.AssignedProductCatalogs {
+    public enum Request {}
+}
+
+extension MetaGraphContracts6.Assigned.ProductCatalogs.AssignedProductCatalogs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var dateFormat: String?
+        public var fields: String?
+        public var filtering: String?
+        public var limit: Int64?
+        public var sort: String?
+        public var summary: String?
+
+        public init(
+            after: String? = nil,
+            before: String? = nil,
+            dateFormat: String? = nil,
+            fields: String? = nil,
+            filtering: String? = nil,
+            limit: Int64? = nil,
+            sort: String? = nil,
+            summary: String? = nil
+        ) {
+            self.after = after
+            self.before = before
+            self.dateFormat = dateFormat
+            self.fields = fields
+            self.filtering = filtering
+            self.limit = limit
+            self.sort = sort
+            self.summary = summary
+        }
     }
 }

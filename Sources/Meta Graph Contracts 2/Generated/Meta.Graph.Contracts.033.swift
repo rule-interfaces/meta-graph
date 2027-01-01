@@ -21,7 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,24 +33,101 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Async.RequestSet {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ClientProductCatalogs: ClientProductCatalogs.Interface, Sendable {
+    public struct Requests: Requests.Interface, Sendable {
         public protocol Interface {
-            var clientProductCatalogs: MetaGraphContracts2.Business.ClientProductCatalogs.ClientProductCatalogs { get }
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adAsyncRequestSetId: String, _ query: MetaGraphContracts2.Ad.Async.RequestSet.Requests.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.ClientProductCatalogs: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Async.RequestSet.Requests: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.ClientProductCatalogs.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Async.RequestSet.Requests.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "client_product_catalogs"
+        \.adAsyncRequestSetId
+        "requests"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Async.RequestSet.Requests.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts2.Ad.Async.RequestSet.Requests {
+    public enum Request {}
+}
+
+extension MetaGraphContracts2.Ad.Async.RequestSet.Requests.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var statuses: JSON.Text<[MetaGraphContracts2.Ad.Async.RequestSet.Requests.Request.GetQuery.Statuses]>?
+
+        public init(statuses: JSON.Text<[MetaGraphContracts2.Ad.Async.RequestSet.Requests.Request.GetQuery.Statuses]>? = nil) {
+            self.statuses = statuses
+        }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Async.RequestSet.Requests.Request.GetQuery.Statuses {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "CANCELED": .canceled
+            case "CANCELED_DEPENDENCY": .canceledDependency
+            case "ERROR": .error
+            case "ERROR_CONFLICTS": .errorConflicts
+            case "ERROR_DEPENDENCY": .errorDependency
+            case "INITIAL": .initial
+            case "IN_PROGRESS": .inProgress
+            case "PENDING_DEPENDENCY": .pendingDependency
+            case "PROCESS_BY_AD_ASYNC_ENGINE": .processByAdAsyncEngine
+            case "PROCESS_BY_EVENT_PROCESSOR": .processByEventProcessor
+            case "SUCCESS": .success
+            case "USER_CANCELED": .userCanceled
+            case "USER_CANCELED_DEPENDENCY": .userCanceledDependency
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .canceled: "CANCELED"
+        case .canceledDependency: "CANCELED_DEPENDENCY"
+        case .error: "ERROR"
+        case .errorConflicts: "ERROR_CONFLICTS"
+        case .errorDependency: "ERROR_DEPENDENCY"
+        case .initial: "INITIAL"
+        case .inProgress: "IN_PROGRESS"
+        case .pendingDependency: "PENDING_DEPENDENCY"
+        case .processByAdAsyncEngine: "PROCESS_BY_AD_ASYNC_ENGINE"
+        case .processByEventProcessor: "PROCESS_BY_EVENT_PROCESSOR"
+        case .success: "SUCCESS"
+        case .userCanceled: "USER_CANCELED"
+        case .userCanceledDependency: "USER_CANCELED_DEPENDENCY"
+        case .other(let value): value
+        }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Async.RequestSet.Requests.Request.GetQuery {
+    public enum Statuses: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case canceled
+        case canceledDependency
+        case error
+        case errorConflicts
+        case errorDependency
+        case initial
+        case inProgress
+        case pendingDependency
+        case processByAdAsyncEngine
+        case processByEventProcessor
+        case success
+        case userCanceled
+        case userCanceledDependency
+        case other(String)
     }
 }

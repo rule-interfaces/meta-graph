@@ -23,8 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_4
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.AlbumStep {
     public struct Likes: Sendable {
@@ -49,7 +48,7 @@ extension Meta.Graph.Path.AlbumStep.Likes {
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Album {
         try await self.contract.album.likes.create(
             albumId: self.albumId,
-            MetaGraphContracts4.Album.Likes.Request.Create(attributionIdV2: attributionIdV2, feedbackSource: feedbackSource, nectarModule: nectarModule, notify: notify, tracking: tracking)
+            MetaGraphContracts5.Album.Likes.Request.Create(attributionIdV2: attributionIdV2, feedbackSource: feedbackSource, nectarModule: nectarModule, notify: notify, tracking: tracking)
         )
     }
 }

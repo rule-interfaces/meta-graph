@@ -22,16 +22,27 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_9
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogFlights: Sendable {
+    public struct ProductCatalogExternalEventSources: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogFlightsId: String
+        package let productCatalogExternalEventSourcesId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogFlights(_ productCatalogFlightsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogFlights {
-        .init(contract: contract, productCatalogFlightsId: productCatalogFlightsId)
+    public func productCatalogExternalEventSources(_ productCatalogExternalEventSourcesId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogExternalEventSources {
+        .init(contract: contract, productCatalogExternalEventSourcesId: productCatalogExternalEventSourcesId)
+    }
+}
+
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogExternalEventSources {
+    public func externalEventSources(externalEventSources: String? = nil, fields: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogExternalEventSourcesPost {
+        try await self.contract.productCatalog.externalEventSources.externalEventSources(
+            productCatalogExternalEventSourcesId: self.productCatalogExternalEventSourcesId,
+            MetaGraphContracts9.ProductCatalog.ExternalEventSources.Request.ExternalEventSources(externalEventSources: externalEventSources, fields: fields)
+        )
     }
 }

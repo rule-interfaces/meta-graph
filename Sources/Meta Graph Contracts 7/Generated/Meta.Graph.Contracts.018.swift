@@ -21,63 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts7.LeadgenForm {
+extension MetaGraphContracts7 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct TestLeads: TestLeads.Interface, Sendable {
+    public struct Franchise: Franchise.Interface, Sendable {
         public protocol Interface {
-            func get(leadgenFormId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(leadgenFormId: String, _ request: MetaGraphContracts7.LeadgenForm.TestLeads.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Lead
+            var program: MetaGraphContracts7.Franchise.Program { get }
         }
     }
 }
 
-extension MetaGraphContracts7.LeadgenForm.TestLeads: HTTP.Interface {}
-
-extension MetaGraphContracts7.LeadgenForm.TestLeads.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.leadgenFormId
-        "test_leads"
-    }
-}
-
-extension MetaGraphContracts7.LeadgenForm.TestLeads.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.leadgenFormId
-        "test_leads"
-        HTTP.Body.form(MetaGraphContracts7.LeadgenForm.TestLeads.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts7.LeadgenForm.TestLeads {
-    public enum Request {}
-}
-
-extension MetaGraphContracts7.LeadgenForm.TestLeads.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var customDisclaimerResponses: [[String: String]]?
-        public var fieldData: [[String: String]]?
-
-        public init(customDisclaimerResponses: [[String: String]]? = nil, fieldData: [[String: String]]? = nil) {
-            self.customDisclaimerResponses = customDisclaimerResponses
-            self.fieldData = fieldData
-        }
-    }
-}
+extension MetaGraphContracts7.Franchise: HTTP.Interface {}

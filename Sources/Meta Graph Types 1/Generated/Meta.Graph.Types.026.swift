@@ -26,22 +26,43 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsInsightsCampaignPost: Hashable, Sendable, JSON.Coded {
-        public var reportRunId: String?
+    public struct PrivateLiftStudyInstance: Hashable, Sendable, JSON.Coded {
+        public var breakdownKey: String?
+        public var createdTime: String?
+        public var featureList: [String]?
+        public var id: String?
+        public var issuerCertificate: String?
+        public var latestStatusUpdateTime: String?
+        public var runId: String?
+        public var serverHostnames: [String]?
+        public var serverIps: [String]?
+        public var status: String?
+        public var tier: String?
 
-        public init(reportRunId: String? = nil) {
-            self.reportRunId = reportRunId
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsInsightsReportRunDelete: Hashable, Sendable, JSON.Coded {
-        public var success: Bool?
-
-        public init(success: Bool? = nil) {
-            self.success = success
+        public init(
+            breakdownKey: String? = nil,
+            createdTime: String? = nil,
+            featureList: [String]? = nil,
+            id: String? = nil,
+            issuerCertificate: String? = nil,
+            latestStatusUpdateTime: String? = nil,
+            runId: String? = nil,
+            serverHostnames: [String]? = nil,
+            serverIps: [String]? = nil,
+            status: String? = nil,
+            tier: String? = nil
+        ) {
+            self.breakdownKey = breakdownKey
+            self.createdTime = createdTime
+            self.featureList = featureList
+            self.id = id
+            self.issuerCertificate = issuerCertificate
+            self.latestStatusUpdateTime = latestStatusUpdateTime
+            self.runId = runId
+            self.serverHostnames = serverHostnames
+            self.serverIps = serverIps
+            self.status = status
+            self.tier = tier
         }
     }
 }

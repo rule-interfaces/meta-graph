@@ -32,60 +32,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Comment {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Reactions: Reactions.Interface, Sendable {
+    public struct AdnetworkPlacements: AdnetworkPlacements.Interface, Sendable {
         public protocol Interface {
-            func get(commentId: String, _ query: MetaGraphContracts5.Comment.Reactions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(applicationId: String, _ query: MetaGraphContracts5.Application.AdnetworkPlacements.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Comment.Reactions: HTTP.Interface {}
+extension MetaGraphContracts5.Application.AdnetworkPlacements: HTTP.Interface {}
 
-extension MetaGraphContracts5.Comment.Reactions.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.AdnetworkPlacements.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.commentId
-        "reactions"
-        HTTP.Query.form(MetaGraphContracts5.Comment.Reactions.Request.GetQuery.self)
+        \.applicationId
+        "adnetwork_placements"
+        HTTP.Query.form(MetaGraphContracts5.Application.AdnetworkPlacements.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts5.Comment.Reactions {
+extension MetaGraphContracts5.Application.AdnetworkPlacements {
     public enum Request {}
 }
 
-extension MetaGraphContracts5.Comment.Reactions.Request {
+extension MetaGraphContracts5.Application.AdnetworkPlacements.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var type: MetaGraphContracts5.Comment.Reactions.Request.GetQuery.TypeValue?
+        public var requestId: String?
 
-        public init(type: MetaGraphContracts5.Comment.Reactions.Request.GetQuery.TypeValue? = nil) {
-            self.type = type
+        public init(requestId: String? = nil) {
+            self.requestId = requestId
         }
-    }
-}
-
-extension MetaGraphContracts5.Comment.Reactions.Request.GetQuery.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts5.Comment.Reactions.Request.GetQuery {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case angry = "ANGRY"
-        case care = "CARE"
-        case fire = "FIRE"
-        case haha = "HAHA"
-        case hundred = "HUNDRED"
-        case like = "LIKE"
-        case love = "LOVE"
-        case none = "NONE"
-        case pride = "PRIDE"
-        case sad = "SAD"
-        case thankful = "THANKFUL"
-        case wow = "WOW"
     }
 }

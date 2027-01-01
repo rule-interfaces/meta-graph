@@ -21,61 +21,30 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Category.Benchmark.Countries.Insights.CategoryBenchmark {
+extension MetaGraphContracts5 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Countries: Countries.Interface, Sendable {
+    public struct AdvAInstance: AdvAInstance.Interface, Sendable {
         public protocol Interface {
-            func get(
-                categoryBenchmarkCountriesId: String,
-                _ query: MetaGraphContracts5.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries.Request.GetQuery
-            ) async throws(Meta.Graph.Failure) -> JSON
+            func get(advAInstanceId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdvAInstance
         }
     }
 }
 
-extension MetaGraphContracts5.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries: HTTP.Interface {}
+extension MetaGraphContracts5.AdvAInstance: HTTP.Interface {}
 
-extension MetaGraphContracts5.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries.Get: HTTP.Operation {
+extension MetaGraphContracts5.AdvAInstance.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.categoryBenchmarkCountriesId
-        "insights/category-benchmark/countries"
-        HTTP.Query.form(MetaGraphContracts5.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts5.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries {
-    public enum Request {}
-}
-
-extension MetaGraphContracts5.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var category: String
-        public var compareWith: String?
-        public var datePreset: String?
-        public var entity: String?
-        public var sortBy: String?
-
-        public init(category: String, compareWith: String? = nil, datePreset: String? = nil, entity: String? = nil, sortBy: String? = nil) {
-            self.category = category
-            self.compareWith = compareWith
-            self.datePreset = datePreset
-            self.entity = entity
-            self.sortBy = sortBy
-        }
+        \.advAInstanceId
     }
 }

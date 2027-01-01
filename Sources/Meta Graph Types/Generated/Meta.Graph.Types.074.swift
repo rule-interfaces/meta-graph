@@ -24,35 +24,37 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OffsiteSignalContainerBusinessObject: Hashable, Sendable, JSON.Coded {
-        public var business: Meta.Graph.Business?
+    public struct EducationExperience: Hashable, Sendable, JSON.Coded {
+        public var classes: [Meta.Graph.Experience]?
+        public var concentration: [Meta.Graph.Page]?
+        public var degree: Meta.Graph.Indirect<Meta.Graph.Page>?
         public var id: String?
-        public var isEligibleForSharingToAdAccount: Bool?
-        public var isEligibleForSharingToBusiness: Bool?
-        public var isUnavailable: Bool?
-        public var name: String?
-        public var primaryContainerId: String?
+        public var school: Meta.Graph.Indirect<Meta.Graph.Page>?
+        public var type: String?
+        public var with: [Meta.Graph.User]?
+        public var year: Meta.Graph.Indirect<Meta.Graph.Page>?
 
         public init(
-            business: Meta.Graph.Business? = nil,
+            classes: [Meta.Graph.Experience]? = nil,
+            concentration: [Meta.Graph.Page]? = nil,
+            degree: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
             id: String? = nil,
-            isEligibleForSharingToAdAccount: Bool? = nil,
-            isEligibleForSharingToBusiness: Bool? = nil,
-            isUnavailable: Bool? = nil,
-            name: String? = nil,
-            primaryContainerId: String? = nil
+            school: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
+            type: String? = nil,
+            with: [Meta.Graph.User]? = nil,
+            year: Meta.Graph.Indirect<Meta.Graph.Page>? = nil
         ) {
-            self.business = business
+            self.classes = classes
+            self.concentration = concentration
+            self.degree = degree
             self.id = id
-            self.isEligibleForSharingToAdAccount = isEligibleForSharingToAdAccount
-            self.isEligibleForSharingToBusiness = isEligibleForSharingToBusiness
-            self.isUnavailable = isUnavailable
-            self.name = name
-            self.primaryContainerId = primaryContainerId
+            self.school = school
+            self.type = type
+            self.with = with
+            self.year = year
         }
     }
 }

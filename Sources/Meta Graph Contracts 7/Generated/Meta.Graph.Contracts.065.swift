@@ -32,95 +32,51 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads {
+extension MetaGraphContracts7.Ig.Media {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Uploads: Uploads.Interface, Sendable {
+    public struct ForIgOnlyApi: ForIgOnlyApi.Interface, Sendable {
         public protocol Interface {
-            func get(offlineConversionDataSetUploadsId: String, _ query: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var children: MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Children { get }
+            var comments: MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Comments { get }
+            var insights: MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Insights { get }
+            func get(igMediaForIgOnlyApiId: String) async throws(Meta.Graph.Failure) -> JSON
+            func update(igMediaForIgOnlyApiId: String, _ request: MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Request.Update) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineConversionDataSetUploadsId
-        "uploads"
-        HTTP.Query.form(MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery.self)
+        \.igMediaForIgOnlyApiId
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads {
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igMediaForIgOnlyApiId
+        HTTP.Body.form(MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request {
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var dateFormat: String?
-        public var endTime: String?
-        public var fields: String?
-        public var limit: Int64?
-        public var order: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery.Order?
-        public var sortBy: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery.SortBy?
-        public var startTime: String?
-        public var uploadTag: String?
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var commentEnabled: Bool
 
-        public init(
-            after: String? = nil,
-            before: String? = nil,
-            dateFormat: String? = nil,
-            endTime: String? = nil,
-            fields: String? = nil,
-            limit: Int64? = nil,
-            order: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery.Order? = nil,
-            sortBy: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery.SortBy? = nil,
-            startTime: String? = nil,
-            uploadTag: String? = nil
-        ) {
-            self.after = after
-            self.before = before
-            self.dateFormat = dateFormat
-            self.endTime = endTime
-            self.fields = fields
-            self.limit = limit
-            self.order = order
-            self.sortBy = sortBy
-            self.startTime = startTime
-            self.uploadTag = uploadTag
+        public init(commentEnabled: Bool) {
+            self.commentEnabled = commentEnabled
         }
-    }
-}
-
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery.Order {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery.SortBy {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery {
-    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case ascending = "ASCENDING"
-        case descending = "DESCENDING"
-    }
-}
-
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery {
-    public enum SortBy: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case apiCalls = "API_CALLS"
-        case creationTime = "CREATION_TIME"
-        case eventTimeMax = "EVENT_TIME_MAX"
-        case eventTimeMin = "EVENT_TIME_MIN"
-        case firstUploadTime = "FIRST_UPLOAD_TIME"
-        case isExcludedForLift = "IS_EXCLUDED_FOR_LIFT"
-        case lastUploadTime = "LAST_UPLOAD_TIME"
     }
 }

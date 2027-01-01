@@ -24,8 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct AdStudies: Sendable {
@@ -42,24 +41,24 @@ extension Meta.Graph.Path.BusinessStep.AdStudies {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.business.adStudies.get(businessId: self.businessId) }
 
     public func create(
-        cells: [[String: String]],
+        cells: Meta.Graph.Encoded<[JSON]>,
         endTime: Int64,
         name: String,
         startTime: Int64,
         clientBusiness: String? = nil,
         confidenceLevel: Double? = nil,
         cooldownStartTime: Int64? = nil,
-        creativeTestConfig: [String: String]? = nil,
+        creativeTestConfig: Meta.Graph.Encoded<JSON>? = nil,
         description: String? = nil,
-        executionOptions: [String]? = nil,
-        objectives: [[String: String]]? = nil,
+        executionOptions: Meta.Graph.Encoded<[String]>? = nil,
+        objectives: Meta.Graph.Encoded<[JSON]>? = nil,
         observationEndTime: Int64? = nil,
-        type: MetaGraphContracts2.Business.AdStudies.Request.Create.TypeValue? = nil,
-        viewers: [Int64]? = nil
+        type: MetaGraphContracts3.Business.AdStudies.Request.Create.TypeValue? = nil,
+        viewers: Meta.Graph.Encoded<[Int64]>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudy {
         try await self.contract.business.adStudies.create(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.AdStudies.Request.Create(
+            MetaGraphContracts3.Business.AdStudies.Request.Create(
                 cells: cells,
                 endTime: endTime,
                 name: name,

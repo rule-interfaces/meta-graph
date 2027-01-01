@@ -26,15 +26,119 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreativeAudiencePairingPersona: Hashable, Sendable, JSON.Coded {
-        public var ageMax: Int64?
-        public var ageMin: Int64?
-        public var genders: [Int64]?
+    public struct ThirdPartyPartnerPanelScheduled: Hashable, Sendable, JSON.Coded {
+        public var adentitiesIds: [String]?
+        public var cadence: String?
+        public var country: String?
+        public var createdTime: String?
+        public var description: String?
+        public var endTime: String?
+        public var id: String?
+        public var modifiedTime: String?
+        public var ownerInstanceId: String?
+        public var ownerPanelId: String?
+        public var ownerPanelName: String?
+        public var startTime: String?
+        public var status: Meta.Graph.ThirdPartyPartnerPanelScheduled.Status?
+        public var studyType: Meta.Graph.ThirdPartyPartnerPanelScheduled.StudyType?
 
-        public init(ageMax: Int64? = nil, ageMin: Int64? = nil, genders: [Int64]? = nil) {
-            self.ageMax = ageMax
-            self.ageMin = ageMin
-            self.genders = genders
+        public init(
+            adentitiesIds: [String]? = nil,
+            cadence: String? = nil,
+            country: String? = nil,
+            createdTime: String? = nil,
+            description: String? = nil,
+            endTime: String? = nil,
+            id: String? = nil,
+            modifiedTime: String? = nil,
+            ownerInstanceId: String? = nil,
+            ownerPanelId: String? = nil,
+            ownerPanelName: String? = nil,
+            startTime: String? = nil,
+            status: Meta.Graph.ThirdPartyPartnerPanelScheduled.Status? = nil,
+            studyType: Meta.Graph.ThirdPartyPartnerPanelScheduled.StudyType? = nil
+        ) {
+            self.adentitiesIds = adentitiesIds
+            self.cadence = cadence
+            self.country = country
+            self.createdTime = createdTime
+            self.description = description
+            self.endTime = endTime
+            self.id = id
+            self.modifiedTime = modifiedTime
+            self.ownerInstanceId = ownerInstanceId
+            self.ownerPanelId = ownerPanelId
+            self.ownerPanelName = ownerPanelName
+            self.startTime = startTime
+            self.status = status
+            self.studyType = studyType
         }
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerPanelScheduled.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "CANCELLED": .cancelled
+            case "CREATED": .created
+            case "FINISHED": .finished
+            case "ONGOING": .ongoing
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .cancelled: "CANCELLED"
+        case .created: "CREATED"
+        case .finished: "FINISHED"
+        case .ongoing: "ONGOING"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerPanelScheduled.StudyType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "BRAND_LIFT": .brandLift
+            case "PANEL_SALES_ATTRIBUTION": .panelSalesAttribution
+            case "REACH": .reach
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .brandLift: "BRAND_LIFT"
+        case .panelSalesAttribution: "PANEL_SALES_ATTRIBUTION"
+        case .reach: "REACH"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerPanelScheduled {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case cancelled
+        case created
+        case finished
+        case ongoing
+        case other(String)
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerPanelScheduled {
+    public enum StudyType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case brandLift
+        case panelSalesAttribution
+        case reach
+        case other(String)
     }
 }

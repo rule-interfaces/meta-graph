@@ -23,22 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Ig {
-    public struct AccessTokenForIgOnlyApi: Sendable {
+extension Meta.Graph.Path {
+    public struct Hours: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Ig {
-    public var accessTokenForIgOnlyApi: Meta.Graph.Path.Ig.AccessTokenForIgOnlyApi { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var hours: Meta.Graph.Path.Hours { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Ig {
-    public struct BoostMediaAd: Sendable {
+extension Meta.Graph.Path {
+    public struct Ig: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Ig {
-    public var boostMediaAd: Meta.Graph.Path.Ig.BoostMediaAd { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var ig: Meta.Graph.Path.Ig { .init(contract: contract) }
 }

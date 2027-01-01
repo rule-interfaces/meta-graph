@@ -31,166 +31,109 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Comment {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Comments: Comments.Interface, Sendable {
+    public struct Accounts: Accounts.Interface, Sendable {
         public protocol Interface {
-            func get(commentId: String, _ query: MetaGraphContracts5.Comment.Comments.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(commentId: String, _ request: MetaGraphContracts5.Comment.Comments.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment
+            func get(applicationId: String, _ query: MetaGraphContracts5.Application.Accounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(applicationId: String, _ request: MetaGraphContracts5.Application.Accounts.Request.Create) async throws(Meta.Graph.Failure) -> JSON
+            func delete(applicationId: String, _ query: MetaGraphContracts5.Application.Accounts.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Comment.Comments: HTTP.Interface {}
+extension MetaGraphContracts5.Application.Accounts: HTTP.Interface {}
 
-extension MetaGraphContracts5.Comment.Comments.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.Accounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.commentId
-        "comments"
-        HTTP.Query.form(MetaGraphContracts5.Comment.Comments.Request.GetQuery.self)
+        \.applicationId
+        "accounts"
+        HTTP.Query.form(MetaGraphContracts5.Application.Accounts.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts5.Comment.Comments.Create: HTTP.Operation {
+extension MetaGraphContracts5.Application.Accounts.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.commentId
-        "comments"
-        HTTP.Body.form(MetaGraphContracts5.Comment.Comments.Request.Create.self)
+        \.applicationId
+        "accounts"
+        HTTP.Body.form(MetaGraphContracts5.Application.Accounts.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts5.Comment.Comments {
+extension MetaGraphContracts5.Application.Accounts.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.applicationId
+        "accounts"
+        HTTP.Query.form(MetaGraphContracts5.Application.Accounts.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Application.Accounts {
     public enum Request {}
 }
 
-extension MetaGraphContracts5.Comment.Comments.Request {
+extension MetaGraphContracts5.Application.Accounts.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var filter: MetaGraphContracts5.Comment.Comments.Request.GetQuery.Filter?
-        public var liveFilter: MetaGraphContracts5.Comment.Comments.Request.GetQuery.LiveFilter?
-        public var order: MetaGraphContracts5.Comment.Comments.Request.GetQuery.Order?
-        public var since: String?
+        public var type: String?
 
-        public init(
-            filter: MetaGraphContracts5.Comment.Comments.Request.GetQuery.Filter? = nil,
-            liveFilter: MetaGraphContracts5.Comment.Comments.Request.GetQuery.LiveFilter? = nil,
-            order: MetaGraphContracts5.Comment.Comments.Request.GetQuery.Order? = nil,
-            since: String? = nil
-        ) {
-            self.filter = filter
-            self.liveFilter = liveFilter
-            self.order = order
-            self.since = since
+        public init(type: String? = nil) {
+            self.type = type
         }
     }
 }
 
-extension MetaGraphContracts5.Comment.Comments.Request {
+extension MetaGraphContracts5.Application.Accounts.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var attachmentId: String?
-        public var attachmentShareUrl: String?
-        public var attachmentUrl: String?
-        public var commentPrivacyValue: MetaGraphContracts5.Comment.Comments.Request.Create.CommentPrivacyValue?
-        public var facepileMentionedIds: [String]?
-        public var feedbackSource: String?
-        public var isOffline: Bool?
-        public var message: String?
-        public var nectarModule: String?
-        public var objectId: String?
-        public var parentCommentId: [String: String]?
-        public var text: String?
-        public var tracking: String?
+        public var installed: Bool?
+        public var minor: Bool?
+        public var name: String?
+        public var ownerAccessToken: String?
+        public var permissions: Meta.Graph.Encoded<[Meta.Graph.Permission]>?
+        public var type: String?
+        public var uid: Int64?
 
         public init(
-            attachmentId: String? = nil,
-            attachmentShareUrl: String? = nil,
-            attachmentUrl: String? = nil,
-            commentPrivacyValue: MetaGraphContracts5.Comment.Comments.Request.Create.CommentPrivacyValue? = nil,
-            facepileMentionedIds: [String]? = nil,
-            feedbackSource: String? = nil,
-            isOffline: Bool? = nil,
-            message: String? = nil,
-            nectarModule: String? = nil,
-            objectId: String? = nil,
-            parentCommentId: [String: String]? = nil,
-            text: String? = nil,
-            tracking: String? = nil
+            installed: Bool? = nil,
+            minor: Bool? = nil,
+            name: String? = nil,
+            ownerAccessToken: String? = nil,
+            permissions: Meta.Graph.Encoded<[Meta.Graph.Permission]>? = nil,
+            type: String? = nil,
+            uid: Int64? = nil
         ) {
-            self.attachmentId = attachmentId
-            self.attachmentShareUrl = attachmentShareUrl
-            self.attachmentUrl = attachmentUrl
-            self.commentPrivacyValue = commentPrivacyValue
-            self.facepileMentionedIds = facepileMentionedIds
-            self.feedbackSource = feedbackSource
-            self.isOffline = isOffline
-            self.message = message
-            self.nectarModule = nectarModule
-            self.objectId = objectId
-            self.parentCommentId = parentCommentId
-            self.text = text
-            self.tracking = tracking
+            self.installed = installed
+            self.minor = minor
+            self.name = name
+            self.ownerAccessToken = ownerAccessToken
+            self.permissions = permissions
+            self.type = type
+            self.uid = uid
         }
     }
 }
 
-extension MetaGraphContracts5.Comment.Comments.Request.GetQuery.Filter {
-    public var description: String { rawValue }
-}
+extension MetaGraphContracts5.Application.Accounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var uid: Int64
+        public var type: String?
 
-extension MetaGraphContracts5.Comment.Comments.Request.GetQuery.LiveFilter {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts5.Comment.Comments.Request.GetQuery.Order {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts5.Comment.Comments.Request.GetQuery {
-    public enum Filter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case stream
-        case toplevel
-    }
-}
-
-extension MetaGraphContracts5.Comment.Comments.Request.GetQuery {
-    public enum LiveFilter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case filterLowQuality = "filter_low_quality"
-        case noFilter = "no_filter"
-    }
-}
-
-extension MetaGraphContracts5.Comment.Comments.Request.GetQuery {
-    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case chronological
-        case reverseChronological = "reverse_chronological"
-    }
-}
-
-extension MetaGraphContracts5.Comment.Comments.Request.Create.CommentPrivacyValue {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts5.Comment.Comments.Request.Create {
-    public enum CommentPrivacyValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case declinedByAdminAssistant = "DECLINED_BY_ADMIN_ASSISTANT"
-        case defaultPrivacy = "DEFAULT_PRIVACY"
-        case friendsAndPostOwner = "FRIENDS_AND_POST_OWNER"
-        case friendsOnly = "FRIENDS_ONLY"
-        case graphqlMultipleValueHackDoNotUse = "GRAPHQL_MULTIPLE_VALUE_HACK_DO_NOT_USE"
-        case ownerOrCommenter = "OWNER_OR_COMMENTER"
-        case pendingApproval = "PENDING_APPROVAL"
-        case privateConversationParticipantsOnly = "PRIVATE_CONVERSATION_PARTICIPANTS_ONLY"
-        case removedByAdminAssistant = "REMOVED_BY_ADMIN_ASSISTANT"
-        case sideConversation = "SIDE_CONVERSATION"
-        case sideConversationAndPostOwner = "SIDE_CONVERSATION_AND_POST_OWNER"
-        case spotlightTab = "SPOTLIGHT_TAB"
+        public init(uid: Int64, type: String? = nil) {
+            self.uid = uid
+            self.type = type
+        }
     }
 }

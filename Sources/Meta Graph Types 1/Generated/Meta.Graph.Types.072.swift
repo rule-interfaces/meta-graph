@@ -26,11 +26,31 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BrandedContentShadowIGUserID: Hashable, Sendable, JSON.Coded {
+    public struct CreatorAssetCreative: Hashable, Sendable, JSON.Coded {
         public var id: String?
+        public var imageUrl: String?
+        public var moderationStatus: String?
+        public var productItemRetailerId: String?
+        public var productUrl: String?
+        public var retailerId: String?
+        public var videoUrl: String?
 
-        public init(id: String? = nil) {
+        public init(
+            id: String? = nil,
+            imageUrl: String? = nil,
+            moderationStatus: String? = nil,
+            productItemRetailerId: String? = nil,
+            productUrl: String? = nil,
+            retailerId: String? = nil,
+            videoUrl: String? = nil
+        ) {
             self.id = id
+            self.imageUrl = imageUrl
+            self.moderationStatus = moderationStatus
+            self.productItemRetailerId = productItemRetailerId
+            self.productUrl = productUrl
+            self.retailerId = retailerId
+            self.videoUrl = videoUrl
         }
     }
 }

@@ -23,38 +23,24 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
+public import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public struct Stats: Sendable {
+    public struct SharedAgencies: Sendable {
         package let contract: MetaGraphContracts.API
         package let offlineConversionDataSetId: String
     }
 }
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public var stats: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Stats { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
+    public var sharedAgencies: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.SharedAgencies { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Stats {
-    public func get(
-        aggrTime: MetaGraphContracts7.Offline.Conversion.Data.Set.Stats.Request.GetQuery.AggrTime? = nil,
-        end: Int64? = nil,
-        granularity: MetaGraphContracts7.Offline.Conversion.Data.Set.Stats.Request.GetQuery.Granularity? = nil,
-        skipEmptyValues: Bool? = nil,
-        start: Int64? = nil,
-        userTimezoneId: Int64? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.offline.conversion.data.set.stats.get(
+extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.SharedAgencies {
+    public func get(actionSource: MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery.ActionSource) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.offline.conversion.data.set.sharedAgencies.get(
             offlineConversionDataSetId: self.offlineConversionDataSetId,
-            MetaGraphContracts7.Offline.Conversion.Data.Set.Stats.Request.GetQuery(
-                aggrTime: aggrTime,
-                end: end,
-                granularity: granularity,
-                skipEmptyValues: skipEmptyValues,
-                start: start,
-                userTimezoneId: userTimezoneId
-            )
+            MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery(actionSource: actionSource)
         )
     }
 }

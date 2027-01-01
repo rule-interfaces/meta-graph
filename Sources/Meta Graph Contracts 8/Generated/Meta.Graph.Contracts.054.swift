@@ -29,57 +29,50 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.MyTopProducts.Insights {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct FlightItem: FlightItem.Interface, Sendable {
+    public struct MyTopProducts: MyTopProducts.Interface, Sendable {
         public protocol Interface {
-            func get(
-                productCatalogFlightItemId: String,
-                _ query: MetaGraphContracts8.ProductCatalog.FlightItem.Request.GetQuery
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogFlightItemGet
+            func get(myTopProductsId: String, _ query: MetaGraphContracts8.MyTopProducts.Insights.MyTopProducts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.FlightItem: HTTP.Interface {}
+extension MetaGraphContracts8.MyTopProducts.Insights.MyTopProducts: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.FlightItem.Get: HTTP.Operation {
+extension MetaGraphContracts8.MyTopProducts.Insights.MyTopProducts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogFlightItemId
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.FlightItem.Request.GetQuery.self)
+        \.myTopProductsId
+        "insights/my-top-products"
+        HTTP.Query.form(MetaGraphContracts8.MyTopProducts.Insights.MyTopProducts.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.FlightItem {
+extension MetaGraphContracts8.MyTopProducts.Insights.MyTopProducts {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductCatalog.FlightItem.Request {
+extension MetaGraphContracts8.MyTopProducts.Insights.MyTopProducts.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var displayFormat: MetaGraphContracts8.ProductCatalog.FlightItem.Request.GetQuery.DisplayFormat?
+        public var category: String
+        public var country: String?
+        public var datePreset: String?
+        public var entity: String?
+        public var sortBy: String?
 
-        public init(displayFormat: MetaGraphContracts8.ProductCatalog.FlightItem.Request.GetQuery.DisplayFormat? = nil) {
-            self.displayFormat = displayFormat
+        public init(category: String, country: String? = nil, datePreset: String? = nil, entity: String? = nil, sortBy: String? = nil) {
+            self.category = category
+            self.country = country
+            self.datePreset = datePreset
+            self.entity = entity
+            self.sortBy = sortBy
         }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.FlightItem.Request.GetQuery.DisplayFormat {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductCatalog.FlightItem.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
     }
 }

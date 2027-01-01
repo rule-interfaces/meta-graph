@@ -21,81 +21,70 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct IGUserForm: Hashable, Sendable, Form.Coded {
-        public var id: String
-        public var biography: String?
-        public var businessDiscovery: Meta.Graph.Looped<Meta.Graph.IGUserForm>?
-        public var collaborativeMediaSearch: Meta.Graph.ShadowIGUserCollaborativeMediaForm?
-        public var followersCount: Int64?
-        public var followsCount: Int64?
-        public var hasProfilePic: Bool?
-        public var igId: Int64?
-        public var isPublished: Bool?
-        public var legacyInstagramUserId: String?
-        public var mediaCount: Int64?
-        public var mentionedComment: Meta.Graph.IGCommentForm?
-        public var mentionedMedia: Meta.Graph.IGMediaForm?
-        public var miniShopStorefront: Meta.Graph.ShopForm?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PartnerStudy: Hashable, Sendable, JSON.Coded {
+        public var additionalInfo: String?
+        public var brand: String?
+        public var clientName: String?
+        public var emails: String?
+        public var id: String?
+        public var inputIds: [String]?
+        public var isExport: Bool?
+        public var liftStudy: Meta.Graph.Indirect<Meta.Graph.AdStudy>?
+        public var location: String?
+        public var matchFileDs: String?
         public var name: String?
-        public var ownerBusiness: Meta.Graph.BusinessForm?
-        public var profilePictureUrl: String?
-        public var shoppingProductTagEligibility: Bool?
-        public var shoppingReviewStatus: String?
-        public var username: String?
-        public var website: String?
+        public var partnerDefinedId: String?
+        public var partnerHouseholdGraphDatasetId: String?
+        public var status: String?
+        public var studyEndDate: String?
+        public var studyStartDate: String?
+        public var studyType: String?
+        public var submitDate: String?
 
-        @inline(never)
         public init(
-            id: String,
-            biography: String? = nil,
-            businessDiscovery: Meta.Graph.Looped<Meta.Graph.IGUserForm>? = nil,
-            collaborativeMediaSearch: Meta.Graph.ShadowIGUserCollaborativeMediaForm? = nil,
-            followersCount: Int64? = nil,
-            followsCount: Int64? = nil,
-            hasProfilePic: Bool? = nil,
-            igId: Int64? = nil,
-            isPublished: Bool? = nil,
-            legacyInstagramUserId: String? = nil,
-            mediaCount: Int64? = nil,
-            mentionedComment: Meta.Graph.IGCommentForm? = nil,
-            mentionedMedia: Meta.Graph.IGMediaForm? = nil,
-            miniShopStorefront: Meta.Graph.ShopForm? = nil,
+            additionalInfo: String? = nil,
+            brand: String? = nil,
+            clientName: String? = nil,
+            emails: String? = nil,
+            id: String? = nil,
+            inputIds: [String]? = nil,
+            isExport: Bool? = nil,
+            liftStudy: Meta.Graph.Indirect<Meta.Graph.AdStudy>? = nil,
+            location: String? = nil,
+            matchFileDs: String? = nil,
             name: String? = nil,
-            ownerBusiness: Meta.Graph.BusinessForm? = nil,
-            profilePictureUrl: String? = nil,
-            shoppingProductTagEligibility: Bool? = nil,
-            shoppingReviewStatus: String? = nil,
-            username: String? = nil,
-            website: String? = nil
+            partnerDefinedId: String? = nil,
+            partnerHouseholdGraphDatasetId: String? = nil,
+            status: String? = nil,
+            studyEndDate: String? = nil,
+            studyStartDate: String? = nil,
+            studyType: String? = nil,
+            submitDate: String? = nil
         ) {
+            self.additionalInfo = additionalInfo
+            self.brand = brand
+            self.clientName = clientName
+            self.emails = emails
             self.id = id
-            self.biography = biography
-            self.businessDiscovery = businessDiscovery
-            self.collaborativeMediaSearch = collaborativeMediaSearch
-            self.followersCount = followersCount
-            self.followsCount = followsCount
-            self.hasProfilePic = hasProfilePic
-            self.igId = igId
-            self.isPublished = isPublished
-            self.legacyInstagramUserId = legacyInstagramUserId
-            self.mediaCount = mediaCount
-            self.mentionedComment = mentionedComment
-            self.mentionedMedia = mentionedMedia
-            self.miniShopStorefront = miniShopStorefront
+            self.inputIds = inputIds
+            self.isExport = isExport
+            self.liftStudy = liftStudy
+            self.location = location
+            self.matchFileDs = matchFileDs
             self.name = name
-            self.ownerBusiness = ownerBusiness
-            self.profilePictureUrl = profilePictureUrl
-            self.shoppingProductTagEligibility = shoppingProductTagEligibility
-            self.shoppingReviewStatus = shoppingReviewStatus
-            self.username = username
-            self.website = website
+            self.partnerDefinedId = partnerDefinedId
+            self.partnerHouseholdGraphDatasetId = partnerHouseholdGraphDatasetId
+            self.status = status
+            self.studyEndDate = studyEndDate
+            self.studyStartDate = studyStartDate
+            self.studyType = studyType
+            self.submitDate = submitDate
         }
     }
 }

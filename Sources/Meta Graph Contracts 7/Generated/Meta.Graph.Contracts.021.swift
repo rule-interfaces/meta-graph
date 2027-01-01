@@ -21,31 +21,102 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
 extension MetaGraphContracts7 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct LifeEvent: LifeEvent.Interface, Sendable {
+    public struct FundraiserPersonToCharity: FundraiserPersonToCharity.Interface, Sendable {
         public protocol Interface {
-            var likes: MetaGraphContracts7.LifeEvent.Likes { get }
-            func get(lifeEventId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.LifeEvent
+            var donations: MetaGraphContracts7.FundraiserPersonToCharity.Donations { get }
+            var externalDonations: MetaGraphContracts7.FundraiserPersonToCharity.ExternalDonations { get }
+            func get(fundraiserPersonToCharityId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.FundraiserPersonToCharity
+            func update(
+                fundraiserPersonToCharityId: String,
+                _ request: MetaGraphContracts7.FundraiserPersonToCharity.Request.Update
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.FundraiserPersonToCharity
+            func endFundraiser(fundraiserPersonToCharityId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.LifeEvent: HTTP.Interface {}
+extension MetaGraphContracts7.FundraiserPersonToCharity: HTTP.Interface {}
 
-extension MetaGraphContracts7.LifeEvent.Get: HTTP.Operation {
+extension MetaGraphContracts7.FundraiserPersonToCharity.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.lifeEventId
+        \.fundraiserPersonToCharityId
+    }
+}
+
+extension MetaGraphContracts7.FundraiserPersonToCharity.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.fundraiserPersonToCharityId
+        HTTP.Body.form(MetaGraphContracts7.FundraiserPersonToCharity.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts7.FundraiserPersonToCharity.EndFundraiser: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.fundraiserPersonToCharityId
+        "end_fundraiser"
+    }
+}
+
+extension MetaGraphContracts7.FundraiserPersonToCharity {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.FundraiserPersonToCharity.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var description: String?
+        public var endTime: String?
+        public var externalEventName: String?
+        public var externalEventStartTime: String?
+        public var externalEventUri: String?
+        public var externalFundraiserUri: String?
+        public var externalId: String?
+        public var goalAmount: Int64?
+        public var name: String?
+
+        public init(
+            description: String? = nil,
+            endTime: String? = nil,
+            externalEventName: String? = nil,
+            externalEventStartTime: String? = nil,
+            externalEventUri: String? = nil,
+            externalFundraiserUri: String? = nil,
+            externalId: String? = nil,
+            goalAmount: Int64? = nil,
+            name: String? = nil
+        ) {
+            self.description = description
+            self.endTime = endTime
+            self.externalEventName = externalEventName
+            self.externalEventStartTime = externalEventStartTime
+            self.externalEventUri = externalEventUri
+            self.externalFundraiserUri = externalFundraiserUri
+            self.externalId = externalId
+            self.goalAmount = goalAmount
+            self.name = name
+        }
     }
 }

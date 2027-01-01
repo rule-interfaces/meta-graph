@@ -21,26 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogEventStats {
-    public struct EventStats: Sendable {
+extension Meta.Graph.Path.ProductCatalog {
+    public struct ProductCatalogEventStats: Sendable {
         package let contract: MetaGraphContracts.API
         package let productCatalogEventStatsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogEventStats {
-    public var eventStats: Meta.Graph.Path.ProductCatalog.ProductCatalogEventStats.EventStats { .init(contract: contract, productCatalogEventStatsId: productCatalogEventStatsId) }
-}
-
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogEventStats.EventStats {
-    public func get(breakdowns: String? = nil, datePreset: String? = nil, fields: String? = nil, summary: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.productCatalog.eventStats.eventStats.get(
-            productCatalogEventStatsId: self.productCatalogEventStatsId,
-            MetaGraphContracts8.ProductCatalog.EventStats.EventStats.Request.GetQuery(breakdowns: breakdowns, datePreset: datePreset, fields: fields, summary: summary)
-        )
+extension Meta.Graph.Path.ProductCatalog {
+    public func productCatalogEventStats(_ productCatalogEventStatsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogEventStats {
+        .init(contract: contract, productCatalogEventStatsId: productCatalogEventStatsId)
     }
 }

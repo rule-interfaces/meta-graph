@@ -21,33 +21,87 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct MessengerProfile: Sendable {
+    public struct Media: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var messengerProfile: Meta.Graph.Path.Ig.IgUser.MessengerProfile { .init(contract: contract, igUserId: igUserId) }
+    public var media: Meta.Graph.Path.Ig.IgUser.Media { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.MessengerProfile {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.messengerProfile.get(igUserId: self.igUserId) }
-
-    public func create(iceBreakers: [[String: String]]? = nil, persistentMenu: [[String: String]]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUserMessengerProfile {
-        try await self.contract.ig.user.messengerProfile.create(
-            igUserId: self.igUserId,
-            MetaGraphContracts6.Ig.User.MessengerProfile.Request.Create(iceBreakers: iceBreakers, persistentMenu: persistentMenu)
-        )
+extension Meta.Graph.Path.Ig.IgUser.Media {
+    public func list(since: String? = nil, until: String? = nil, fields: Meta.Graph.Joined<String>? = nil, limit: Int64? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGMediaList {
+        try await self.contract.ig.user.media.list(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.Media.Request.ListQuery(since: since, until: until, fields: fields, limit: limit))
     }
 
-    public func delete(fields: [MetaGraphContracts6.Ig.User.MessengerProfile.Request.DeleteQuery.FieldsValue]) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.messengerProfile.delete(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.MessengerProfile.Request.DeleteQuery(fields: fields))
+    public func create(
+        altText: String? = nil,
+        audioConfiguration: String? = nil,
+        audioName: String? = nil,
+        brandedContentSponsorIds: Meta.Graph.Encoded<[Int64]>? = nil,
+        caption: String? = nil,
+        children: Meta.Graph.Encoded<[String]>? = nil,
+        collaborators: Meta.Graph.Encoded<[String]>? = nil,
+        coverUrl: String? = nil,
+        crossPostToThreads: Bool? = nil,
+        imageUrl: String? = nil,
+        isAiGenerated: Bool? = nil,
+        isCarouselItem: Bool? = nil,
+        isCommentPromptUsed: Bool? = nil,
+        isPaidPartnership: Bool? = nil,
+        isPollDurationExtended: Bool? = nil,
+        locationId: String? = nil,
+        mediaType: String? = nil,
+        pollAttachment: String? = nil,
+        productTags: Meta.Graph.Encoded<[JSON]>? = nil,
+        shareToFeed: Bool? = nil,
+        showIgLink: Bool? = nil,
+        thumbOffset: String? = nil,
+        title: String? = nil,
+        trialParams: Meta.Graph.Encoded<JSON>? = nil,
+        uploadType: String? = nil,
+        userTags: Meta.Graph.Encoded<[JSON]>? = nil,
+        videoUrl: String? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.IGMedia {
+        try await self.contract.ig.user.media.create(
+            igUserId: self.igUserId,
+            MetaGraphContracts7.Ig.User.Media.Request.Create(
+                altText: altText,
+                audioConfiguration: audioConfiguration,
+                audioName: audioName,
+                brandedContentSponsorIds: brandedContentSponsorIds,
+                caption: caption,
+                children: children,
+                collaborators: collaborators,
+                coverUrl: coverUrl,
+                crossPostToThreads: crossPostToThreads,
+                imageUrl: imageUrl,
+                isAiGenerated: isAiGenerated,
+                isCarouselItem: isCarouselItem,
+                isCommentPromptUsed: isCommentPromptUsed,
+                isPaidPartnership: isPaidPartnership,
+                isPollDurationExtended: isPollDurationExtended,
+                locationId: locationId,
+                mediaType: mediaType,
+                pollAttachment: pollAttachment,
+                productTags: productTags,
+                shareToFeed: shareToFeed,
+                showIgLink: showIgLink,
+                thumbOffset: thumbOffset,
+                title: title,
+                trialParams: trialParams,
+                uploadType: uploadType,
+                userTags: userTags,
+                videoUrl: videoUrl
+            )
+        )
     }
 }

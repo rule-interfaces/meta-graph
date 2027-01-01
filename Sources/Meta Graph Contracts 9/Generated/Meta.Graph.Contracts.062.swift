@@ -23,17 +23,31 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.Shadow {
+extension MetaGraphContracts9.ProductCatalog.Professional {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Ig: Ig.Interface, Sendable {
+    public struct Services: Services.Interface, Sendable {
         public protocol Interface {
-            var hashtag: MetaGraphContracts9.Shadow.Ig.Hashtag { get }
-            var mediaBuilder: MetaGraphContracts9.Shadow.Ig.MediaBuilder { get }
-            var scheduledMedia: MetaGraphContracts9.Shadow.Ig.ScheduledMedia { get }
+            var item: MetaGraphContracts9.ProductCatalog.Professional.Services.Item { get }
+            func professionalServices(productCatalogProfessionalServicesId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProfessionalServicesPost
         }
     }
 }
 
-extension MetaGraphContracts9.Shadow.Ig: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Professional.Services: HTTP.Interface {}
+
+extension MetaGraphContracts9.ProductCatalog.Professional.Services.ProfessionalServices: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productCatalogProfessionalServicesId
+        "professional_services"
+    }
+}

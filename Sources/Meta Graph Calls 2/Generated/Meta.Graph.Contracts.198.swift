@@ -22,42 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Image {
-    public struct ImageCopyright: Sendable {
+    public struct ReferenceMatch: Sendable {
         package let contract: MetaGraphContracts.API
-        package let imageCopyrightId: String
     }
 }
 
 extension Meta.Graph.Path.Image {
-    public func imageCopyright(_ imageCopyrightId: String) -> Meta.Graph.Path.Image.ImageCopyright { .init(contract: contract, imageCopyrightId: imageCopyrightId) }
-}
-
-extension Meta.Graph.Path.Image.ImageCopyright {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ImageCopyright { try await self.contract.image.copyright.get(imageCopyrightId: self.imageCopyrightId) }
-
-    public func update(
-        artist: String? = nil,
-        creator: String? = nil,
-        customId: String? = nil,
-        description: String? = nil,
-        geoOwnership: [MetaGraphContracts7.Image.Copyright.Request.Update.GeoOwnership]? = nil,
-        originalContentCreationDate: Int64? = nil,
-        title: String? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ImageCopyright {
-        try await self.contract.image.copyright.update(
-            imageCopyrightId: self.imageCopyrightId,
-            MetaGraphContracts7.Image.Copyright.Request.Update(
-                artist: artist,
-                creator: creator,
-                customId: customId,
-                description: description,
-                geoOwnership: geoOwnership,
-                originalContentCreationDate: originalContentCreationDate,
-                title: title
-            )
-        )
-    }
+    public var referenceMatch: Meta.Graph.Path.Image.ReferenceMatch { .init(contract: contract) }
 }

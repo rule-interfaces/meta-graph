@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,39 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Live.Video {
+extension MetaGraphContracts7.Group {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BlockedUsers: BlockedUsers.Interface, Sendable {
+    public struct Albums: Albums.Interface, Sendable {
         public protocol Interface {
-            func get(liveVideoId: String, _ query: MetaGraphContracts7.Live.Video.BlockedUsers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(groupId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Live.Video.BlockedUsers: HTTP.Interface {}
+extension MetaGraphContracts7.Group.Albums: HTTP.Interface {}
 
-extension MetaGraphContracts7.Live.Video.BlockedUsers.Get: HTTP.Operation {
+extension MetaGraphContracts7.Group.Albums.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.liveVideoId
-        "blocked_users"
-        HTTP.Query.form(MetaGraphContracts7.Live.Video.BlockedUsers.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts7.Live.Video.BlockedUsers {
-    public enum Request {}
-}
-
-extension MetaGraphContracts7.Live.Video.BlockedUsers.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var uid: String?
-
-        public init(uid: String? = nil) {
-            self.uid = uid
-        }
+        \.groupId
+        "albums"
     }
 }

@@ -31,7 +31,6 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts1.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -98,9 +97,9 @@ extension MetaGraphContracts1.Ad.Account.AssignedUsers.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
         public var user: Int64
-        public var tasks: [MetaGraphContracts1.Ad.Account.AssignedUsers.Request.Create.Tasks]?
+        public var tasks: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.AssignedUsers.Request.Create.Tasks]>?
 
-        public init(user: Int64, tasks: [MetaGraphContracts1.Ad.Account.AssignedUsers.Request.Create.Tasks]? = nil) {
+        public init(user: Int64, tasks: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.AssignedUsers.Request.Create.Tasks]>? = nil) {
             self.user = user
             self.tasks = tasks
         }
@@ -119,15 +118,39 @@ extension MetaGraphContracts1.Ad.Account.AssignedUsers.Request {
 }
 
 extension MetaGraphContracts1.Ad.Account.AssignedUsers.Request.Create.Tasks {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "AA_ANALYZE": .aaAnalyze
+            case "ADVERTISE": .advertise
+            case "ANALYZE": .analyze
+            case "DRAFT": .draft
+            case "MANAGE": .manage
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .aaAnalyze: "AA_ANALYZE"
+        case .advertise: "ADVERTISE"
+        case .analyze: "ANALYZE"
+        case .draft: "DRAFT"
+        case .manage: "MANAGE"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.AssignedUsers.Request.Create {
-    public enum Tasks: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case aaAnalyze = "AA_ANALYZE"
-        case advertise = "ADVERTISE"
-        case analyze = "ANALYZE"
-        case draft = "DRAFT"
-        case manage = "MANAGE"
+    public enum Tasks: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case aaAnalyze
+        case advertise
+        case analyze
+        case draft
+        case manage
+        case other(String)
     }
 }

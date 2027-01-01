@@ -26,88 +26,61 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OpenBridgeConfiguration: Hashable, Sendable, JSON.Coded {
-        public var active: Bool?
-        public var associatedSgwDataSourceId: String?
-        public var blockedEventTypes: [String]?
-        public var blockedWebsites: [String]?
-        public var browserAgent: [String]?
-        public var capiPublishingState: String?
-        public var cloudProvider: String?
-        public var cloudRegion: String?
-        public var destinationId: String?
-        public var endpoint: String?
-        public var eventEnrichmentAdvertiserState: String?
-        public var eventEnrichmentMetaState: String?
-        public var eventEnrichmentState: String?
-        public var fallbackDomain: String?
-        public var hostBusinessId: String?
+    public struct AnalyticsSegment: Hashable, Sendable, JSON.Coded {
+        public var customAudienceIneligiblityReasons: [String]?
+        public var description: String?
+        public var estimatedCustomAudienceSize: Int64?
+        public var eventInfoRules: [JSON]?
+        public var eventRules: [JSON]?
+        public var filterSet: String?
+        public var hasDemographicRules: Bool?
         public var id: String?
-        public var instanceId: String?
-        public var instanceVersion: String?
-        public var isSgwInstance: Bool?
-        public var isSgwPixelFromMetaPixel: Bool?
-        public var mpcFallbackDomain: String?
-        public var partnerName: String?
-        public var pixelId: String?
-        public var sgwAccountId: String?
-        public var sgwInstanceUrl: String?
-        public var sgwPixelId: String?
+        public var isAllUser: Bool?
+        public var isEligibleForPushCampaign: Bool?
+        public var isInternal: Bool?
+        public var name: String?
+        public var percentileRules: [JSON]?
+        public var timeLastSeen: Int64?
+        public var timeLastUpdated: Int64?
+        public var userPropertyRules: [JSON]?
+        public var webParamRules: [JSON]?
 
         public init(
-            active: Bool? = nil,
-            associatedSgwDataSourceId: String? = nil,
-            blockedEventTypes: [String]? = nil,
-            blockedWebsites: [String]? = nil,
-            browserAgent: [String]? = nil,
-            capiPublishingState: String? = nil,
-            cloudProvider: String? = nil,
-            cloudRegion: String? = nil,
-            destinationId: String? = nil,
-            endpoint: String? = nil,
-            eventEnrichmentAdvertiserState: String? = nil,
-            eventEnrichmentMetaState: String? = nil,
-            eventEnrichmentState: String? = nil,
-            fallbackDomain: String? = nil,
-            hostBusinessId: String? = nil,
+            customAudienceIneligiblityReasons: [String]? = nil,
+            description: String? = nil,
+            estimatedCustomAudienceSize: Int64? = nil,
+            eventInfoRules: [JSON]? = nil,
+            eventRules: [JSON]? = nil,
+            filterSet: String? = nil,
+            hasDemographicRules: Bool? = nil,
             id: String? = nil,
-            instanceId: String? = nil,
-            instanceVersion: String? = nil,
-            isSgwInstance: Bool? = nil,
-            isSgwPixelFromMetaPixel: Bool? = nil,
-            mpcFallbackDomain: String? = nil,
-            partnerName: String? = nil,
-            pixelId: String? = nil,
-            sgwAccountId: String? = nil,
-            sgwInstanceUrl: String? = nil,
-            sgwPixelId: String? = nil
+            isAllUser: Bool? = nil,
+            isEligibleForPushCampaign: Bool? = nil,
+            isInternal: Bool? = nil,
+            name: String? = nil,
+            percentileRules: [JSON]? = nil,
+            timeLastSeen: Int64? = nil,
+            timeLastUpdated: Int64? = nil,
+            userPropertyRules: [JSON]? = nil,
+            webParamRules: [JSON]? = nil
         ) {
-            self.active = active
-            self.associatedSgwDataSourceId = associatedSgwDataSourceId
-            self.blockedEventTypes = blockedEventTypes
-            self.blockedWebsites = blockedWebsites
-            self.browserAgent = browserAgent
-            self.capiPublishingState = capiPublishingState
-            self.cloudProvider = cloudProvider
-            self.cloudRegion = cloudRegion
-            self.destinationId = destinationId
-            self.endpoint = endpoint
-            self.eventEnrichmentAdvertiserState = eventEnrichmentAdvertiserState
-            self.eventEnrichmentMetaState = eventEnrichmentMetaState
-            self.eventEnrichmentState = eventEnrichmentState
-            self.fallbackDomain = fallbackDomain
-            self.hostBusinessId = hostBusinessId
+            self.customAudienceIneligiblityReasons = customAudienceIneligiblityReasons
+            self.description = description
+            self.estimatedCustomAudienceSize = estimatedCustomAudienceSize
+            self.eventInfoRules = eventInfoRules
+            self.eventRules = eventRules
+            self.filterSet = filterSet
+            self.hasDemographicRules = hasDemographicRules
             self.id = id
-            self.instanceId = instanceId
-            self.instanceVersion = instanceVersion
-            self.isSgwInstance = isSgwInstance
-            self.isSgwPixelFromMetaPixel = isSgwPixelFromMetaPixel
-            self.mpcFallbackDomain = mpcFallbackDomain
-            self.partnerName = partnerName
-            self.pixelId = pixelId
-            self.sgwAccountId = sgwAccountId
-            self.sgwInstanceUrl = sgwInstanceUrl
-            self.sgwPixelId = sgwPixelId
+            self.isAllUser = isAllUser
+            self.isEligibleForPushCampaign = isEligibleForPushCampaign
+            self.isInternal = isInternal
+            self.name = name
+            self.percentileRules = percentileRules
+            self.timeLastSeen = timeLastSeen
+            self.timeLastUpdated = timeLastUpdated
+            self.userPropertyRules = userPropertyRules
+            self.webParamRules = webParamRules
         }
     }
 }

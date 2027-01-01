@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct AppInstalledGroups: Sendable {
@@ -38,6 +38,6 @@ extension Meta.Graph.Path.ApplicationStep {
 
 extension Meta.Graph.Path.ApplicationStep.AppInstalledGroups {
     public func get(groupId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.application.appInstalledGroups.get(applicationId: self.applicationId, MetaGraphContracts4.Application.AppInstalledGroups.Request.GetQuery(groupId: groupId))
+        try await self.contract.application.appInstalledGroups.get(applicationId: self.applicationId, MetaGraphContracts5.Application.AppInstalledGroups.Request.GetQuery(groupId: groupId))
     }
 }

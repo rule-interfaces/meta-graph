@@ -26,42 +26,12 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCampaignLearningStageInfo: Hashable, Sendable, JSON.Coded {
-        public var attributionWindows: [String]?
-        public var conversions: Int64?
-        public var currentBudgetPrediction: JSON?
-        public var dynamicLpConversionsThreshold: Int64?
-        public var dynamicLpDaysThreshold: Int64?
-        public var dynamicLpStatus: String?
-        public var isOneToOneCboBudget: Bool?
-        public var lastSigEditTs: Int64?
-        public var recommendedBudgetPrediction: JSON?
-        public var sigeditRemoval: Bool?
+    public struct AdAsyncRequestSetNotificationResult: Hashable, Sendable, JSON.Coded {
+        public var response: String?
         public var status: String?
 
-        public init(
-            attributionWindows: [String]? = nil,
-            conversions: Int64? = nil,
-            currentBudgetPrediction: JSON? = nil,
-            dynamicLpConversionsThreshold: Int64? = nil,
-            dynamicLpDaysThreshold: Int64? = nil,
-            dynamicLpStatus: String? = nil,
-            isOneToOneCboBudget: Bool? = nil,
-            lastSigEditTs: Int64? = nil,
-            recommendedBudgetPrediction: JSON? = nil,
-            sigeditRemoval: Bool? = nil,
-            status: String? = nil
-        ) {
-            self.attributionWindows = attributionWindows
-            self.conversions = conversions
-            self.currentBudgetPrediction = currentBudgetPrediction
-            self.dynamicLpConversionsThreshold = dynamicLpConversionsThreshold
-            self.dynamicLpDaysThreshold = dynamicLpDaysThreshold
-            self.dynamicLpStatus = dynamicLpStatus
-            self.isOneToOneCboBudget = isOneToOneCboBudget
-            self.lastSigEditTs = lastSigEditTs
-            self.recommendedBudgetPrediction = recommendedBudgetPrediction
-            self.sigeditRemoval = sigeditRemoval
+        public init(response: String? = nil, status: String? = nil) {
+            self.response = response
             self.status = status
         }
     }

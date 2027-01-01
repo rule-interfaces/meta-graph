@@ -26,15 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessagingFeatureStatus: Hashable, Sendable, JSON.Coded {
-        public var hopV2: Bool?
-        public var igMultiApp: Bool?
-        public var msgrMultiApp: Bool?
+    public struct HighDemandPeriodTimeSuggestionWeeklySegment: Hashable, Sendable, JSON.Coded {
+        public var days: [String]?
+        public var endMinute: Int64?
+        public var startMinute: Int64?
+        public var timezoneType: String?
 
-        public init(hopV2: Bool? = nil, igMultiApp: Bool? = nil, msgrMultiApp: Bool? = nil) {
-            self.hopV2 = hopV2
-            self.igMultiApp = igMultiApp
-            self.msgrMultiApp = msgrMultiApp
+        public init(days: [String]? = nil, endMinute: Int64? = nil, startMinute: Int64? = nil, timezoneType: String? = nil) {
+            self.days = days
+            self.endMinute = endMinute
+            self.startMinute = startMinute
+            self.timezoneType = timezoneType
         }
     }
 }

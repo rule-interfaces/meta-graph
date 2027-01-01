@@ -22,24 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog.Media {
-    public struct ProductCatalogMediaTitles: Sendable {
+    public struct ProductCatalogMediaTitle: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogMediaTitlesId: String
+        package let productCatalogMediaTitleId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog.Media {
-    public func productCatalogMediaTitles(_ productCatalogMediaTitlesId: String) -> Meta.Graph.Path.ProductCatalog.Media.ProductCatalogMediaTitles {
-        .init(contract: contract, productCatalogMediaTitlesId: productCatalogMediaTitlesId)
+    public func productCatalogMediaTitle(_ productCatalogMediaTitleId: String) -> Meta.Graph.Path.ProductCatalog.Media.ProductCatalogMediaTitle {
+        .init(contract: contract, productCatalogMediaTitleId: productCatalogMediaTitleId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.Media.ProductCatalogMediaTitles {
-    public func mediaTitles() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogMediaTitlesPost {
-        try await self.contract.productCatalog.media.titles.mediaTitles(productCatalogMediaTitlesId: self.productCatalogMediaTitlesId)
+extension Meta.Graph.Path.ProductCatalog.Media.ProductCatalogMediaTitle {
+    public func delete() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogMediaTitleDelete {
+        try await self.contract.productCatalog.media.title.delete(productCatalogMediaTitleId: self.productCatalogMediaTitleId)
     }
 }

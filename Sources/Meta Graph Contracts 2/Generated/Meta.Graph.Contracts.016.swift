@@ -21,95 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Account.CreationRequest {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AdsDataset: AdsDataset.Interface, Sendable {
+    public struct Adaccounts: Adaccounts.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.AdsDataset.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(businessId: String, _ request: MetaGraphContracts2.Business.AdsDataset.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func get(adAccountCreationRequestId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.AdsDataset: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Account.CreationRequest.Adaccounts: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.AdsDataset.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Account.CreationRequest.Adaccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "ads_dataset"
-        HTTP.Query.form(MetaGraphContracts2.Business.AdsDataset.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.AdsDataset.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessId
-        "ads_dataset"
-        HTTP.Body.form(MetaGraphContracts2.Business.AdsDataset.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.AdsDataset {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.AdsDataset.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var idFilter: String?
-        public var nameFilter: String?
-        public var sortBy: MetaGraphContracts2.Business.AdsDataset.Request.GetQuery.SortBy?
-
-        public init(idFilter: String? = nil, nameFilter: String? = nil, sortBy: MetaGraphContracts2.Business.AdsDataset.Request.GetQuery.SortBy? = nil) {
-            self.idFilter = idFilter
-            self.nameFilter = nameFilter
-            self.sortBy = sortBy
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.AdsDataset.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var name: String
-        public var adAccountId: String?
-        public var appId: String?
-        public var isCrm: Bool?
-
-        public init(name: String, adAccountId: String? = nil, appId: String? = nil, isCrm: Bool? = nil) {
-            self.name = name
-            self.adAccountId = adAccountId
-            self.appId = appId
-            self.isCrm = isCrm
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.AdsDataset.Request.GetQuery.SortBy {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.AdsDataset.Request.GetQuery {
-    public enum SortBy: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case lastFiredTime = "LAST_FIRED_TIME"
-        case name = "NAME"
+        \.adAccountCreationRequestId
+        "adaccounts"
     }
 }

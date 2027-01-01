@@ -25,13 +25,13 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Adgroup {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BenchmarkAvailability: BenchmarkAvailability.Interface, Sendable {
+    public struct FacebookFeedback: FacebookFeedback.Interface, Sendable {
         public protocol Interface {
-            var insights: MetaGraphContracts5.BenchmarkAvailability.Insights { get }
+            var comments: MetaGraphContracts5.Adgroup.FacebookFeedback.Comments { get }
         }
     }
 }
 
-extension MetaGraphContracts5.BenchmarkAvailability: HTTP.Interface {}
+extension MetaGraphContracts5.Adgroup.FacebookFeedback: HTTP.Interface {}

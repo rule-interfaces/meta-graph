@@ -21,24 +21,35 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path {
-    public struct ChinaBusinessOnboardingVettingRequest: Sendable {
+extension Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkSubcategories.Insights.CategoryBenchmark {
+    public struct Subcategories: Sendable {
         package let contract: MetaGraphContracts.API
+        package let categoryBenchmarkSubcategoriesId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var chinaBusinessOnboardingVettingRequest: Meta.Graph.Path.ChinaBusinessOnboardingVettingRequest { .init(contract: contract) }
-}
-
-extension Meta.Graph.Path {
-    public struct CloudGame: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkSubcategories.Insights.CategoryBenchmark {
+    public var subcategories: Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkSubcategories.Insights.CategoryBenchmark.Subcategories {
+        .init(contract: contract, categoryBenchmarkSubcategoriesId: categoryBenchmarkSubcategoriesId)
     }
 }
 
-extension Meta.Graph.Path {
-    public var cloudGame: Meta.Graph.Path.CloudGame { .init(contract: contract) }
+extension Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkSubcategories.Insights.CategoryBenchmark.Subcategories {
+    public func get(category: String, country: String, compareWith: String? = nil, datePreset: String? = nil, entity: String? = nil, sortBy: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.category.benchmark.subcategories.insights.categoryBenchmark.subcategories.get(
+            categoryBenchmarkSubcategoriesId: self.categoryBenchmarkSubcategoriesId,
+            MetaGraphContracts6.Category.Benchmark.Subcategories.Insights.CategoryBenchmark.Subcategories.Request.GetQuery(
+                category: category,
+                country: country,
+                compareWith: compareWith,
+                datePreset: datePreset,
+                entity: entity,
+                sortBy: sortBy
+            )
+        )
+    }
 }

@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -31,7 +32,6 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts1.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -62,13 +62,13 @@ extension MetaGraphContracts1.Ad.Account.Targetingsentencelines {
 extension MetaGraphContracts1.Ad.Account.Targetingsentencelines.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var targetingSpec: Meta.Graph.TargetingForm
+        public var targetingSpec: JSON.Text<Meta.Graph.Targeting>
         public var discardAges: Bool?
         public var discardPlacements: Bool?
         public var hideTargetingSpecFromReturn: Bool?
 
         @inline(never)
-        public init(targetingSpec: Meta.Graph.TargetingForm, discardAges: Bool? = nil, discardPlacements: Bool? = nil, hideTargetingSpecFromReturn: Bool? = nil) {
+        public init(targetingSpec: JSON.Text<Meta.Graph.Targeting>, discardAges: Bool? = nil, discardPlacements: Bool? = nil, hideTargetingSpecFromReturn: Bool? = nil) {
             self.targetingSpec = targetingSpec
             self.discardAges = discardAges
             self.discardPlacements = discardPlacements

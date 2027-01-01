@@ -23,12 +23,12 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Payment {
-    public struct EnginePayment: Sendable {
+extension Meta.Graph.Path {
+    public struct Payment: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Payment {
-    public var enginePayment: Meta.Graph.Path.Payment.EnginePayment { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var payment: Meta.Graph.Path.Payment { .init(contract: contract) }
 }

@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.CanvasStep {
     public struct Previews: Sendable {
@@ -37,7 +38,7 @@ extension Meta.Graph.Path.CanvasStep {
 }
 
 extension Meta.Graph.Path.CanvasStep.Previews {
-    public func get(userIds: [Int64]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.canvas.previews.get(canvasId: self.canvasId, MetaGraphContracts5.Canvas.Previews.Request.GetQuery(userIds: userIds))
+    public func get(userIds: JSON.Text<[Int64]>? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.canvas.previews.get(canvasId: self.canvasId, MetaGraphContracts6.Canvas.Previews.Request.GetQuery(userIds: userIds))
     }
 }

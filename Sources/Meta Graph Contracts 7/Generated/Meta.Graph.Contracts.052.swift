@@ -21,30 +21,84 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Music {
+extension MetaGraphContracts7.Ig {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct WorkCopyright: WorkCopyright.Interface, Sendable {
+    public struct Comment: Comment.Interface, Sendable {
         public protocol Interface {
-            func get(musicWorkCopyrightId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MusicWorkCopyright
+            var replies: MetaGraphContracts7.Ig.Comment.Replies { get }
+            func get(igCommentId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment
+            func update(igCommentId: String, _ request: MetaGraphContracts7.Ig.Comment.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment
+            func delete(igCommentId: String, _ query: MetaGraphContracts7.Ig.Comment.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Music.WorkCopyright: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.Comment: HTTP.Interface {}
 
-extension MetaGraphContracts7.Music.WorkCopyright.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.Comment.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.musicWorkCopyrightId
+        \.igCommentId
+    }
+}
+
+extension MetaGraphContracts7.Ig.Comment.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igCommentId
+        HTTP.Body.form(MetaGraphContracts7.Ig.Comment.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.Comment.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.igCommentId
+        HTTP.Query.form(MetaGraphContracts7.Ig.Comment.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.Comment {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.Comment.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var hide: Bool
+        public var adId: String?
+
+        public init(hide: Bool, adId: String? = nil) {
+            self.hide = hide
+            self.adId = adId
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.Comment.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var adId: String?
+
+        public init(adId: String? = nil) {
+            self.adId = adId
+        }
     }
 }

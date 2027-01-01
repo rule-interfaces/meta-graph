@@ -22,19 +22,34 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+public import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Payment {
-    public struct PaymentSubscription: Sendable {
+    public struct PaymentEnginePayment: Sendable {
         package let contract: MetaGraphContracts.API
-        package let paymentSubscriptionId: String
+        package let paymentEnginePaymentId: String
     }
 }
 
 extension Meta.Graph.Path.Payment {
-    public func paymentSubscription(_ paymentSubscriptionId: String) -> Meta.Graph.Path.Payment.PaymentSubscription { .init(contract: contract, paymentSubscriptionId: paymentSubscriptionId) }
+    public func paymentEnginePayment(_ paymentEnginePaymentId: String) -> Meta.Graph.Path.Payment.PaymentEnginePayment { .init(contract: contract, paymentEnginePaymentId: paymentEnginePaymentId) }
 }
 
-extension Meta.Graph.Path.Payment.PaymentSubscription {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentSubscription { try await self.contract.payment.subscription.get(paymentSubscriptionId: self.paymentSubscriptionId) }
+extension Meta.Graph.Path.Payment.PaymentEnginePayment {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment { try await self.contract.payment.enginePayment.get(paymentEnginePaymentId: self.paymentEnginePaymentId) }
+
+    public func dispute(reason: MetaGraphContracts8.Payment.EnginePayment.Request.Dispute.Reason) async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment {
+        try await self.contract.payment.enginePayment.dispute(paymentEnginePaymentId: self.paymentEnginePaymentId, MetaGraphContracts8.Payment.EnginePayment.Request.Dispute(reason: reason))
+    }
+
+    public func refunds(
+        amount: Double,
+        currency: String,
+        reason: MetaGraphContracts8.Payment.EnginePayment.Request.Refunds.Reason? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment {
+        try await self.contract.payment.enginePayment.refunds(
+            paymentEnginePaymentId: self.paymentEnginePaymentId,
+            MetaGraphContracts8.Payment.EnginePayment.Request.Refunds(amount: amount, currency: currency, reason: reason)
+        )
+    }
 }

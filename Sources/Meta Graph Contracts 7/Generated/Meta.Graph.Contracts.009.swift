@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Instagram.User {
+extension MetaGraphContracts7 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct UpcomingEvents: UpcomingEvents.Interface, Sendable {
+    public struct FameKumo: FameKumo.Interface, Sendable {
         public protocol Interface {
-            func get(instagramUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(fameKumoId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.FAMEKumo
         }
     }
 }
 
-extension MetaGraphContracts7.Instagram.User.UpcomingEvents: HTTP.Interface {}
+extension MetaGraphContracts7.FameKumo: HTTP.Interface {}
 
-extension MetaGraphContracts7.Instagram.User.UpcomingEvents.Get: HTTP.Operation {
+extension MetaGraphContracts7.FameKumo.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.instagramUserId
-        "upcoming_events"
+        \.fameKumoId
     }
 }

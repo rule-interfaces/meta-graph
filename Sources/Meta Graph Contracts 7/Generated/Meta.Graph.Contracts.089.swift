@@ -21,17 +21,76 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OpportunityScoreChangelog: OpportunityScoreChangelog.Interface, Sendable {
+    public struct ProductAppeal: ProductAppeal.Interface, Sendable {
         public protocol Interface {
-            var opportunityScoreHistory: MetaGraphContracts7.OpportunityScoreChangelog.OpportunityScoreHistory { get }
+            func get(igUserId: String, _ query: MetaGraphContracts7.Ig.User.ProductAppeal.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(igUserId: String, _ request: MetaGraphContracts7.Ig.User.ProductAppeal.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.IGShoppingProductAppeal
         }
     }
 }
 
-extension MetaGraphContracts7.OpportunityScoreChangelog: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.ProductAppeal: HTTP.Interface {}
+
+extension MetaGraphContracts7.Ig.User.ProductAppeal.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.igUserId
+        "product_appeal"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.ProductAppeal.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ProductAppeal.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igUserId
+        "product_appeal"
+        HTTP.Body.form(MetaGraphContracts7.Ig.User.ProductAppeal.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ProductAppeal {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.ProductAppeal.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var productId: String
+
+        public init(productId: String) {
+            self.productId = productId
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ProductAppeal.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var appealReason: String
+        public var productId: String
+
+        public init(appealReason: String, productId: String) {
+            self.appealReason = appealReason
+            self.productId = productId
+        }
+    }
+}

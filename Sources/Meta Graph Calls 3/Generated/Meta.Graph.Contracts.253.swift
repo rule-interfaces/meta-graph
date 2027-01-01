@@ -21,10 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct AdCustomDerivedMetrics: Sendable {
@@ -38,10 +39,10 @@ extension Meta.Graph.Path.BusinessStep {
 }
 
 extension Meta.Graph.Path.BusinessStep.AdCustomDerivedMetrics {
-    public func get(adhocCustomMetrics: [String]? = nil, scope: MetaGraphContracts2.Business.AdCustomDerivedMetrics.Request.GetQuery.Scope? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func get(adhocCustomMetrics: JSON.Text<[String]>? = nil, scope: MetaGraphContracts3.Business.AdCustomDerivedMetrics.Request.GetQuery.Scope? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.adCustomDerivedMetrics.get(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.AdCustomDerivedMetrics.Request.GetQuery(adhocCustomMetrics: adhocCustomMetrics, scope: scope)
+            MetaGraphContracts3.Business.AdCustomDerivedMetrics.Request.GetQuery(adhocCustomMetrics: adhocCustomMetrics, scope: scope)
         )
     }
 }

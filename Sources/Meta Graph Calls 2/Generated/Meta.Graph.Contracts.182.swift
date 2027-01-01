@@ -21,87 +21,23 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
+public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct Media: Sendable {
+    public struct LiveMedia: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var media: Meta.Graph.Path.Ig.IgUser.Media { .init(contract: contract, igUserId: igUserId) }
+    public var liveMedia: Meta.Graph.Path.Ig.IgUser.LiveMedia { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.Media {
-    public func list(since: String? = nil, until: String? = nil, fields: Meta.Graph.Joined<String>? = nil, limit: Int64? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGMediaList {
-        try await self.contract.ig.user.media.list(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Media.Request.ListQuery(since: since, until: until, fields: fields, limit: limit))
-    }
-
-    public func create(
-        altText: String? = nil,
-        audioConfiguration: String? = nil,
-        audioName: String? = nil,
-        brandedContentSponsorIds: [Int64]? = nil,
-        caption: String? = nil,
-        children: [String]? = nil,
-        collaborators: [String]? = nil,
-        coverUrl: String? = nil,
-        crossPostToThreads: Bool? = nil,
-        imageUrl: String? = nil,
-        isAiGenerated: Bool? = nil,
-        isCarouselItem: Bool? = nil,
-        isCommentPromptUsed: Bool? = nil,
-        isPaidPartnership: Bool? = nil,
-        isPollDurationExtended: Bool? = nil,
-        locationId: String? = nil,
-        mediaType: String? = nil,
-        pollAttachment: String? = nil,
-        productTags: [[String: String]]? = nil,
-        shareToFeed: Bool? = nil,
-        showIgLink: Bool? = nil,
-        thumbOffset: String? = nil,
-        title: String? = nil,
-        trialParams: [String: String]? = nil,
-        uploadType: String? = nil,
-        userTags: [[String: String]]? = nil,
-        videoUrl: String? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.IGMedia {
-        try await self.contract.ig.user.media.create(
-            igUserId: self.igUserId,
-            MetaGraphContracts6.Ig.User.Media.Request.Create(
-                altText: altText,
-                audioConfiguration: audioConfiguration,
-                audioName: audioName,
-                brandedContentSponsorIds: brandedContentSponsorIds,
-                caption: caption,
-                children: children,
-                collaborators: collaborators,
-                coverUrl: coverUrl,
-                crossPostToThreads: crossPostToThreads,
-                imageUrl: imageUrl,
-                isAiGenerated: isAiGenerated,
-                isCarouselItem: isCarouselItem,
-                isCommentPromptUsed: isCommentPromptUsed,
-                isPaidPartnership: isPaidPartnership,
-                isPollDurationExtended: isPollDurationExtended,
-                locationId: locationId,
-                mediaType: mediaType,
-                pollAttachment: pollAttachment,
-                productTags: productTags,
-                shareToFeed: shareToFeed,
-                showIgLink: showIgLink,
-                thumbOffset: thumbOffset,
-                title: title,
-                trialParams: trialParams,
-                uploadType: uploadType,
-                userTags: userTags,
-                videoUrl: videoUrl
-            )
-        )
+extension Meta.Graph.Path.Ig.IgUser.LiveMedia {
+    public func get(since: String? = nil, until: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.liveMedia.get(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.LiveMedia.Request.GetQuery(since: since, until: until))
     }
 }

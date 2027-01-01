@@ -22,24 +22,20 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_6
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path.Event {
-    public struct EventExternalTicketInfo: Sendable {
+extension Meta.Graph.Path.Event.Ticket {
+    public struct EventTicketTier: Sendable {
         package let contract: MetaGraphContracts.API
-        package let eventExternalTicketInfoId: String
+        package let eventTicketTierId: String
     }
 }
 
-extension Meta.Graph.Path.Event {
-    public func eventExternalTicketInfo(_ eventExternalTicketInfoId: String) -> Meta.Graph.Path.Event.EventExternalTicketInfo {
-        .init(contract: contract, eventExternalTicketInfoId: eventExternalTicketInfoId)
-    }
+extension Meta.Graph.Path.Event.Ticket {
+    public func eventTicketTier(_ eventTicketTierId: String) -> Meta.Graph.Path.Event.Ticket.EventTicketTier { .init(contract: contract, eventTicketTierId: eventTicketTierId) }
 }
 
-extension Meta.Graph.Path.Event.EventExternalTicketInfo {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.EventExternalTicketInfo {
-        try await self.contract.event.externalTicketInfo.get(eventExternalTicketInfoId: self.eventExternalTicketInfoId)
-    }
+extension Meta.Graph.Path.Event.Ticket.EventTicketTier {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.EventTicketTier { try await self.contract.event.ticket.tier.get(eventTicketTierId: self.eventTicketTierId) }
 }

@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.FundraiserPersonToCharity {
+extension MetaGraphContracts6.Audio {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Donations: Donations.Interface, Sendable {
+    public struct SubLabel: SubLabel.Interface, Sendable {
         public protocol Interface {
-            func get(fundraiserPersonToCharityId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(audioSubLabelId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AudioSubLabel
         }
     }
 }
 
-extension MetaGraphContracts6.FundraiserPersonToCharity.Donations: HTTP.Interface {}
+extension MetaGraphContracts6.Audio.SubLabel: HTTP.Interface {}
 
-extension MetaGraphContracts6.FundraiserPersonToCharity.Donations.Get: HTTP.Operation {
+extension MetaGraphContracts6.Audio.SubLabel.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.fundraiserPersonToCharityId
-        "donations"
+        \.audioSubLabelId
     }
 }

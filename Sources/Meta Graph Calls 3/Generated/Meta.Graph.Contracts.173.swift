@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_10
+import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct TemplateGroupAnalytics: Sendable {
@@ -39,10 +40,10 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
 }
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.TemplateGroupAnalytics {
-    public func get(end: String, start: String, templateGroupIds: [String], metricTypes: [String]? = nil, useWabaTimezone: Bool? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func get(end: String, start: String, templateGroupIds: JSON.Text<[String]>, metricTypes: JSON.Text<[String]>? = nil, useWabaTimezone: Bool? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.templateGroupAnalytics.get(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.TemplateGroupAnalytics.Request.GetQuery(
+            MetaGraphContracts11.Whats.App.Business.Account.TemplateGroupAnalytics.Request.GetQuery(
                 end: end,
                 start: start,
                 templateGroupIds: templateGroupIds,

@@ -26,15 +26,22 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalyticsUserConfig: Hashable, Sendable, JSON.Coded {
-        public var demoAppNuxConfig: JSON?
-        public var flags: [[String: String]]?
-        public var id: String?
+    public struct AdsInsightsCampaignPost: Hashable, Sendable, JSON.Coded {
+        public var reportRunId: String?
 
-        public init(demoAppNuxConfig: JSON? = nil, flags: [[String: String]]? = nil, id: String? = nil) {
-            self.demoAppNuxConfig = demoAppNuxConfig
-            self.flags = flags
-            self.id = id
+        public init(reportRunId: String? = nil) {
+            self.reportRunId = reportRunId
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdsInsightsReportRunDelete: Hashable, Sendable, JSON.Coded {
+        public var success: Bool?
+
+        public init(success: Bool? = nil) {
+            self.success = success
         }
     }
 }

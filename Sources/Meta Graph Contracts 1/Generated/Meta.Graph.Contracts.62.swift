@@ -31,7 +31,6 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts1.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -74,15 +73,15 @@ extension MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
         public var action: MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.Action?
-        public var adFormats: [[String: String]]?
+        public var adFormats: Meta.Graph.Encoded<[JSON]>?
         public var auctionEntryOptionIndex: Int64?
         public var budget: Int64?
         public var buyingType: MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.BuyingType?
         public var campaignGroupId: String?
-        public var dayPartingSchedule: [[String: String]]?
+        public var dayPartingSchedule: Meta.Graph.Encoded<[JSON]>?
         public var dealId: String?
         public var destinationId: Int64?
-        public var destinationIds: [String]?
+        public var destinationIds: Meta.Graph.Encoded<[String]>?
         public var endTime: Int64?
         public var exceptions: Bool?
         public var existingCampaignId: String?
@@ -90,7 +89,7 @@ extension MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request {
         public var frequencyCap: Int64?
         public var grpBuying: Bool?
         public var impression: Int64?
-        public var instreamPackages: [MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.InstreamPackages]?
+        public var instreamPackages: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.InstreamPackages]>?
         public var intervalFrequencyCapResetPeriod: Int64?
         public var isBalancedFrequency: Bool?
         public var isBonusMedia: Bool?
@@ -114,22 +113,22 @@ extension MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request {
         public var targetCpm: Int64?
         public var targetFrequency: Int64?
         public var targetFrequencyResetPeriod: Int64?
-        public var targetSpec: Meta.Graph.TargetingForm?
-        public var trendingTopicsSpec: [String: String]?
+        public var targetSpec: Meta.Graph.Encoded<Meta.Graph.Targeting>?
+        public var trendingTopicsSpec: Meta.Graph.Encoded<JSON>?
         public var videoViewLengthConstraint: Int64?
 
         @inline(never)
         public init(
             action: MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.Action? = nil,
-            adFormats: [[String: String]]? = nil,
+            adFormats: Meta.Graph.Encoded<[JSON]>? = nil,
             auctionEntryOptionIndex: Int64? = nil,
             budget: Int64? = nil,
             buyingType: MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.BuyingType? = nil,
             campaignGroupId: String? = nil,
-            dayPartingSchedule: [[String: String]]? = nil,
+            dayPartingSchedule: Meta.Graph.Encoded<[JSON]>? = nil,
             dealId: String? = nil,
             destinationId: Int64? = nil,
-            destinationIds: [String]? = nil,
+            destinationIds: Meta.Graph.Encoded<[String]>? = nil,
             endTime: Int64? = nil,
             exceptions: Bool? = nil,
             existingCampaignId: String? = nil,
@@ -137,7 +136,7 @@ extension MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request {
             frequencyCap: Int64? = nil,
             grpBuying: Bool? = nil,
             impression: Int64? = nil,
-            instreamPackages: [MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.InstreamPackages]? = nil,
+            instreamPackages: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.InstreamPackages]>? = nil,
             intervalFrequencyCapResetPeriod: Int64? = nil,
             isBalancedFrequency: Bool? = nil,
             isBonusMedia: Bool? = nil,
@@ -161,8 +160,8 @@ extension MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request {
             targetCpm: Int64? = nil,
             targetFrequency: Int64? = nil,
             targetFrequencyResetPeriod: Int64? = nil,
-            targetSpec: Meta.Graph.TargetingForm? = nil,
-            trendingTopicsSpec: [String: String]? = nil,
+            targetSpec: Meta.Graph.Encoded<Meta.Graph.Targeting>? = nil,
+            trendingTopicsSpec: Meta.Graph.Encoded<JSON>? = nil,
             videoViewLengthConstraint: Int64? = nil
         ) {
             self.action = action
@@ -222,7 +221,48 @@ extension MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Creat
 }
 
 extension MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.InstreamPackages {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "BEAUTY": .beauty
+            case "ENTERTAINMENT": .entertainment
+            case "FOOD": .food
+            case "NORMAL": .normal
+            case "PREMIUM": .premium
+            case "REGULAR_ANIMALS_PETS": .regularAnimalsPets
+            case "REGULAR_FOOD": .regularFood
+            case "REGULAR_GAMES": .regularGames
+            case "REGULAR_POLITICS": .regularPolitics
+            case "REGULAR_SPORTS": .regularSports
+            case "REGULAR_STYLE": .regularStyle
+            case "REGULAR_TV_MOVIES": .regularTvMovies
+            case "SPANISH": .spanish
+            case "SPORTS": .sports
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .beauty: "BEAUTY"
+        case .entertainment: "ENTERTAINMENT"
+        case .food: "FOOD"
+        case .normal: "NORMAL"
+        case .premium: "PREMIUM"
+        case .regularAnimalsPets: "REGULAR_ANIMALS_PETS"
+        case .regularFood: "REGULAR_FOOD"
+        case .regularGames: "REGULAR_GAMES"
+        case .regularPolitics: "REGULAR_POLITICS"
+        case .regularSports: "REGULAR_SPORTS"
+        case .regularStyle: "REGULAR_STYLE"
+        case .regularTvMovies: "REGULAR_TV_MOVIES"
+        case .spanish: "SPANISH"
+        case .sports: "SPORTS"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.ProductType {
@@ -250,21 +290,22 @@ extension MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Creat
 }
 
 extension MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create {
-    public enum InstreamPackages: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case beauty = "BEAUTY"
-        case entertainment = "ENTERTAINMENT"
-        case food = "FOOD"
-        case normal = "NORMAL"
-        case premium = "PREMIUM"
-        case regularAnimalsPets = "REGULAR_ANIMALS_PETS"
-        case regularFood = "REGULAR_FOOD"
-        case regularGames = "REGULAR_GAMES"
-        case regularPolitics = "REGULAR_POLITICS"
-        case regularSports = "REGULAR_SPORTS"
-        case regularStyle = "REGULAR_STYLE"
-        case regularTvMovies = "REGULAR_TV_MOVIES"
-        case spanish = "SPANISH"
-        case sports = "SPORTS"
+    public enum InstreamPackages: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case beauty
+        case entertainment
+        case food
+        case normal
+        case premium
+        case regularAnimalsPets
+        case regularFood
+        case regularGames
+        case regularPolitics
+        case regularSports
+        case regularStyle
+        case regularTvMovies
+        case spanish
+        case sports
+        case other(String)
     }
 }
 

@@ -24,51 +24,98 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InstagramUser: Hashable, Sendable, JSON.Coded {
-        public var followCount: Int64?
-        public var followedByCount: Int64?
-        public var hasProfilePicture: Bool?
+    public struct Canvas: Hashable, Sendable, JSON.Coded {
+        public var backgroundColor: String?
+        public var bodyElements: [JSON]?
+        public var businessId: String?
+        public var canvasLink: String?
+        public var collectionHeroImage: Meta.Graph.Photo?
+        public var collectionHeroVideo: Meta.Graph.Indirect<Meta.Graph.AdVideo>?
+        public var collectionThumbnails: [Meta.Graph.CanvasCollectionThumbnail]?
+        public var dynamicSetting: Meta.Graph.CanvasDynamicSetting?
+        public var elementPayload: String?
+        public var fbBodyElements: [JSON]?
+        public var heroAssetFacebookPostId: String?
+        public var heroAssetInstagramMediaId: String?
         public var id: String?
-        public var igUserId: String?
-        public var isPrivate: Bool?
+        public var isHidden: Bool?
         public var isPublished: Bool?
-        public var mediaCount: Int64?
-        public var miniShopStorefront: Meta.Graph.Shop?
-        public var ownerBusiness: Meta.Graph.Business?
-        public var profilePic: String?
-        public var username: String?
+        public var lastEditor: Meta.Graph.User?
+        public var linkedDocuments: [Meta.Graph.Canvas]?
+        public var name: String?
+        public var owner: Meta.Graph.Indirect<Meta.Graph.Page>?
+        public var propertyList: [String]?
+        public var sourceTemplate: Meta.Graph.Indirect<Meta.Graph.CanvasTemplate>?
+        public var storeUrl: String?
+        public var styleList: [String]?
+        public var tags: [String]?
+        public var uiPropertyList: [String]?
+        public var unusedBodyElements: [JSON]?
+        public var updateTime: Int64?
+        public var useRetailerItemIds: Bool?
 
         @inline(never)
         public init(
-            followCount: Int64? = nil,
-            followedByCount: Int64? = nil,
-            hasProfilePicture: Bool? = nil,
+            backgroundColor: String? = nil,
+            bodyElements: [JSON]? = nil,
+            businessId: String? = nil,
+            canvasLink: String? = nil,
+            collectionHeroImage: Meta.Graph.Photo? = nil,
+            collectionHeroVideo: Meta.Graph.Indirect<Meta.Graph.AdVideo>? = nil,
+            collectionThumbnails: [Meta.Graph.CanvasCollectionThumbnail]? = nil,
+            dynamicSetting: Meta.Graph.CanvasDynamicSetting? = nil,
+            elementPayload: String? = nil,
+            fbBodyElements: [JSON]? = nil,
+            heroAssetFacebookPostId: String? = nil,
+            heroAssetInstagramMediaId: String? = nil,
             id: String? = nil,
-            igUserId: String? = nil,
-            isPrivate: Bool? = nil,
+            isHidden: Bool? = nil,
             isPublished: Bool? = nil,
-            mediaCount: Int64? = nil,
-            miniShopStorefront: Meta.Graph.Shop? = nil,
-            ownerBusiness: Meta.Graph.Business? = nil,
-            profilePic: String? = nil,
-            username: String? = nil
+            lastEditor: Meta.Graph.User? = nil,
+            linkedDocuments: [Meta.Graph.Canvas]? = nil,
+            name: String? = nil,
+            owner: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
+            propertyList: [String]? = nil,
+            sourceTemplate: Meta.Graph.Indirect<Meta.Graph.CanvasTemplate>? = nil,
+            storeUrl: String? = nil,
+            styleList: [String]? = nil,
+            tags: [String]? = nil,
+            uiPropertyList: [String]? = nil,
+            unusedBodyElements: [JSON]? = nil,
+            updateTime: Int64? = nil,
+            useRetailerItemIds: Bool? = nil
         ) {
-            self.followCount = followCount
-            self.followedByCount = followedByCount
-            self.hasProfilePicture = hasProfilePicture
+            self.backgroundColor = backgroundColor
+            self.bodyElements = bodyElements
+            self.businessId = businessId
+            self.canvasLink = canvasLink
+            self.collectionHeroImage = collectionHeroImage
+            self.collectionHeroVideo = collectionHeroVideo
+            self.collectionThumbnails = collectionThumbnails
+            self.dynamicSetting = dynamicSetting
+            self.elementPayload = elementPayload
+            self.fbBodyElements = fbBodyElements
+            self.heroAssetFacebookPostId = heroAssetFacebookPostId
+            self.heroAssetInstagramMediaId = heroAssetInstagramMediaId
             self.id = id
-            self.igUserId = igUserId
-            self.isPrivate = isPrivate
+            self.isHidden = isHidden
             self.isPublished = isPublished
-            self.mediaCount = mediaCount
-            self.miniShopStorefront = miniShopStorefront
-            self.ownerBusiness = ownerBusiness
-            self.profilePic = profilePic
-            self.username = username
+            self.lastEditor = lastEditor
+            self.linkedDocuments = linkedDocuments
+            self.name = name
+            self.owner = owner
+            self.propertyList = propertyList
+            self.sourceTemplate = sourceTemplate
+            self.storeUrl = storeUrl
+            self.styleList = styleList
+            self.tags = tags
+            self.uiPropertyList = uiPropertyList
+            self.unusedBodyElements = unusedBodyElements
+            self.updateTime = updateTime
+            self.useRetailerItemIds = useRetailerItemIds
         }
     }
 }

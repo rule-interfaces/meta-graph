@@ -21,21 +21,28 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig {
-    public struct IgBoostMediaAd: Sendable {
+    public struct IgAccessTokenForIgOnlyApi: Sendable {
         package let contract: MetaGraphContracts.API
-        package let igBoostMediaAdId: String
+        package let igAccessTokenForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig {
-    public func igBoostMediaAd(_ igBoostMediaAdId: String) -> Meta.Graph.Path.Ig.IgBoostMediaAd { .init(contract: contract, igBoostMediaAdId: igBoostMediaAdId) }
+    public func igAccessTokenForIgOnlyApi(_ igAccessTokenForIgOnlyApiId: String) -> Meta.Graph.Path.Ig.IgAccessTokenForIgOnlyApi {
+        .init(contract: contract, igAccessTokenForIgOnlyApiId: igAccessTokenForIgOnlyApiId)
+    }
 }
 
-extension Meta.Graph.Path.Ig.IgBoostMediaAd {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.IGBoostMediaAd { try await self.contract.ig.boostMediaAd.get(igBoostMediaAdId: self.igBoostMediaAdId) }
+extension Meta.Graph.Path.Ig.IgAccessTokenForIgOnlyApi {
+    public func get(accessToken: String, clientSecret: String, grantType: String) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.accessTokenForIgOnlyApi.get(
+            igAccessTokenForIgOnlyApiId: self.igAccessTokenForIgOnlyApiId,
+            MetaGraphContracts7.Ig.AccessTokenForIgOnlyApi.Request.GetQuery(accessToken: accessToken, clientSecret: clientSecret, grantType: grantType)
+        )
+    }
 }

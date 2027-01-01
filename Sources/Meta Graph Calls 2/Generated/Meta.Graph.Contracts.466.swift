@@ -21,17 +21,21 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_9
 
-extension Meta.Graph.Path.ProductFeed {
-    public struct ProductFeedDestinations: Sendable {
+extension Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError {
+    public struct SuggestedRules: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productFeedDestinationsId: String
+        package let productFeedUploadErrorId: String
     }
 }
 
-extension Meta.Graph.Path.ProductFeed {
-    public func productFeedDestinations(_ productFeedDestinationsId: String) -> Meta.Graph.Path.ProductFeed.ProductFeedDestinations {
-        .init(contract: contract, productFeedDestinationsId: productFeedDestinationsId)
-    }
+extension Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError {
+    public var suggestedRules: Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError.SuggestedRules { .init(contract: contract, productFeedUploadErrorId: productFeedUploadErrorId) }
+}
+
+extension Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError.SuggestedRules {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.productFeed.upload.error.suggestedRules.get(productFeedUploadErrorId: self.productFeedUploadErrorId) }
 }

@@ -73,60 +73,60 @@ extension MetaGraphContracts1.Ad.Account.Adcreatives.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
         public var actorId: Int64?
-        public var adDisclaimerSpec: [String: String]?
-        public var adlabels: [[String: String]]?
+        public var adDisclaimerSpec: Meta.Graph.Encoded<JSON>?
+        public var adlabels: Meta.Graph.Encoded<[JSON]>?
         public var applinkTreatment: MetaGraphContracts1.Ad.Account.Adcreatives.Request.Create.ApplinkTreatment?
-        public var assetFeedSpec: [String: String]?
+        public var assetFeedSpec: Meta.Graph.Encoded<JSON>?
         public var authorizationCategory: MetaGraphContracts1.Ad.Account.Adcreatives.Request.Create.AuthorizationCategory?
         public var body: String?
-        public var brandedContent: [String: String]?
+        public var brandedContent: Meta.Graph.Encoded<JSON>?
         public var brandedContentSponsorPageId: String?
         public var bundleFolderId: String?
-        public var callToAction: [String: String]?
+        public var callToAction: Meta.Graph.Encoded<JSON>?
         public var categorizationCriteria: MetaGraphContracts1.Ad.Account.Adcreatives.Request.Create.CategorizationCriteria?
         public var categoryMediaSource: MetaGraphContracts1.Ad.Account.Adcreatives.Request.Create.CategoryMediaSource?
-        public var contextualMultiAds: [String: String]?
-        public var creativeSourcingSpec: [String: String]?
-        public var degreesOfFreedomSpec: [String: String]?
+        public var contextualMultiAds: Meta.Graph.Encoded<JSON>?
+        public var creativeSourcingSpec: Meta.Graph.Encoded<JSON>?
+        public var degreesOfFreedomSpec: Meta.Graph.Encoded<JSON>?
         public var destinationSetId: String?
-        public var destinationSpec: [String: String]?
+        public var destinationSpec: Meta.Graph.Encoded<JSON>?
         public var dynamicAdVoice: MetaGraphContracts1.Ad.Account.Adcreatives.Request.Create.DynamicAdVoice?
         public var enableLaunchInstantApp: Bool?
-        public var executionOptions: [String]?
+        public var executionOptions: Meta.Graph.Encoded<[String]>?
         public var existingPostTitle: String?
-        public var facebookBrandedContent: [String: String]?
-        public var formatTransformationSpec: [[String: String]]?
-        public var generativeAssetSpec: [String: String]?
-        public var imageCrops: [String: String]?
+        public var facebookBrandedContent: Meta.Graph.Encoded<JSON>?
+        public var formatTransformationSpec: Meta.Graph.Encoded<[JSON]>?
+        public var generativeAssetSpec: Meta.Graph.Encoded<JSON>?
+        public var imageCrops: Meta.Graph.Encoded<JSON>?
         public var imageFile: String?
         public var imageHash: String?
         public var imageUrl: String?
-        public var instagramBrandedContent: [String: String]?
+        public var instagramBrandedContent: Meta.Graph.Encoded<JSON>?
         public var instagramPermalinkUrl: String?
         public var instagramUserId: String?
-        public var interactiveComponentsSpec: [String: String]?
+        public var interactiveComponentsSpec: Meta.Graph.Encoded<JSON>?
         public var isDcoInternal: Bool?
         public var linkOgId: String?
         public var linkUrl: String?
-        public var marketingMessageStructuredSpec: [String: String]?
-        public var mediaOptimizationSpec: [String: String]?
-        public var mediaSourcingSpec: [String: String]?
+        public var marketingMessageStructuredSpec: Meta.Graph.Encoded<JSON>?
+        public var mediaOptimizationSpec: Meta.Graph.Encoded<JSON>?
+        public var mediaSourcingSpec: Meta.Graph.Encoded<JSON>?
         public var name: String?
         public var objectId: Int64?
         public var objectStoryId: String?
-        public var objectStorySpec: Meta.Graph.Looped<Meta.Graph.AdCreativeObjectStorySpecForm>?
+        public var objectStorySpec: Meta.Graph.Encoded<Meta.Graph.AdCreativeObjectStorySpec>?
         public var objectType: String?
         public var objectUrl: String?
-        public var omnichannelLinkSpec: [String: String]?
+        public var omnichannelLinkSpec: Meta.Graph.Encoded<JSON>?
         public var pageWelcomeMessage: String?
         public var placePageSetId: String?
-        public var platformCustomizations: [String: String]?
+        public var platformCustomizations: Meta.Graph.Encoded<JSON>?
         public var playableAssetId: String?
-        public var portraitCustomizations: [String: String]?
+        public var portraitCustomizations: Meta.Graph.Encoded<JSON>?
         public var productSetId: String?
-        public var productSuggestionSettings: [String: String]?
-        public var recommenderSettings: [String: String]?
-        public var regionalRegulationDisclaimerSpec: [String: String]?
+        public var productSuggestionSettings: Meta.Graph.Encoded<JSON>?
+        public var recommenderSettings: Meta.Graph.Encoded<JSON>?
+        public var regionalRegulationDisclaimerSpec: Meta.Graph.Encoded<JSON>?
         public var sourceFacebookPostId: String?
         public var sourceInstagramMediaId: String?
         public var sourceThreadsMediaId: String?
@@ -136,65 +136,65 @@ extension MetaGraphContracts1.Ad.Account.Adcreatives.Request {
         public var title: String?
         public var urlTags: String?
         public var usePageActorOverride: Bool?
-        public var wamoWhatsappIdentitySpec: [String: String]?
+        public var wamoWhatsappIdentitySpec: Meta.Graph.Encoded<JSON>?
 
         @inline(never)
         public init(
             actorId: Int64? = nil,
-            adDisclaimerSpec: [String: String]? = nil,
-            adlabels: [[String: String]]? = nil,
+            adDisclaimerSpec: Meta.Graph.Encoded<JSON>? = nil,
+            adlabels: Meta.Graph.Encoded<[JSON]>? = nil,
             applinkTreatment: MetaGraphContracts1.Ad.Account.Adcreatives.Request.Create.ApplinkTreatment? = nil,
-            assetFeedSpec: [String: String]? = nil,
+            assetFeedSpec: Meta.Graph.Encoded<JSON>? = nil,
             authorizationCategory: MetaGraphContracts1.Ad.Account.Adcreatives.Request.Create.AuthorizationCategory? = nil,
             body: String? = nil,
-            brandedContent: [String: String]? = nil,
+            brandedContent: Meta.Graph.Encoded<JSON>? = nil,
             brandedContentSponsorPageId: String? = nil,
             bundleFolderId: String? = nil,
-            callToAction: [String: String]? = nil,
+            callToAction: Meta.Graph.Encoded<JSON>? = nil,
             categorizationCriteria: MetaGraphContracts1.Ad.Account.Adcreatives.Request.Create.CategorizationCriteria? = nil,
             categoryMediaSource: MetaGraphContracts1.Ad.Account.Adcreatives.Request.Create.CategoryMediaSource? = nil,
-            contextualMultiAds: [String: String]? = nil,
-            creativeSourcingSpec: [String: String]? = nil,
-            degreesOfFreedomSpec: [String: String]? = nil,
+            contextualMultiAds: Meta.Graph.Encoded<JSON>? = nil,
+            creativeSourcingSpec: Meta.Graph.Encoded<JSON>? = nil,
+            degreesOfFreedomSpec: Meta.Graph.Encoded<JSON>? = nil,
             destinationSetId: String? = nil,
-            destinationSpec: [String: String]? = nil,
+            destinationSpec: Meta.Graph.Encoded<JSON>? = nil,
             dynamicAdVoice: MetaGraphContracts1.Ad.Account.Adcreatives.Request.Create.DynamicAdVoice? = nil,
             enableLaunchInstantApp: Bool? = nil,
-            executionOptions: [String]? = nil,
+            executionOptions: Meta.Graph.Encoded<[String]>? = nil,
             existingPostTitle: String? = nil,
-            facebookBrandedContent: [String: String]? = nil,
-            formatTransformationSpec: [[String: String]]? = nil,
-            generativeAssetSpec: [String: String]? = nil,
-            imageCrops: [String: String]? = nil,
+            facebookBrandedContent: Meta.Graph.Encoded<JSON>? = nil,
+            formatTransformationSpec: Meta.Graph.Encoded<[JSON]>? = nil,
+            generativeAssetSpec: Meta.Graph.Encoded<JSON>? = nil,
+            imageCrops: Meta.Graph.Encoded<JSON>? = nil,
             imageFile: String? = nil,
             imageHash: String? = nil,
             imageUrl: String? = nil,
-            instagramBrandedContent: [String: String]? = nil,
+            instagramBrandedContent: Meta.Graph.Encoded<JSON>? = nil,
             instagramPermalinkUrl: String? = nil,
             instagramUserId: String? = nil,
-            interactiveComponentsSpec: [String: String]? = nil,
+            interactiveComponentsSpec: Meta.Graph.Encoded<JSON>? = nil,
             isDcoInternal: Bool? = nil,
             linkOgId: String? = nil,
             linkUrl: String? = nil,
-            marketingMessageStructuredSpec: [String: String]? = nil,
-            mediaOptimizationSpec: [String: String]? = nil,
-            mediaSourcingSpec: [String: String]? = nil,
+            marketingMessageStructuredSpec: Meta.Graph.Encoded<JSON>? = nil,
+            mediaOptimizationSpec: Meta.Graph.Encoded<JSON>? = nil,
+            mediaSourcingSpec: Meta.Graph.Encoded<JSON>? = nil,
             name: String? = nil,
             objectId: Int64? = nil,
             objectStoryId: String? = nil,
-            objectStorySpec: Meta.Graph.Looped<Meta.Graph.AdCreativeObjectStorySpecForm>? = nil,
+            objectStorySpec: Meta.Graph.Encoded<Meta.Graph.AdCreativeObjectStorySpec>? = nil,
             objectType: String? = nil,
             objectUrl: String? = nil,
-            omnichannelLinkSpec: [String: String]? = nil,
+            omnichannelLinkSpec: Meta.Graph.Encoded<JSON>? = nil,
             pageWelcomeMessage: String? = nil,
             placePageSetId: String? = nil,
-            platformCustomizations: [String: String]? = nil,
+            platformCustomizations: Meta.Graph.Encoded<JSON>? = nil,
             playableAssetId: String? = nil,
-            portraitCustomizations: [String: String]? = nil,
+            portraitCustomizations: Meta.Graph.Encoded<JSON>? = nil,
             productSetId: String? = nil,
-            productSuggestionSettings: [String: String]? = nil,
-            recommenderSettings: [String: String]? = nil,
-            regionalRegulationDisclaimerSpec: [String: String]? = nil,
+            productSuggestionSettings: Meta.Graph.Encoded<JSON>? = nil,
+            recommenderSettings: Meta.Graph.Encoded<JSON>? = nil,
+            regionalRegulationDisclaimerSpec: Meta.Graph.Encoded<JSON>? = nil,
             sourceFacebookPostId: String? = nil,
             sourceInstagramMediaId: String? = nil,
             sourceThreadsMediaId: String? = nil,
@@ -204,7 +204,7 @@ extension MetaGraphContracts1.Ad.Account.Adcreatives.Request {
             title: String? = nil,
             urlTags: String? = nil,
             usePageActorOverride: Bool? = nil,
-            wamoWhatsappIdentitySpec: [String: String]? = nil
+            wamoWhatsappIdentitySpec: Meta.Graph.Encoded<JSON>? = nil
         ) {
             self.actorId = actorId
             self.adDisclaimerSpec = adDisclaimerSpec

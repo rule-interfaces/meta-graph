@@ -26,73 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreditCard: Hashable, Sendable, JSON.Coded {
-        public var billingAddress: JSON?
-        public var cardCobadging: String?
-        public var cardHolderName: String?
-        public var cardType: String?
-        public var credentialId: Int64?
-        public var defaultReceivingMethodProducts: [String]?
-        public var expiryMonth: String?
-        public var expiryYear: String?
+    public struct CPASLsbImageBank: Hashable, Sendable, JSON.Coded {
+        public var adGroupId: String?
+        public var catalogSegmentProxyId: String?
         public var id: String?
-        public var isCvvTrickyBin: Bool?
-        public var isEnabled: Bool?
-        public var isLastUsed: Bool?
-        public var isNetworkTokenizedInIndia: Bool?
-        public var isSoftDisabled: Bool?
-        public var isUserVerified: Bool?
-        public var isZipVerified: Bool?
-        public var last4: String?
-        public var readableCardType: String?
-        public var timeCreated: String?
-        public var timeCreatedTs: Int64?
-        public var type: String?
 
-        public init(
-            billingAddress: JSON? = nil,
-            cardCobadging: String? = nil,
-            cardHolderName: String? = nil,
-            cardType: String? = nil,
-            credentialId: Int64? = nil,
-            defaultReceivingMethodProducts: [String]? = nil,
-            expiryMonth: String? = nil,
-            expiryYear: String? = nil,
-            id: String? = nil,
-            isCvvTrickyBin: Bool? = nil,
-            isEnabled: Bool? = nil,
-            isLastUsed: Bool? = nil,
-            isNetworkTokenizedInIndia: Bool? = nil,
-            isSoftDisabled: Bool? = nil,
-            isUserVerified: Bool? = nil,
-            isZipVerified: Bool? = nil,
-            last4: String? = nil,
-            readableCardType: String? = nil,
-            timeCreated: String? = nil,
-            timeCreatedTs: Int64? = nil,
-            type: String? = nil
-        ) {
-            self.billingAddress = billingAddress
-            self.cardCobadging = cardCobadging
-            self.cardHolderName = cardHolderName
-            self.cardType = cardType
-            self.credentialId = credentialId
-            self.defaultReceivingMethodProducts = defaultReceivingMethodProducts
-            self.expiryMonth = expiryMonth
-            self.expiryYear = expiryYear
+        public init(adGroupId: String? = nil, catalogSegmentProxyId: String? = nil, id: String? = nil) {
+            self.adGroupId = adGroupId
+            self.catalogSegmentProxyId = catalogSegmentProxyId
             self.id = id
-            self.isCvvTrickyBin = isCvvTrickyBin
-            self.isEnabled = isEnabled
-            self.isLastUsed = isLastUsed
-            self.isNetworkTokenizedInIndia = isNetworkTokenizedInIndia
-            self.isSoftDisabled = isSoftDisabled
-            self.isUserVerified = isUserVerified
-            self.isZipVerified = isZipVerified
-            self.last4 = last4
-            self.readableCardType = readableCardType
-            self.timeCreated = timeCreated
-            self.timeCreatedTs = timeCreatedTs
-            self.type = type
         }
     }
 }

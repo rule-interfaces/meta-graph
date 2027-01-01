@@ -26,13 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CatalogWebsiteSettings: Hashable, Sendable, JSON.Coded {
+    public struct BusinessAgreement: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var isAllowedToCrawl: Bool?
+        public var requestStatus: String?
 
-        public init(id: String? = nil, isAllowedToCrawl: Bool? = nil) {
+        public init(id: String? = nil, requestStatus: String? = nil) {
             self.id = id
-            self.isAllowedToCrawl = isAllowedToCrawl
+            self.requestStatus = requestStatus
         }
     }
 }

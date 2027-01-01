@@ -26,13 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExtendedCreditEmail: Hashable, Sendable, JSON.Coded {
-        public var email: String?
+    public struct WebPublisher: Hashable, Sendable, JSON.Coded {
+        public var domainUrl: String?
         public var id: String?
+        public var publisherName: String?
 
-        public init(email: String? = nil, id: String? = nil) {
-            self.email = email
+        public init(domainUrl: String? = nil, id: String? = nil, publisherName: String? = nil) {
+            self.domainUrl = domainUrl
             self.id = id
+            self.publisherName = publisherName
         }
     }
 }

@@ -26,21 +26,11 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReachFrequencyActivity: Hashable, Sendable, JSON.Coded {
-        public var accountId: String?
-        public var campaignActive: Bool?
-        public var campaignStarted: Bool?
-        public var creativeUploaded: Bool?
-        public var ioApproved: Bool?
-        public var sfLink: String?
+    public struct TargetingProspectingAudience: Hashable, Sendable, JSON.Coded {
+        public var sources: [JSON]?
 
-        public init(accountId: String? = nil, campaignActive: Bool? = nil, campaignStarted: Bool? = nil, creativeUploaded: Bool? = nil, ioApproved: Bool? = nil, sfLink: String? = nil) {
-            self.accountId = accountId
-            self.campaignActive = campaignActive
-            self.campaignStarted = campaignStarted
-            self.creativeUploaded = creativeUploaded
-            self.ioApproved = ioApproved
-            self.sfLink = sfLink
+        public init(sources: [JSON]? = nil) {
+            self.sources = sources
         }
     }
 }

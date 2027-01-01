@@ -26,17 +26,52 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AndroidAppLink: Hashable, Sendable, JSON.Coded {
-        public var appName: String?
-        public var `class`: String?
-        public var package: String?
-        public var url: String?
+    public struct LookalikeSpec: Hashable, Sendable, JSON.Coded {
+        public var country: String?
+        public var isCreatedByRecommendedDfca: Bool?
+        public var isFinancialService: Bool?
+        public var isParentLal: Bool?
+        public var origin: [JSON]?
+        public var originEventName: String?
+        public var originEventSourceName: String?
+        public var originEventSourceType: String?
+        public var productSetName: String?
+        public var ratio: Double?
+        public var startingRatio: Double?
+        public var targetCountries: [String]?
+        public var targetCountryNames: [JSON]?
+        public var type: String?
 
-        public init(appName: String? = nil, class: String? = nil, package: String? = nil, url: String? = nil) {
-            self.appName = appName
-            self.`class` = `class`
-            self.package = package
-            self.url = url
+        public init(
+            country: String? = nil,
+            isCreatedByRecommendedDfca: Bool? = nil,
+            isFinancialService: Bool? = nil,
+            isParentLal: Bool? = nil,
+            origin: [JSON]? = nil,
+            originEventName: String? = nil,
+            originEventSourceName: String? = nil,
+            originEventSourceType: String? = nil,
+            productSetName: String? = nil,
+            ratio: Double? = nil,
+            startingRatio: Double? = nil,
+            targetCountries: [String]? = nil,
+            targetCountryNames: [JSON]? = nil,
+            type: String? = nil
+        ) {
+            self.country = country
+            self.isCreatedByRecommendedDfca = isCreatedByRecommendedDfca
+            self.isFinancialService = isFinancialService
+            self.isParentLal = isParentLal
+            self.origin = origin
+            self.originEventName = originEventName
+            self.originEventSourceName = originEventSourceName
+            self.originEventSourceType = originEventSourceType
+            self.productSetName = productSetName
+            self.ratio = ratio
+            self.startingRatio = startingRatio
+            self.targetCountries = targetCountries
+            self.targetCountryNames = targetCountryNames
+            self.type = type
         }
     }
 }

@@ -31,85 +31,156 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductGroup: ProductGroup.Interface, Sendable {
+    public struct AssignedUsers: AssignedUsers.Interface, Sendable {
         public protocol Interface {
-            var products: MetaGraphContracts9.ProductGroup.Products { get }
-            func get(productGroupId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductGroup
-            func update(productGroupId: String, _ request: MetaGraphContracts9.ProductGroup.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductGroup
-            func delete(productGroupId: String, _ query: MetaGraphContracts9.ProductGroup.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(productCatalogId: String, _ query: MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(productCatalogId: String, _ request: MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalog
+            func delete(productCatalogId: String, _ query: MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func assignedUsers(
+                productCatalogAssignedUsersId: String,
+                _ request: MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.AssignedUsers
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAssignedUsersPost
         }
     }
 }
 
-extension MetaGraphContracts9.ProductGroup: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductGroup.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productGroupId
+        \.productCatalogId
+        "assigned_users"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.ProductGroup.Update: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.productGroupId
-        HTTP.Body.form(MetaGraphContracts9.ProductGroup.Request.Update.self)
+        \.productCatalogId
+        "assigned_users"
+        HTTP.Body.form(MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts9.ProductGroup.Delete: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
         "v27.0"
-        \.productGroupId
-        HTTP.Query.form(MetaGraphContracts9.ProductGroup.Request.DeleteQuery.self)
+        \.productCatalogId
+        "assigned_users"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.DeleteQuery.self)
     }
 }
 
-extension MetaGraphContracts9.ProductGroup {
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers.AssignedUsers: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productCatalogAssignedUsersId
+        "assigned_users"
+        HTTP.Body.form(MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.AssignedUsers.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductGroup.Request {
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var defaultProductId: String?
-        public var variants: [[String: String]]?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var business: String
 
-        public init(defaultProductId: String? = nil, variants: [[String: String]]? = nil) {
-            self.defaultProductId = defaultProductId
-            self.variants = variants
+        public init(business: String) {
+            self.business = business
         }
     }
 }
 
-extension MetaGraphContracts9.ProductGroup.Request {
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var tasks: Meta.Graph.Encoded<[MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.Create.Tasks]>
+        public var user: Int64
+
+        public init(tasks: Meta.Graph.Encoded<[MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.Create.Tasks]>, user: Int64) {
+            self.tasks = tasks
+            self.user = user
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var deletionMethod: MetaGraphContracts9.ProductGroup.Request.DeleteQuery.DeletionMethod?
+        public var user: Int64
 
-        public init(deletionMethod: MetaGraphContracts9.ProductGroup.Request.DeleteQuery.DeletionMethod? = nil) {
-            self.deletionMethod = deletionMethod
+        public init(user: Int64) {
+            self.user = user
         }
     }
 }
 
-extension MetaGraphContracts9.ProductGroup.Request.DeleteQuery.DeletionMethod {
-    public var description: String { rawValue }
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AssignedUsers: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+        public var role: String?
+        public var tasks: Meta.Graph.Encoded<[String]>?
+        public var user: String?
+
+        public init(fields: String? = nil, role: String? = nil, tasks: Meta.Graph.Encoded<[String]>? = nil, user: String? = nil) {
+            self.fields = fields
+            self.role = role
+            self.tasks = tasks
+            self.user = user
+        }
+    }
 }
 
-extension MetaGraphContracts9.ProductGroup.Request.DeleteQuery {
-    public enum DeletionMethod: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case deleteItems = "DELETE_ITEMS"
-        case onlyIfEmpty = "ONLY_IF_EMPTY"
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.Create.Tasks {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "AA_ANALYZE": .aaAnalyze
+            case "ADVERTISE": .advertise
+            case "MANAGE": .manage
+            case "MANAGE_AR": .manageAr
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .aaAnalyze: "AA_ANALYZE"
+        case .advertise: "ADVERTISE"
+        case .manage: "MANAGE"
+        case .manageAr: "MANAGE_AR"
+        case .other(let value): value
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.AssignedUsers.Request.Create {
+    public enum Tasks: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case aaAnalyze
+        case advertise
+        case manage
+        case manageAr
+        case other(String)
     }
 }

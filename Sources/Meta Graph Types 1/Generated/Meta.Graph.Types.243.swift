@@ -26,19 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CoverPhoto: Hashable, Sendable, JSON.Coded {
-        public var coverId: String?
+    public struct ExternalEventSource: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var offsetX: Double?
-        public var offsetY: Double?
-        public var source: String?
+        public var name: String?
+        public var sourceType: String?
 
-        public init(coverId: String? = nil, id: String? = nil, offsetX: Double? = nil, offsetY: Double? = nil, source: String? = nil) {
-            self.coverId = coverId
+        public init(id: String? = nil, name: String? = nil, sourceType: String? = nil) {
             self.id = id
-            self.offsetX = offsetX
-            self.offsetY = offsetY
-            self.source = source
+            self.name = name
+            self.sourceType = sourceType
         }
     }
 }

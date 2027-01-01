@@ -21,30 +21,82 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.Third.Party {
+extension MetaGraphContracts9.ProductFeed.Vehicles {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MeasurementReportDataset: MeasurementReportDataset.Interface, Sendable {
+    public struct Vehicles: Vehicles.Interface, Sendable {
         public protocol Interface {
-            func get(thirdPartyMeasurementReportDatasetId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ThirdPartyMeasurementReportDataset
+            func get(productFeedVehiclesId: String, _ query: MetaGraphContracts9.ProductFeed.Vehicles.Vehicles.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.Third.Party.MeasurementReportDataset: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Vehicles.Vehicles: HTTP.Interface {}
 
-extension MetaGraphContracts9.Third.Party.MeasurementReportDataset.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Vehicles.Vehicles.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.thirdPartyMeasurementReportDatasetId
+        \.productFeedVehiclesId
+        "vehicles"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.Vehicles.Vehicles.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.Vehicles.Vehicles {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductFeed.Vehicles.Vehicles.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var displayFormat: MetaGraphContracts9.ProductFeed.Vehicles.Vehicles.Request.GetQuery.DisplayFormat?
+        public var fields: String?
+        public var filter: String?
+        public var limit: Int64?
+        public var summary: Bool?
+
+        public init(
+            after: String? = nil,
+            before: String? = nil,
+            displayFormat: MetaGraphContracts9.ProductFeed.Vehicles.Vehicles.Request.GetQuery.DisplayFormat? = nil,
+            fields: String? = nil,
+            filter: String? = nil,
+            limit: Int64? = nil,
+            summary: Bool? = nil
+        ) {
+            self.after = after
+            self.before = before
+            self.displayFormat = displayFormat
+            self.fields = fields
+            self.filter = filter
+            self.limit = limit
+            self.summary = summary
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.Vehicles.Vehicles.Request.GetQuery.DisplayFormat {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductFeed.Vehicles.Vehicles.Request.GetQuery {
+    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case carouselAd = "CAROUSEL_AD"
+        case shopsPdp = "SHOPS_PDP"
+        case singleAd = "SINGLE_AD"
     }
 }

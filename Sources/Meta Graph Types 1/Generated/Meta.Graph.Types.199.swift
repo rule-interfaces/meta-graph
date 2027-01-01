@@ -26,21 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Privacy: Hashable, Sendable, JSON.Coded {
-        public var allow: String?
-        public var deny: String?
-        public var description: String?
-        public var friends: String?
-        public var networks: String?
-        public var value: String?
+    public struct TrackingAndConversionWithDefaults: Hashable, Sendable, JSON.Coded {
+        public var customConversion: [JSON]?
+        public var customTracking: [JSON]?
+        public var defaultConversion: [JSON]?
+        public var defaultTracking: [JSON]?
 
-        public init(allow: String? = nil, deny: String? = nil, description: String? = nil, friends: String? = nil, networks: String? = nil, value: String? = nil) {
-            self.allow = allow
-            self.deny = deny
-            self.description = description
-            self.friends = friends
-            self.networks = networks
-            self.value = value
+        public init(customConversion: [JSON]? = nil, customTracking: [JSON]? = nil, defaultConversion: [JSON]? = nil, defaultTracking: [JSON]? = nil) {
+            self.customConversion = customConversion
+            self.customTracking = customTracking
+            self.defaultConversion = defaultConversion
+            self.defaultTracking = defaultTracking
         }
     }
 }

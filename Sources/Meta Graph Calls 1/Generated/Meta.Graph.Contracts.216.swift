@@ -22,7 +22,8 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
@@ -40,7 +41,7 @@ extension Meta.Graph.Path.Ad.AdStudy {
 extension Meta.Graph.Path.Ad.AdStudy.Instances {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ad.study.instances.get(adStudyId: self.adStudyId) }
 
-    public func create(breakdownKey: [String: String], runId: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.PrivateLiftStudyInstance {
-        try await self.contract.ad.study.instances.create(adStudyId: self.adStudyId, MetaGraphContracts11.Ad.Study.Instances.Request.Create(breakdownKey: breakdownKey, runId: runId))
+    public func create(breakdownKey: Meta.Graph.Encoded<JSON>, runId: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.PrivateLiftStudyInstance {
+        try await self.contract.ad.study.instances.create(adStudyId: self.adStudyId, MetaGraphContracts2.Ad.Study.Instances.Request.Create(breakdownKey: breakdownKey, runId: runId))
     }
 }

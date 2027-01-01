@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.Group {
+extension MetaGraphContracts6.Brand {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OptedInMembers: OptedInMembers.Interface, Sendable {
+    public struct RequestNode: RequestNode.Interface, Sendable {
         public protocol Interface {
-            func get(groupId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(brandRequestId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BrandRequest
         }
     }
 }
 
-extension MetaGraphContracts6.Group.OptedInMembers: HTTP.Interface {}
+extension MetaGraphContracts6.Brand.RequestNode: HTTP.Interface {}
 
-extension MetaGraphContracts6.Group.OptedInMembers.Get: HTTP.Operation {
+extension MetaGraphContracts6.Brand.RequestNode.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.groupId
-        "opted_in_members"
+        \.brandRequestId
     }
 }

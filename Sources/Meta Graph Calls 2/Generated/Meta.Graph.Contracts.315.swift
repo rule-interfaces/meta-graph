@@ -21,21 +21,22 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 
-extension Meta.Graph.Path.Page {
-    public struct PageUpcomingChange: Sendable {
+extension Meta.Graph.Path.Page.PagePost {
+    public struct To: Sendable {
         package let contract: MetaGraphContracts.API
-        package let pageUpcomingChangeId: String
+        package let pagePostId: String
     }
 }
 
-extension Meta.Graph.Path.Page {
-    public func pageUpcomingChange(_ pageUpcomingChangeId: String) -> Meta.Graph.Path.Page.PageUpcomingChange { .init(contract: contract, pageUpcomingChangeId: pageUpcomingChangeId) }
+extension Meta.Graph.Path.Page.PagePost {
+    public var to: Meta.Graph.Path.Page.PagePost.To { .init(contract: contract, pagePostId: pagePostId) }
 }
 
-extension Meta.Graph.Path.Page.PageUpcomingChange {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PageUpcomingChange { try await self.contract.page.upcomingChange.get(pageUpcomingChangeId: self.pageUpcomingChangeId) }
+extension Meta.Graph.Path.Page.PagePost.To {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.to.get(pagePostId: self.pagePostId) }
 }

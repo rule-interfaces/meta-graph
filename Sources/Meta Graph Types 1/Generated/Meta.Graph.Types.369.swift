@@ -21,18 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct IGVideoCopyrightCheckStatusForm: Hashable, Sendable, Form.Coded {
-        public var matchesFound: Bool?
-        public var status: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeFeatureDetails: Hashable, Sendable, JSON.Coded {
+        public var customizations: Meta.Graph.AdCreativeFeatureCustomizations?
+        public var enrollStatus: String?
 
-        public init(matchesFound: Bool? = nil, status: String? = nil) {
-            self.matchesFound = matchesFound
-            self.status = status
+        public init(customizations: Meta.Graph.AdCreativeFeatureCustomizations? = nil, enrollStatus: String? = nil) {
+            self.customizations = customizations
+            self.enrollStatus = enrollStatus
         }
     }
 }

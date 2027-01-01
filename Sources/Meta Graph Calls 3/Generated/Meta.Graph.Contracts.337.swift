@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path {
     public struct CommentStep: Sendable {
@@ -48,7 +48,7 @@ extension Meta.Graph.Path.CommentStep {
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment {
         try await self.contract.comment.update(
             commentId: self.commentId,
-            MetaGraphContracts5.Comment.Request.Update(attachmentId: attachmentId, attachmentShareUrl: attachmentShareUrl, attachmentUrl: attachmentUrl, isHidden: isHidden, message: message)
+            MetaGraphContracts6.Comment.Request.Update(attachmentId: attachmentId, attachmentShareUrl: attachmentShareUrl, attachmentUrl: attachmentUrl, isHidden: isHidden, message: message)
         )
     }
 

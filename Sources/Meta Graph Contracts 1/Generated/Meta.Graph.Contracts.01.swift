@@ -84,11 +84,11 @@ extension MetaGraphContracts1.Ad.Account.AccountControls {
 extension MetaGraphContracts1.Ad.Account.AccountControls.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var audienceControls: [String: String]
-        public var placementControls: [String: String]?
-        public var placementControlsPerObjective: [String: String]?
+        public var audienceControls: Meta.Graph.Encoded<JSON>
+        public var placementControls: Meta.Graph.Encoded<JSON>?
+        public var placementControlsPerObjective: Meta.Graph.Encoded<JSON>?
 
-        public init(audienceControls: [String: String], placementControls: [String: String]? = nil, placementControlsPerObjective: [String: String]? = nil) {
+        public init(audienceControls: Meta.Graph.Encoded<JSON>, placementControls: Meta.Graph.Encoded<JSON>? = nil, placementControlsPerObjective: Meta.Graph.Encoded<JSON>? = nil) {
             self.audienceControls = audienceControls
             self.placementControls = placementControls
             self.placementControlsPerObjective = placementControlsPerObjective

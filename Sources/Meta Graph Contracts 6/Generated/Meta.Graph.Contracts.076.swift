@@ -23,41 +23,16 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.Category {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct InstagramBackedThreadsUser: InstagramBackedThreadsUser.Interface, Sendable {
+    public struct Benchmark: Benchmark.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(igUserId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ThreadsUser
+            var countries: MetaGraphContracts6.Category.Benchmark.Countries { get }
+            var subcategories: MetaGraphContracts6.Category.Benchmark.Subcategories { get }
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.InstagramBackedThreadsUser: HTTP.Interface {}
-
-extension MetaGraphContracts6.Ig.User.InstagramBackedThreadsUser.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.igUserId
-        "instagram_backed_threads_user"
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.InstagramBackedThreadsUser.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igUserId
-        "instagram_backed_threads_user"
-    }
-}
+extension MetaGraphContracts6.Category.Benchmark: HTTP.Interface {}

@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts7.Media.Copyright {
+extension MetaGraphContracts7.Hotel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Attribution: Attribution.Interface, Sendable {
+    public struct HotelRooms: HotelRooms.Interface, Sendable {
         public protocol Interface {
-            func get(mediaCopyrightAttributionId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MediaCopyrightAttribution
+            func get(hotelId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Media.Copyright.Attribution: HTTP.Interface {}
+extension MetaGraphContracts7.Hotel.HotelRooms: HTTP.Interface {}
 
-extension MetaGraphContracts7.Media.Copyright.Attribution.Get: HTTP.Operation {
+extension MetaGraphContracts7.Hotel.HotelRooms.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.mediaCopyrightAttributionId
+        \.hotelId
+        "hotel_rooms"
     }
 }

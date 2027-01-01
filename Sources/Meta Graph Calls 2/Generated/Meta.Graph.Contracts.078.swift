@@ -21,40 +21,27 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public struct Health: Sendable {
+    public struct Ads: Sendable {
         package let contract: MetaGraphContracts.API
         package let customAudienceId: String
     }
 }
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public var health: Meta.Graph.Path.Custom.CustomAudience.Health { .init(contract: contract, customAudienceId: customAudienceId) }
+    public var ads: Meta.Graph.Path.Custom.CustomAudience.Ads { .init(contract: contract, customAudienceId: customAudienceId) }
 }
 
-extension Meta.Graph.Path.Custom.CustomAudience.Health {
-    public func get(
-        calculatedDate: String? = nil,
-        processedDate: String? = nil,
-        valueAggregationDuration: Int64? = nil,
-        valueCountry: String? = nil,
-        valueCurrency: String? = nil,
-        valueVersion: Int64? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.custom.audience.health.get(
+extension Meta.Graph.Path.Custom.CustomAudience.Ads {
+    public func get(effectiveStatus: JSON.Text<[String]>? = nil, status: JSON.Text<[String]>? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.custom.audience.ads.get(
             customAudienceId: self.customAudienceId,
-            MetaGraphContracts5.Custom.Audience.Health.Request.GetQuery(
-                calculatedDate: calculatedDate,
-                processedDate: processedDate,
-                valueAggregationDuration: valueAggregationDuration,
-                valueCountry: valueCountry,
-                valueCurrency: valueCurrency,
-                valueVersion: valueVersion
-            )
+            MetaGraphContracts6.Custom.Audience.Ads.Request.GetQuery(effectiveStatus: effectiveStatus, status: status)
         )
     }
 }

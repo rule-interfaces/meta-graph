@@ -26,11 +26,40 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdAssetFeedSpecEvents: Hashable, Sendable, JSON.Coded {
-        public var id: String?
+    public struct PageRestaurantServices: Hashable, Sendable, JSON.Coded {
+        public var catering: Bool?
+        public var delivery: Bool?
+        public var groups: Bool?
+        public var kids: Bool?
+        public var outdoor: Bool?
+        public var pickup: Bool?
+        public var reserve: Bool?
+        public var takeout: Bool?
+        public var waiter: Bool?
+        public var walkins: Bool?
 
-        public init(id: String? = nil) {
-            self.id = id
+        public init(
+            catering: Bool? = nil,
+            delivery: Bool? = nil,
+            groups: Bool? = nil,
+            kids: Bool? = nil,
+            outdoor: Bool? = nil,
+            pickup: Bool? = nil,
+            reserve: Bool? = nil,
+            takeout: Bool? = nil,
+            waiter: Bool? = nil,
+            walkins: Bool? = nil
+        ) {
+            self.catering = catering
+            self.delivery = delivery
+            self.groups = groups
+            self.kids = kids
+            self.outdoor = outdoor
+            self.pickup = pickup
+            self.reserve = reserve
+            self.takeout = takeout
+            self.waiter = waiter
+            self.walkins = walkins
         }
     }
 }

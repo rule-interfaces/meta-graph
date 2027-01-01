@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Meta_Graph_Contracts_11
+public import Form_JSON
+public import JSON
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ad.Study {
@@ -36,25 +39,28 @@ extension Meta.Graph.Path.Ad.Study {
 }
 
 extension Meta.Graph.Path.Ad.Study.AdStudyObjective {
-    public func get(breakdowns: [MetaGraphContracts11.Ad.Study.Objective.Request.GetQuery.Breakdowns]? = nil, ds: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudyObjective {
-        try await self.contract.ad.study.objective.get(adStudyObjectiveId: self.adStudyObjectiveId, MetaGraphContracts11.Ad.Study.Objective.Request.GetQuery(breakdowns: breakdowns, ds: ds))
+    public func get(
+        breakdowns: JSON.Text<[MetaGraphContracts2.Ad.Study.Objective.Request.GetQuery.Breakdowns]>? = nil,
+        ds: String? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudyObjective {
+        try await self.contract.ad.study.objective.get(adStudyObjectiveId: self.adStudyObjectiveId, MetaGraphContracts2.Ad.Study.Objective.Request.GetQuery(breakdowns: breakdowns, ds: ds))
     }
 
     public func update(
-        adspixels: [[String: String]]? = nil,
-        applications: [[String: String]]? = nil,
-        customconversions: [[String: String]]? = nil,
+        adspixels: Meta.Graph.Encoded<[JSON]>? = nil,
+        applications: Meta.Graph.Encoded<[JSON]>? = nil,
+        customconversions: Meta.Graph.Encoded<[JSON]>? = nil,
         isPrimary: Bool? = nil,
         name: String? = nil,
-        offlineConversionDataSets: [[String: String]]? = nil,
-        offsiteDatasets: [[String: String]]? = nil,
-        productCatalogs: [[String: String]]? = nil,
-        productSets: [[String: String]]? = nil,
-        type: MetaGraphContracts11.Ad.Study.Objective.Request.Update.TypeValue? = nil
+        offlineConversionDataSets: Meta.Graph.Encoded<[JSON]>? = nil,
+        offsiteDatasets: Meta.Graph.Encoded<[JSON]>? = nil,
+        productCatalogs: Meta.Graph.Encoded<[JSON]>? = nil,
+        productSets: Meta.Graph.Encoded<[JSON]>? = nil,
+        type: MetaGraphContracts2.Ad.Study.Objective.Request.Update.TypeValue? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudyObjective {
         try await self.contract.ad.study.objective.update(
             adStudyObjectiveId: self.adStudyObjectiveId,
-            MetaGraphContracts11.Ad.Study.Objective.Request.Update(
+            MetaGraphContracts2.Ad.Study.Objective.Request.Update(
                 adspixels: adspixels,
                 applications: applications,
                 customconversions: customconversions,

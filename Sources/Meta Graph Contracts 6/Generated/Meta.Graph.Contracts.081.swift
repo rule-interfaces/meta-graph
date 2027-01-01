@@ -31,66 +31,166 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.Comment {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductAppeal: ProductAppeal.Interface, Sendable {
+    public struct Comments: Comments.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String, _ query: MetaGraphContracts6.Ig.User.ProductAppeal.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(igUserId: String, _ request: MetaGraphContracts6.Ig.User.ProductAppeal.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.IGShoppingProductAppeal
+            func get(commentId: String, _ query: MetaGraphContracts6.Comment.Comments.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(commentId: String, _ request: MetaGraphContracts6.Comment.Comments.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ProductAppeal: HTTP.Interface {}
+extension MetaGraphContracts6.Comment.Comments: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.ProductAppeal.Get: HTTP.Operation {
+extension MetaGraphContracts6.Comment.Comments.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserId
-        "product_appeal"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.ProductAppeal.Request.GetQuery.self)
+        \.commentId
+        "comments"
+        HTTP.Query.form(MetaGraphContracts6.Comment.Comments.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ProductAppeal.Create: HTTP.Operation {
+extension MetaGraphContracts6.Comment.Comments.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.igUserId
-        "product_appeal"
-        HTTP.Body.form(MetaGraphContracts6.Ig.User.ProductAppeal.Request.Create.self)
+        \.commentId
+        "comments"
+        HTTP.Body.form(MetaGraphContracts6.Comment.Comments.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ProductAppeal {
+extension MetaGraphContracts6.Comment.Comments {
     public enum Request {}
 }
 
-extension MetaGraphContracts6.Ig.User.ProductAppeal.Request {
+extension MetaGraphContracts6.Comment.Comments.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var productId: String
+        public var filter: MetaGraphContracts6.Comment.Comments.Request.GetQuery.Filter?
+        public var liveFilter: MetaGraphContracts6.Comment.Comments.Request.GetQuery.LiveFilter?
+        public var order: MetaGraphContracts6.Comment.Comments.Request.GetQuery.Order?
+        public var since: String?
 
-        public init(productId: String) {
-            self.productId = productId
+        public init(
+            filter: MetaGraphContracts6.Comment.Comments.Request.GetQuery.Filter? = nil,
+            liveFilter: MetaGraphContracts6.Comment.Comments.Request.GetQuery.LiveFilter? = nil,
+            order: MetaGraphContracts6.Comment.Comments.Request.GetQuery.Order? = nil,
+            since: String? = nil
+        ) {
+            self.filter = filter
+            self.liveFilter = liveFilter
+            self.order = order
+            self.since = since
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ProductAppeal.Request {
+extension MetaGraphContracts6.Comment.Comments.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var appealReason: String
-        public var productId: String
+        public var attachmentId: String?
+        public var attachmentShareUrl: String?
+        public var attachmentUrl: String?
+        public var commentPrivacyValue: MetaGraphContracts6.Comment.Comments.Request.Create.CommentPrivacyValue?
+        public var facepileMentionedIds: Meta.Graph.Encoded<[String]>?
+        public var feedbackSource: String?
+        public var isOffline: Bool?
+        public var message: String?
+        public var nectarModule: String?
+        public var objectId: String?
+        public var parentCommentId: Meta.Graph.Encoded<JSON>?
+        public var text: String?
+        public var tracking: String?
 
-        public init(appealReason: String, productId: String) {
-            self.appealReason = appealReason
-            self.productId = productId
+        public init(
+            attachmentId: String? = nil,
+            attachmentShareUrl: String? = nil,
+            attachmentUrl: String? = nil,
+            commentPrivacyValue: MetaGraphContracts6.Comment.Comments.Request.Create.CommentPrivacyValue? = nil,
+            facepileMentionedIds: Meta.Graph.Encoded<[String]>? = nil,
+            feedbackSource: String? = nil,
+            isOffline: Bool? = nil,
+            message: String? = nil,
+            nectarModule: String? = nil,
+            objectId: String? = nil,
+            parentCommentId: Meta.Graph.Encoded<JSON>? = nil,
+            text: String? = nil,
+            tracking: String? = nil
+        ) {
+            self.attachmentId = attachmentId
+            self.attachmentShareUrl = attachmentShareUrl
+            self.attachmentUrl = attachmentUrl
+            self.commentPrivacyValue = commentPrivacyValue
+            self.facepileMentionedIds = facepileMentionedIds
+            self.feedbackSource = feedbackSource
+            self.isOffline = isOffline
+            self.message = message
+            self.nectarModule = nectarModule
+            self.objectId = objectId
+            self.parentCommentId = parentCommentId
+            self.text = text
+            self.tracking = tracking
         }
+    }
+}
+
+extension MetaGraphContracts6.Comment.Comments.Request.GetQuery.Filter {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts6.Comment.Comments.Request.GetQuery.LiveFilter {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts6.Comment.Comments.Request.GetQuery.Order {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts6.Comment.Comments.Request.GetQuery {
+    public enum Filter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case stream
+        case toplevel
+    }
+}
+
+extension MetaGraphContracts6.Comment.Comments.Request.GetQuery {
+    public enum LiveFilter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case filterLowQuality = "filter_low_quality"
+        case noFilter = "no_filter"
+    }
+}
+
+extension MetaGraphContracts6.Comment.Comments.Request.GetQuery {
+    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case chronological
+        case reverseChronological = "reverse_chronological"
+    }
+}
+
+extension MetaGraphContracts6.Comment.Comments.Request.Create.CommentPrivacyValue {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts6.Comment.Comments.Request.Create {
+    public enum CommentPrivacyValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case declinedByAdminAssistant = "DECLINED_BY_ADMIN_ASSISTANT"
+        case defaultPrivacy = "DEFAULT_PRIVACY"
+        case friendsAndPostOwner = "FRIENDS_AND_POST_OWNER"
+        case friendsOnly = "FRIENDS_ONLY"
+        case graphqlMultipleValueHackDoNotUse = "GRAPHQL_MULTIPLE_VALUE_HACK_DO_NOT_USE"
+        case ownerOrCommenter = "OWNER_OR_COMMENTER"
+        case pendingApproval = "PENDING_APPROVAL"
+        case privateConversationParticipantsOnly = "PRIVATE_CONVERSATION_PARTICIPANTS_ONLY"
+        case removedByAdminAssistant = "REMOVED_BY_ADMIN_ASSISTANT"
+        case sideConversation = "SIDE_CONVERSATION"
+        case sideConversationAndPostOwner = "SIDE_CONVERSATION_AND_POST_OWNER"
+        case spotlightTab = "SPOTLIGHT_TAB"
     }
 }

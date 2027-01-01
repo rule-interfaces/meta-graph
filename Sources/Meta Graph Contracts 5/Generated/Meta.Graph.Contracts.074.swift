@@ -21,7 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +33,41 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.CommerceMerchantSettings {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductCatalogs: ProductCatalogs.Interface, Sendable {
+    public struct AemAttribution: AemAttribution.Interface, Sendable {
         public protocol Interface {
-            func get(commerceMerchantSettingsId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(applicationId: String, _ query: MetaGraphContracts5.Application.AemAttribution.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.CommerceMerchantSettings.ProductCatalogs: HTTP.Interface {}
+extension MetaGraphContracts5.Application.AemAttribution: HTTP.Interface {}
 
-extension MetaGraphContracts5.CommerceMerchantSettings.ProductCatalogs.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.AemAttribution.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.commerceMerchantSettingsId
-        "product_catalogs"
+        \.applicationId
+        "aem_attribution"
+        HTTP.Query.form(MetaGraphContracts5.Application.AemAttribution.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Application.AemAttribution {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Application.AemAttribution.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var advertiserIds: JSON.Text<[String]>?
+        public var fbContentData: String?
+
+        public init(advertiserIds: JSON.Text<[String]>? = nil, fbContentData: String? = nil) {
+            self.advertiserIds = advertiserIds
+            self.fbContentData = fbContentData
+        }
     }
 }

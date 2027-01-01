@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,76 +33,68 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business.Asset.Group {
+extension MetaGraphContracts2.Ad.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ContainedAdaccounts: ContainedAdaccounts.Interface, Sendable {
+    public struct Adlabels: Adlabels.Interface, Sendable {
         public protocol Interface {
-            func get(businessAssetGroupId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(
-                businessAssetGroupId: String,
-                _ request: MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts.Request.Create
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup
-            func delete(businessAssetGroupId: String, _ query: MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(adSetId: String, _ request: MetaGraphContracts2.Ad.Set.Adlabels.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdSet
+            func delete(adSetId: String, _ query: MetaGraphContracts2.Ad.Set.Adlabels.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Set.Adlabels: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.businessAssetGroupId
-        "contained_adaccounts"
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts.Create: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Set.Adlabels.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.businessAssetGroupId
-        "contained_adaccounts"
-        HTTP.Body.form(MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts.Request.Create.self)
+        \.adSetId
+        "adlabels"
+        HTTP.Body.form(MetaGraphContracts2.Ad.Set.Adlabels.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts.Delete: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Set.Adlabels.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
         "v27.0"
-        \.businessAssetGroupId
-        "contained_adaccounts"
-        HTTP.Query.form(MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var assetId: String
-
-        public init(assetId: String) {
-            self.assetId = assetId
+        \.adSetId
+        "adlabels"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Set.Adlabels.Request.DeleteQuery.self).minimum(1, "adlabels") { $0.adlabels.value.count }.minimum(1, "execution_options") {
+            $0.executionOptions?.value.count
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts.Request {
+extension MetaGraphContracts2.Ad.Set.Adlabels {
+    public enum Request {}
+}
+
+extension MetaGraphContracts2.Ad.Set.Adlabels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var adlabels: Meta.Graph.Encoded<[JSON]>
+        public var executionOptions: Meta.Graph.Encoded<[String]>?
+
+        public init(adlabels: Meta.Graph.Encoded<[JSON]>, executionOptions: Meta.Graph.Encoded<[String]>? = nil) {
+            self.adlabels = adlabels
+            self.executionOptions = executionOptions
+        }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Set.Adlabels.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var assetId: String
+        public var adlabels: JSON.Text<[JSON]>
+        public var executionOptions: JSON.Text<[String]>?
 
-        public init(assetId: String) {
-            self.assetId = assetId
+        public init(adlabels: JSON.Text<[JSON]>, executionOptions: JSON.Text<[String]>? = nil) {
+            self.adlabels = adlabels
+            self.executionOptions = executionOptions
         }
     }
 }

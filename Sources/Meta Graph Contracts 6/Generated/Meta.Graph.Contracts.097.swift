@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Stories: Stories.Interface, Sendable {
+    public struct CreatorAssetCreative: CreatorAssetCreative.Interface, Sendable {
         public protocol Interface {
-            func get(igUserForIgOnlyApiId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(creatorAssetCreativeId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CreatorAssetCreative
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Stories: HTTP.Interface {}
+extension MetaGraphContracts6.CreatorAssetCreative: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Stories.Get: HTTP.Operation {
+extension MetaGraphContracts6.CreatorAssetCreative.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserForIgOnlyApiId
-        "stories"
+        \.creatorAssetCreativeId
     }
 }

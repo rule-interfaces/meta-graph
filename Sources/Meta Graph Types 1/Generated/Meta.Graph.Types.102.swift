@@ -26,17 +26,21 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogHotelRoomsBatch: Hashable, Sendable, JSON.Coded {
-        public var errors: [JSON]?
-        public var errorsTotalCount: Int64?
-        public var handle: String?
-        public var status: String?
+    public struct OffsitePixel: Hashable, Sendable, JSON.Coded {
+        public var creator: String?
+        public var id: String?
+        public var jsPixel: String?
+        public var lastFiringTime: String?
+        public var name: String?
+        public var tag: String?
 
-        public init(errors: [JSON]? = nil, errorsTotalCount: Int64? = nil, handle: String? = nil, status: String? = nil) {
-            self.errors = errors
-            self.errorsTotalCount = errorsTotalCount
-            self.handle = handle
-            self.status = status
+        public init(creator: String? = nil, id: String? = nil, jsPixel: String? = nil, lastFiringTime: String? = nil, name: String? = nil, tag: String? = nil) {
+            self.creator = creator
+            self.id = id
+            self.jsPixel = jsPixel
+            self.lastFiringTime = lastFiringTime
+            self.name = name
+            self.tag = tag
         }
     }
 }

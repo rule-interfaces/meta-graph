@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.HomeListing {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MailingAddress: MailingAddress.Interface, Sendable {
+    public struct VideosMetadata: VideosMetadata.Interface, Sendable {
         public protocol Interface {
-            func get(mailingAddressId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MailingAddress
+            func get(homeListingId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.MailingAddress: HTTP.Interface {}
+extension MetaGraphContracts7.HomeListing.VideosMetadata: HTTP.Interface {}
 
-extension MetaGraphContracts7.MailingAddress.Get: HTTP.Operation {
+extension MetaGraphContracts7.HomeListing.VideosMetadata.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.mailingAddressId
+        \.homeListingId
+        "videos_metadata"
     }
 }

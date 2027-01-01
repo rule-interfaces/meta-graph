@@ -26,27 +26,38 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OmegaCustomerTrx: OmegaCustomerTrx.Interface, Sendable {
+    public struct InstagramBackedThreadsUser: InstagramBackedThreadsUser.Interface, Sendable {
         public protocol Interface {
-            var campaigns: MetaGraphContracts7.OmegaCustomerTrx.Campaigns { get }
-            func get(omegaCustomerTrxId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.OmegaCustomerTrx
+            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(igUserId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ThreadsUser
         }
     }
 }
 
-extension MetaGraphContracts7.OmegaCustomerTrx: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.InstagramBackedThreadsUser: HTTP.Interface {}
 
-extension MetaGraphContracts7.OmegaCustomerTrx.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.InstagramBackedThreadsUser.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.omegaCustomerTrxId
+        \.igUserId
+        "instagram_backed_threads_user"
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.InstagramBackedThreadsUser.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igUserId
+        "instagram_backed_threads_user"
     }
 }

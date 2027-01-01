@@ -22,7 +22,7 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Ads {
     public struct AdsPixel: Sendable {
@@ -39,18 +39,18 @@ extension Meta.Graph.Path.Ads.AdsPixel {
     public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel { try await self.contract.ads.pixel.get(adsPixelId: self.adsPixelId) }
 
     public func update(
-        automaticMatchingFields: [MetaGraphContracts4.Ads.Pixel.Request.Update.AutomaticMatchingFields]? = nil,
-        dataUseSetting: MetaGraphContracts4.Ads.Pixel.Request.Update.DataUseSetting? = nil,
+        automaticMatchingFields: Meta.Graph.Encoded<[MetaGraphContracts5.Ads.Pixel.Request.Update.AutomaticMatchingFields]>? = nil,
+        dataUseSetting: MetaGraphContracts5.Ads.Pixel.Request.Update.DataUseSetting? = nil,
         enableAutomaticMatching: Bool? = nil,
-        firstPartyCookieStatus: MetaGraphContracts4.Ads.Pixel.Request.Update.FirstPartyCookieStatus? = nil,
+        firstPartyCookieStatus: MetaGraphContracts5.Ads.Pixel.Request.Update.FirstPartyCookieStatus? = nil,
         name: String? = nil,
-        serverEventsBusinessIds: [String]? = nil,
-        serverEventsBusinessIdsAdd: [String]? = nil,
-        serverEventsBusinessIdsRemove: [String]? = nil
+        serverEventsBusinessIds: Meta.Graph.Encoded<[String]>? = nil,
+        serverEventsBusinessIdsAdd: Meta.Graph.Encoded<[String]>? = nil,
+        serverEventsBusinessIdsRemove: Meta.Graph.Encoded<[String]>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel {
         try await self.contract.ads.pixel.update(
             adsPixelId: self.adsPixelId,
-            MetaGraphContracts4.Ads.Pixel.Request.Update(
+            MetaGraphContracts5.Ads.Pixel.Request.Update(
                 automaticMatchingFields: automaticMatchingFields,
                 dataUseSetting: dataUseSetting,
                 enableAutomaticMatching: enableAutomaticMatching,
@@ -64,15 +64,15 @@ extension Meta.Graph.Path.Ads.AdsPixel {
     }
 
     public func ahpConfigs(applinkAutosetup: Bool) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ads.pixel.ahpConfigs(adsPixelId: self.adsPixelId, MetaGraphContracts4.Ads.Pixel.Request.AhpConfigs(applinkAutosetup: applinkAutosetup))
+        try await self.contract.ads.pixel.ahpConfigs(adsPixelId: self.adsPixelId, MetaGraphContracts5.Ads.Pixel.Request.AhpConfigs(applinkAutosetup: applinkAutosetup))
     }
 
     public func events(
-        data: [String],
+        data: Meta.Graph.Encoded<[String]>,
         namespaceId: String? = nil,
         partnerAgent: String? = nil,
-        platforms: [[String: String]]? = nil,
-        progress: [String: String]? = nil,
+        platforms: Meta.Graph.Encoded<[JSON]>? = nil,
+        progress: Meta.Graph.Encoded<JSON>? = nil,
         testEventCode: String? = nil,
         trace: Int64? = nil,
         uploadId: String? = nil,
@@ -81,7 +81,7 @@ extension Meta.Graph.Path.Ads.AdsPixel {
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ads.pixel.events(
             adsPixelId: self.adsPixelId,
-            MetaGraphContracts4.Ads.Pixel.Request.Events(
+            MetaGraphContracts5.Ads.Pixel.Request.Events(
                 data: data,
                 namespaceId: namespaceId,
                 partnerAgent: partnerAgent,

@@ -26,13 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BlindPig: Hashable, Sendable, JSON.Coded {
+    public struct AdsReportBuilderMMMReportScheduler: Hashable, Sendable, JSON.Coded {
+        public var adAccountIds: [String]?
+        public var filtering: [JSON]?
         public var id: String?
-        public var name: String?
+        public var reportName: String?
+        public var scheduleFrequency: String?
 
-        public init(id: String? = nil, name: String? = nil) {
+        public init(adAccountIds: [String]? = nil, filtering: [JSON]? = nil, id: String? = nil, reportName: String? = nil, scheduleFrequency: String? = nil) {
+            self.adAccountIds = adAccountIds
+            self.filtering = filtering
             self.id = id
-            self.name = name
+            self.reportName = reportName
+            self.scheduleFrequency = scheduleFrequency
         }
     }
 }

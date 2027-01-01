@@ -25,13 +25,14 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Media {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Apps: Apps.Interface, Sendable {
+    public struct Copyright: Copyright.Interface, Sendable {
         public protocol Interface {
-            var and: MetaGraphContracts8.ProductCatalog.Apps.And { get }
+            var attribution: MetaGraphContracts8.Media.Copyright.Attribution { get }
+            var updateRecord: MetaGraphContracts8.Media.Copyright.UpdateRecord { get }
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Apps: HTTP.Interface {}
+extension MetaGraphContracts8.Media.Copyright: HTTP.Interface {}

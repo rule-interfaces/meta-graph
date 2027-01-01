@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_10
+import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct TemplateGroups: Sendable {
@@ -39,10 +39,10 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.TemplateGroups {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.whats.app.business.account.templateGroups.get(whatsAppBusinessAccountId: self.whatsAppBusinessAccountId) }
 
-    public func create(description: String, name: String, whatsappBusinessTemplates: [String]) async throws(Meta.Graph.Failure) -> JSON {
+    public func create(description: String, name: String, whatsappBusinessTemplates: Meta.Graph.Encoded<[String]>) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.templateGroups.create(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.TemplateGroups.Request.Create(description: description, name: name, whatsappBusinessTemplates: whatsappBusinessTemplates)
+            MetaGraphContracts11.Whats.App.Business.Account.TemplateGroups.Request.Create(description: description, name: name, whatsappBusinessTemplates: whatsappBusinessTemplates)
         )
     }
 }

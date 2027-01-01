@@ -22,8 +22,9 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ad.Account.AdAccountInsightsFeatureSettings.Insights.FeatureSettings {
@@ -43,7 +44,7 @@ extension Meta.Graph.Path.Ad.Account.AdAccountInsightsFeatureSettings.Insights.F
     public func get(after: String? = nil, before: String? = nil, limit: Int64? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.insightsFeatureSettings.insights.featureSettings.listFeatures.get(
             adAccountInsightsFeatureSettingsId: self.adAccountInsightsFeatureSettingsId,
-            MetaGraphContracts1.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.ListFeatures.Request.GetQuery(after: after, before: before, limit: limit)
+            MetaGraphContracts2.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.ListFeatures.Request.GetQuery(after: after, before: before, limit: limit)
         )
     }
 }

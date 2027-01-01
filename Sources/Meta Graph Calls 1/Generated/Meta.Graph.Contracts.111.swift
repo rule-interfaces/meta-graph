@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ad.AdAccount {
@@ -41,11 +43,11 @@ extension Meta.Graph.Path.Ad.AdAccount.Adimages {
     public func get(
         bizTagId: Int64? = nil,
         businessId: String? = nil,
-        hashes: [String]? = nil,
+        hashes: JSON.Text<[String]>? = nil,
         minheight: Int64? = nil,
         minwidth: Int64? = nil,
         name: String? = nil,
-        selectedHashes: [String]? = nil
+        selectedHashes: JSON.Text<[String]>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.adimages.get(
             adAccountId: self.adAccountId,
@@ -61,7 +63,7 @@ extension Meta.Graph.Path.Ad.AdAccount.Adimages {
         )
     }
 
-    public func create(bytes: String? = nil, copyFrom: [String: String]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdImage {
+    public func create(bytes: String? = nil, copyFrom: Meta.Graph.Encoded<JSON>? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdImage {
         try await self.contract.ad.account.adimages.create(adAccountId: self.adAccountId, MetaGraphContracts1.Ad.Account.Adimages.Request.Create(bytes: bytes, copyFrom: copyFrom))
     }
 

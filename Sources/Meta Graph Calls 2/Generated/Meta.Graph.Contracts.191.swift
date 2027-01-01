@@ -23,21 +23,21 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct ThreadOwner: Sendable {
+    public struct Tags: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var threadOwner: Meta.Graph.Path.Ig.IgUser.ThreadOwner { .init(contract: contract, igUserId: igUserId) }
+    public var tags: Meta.Graph.Path.Ig.IgUser.Tags { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.ThreadOwner {
-    public func get(recipient: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.threadOwner.get(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.ThreadOwner.Request.GetQuery(recipient: recipient))
+extension Meta.Graph.Path.Ig.IgUser.Tags {
+    public func get(mediaType: String? = nil, postedAfter: String? = nil, postedBefore: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.tags.get(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.Tags.Request.GetQuery(mediaType: mediaType, postedAfter: postedAfter, postedBefore: postedBefore))
     }
 }

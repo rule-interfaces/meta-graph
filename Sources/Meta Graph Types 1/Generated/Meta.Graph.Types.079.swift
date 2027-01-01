@@ -26,37 +26,24 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageCopyrightDispute: Hashable, Sendable, JSON.Coded {
-        public var appealFormData: String?
-        public var disputeFormData: String?
-        public var expirationTime: String?
+    public struct FAMEKumo: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var matchId: String?
-        public var status: String?
-        public var timeAppealed: String?
-        public var timeCreated: String?
-        public var timeUpdated: String?
 
-        public init(
-            appealFormData: String? = nil,
-            disputeFormData: String? = nil,
-            expirationTime: String? = nil,
-            id: String? = nil,
-            matchId: String? = nil,
-            status: String? = nil,
-            timeAppealed: String? = nil,
-            timeCreated: String? = nil,
-            timeUpdated: String? = nil
-        ) {
-            self.appealFormData = appealFormData
-            self.disputeFormData = disputeFormData
-            self.expirationTime = expirationTime
+        public init(id: String? = nil) {
             self.id = id
-            self.matchId = matchId
-            self.status = status
-            self.timeAppealed = timeAppealed
-            self.timeCreated = timeCreated
-            self.timeUpdated = timeUpdated
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FantasyGame: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var name: String?
+
+        public init(id: String? = nil, name: String? = nil) {
+            self.id = id
+            self.name = name
         }
     }
 }

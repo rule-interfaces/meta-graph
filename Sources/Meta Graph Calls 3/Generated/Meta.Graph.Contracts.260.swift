@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct Adspixels: Sendable {
@@ -38,11 +38,11 @@ extension Meta.Graph.Path.BusinessStep {
 }
 
 extension Meta.Graph.Path.BusinessStep.Adspixels {
-    public func get(idFilter: String? = nil, nameFilter: String? = nil, sortBy: MetaGraphContracts2.Business.Adspixels.Request.GetQuery.SortBy? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.business.adspixels.get(businessId: self.businessId, MetaGraphContracts2.Business.Adspixels.Request.GetQuery(idFilter: idFilter, nameFilter: nameFilter, sortBy: sortBy))
+    public func get(idFilter: String? = nil, nameFilter: String? = nil, sortBy: MetaGraphContracts3.Business.Adspixels.Request.GetQuery.SortBy? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.business.adspixels.get(businessId: self.businessId, MetaGraphContracts3.Business.Adspixels.Request.GetQuery(idFilter: idFilter, nameFilter: nameFilter, sortBy: sortBy))
     }
 
     public func create(name: String, isCrm: Bool? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel {
-        try await self.contract.business.adspixels.create(businessId: self.businessId, MetaGraphContracts2.Business.Adspixels.Request.Create(name: name, isCrm: isCrm))
+        try await self.contract.business.adspixels.create(businessId: self.businessId, MetaGraphContracts3.Business.Adspixels.Request.Create(name: name, isCrm: isCrm))
     }
 }

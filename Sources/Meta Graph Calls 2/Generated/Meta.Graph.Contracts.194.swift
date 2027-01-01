@@ -21,24 +21,40 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+public import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path {
-    public struct IgbcAdsPermission: Sendable {
+extension Meta.Graph.Path.Ig.IgUser {
+    public struct WelcomeMessageFlows: Sendable {
         package let contract: MetaGraphContracts.API
+        package let igUserId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var igbcAdsPermission: Meta.Graph.Path.IgbcAdsPermission { .init(contract: contract) }
+extension Meta.Graph.Path.Ig.IgUser {
+    public var welcomeMessageFlows: Meta.Graph.Path.Ig.IgUser.WelcomeMessageFlows { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path {
-    public struct Image: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Ig.IgUser.WelcomeMessageFlows {
+    public func get(appId: String? = nil, flowId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.welcomeMessageFlows.get(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.GetQuery(appId: appId, flowId: flowId))
     }
-}
 
-extension Meta.Graph.Path {
-    public var image: Meta.Graph.Path.Image { .init(contract: contract) }
+    public func create(
+        eligiblePlatforms: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.Create.EligiblePlatforms]>? = nil,
+        flowId: String? = nil,
+        name: String? = nil,
+        welcomeMessageFlow: Meta.Graph.Encoded<[JSON]>? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGUserCTXPartnerAppWelcomeMessageFlow {
+        try await self.contract.ig.user.welcomeMessageFlows.create(
+            igUserId: self.igUserId,
+            MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.Create(eligiblePlatforms: eligiblePlatforms, flowId: flowId, name: name, welcomeMessageFlow: welcomeMessageFlow)
+        )
+    }
+
+    public func delete(flowId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.welcomeMessageFlows.delete(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.DeleteQuery(flowId: flowId))
+    }
 }

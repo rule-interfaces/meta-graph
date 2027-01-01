@@ -31,90 +31,84 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CanvasElements: CanvasElements.Interface, Sendable {
+    public struct AdsDataset: AdsDataset.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.CanvasElements.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.CanvasBodyElement
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.AdsDataset.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.AdsDataset.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
         }
     }
 }
 
-extension MetaGraphContracts3.Page.CanvasElements: HTTP.Interface {}
+extension MetaGraphContracts3.Business.AdsDataset: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.CanvasElements.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.AdsDataset.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "canvas_elements"
+        \.businessId
+        "ads_dataset"
+        HTTP.Query.form(MetaGraphContracts3.Business.AdsDataset.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.CanvasElements.Create: HTTP.Operation {
+extension MetaGraphContracts3.Business.AdsDataset.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "canvas_elements"
-        HTTP.Body.form(MetaGraphContracts3.Page.CanvasElements.Request.Create.self)
+        \.businessId
+        "ads_dataset"
+        HTTP.Body.form(MetaGraphContracts3.Business.AdsDataset.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts3.Page.CanvasElements {
+extension MetaGraphContracts3.Business.AdsDataset {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.CanvasElements.Request {
+extension MetaGraphContracts3.Business.AdsDataset.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var idFilter: String?
+        public var nameFilter: String?
+        public var sortBy: MetaGraphContracts3.Business.AdsDataset.Request.GetQuery.SortBy?
+
+        public init(idFilter: String? = nil, nameFilter: String? = nil, sortBy: MetaGraphContracts3.Business.AdsDataset.Request.GetQuery.SortBy? = nil) {
+            self.idFilter = idFilter
+            self.nameFilter = nameFilter
+            self.sortBy = sortBy
+        }
+    }
+}
+
+extension MetaGraphContracts3.Business.AdsDataset.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var canvasButton: [String: String]?
-        public var canvasCarousel: [String: String]?
-        public var canvasExistingPost: [String: String]?
-        public var canvasFooter: [String: String]?
-        public var canvasHeader: [String: String]?
-        public var canvasLeadForm: [String: String]?
-        public var canvasPhoto: [String: String]?
-        public var canvasProductList: [String: String]?
-        public var canvasProductSet: [String: String]?
-        public var canvasStoreLocator: [String: String]?
-        public var canvasTemplateVideo: [String: String]?
-        public var canvasText: [String: String]?
-        public var canvasVideo: [String: String]?
+        public var name: String
+        public var adAccountId: String?
+        public var appId: String?
+        public var isCrm: Bool?
 
-        public init(
-            canvasButton: [String: String]? = nil,
-            canvasCarousel: [String: String]? = nil,
-            canvasExistingPost: [String: String]? = nil,
-            canvasFooter: [String: String]? = nil,
-            canvasHeader: [String: String]? = nil,
-            canvasLeadForm: [String: String]? = nil,
-            canvasPhoto: [String: String]? = nil,
-            canvasProductList: [String: String]? = nil,
-            canvasProductSet: [String: String]? = nil,
-            canvasStoreLocator: [String: String]? = nil,
-            canvasTemplateVideo: [String: String]? = nil,
-            canvasText: [String: String]? = nil,
-            canvasVideo: [String: String]? = nil
-        ) {
-            self.canvasButton = canvasButton
-            self.canvasCarousel = canvasCarousel
-            self.canvasExistingPost = canvasExistingPost
-            self.canvasFooter = canvasFooter
-            self.canvasHeader = canvasHeader
-            self.canvasLeadForm = canvasLeadForm
-            self.canvasPhoto = canvasPhoto
-            self.canvasProductList = canvasProductList
-            self.canvasProductSet = canvasProductSet
-            self.canvasStoreLocator = canvasStoreLocator
-            self.canvasTemplateVideo = canvasTemplateVideo
-            self.canvasText = canvasText
-            self.canvasVideo = canvasVideo
+        public init(name: String, adAccountId: String? = nil, appId: String? = nil, isCrm: Bool? = nil) {
+            self.name = name
+            self.adAccountId = adAccountId
+            self.appId = appId
+            self.isCrm = isCrm
         }
+    }
+}
+
+extension MetaGraphContracts3.Business.AdsDataset.Request.GetQuery.SortBy {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts3.Business.AdsDataset.Request.GetQuery {
+    public enum SortBy: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case lastFiredTime = "LAST_FIRED_TIME"
+        case name = "NAME"
     }
 }

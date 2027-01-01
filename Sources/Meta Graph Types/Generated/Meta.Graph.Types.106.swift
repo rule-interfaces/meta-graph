@@ -24,42 +24,34 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeObjectStorySpec: Hashable, Sendable, JSON.Coded {
-        public var instagramUserId: String?
-        public var linkData: Meta.Graph.AdCreativeLinkData?
-        public var pageId: String?
-        public var photoData: Meta.Graph.AdCreativePhotoData?
-        public var productData: [Meta.Graph.AdCreativeProductData]?
-        public var templateData: Meta.Graph.AdCreativeLinkData?
-        public var textData: Meta.Graph.AdCreativeTextData?
-        public var videoData: Meta.Graph.AdCreativeVideoData?
-        public var whatsAppBusinessPhoneNumber: String?
+    public struct MessengerAdsPartialAutomatedStepList: Hashable, Sendable, JSON.Coded {
+        public var fbleadForm: Meta.Graph.Indirect<Meta.Graph.LeadgenForm>?
+        public var firstStepId: String?
+        public var id: String?
+        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
+        public var privacyUrl: String?
+        public var reminderText: String?
+        public var stopQuestionMessage: String?
 
-        @inline(never)
         public init(
-            instagramUserId: String? = nil,
-            linkData: Meta.Graph.AdCreativeLinkData? = nil,
-            pageId: String? = nil,
-            photoData: Meta.Graph.AdCreativePhotoData? = nil,
-            productData: [Meta.Graph.AdCreativeProductData]? = nil,
-            templateData: Meta.Graph.AdCreativeLinkData? = nil,
-            textData: Meta.Graph.AdCreativeTextData? = nil,
-            videoData: Meta.Graph.AdCreativeVideoData? = nil,
-            whatsAppBusinessPhoneNumber: String? = nil
+            fbleadForm: Meta.Graph.Indirect<Meta.Graph.LeadgenForm>? = nil,
+            firstStepId: String? = nil,
+            id: String? = nil,
+            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
+            privacyUrl: String? = nil,
+            reminderText: String? = nil,
+            stopQuestionMessage: String? = nil
         ) {
-            self.instagramUserId = instagramUserId
-            self.linkData = linkData
-            self.pageId = pageId
-            self.photoData = photoData
-            self.productData = productData
-            self.templateData = templateData
-            self.textData = textData
-            self.videoData = videoData
-            self.whatsAppBusinessPhoneNumber = whatsAppBusinessPhoneNumber
+            self.fbleadForm = fbleadForm
+            self.firstStepId = firstStepId
+            self.id = id
+            self.page = page
+            self.privacyUrl = privacyUrl
+            self.reminderText = reminderText
+            self.stopQuestionMessage = stopQuestionMessage
         }
     }
 }

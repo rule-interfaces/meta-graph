@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,39 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Custom.Audience {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Sessions: Sessions.Interface, Sendable {
+    public struct LinkedDataset: LinkedDataset.Interface, Sendable {
         public protocol Interface {
-            func get(customAudienceId: String, _ query: MetaGraphContracts5.Custom.Audience.Sessions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(applicationId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Custom.Audience.Sessions: HTTP.Interface {}
+extension MetaGraphContracts5.Application.LinkedDataset: HTTP.Interface {}
 
-extension MetaGraphContracts5.Custom.Audience.Sessions.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.LinkedDataset.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.customAudienceId
-        "sessions"
-        HTTP.Query.form(MetaGraphContracts5.Custom.Audience.Sessions.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts5.Custom.Audience.Sessions {
-    public enum Request {}
-}
-
-extension MetaGraphContracts5.Custom.Audience.Sessions.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var sessionId: Int64?
-
-        public init(sessionId: Int64? = nil) {
-            self.sessionId = sessionId
-        }
+        \.applicationId
+        "linked_dataset"
     }
 }

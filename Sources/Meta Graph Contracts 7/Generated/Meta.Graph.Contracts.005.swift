@@ -21,18 +21,87 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Image: Image.Interface, Sendable {
+    public struct AdAccounts: AdAccounts.Interface, Sendable {
         public protocol Interface {
-            var copyright: MetaGraphContracts7.Image.Copyright { get }
-            var referenceMatch: MetaGraphContracts7.Image.ReferenceMatch { get }
+            func get(extendedCreditInvoiceGroupId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(
+                extendedCreditInvoiceGroupId: String,
+                _ request: MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts.Request.Create
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccount
+            func delete(extendedCreditInvoiceGroupId: String, _ query: MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Image: HTTP.Interface {}
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts: HTTP.Interface {}
+
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.extendedCreditInvoiceGroupId
+        "ad_accounts"
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.extendedCreditInvoiceGroupId
+        "ad_accounts"
+        HTTP.Body.form(MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.extendedCreditInvoiceGroupId
+        "ad_accounts"
+        HTTP.Query.form(MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var adAccountId: String
+
+        public init(adAccountId: String) {
+            self.adAccountId = adAccountId
+        }
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var adAccountId: String
+
+        public init(adAccountId: String) {
+            self.adAccountId = adAccountId
+        }
+    }
+}

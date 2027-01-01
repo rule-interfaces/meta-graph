@@ -26,15 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Persona: Hashable, Sendable, JSON.Coded {
+    public struct InstagramBusinessAsset: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var name: String?
-        public var profilePictureUrl: String?
+        public var igUserId: String?
+        public var igUsername: String?
 
-        public init(id: String? = nil, name: String? = nil, profilePictureUrl: String? = nil) {
+        public init(id: String? = nil, igUserId: String? = nil, igUsername: String? = nil) {
             self.id = id
-            self.name = name
-            self.profilePictureUrl = profilePictureUrl
+            self.igUserId = igUserId
+            self.igUsername = igUsername
         }
     }
 }

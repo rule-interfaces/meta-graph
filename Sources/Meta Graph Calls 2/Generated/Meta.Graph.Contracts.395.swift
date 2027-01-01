@@ -22,24 +22,26 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path.ProductCatalog.Professional {
-    public struct ProductCatalogProfessionalServices: Sendable {
+extension Meta.Graph.Path.ProductCatalog.Professional.Services {
+    public struct ProductCatalogProfessionalServicesItem: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogProfessionalServicesId: String
+        package let productCatalogProfessionalServicesItemId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.Professional {
-    public func productCatalogProfessionalServices(_ productCatalogProfessionalServicesId: String) -> Meta.Graph.Path.ProductCatalog.Professional.ProductCatalogProfessionalServices {
-        .init(contract: contract, productCatalogProfessionalServicesId: productCatalogProfessionalServicesId)
+extension Meta.Graph.Path.ProductCatalog.Professional.Services {
+    public func productCatalogProfessionalServicesItem(
+        _ productCatalogProfessionalServicesItemId: String
+    ) -> Meta.Graph.Path.ProductCatalog.Professional.Services.ProductCatalogProfessionalServicesItem {
+        .init(contract: contract, productCatalogProfessionalServicesItemId: productCatalogProfessionalServicesItemId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.Professional.ProductCatalogProfessionalServices {
-    public func professionalServices() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProfessionalServicesPost {
-        try await self.contract.productCatalog.professional.services.professionalServices(productCatalogProfessionalServicesId: self.productCatalogProfessionalServicesId)
+extension Meta.Graph.Path.ProductCatalog.Professional.Services.ProductCatalogProfessionalServicesItem {
+    public func replace() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProfessionalServicesItemPut {
+        try await self.contract.productCatalog.professional.services.item.replace(productCatalogProfessionalServicesItemId: self.productCatalogProfessionalServicesItemId)
     }
 }

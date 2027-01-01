@@ -23,44 +23,27 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Extended.ExtendedCredit {
-    public struct OwningCreditAllocationConfigs: Sendable {
+    public struct ExtendedCreditInvoiceGroups: Sendable {
         package let contract: MetaGraphContracts.API
         package let extendedCreditId: String
     }
 }
 
 extension Meta.Graph.Path.Extended.ExtendedCredit {
-    public var owningCreditAllocationConfigs: Meta.Graph.Path.Extended.ExtendedCredit.OwningCreditAllocationConfigs { .init(contract: contract, extendedCreditId: extendedCreditId) }
+    public var extendedCreditInvoiceGroups: Meta.Graph.Path.Extended.ExtendedCredit.ExtendedCreditInvoiceGroups { .init(contract: contract, extendedCreditId: extendedCreditId) }
 }
 
-extension Meta.Graph.Path.Extended.ExtendedCredit.OwningCreditAllocationConfigs {
-    public func get(receivingBusinessId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.extended.credit.owningCreditAllocationConfigs.get(
-            extendedCreditId: self.extendedCreditId,
-            MetaGraphContracts5.Extended.Credit.OwningCreditAllocationConfigs.Request.GetQuery(receivingBusinessId: receivingBusinessId)
-        )
-    }
+extension Meta.Graph.Path.Extended.ExtendedCredit.ExtendedCreditInvoiceGroups {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.extended.credit.extendedCreditInvoiceGroups.get(extendedCreditId: self.extendedCreditId) }
 
-    public func create(
-        receivingBusinessId: String,
-        amount: [String: String]? = nil,
-        liabilityType: Meta.Graph.Change<MetaGraphContracts5.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.LiabilityType>? = nil,
-        partitionType: MetaGraphContracts5.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.PartitionType? = nil,
-        sendBillTo: Meta.Graph.Change<MetaGraphContracts5.Extended.Credit.OwningCreditAllocationConfigs.Request.Create.SendBillTo>? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditAllocationConfig {
-        try await self.contract.extended.credit.owningCreditAllocationConfigs.create(
+    public func create(emails: Meta.Graph.Encoded<[String]>, name: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditInvoiceGroup {
+        try await self.contract.extended.credit.extendedCreditInvoiceGroups.create(
             extendedCreditId: self.extendedCreditId,
-            MetaGraphContracts5.Extended.Credit.OwningCreditAllocationConfigs.Request.Create(
-                receivingBusinessId: receivingBusinessId,
-                amount: amount,
-                liabilityType: liabilityType,
-                partitionType: partitionType,
-                sendBillTo: sendBillTo
-            )
+            MetaGraphContracts7.Extended.Credit.ExtendedCreditInvoiceGroups.Request.Create(emails: emails, name: name)
         )
     }
 }

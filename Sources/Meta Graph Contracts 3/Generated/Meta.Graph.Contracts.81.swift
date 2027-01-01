@@ -21,32 +21,89 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OwnedProductCatalog: OwnedProductCatalog.Interface, Sendable {
+    public struct SystemUsers: SystemUsers.Interface, Sendable {
         public protocol Interface {
-            func ownedProductCatalogs(pageOwnedProductCatalogId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PageOwnedProductCatalogPost
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.SystemUsers.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.SystemUser
         }
     }
 }
 
-extension MetaGraphContracts3.Page.OwnedProductCatalog: HTTP.Interface {}
+extension MetaGraphContracts3.Business.SystemUsers: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.OwnedProductCatalog.OwnedProductCatalogs: HTTP.Operation {
+extension MetaGraphContracts3.Business.SystemUsers.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.businessId
+        "system_users"
+    }
+}
+
+extension MetaGraphContracts3.Business.SystemUsers.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageOwnedProductCatalogId
-        "owned_product_catalogs"
+        \.businessId
+        "system_users"
+        HTTP.Body.form(MetaGraphContracts3.Business.SystemUsers.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.SystemUsers {
+    public enum Request {}
+}
+
+extension MetaGraphContracts3.Business.SystemUsers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var name: String
+        public var role: MetaGraphContracts3.Business.SystemUsers.Request.Create.Role?
+        public var systemUserId: Int64?
+
+        public init(name: String, role: MetaGraphContracts3.Business.SystemUsers.Request.Create.Role? = nil, systemUserId: Int64? = nil) {
+            self.name = name
+            self.role = role
+            self.systemUserId = systemUserId
+        }
+    }
+}
+
+extension MetaGraphContracts3.Business.SystemUsers.Request.Create.Role {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts3.Business.SystemUsers.Request.Create {
+    public enum Role: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case admin = "ADMIN"
+        case adsRightsReviewer = "ADS_RIGHTS_REVIEWER"
+        case `default` = "DEFAULT"
+        case developer = "DEVELOPER"
+        case employee = "EMPLOYEE"
+        case financeAnalyst = "FINANCE_ANALYST"
+        case financeEdit = "FINANCE_EDIT"
+        case financeEditor = "FINANCE_EDITOR"
+        case financeView = "FINANCE_VIEW"
+        case manage = "MANAGE"
+        case partnerCenterAdmin = "PARTNER_CENTER_ADMIN"
+        case partnerCenterAnalyst = "PARTNER_CENTER_ANALYST"
+        case partnerCenterEducation = "PARTNER_CENTER_EDUCATION"
+        case partnerCenterMarketing = "PARTNER_CENTER_MARKETING"
+        case partnerCenterOperations = "PARTNER_CENTER_OPERATIONS"
     }
 }

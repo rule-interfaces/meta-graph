@@ -26,22 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogProfessionalServicesItemPut: Hashable, Sendable, JSON.Coded {
-        public var success: Bool?
-
-        public init(success: Bool? = nil) {
-            self.success = success
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogProfessionalServicesPost: Hashable, Sendable, JSON.Coded {
+    public struct ProductCatalogProductGroupsPost: Hashable, Sendable, JSON.Coded {
         public var id: Int64?
+        public var productCatalog: JSON?
+        public var products: JSON?
+        public var retailerId: String?
+        public var variants: [JSON]?
 
-        public init(id: Int64? = nil) {
+        public init(id: Int64? = nil, productCatalog: JSON? = nil, products: JSON? = nil, retailerId: String? = nil, variants: [JSON]? = nil) {
             self.id = id
+            self.productCatalog = productCatalog
+            self.products = products
+            self.retailerId = retailerId
+            self.variants = variants
         }
     }
 }

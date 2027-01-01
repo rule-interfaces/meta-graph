@@ -21,89 +21,30 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts6 {
+extension MetaGraphContracts6.Audio {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Flight: Flight.Interface, Sendable {
+    public struct Asset: Asset.Interface, Sendable {
         public protocol Interface {
-            var channelsToIntegrityStatus: MetaGraphContracts6.Flight.ChannelsToIntegrityStatus { get }
-            var overrideDetails: MetaGraphContracts6.Flight.OverrideDetails { get }
-            var videosMetadata: MetaGraphContracts6.Flight.VideosMetadata { get }
-            func get(flightId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Flight
-            func update(flightId: String, _ request: MetaGraphContracts6.Flight.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.Flight
+            func get(audioAssetId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AudioAsset
         }
     }
 }
 
-extension MetaGraphContracts6.Flight: HTTP.Interface {}
+extension MetaGraphContracts6.Audio.Asset: HTTP.Interface {}
 
-extension MetaGraphContracts6.Flight.Get: HTTP.Operation {
+extension MetaGraphContracts6.Audio.Asset.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.flightId
-    }
-}
-
-extension MetaGraphContracts6.Flight.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.flightId
-        HTTP.Body.form(MetaGraphContracts6.Flight.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts6.Flight {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Flight.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var currency: String?
-        public var description: String?
-        public var destinationAirport: String?
-        public var destinationCity: String?
-        public var images: [[String: String]]?
-        public var originAirport: String?
-        public var originCity: String?
-        public var price: Int64?
-        public var url: String?
-
-        public init(
-            currency: String? = nil,
-            description: String? = nil,
-            destinationAirport: String? = nil,
-            destinationCity: String? = nil,
-            images: [[String: String]]? = nil,
-            originAirport: String? = nil,
-            originCity: String? = nil,
-            price: Int64? = nil,
-            url: String? = nil
-        ) {
-            self.currency = currency
-            self.description = description
-            self.destinationAirport = destinationAirport
-            self.destinationCity = destinationCity
-            self.images = images
-            self.originAirport = originAirport
-            self.originCity = originCity
-            self.price = price
-            self.url = url
-        }
+        \.audioAssetId
     }
 }

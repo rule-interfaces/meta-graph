@@ -21,33 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogHotels {
-    public struct Hotels: Sendable {
+extension Meta.Graph.Path.ProductCatalog {
+    public struct ProductCatalogHotels: Sendable {
         package let contract: MetaGraphContracts.API
         package let productCatalogHotelsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogHotels {
-    public var hotels: Meta.Graph.Path.ProductCatalog.ProductCatalogHotels.Hotels { .init(contract: contract, productCatalogHotelsId: productCatalogHotelsId) }
-}
-
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogHotels.Hotels {
-    public func get(
-        after: String? = nil,
-        before: String? = nil,
-        displayFormat: MetaGraphContracts8.ProductCatalog.Hotels.Hotels.Request.GetQuery.DisplayFormat? = nil,
-        filter: String? = nil,
-        limit: Int64? = nil,
-        summary: Bool? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.productCatalog.hotels.hotels.get(
-            productCatalogHotelsId: self.productCatalogHotelsId,
-            MetaGraphContracts8.ProductCatalog.Hotels.Hotels.Request.GetQuery(after: after, before: before, displayFormat: displayFormat, filter: filter, limit: limit, summary: summary)
-        )
+extension Meta.Graph.Path.ProductCatalog {
+    public func productCatalogHotels(_ productCatalogHotelsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogHotels {
+        .init(contract: contract, productCatalogHotelsId: productCatalogHotelsId)
     }
 }

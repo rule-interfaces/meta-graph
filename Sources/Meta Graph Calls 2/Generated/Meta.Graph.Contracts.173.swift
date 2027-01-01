@@ -23,19 +23,24 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct CollaborativeMedia: Sendable {
+    public struct CollaborationInvites: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var collaborativeMedia: Meta.Graph.Path.Ig.IgUser.CollaborativeMedia { .init(contract: contract, igUserId: igUserId) }
+    public var collaborationInvites: Meta.Graph.Path.Ig.IgUser.CollaborationInvites { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.CollaborativeMedia {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.collaborativeMedia.get(igUserId: self.igUserId) }
+extension Meta.Graph.Path.Ig.IgUser.CollaborationInvites {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.collaborationInvites.get(igUserId: self.igUserId) }
+
+    public func create(accept: Bool, mediaId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGUserCollaborationInvites {
+        try await self.contract.ig.user.collaborationInvites.create(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.CollaborationInvites.Request.Create(accept: accept, mediaId: mediaId))
+    }
 }

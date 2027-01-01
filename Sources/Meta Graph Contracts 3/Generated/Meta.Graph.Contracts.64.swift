@@ -31,54 +31,122 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SpaceParticipants: SpaceParticipants.Interface, Sendable {
+    public struct OwnedProductCatalogs: OwnedProductCatalogs.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.SpaceParticipants.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalog
         }
     }
 }
 
-extension MetaGraphContracts3.Page.SpaceParticipants: HTTP.Interface {}
+extension MetaGraphContracts3.Business.OwnedProductCatalogs: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.SpaceParticipants.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.OwnedProductCatalogs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "space_participants"
+        \.businessId
+        "owned_product_catalogs"
     }
 }
 
-extension MetaGraphContracts3.Page.SpaceParticipants.Create: HTTP.Operation {
+extension MetaGraphContracts3.Business.OwnedProductCatalogs.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "space_participants"
-        HTTP.Body.form(MetaGraphContracts3.Page.SpaceParticipants.Request.Create.self)
+        \.businessId
+        "owned_product_catalogs"
+        HTTP.Body.form(MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts3.Page.SpaceParticipants {
+extension MetaGraphContracts3.Business.OwnedProductCatalogs {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.SpaceParticipants.Request {
+extension MetaGraphContracts3.Business.OwnedProductCatalogs.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var recipient: [String: String]
-        public var spaceName: String
+        public var name: String
+        public var additionalVerticalOption: MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create.AdditionalVerticalOption?
+        public var businessMetadata: Meta.Graph.Encoded<JSON>?
+        public var catalogSegmentFilter: Meta.Graph.Encoded<JSON>?
+        public var catalogSegmentProductSetId: String?
+        public var daDisplaySettings: Meta.Graph.Encoded<JSON>?
+        public var destinationCatalogSettings: Meta.Graph.Encoded<JSON>?
+        public var flightCatalogSettings: Meta.Graph.Encoded<JSON>?
+        public var parentCatalogId: String?
+        public var partnerIntegration: Meta.Graph.Encoded<JSON>?
+        public var storeCatalogSettings: Meta.Graph.Encoded<JSON>?
+        public var vertical: MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create.Vertical?
 
-        public init(recipient: [String: String], spaceName: String) {
-            self.recipient = recipient
-            self.spaceName = spaceName
+        public init(
+            name: String,
+            additionalVerticalOption: MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create.AdditionalVerticalOption? = nil,
+            businessMetadata: Meta.Graph.Encoded<JSON>? = nil,
+            catalogSegmentFilter: Meta.Graph.Encoded<JSON>? = nil,
+            catalogSegmentProductSetId: String? = nil,
+            daDisplaySettings: Meta.Graph.Encoded<JSON>? = nil,
+            destinationCatalogSettings: Meta.Graph.Encoded<JSON>? = nil,
+            flightCatalogSettings: Meta.Graph.Encoded<JSON>? = nil,
+            parentCatalogId: String? = nil,
+            partnerIntegration: Meta.Graph.Encoded<JSON>? = nil,
+            storeCatalogSettings: Meta.Graph.Encoded<JSON>? = nil,
+            vertical: MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create.Vertical? = nil
+        ) {
+            self.name = name
+            self.additionalVerticalOption = additionalVerticalOption
+            self.businessMetadata = businessMetadata
+            self.catalogSegmentFilter = catalogSegmentFilter
+            self.catalogSegmentProductSetId = catalogSegmentProductSetId
+            self.daDisplaySettings = daDisplaySettings
+            self.destinationCatalogSettings = destinationCatalogSettings
+            self.flightCatalogSettings = flightCatalogSettings
+            self.parentCatalogId = parentCatalogId
+            self.partnerIntegration = partnerIntegration
+            self.storeCatalogSettings = storeCatalogSettings
+            self.vertical = vertical
         }
+    }
+}
+
+extension MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create.AdditionalVerticalOption {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create.Vertical {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create {
+    public enum AdditionalVerticalOption: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case localDaCatalog = "LOCAL_DA_CATALOG"
+        case localProducts = "LOCAL_PRODUCTS"
+    }
+}
+
+extension MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create {
+    public enum Vertical: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case adoptablePets = "adoptable_pets"
+        case appsAndSoftware = "apps_and_software"
+        case articlesAndPublications = "articles_and_publications"
+        case commerce
+        case destinations
+        case flights
+        case generic
+        case homeListings = "home_listings"
+        case hotels
+        case localServiceBusinesses = "local_service_businesses"
+        case mediaTitles = "media_titles"
+        case offerItems = "offer_items"
+        case offlineCommerce = "offline_commerce"
+        case services
+        case transactableItems = "transactable_items"
+        case vehicles
     }
 }

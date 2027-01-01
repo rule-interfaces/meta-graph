@@ -26,11 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeInstagramBrandedContent: Hashable, Sendable, JSON.Coded {
-        public var sponsorId: String?
+    public struct WifiInformation: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var name: String?
+        public var networkAccessType: String?
 
-        public init(sponsorId: String? = nil) {
-            self.sponsorId = sponsorId
+        public init(id: String? = nil, name: String? = nil, networkAccessType: String? = nil) {
+            self.id = id
+            self.name = name
+            self.networkAccessType = networkAccessType
         }
     }
 }

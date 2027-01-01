@@ -24,26 +24,19 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadGenContextCard: Hashable, Sendable, JSON.Coded {
-        public var buttonText: String?
-        public var content: [String]?
-        public var coverPhoto: Meta.Graph.Photo?
+    public struct OfflineTermsOfService: Hashable, Sendable, JSON.Coded {
+        public var acceptTime: Int64?
         public var id: String?
-        public var style: String?
-        public var title: String?
+        public var signedByUser: Meta.Graph.User?
 
         @inline(never)
-        public init(buttonText: String? = nil, content: [String]? = nil, coverPhoto: Meta.Graph.Photo? = nil, id: String? = nil, style: String? = nil, title: String? = nil) {
-            self.buttonText = buttonText
-            self.content = content
-            self.coverPhoto = coverPhoto
+        public init(acceptTime: Int64? = nil, id: String? = nil, signedByUser: Meta.Graph.User? = nil) {
+            self.acceptTime = acceptTime
             self.id = id
-            self.style = style
-            self.title = title
+            self.signedByUser = signedByUser
         }
     }
 }

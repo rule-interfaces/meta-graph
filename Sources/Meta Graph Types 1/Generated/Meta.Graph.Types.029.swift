@@ -26,17 +26,52 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsPixelCapabilityOverride: Hashable, Sendable, JSON.Coded {
-        public var capability: String?
+    public struct AdToplineDetail: Hashable, Sendable, JSON.Coded {
+        public var activeStatus: Int64?
+        public var adAccountId: String?
+        public var flightEndDate: String?
+        public var flightStartDate: String?
         public var id: String?
-        public var overrideValue: String?
-        public var reason: String?
+        public var ioNumber: Int64?
+        public var lineNumber: Int64?
+        public var price: Double?
+        public var quantity: Double?
+        public var sfDetailLineId: String?
+        public var sublineId: String?
+        public var targets: String?
+        public var timeCreated: String?
+        public var timeUpdated: String?
 
-        public init(capability: String? = nil, id: String? = nil, overrideValue: String? = nil, reason: String? = nil) {
-            self.capability = capability
+        public init(
+            activeStatus: Int64? = nil,
+            adAccountId: String? = nil,
+            flightEndDate: String? = nil,
+            flightStartDate: String? = nil,
+            id: String? = nil,
+            ioNumber: Int64? = nil,
+            lineNumber: Int64? = nil,
+            price: Double? = nil,
+            quantity: Double? = nil,
+            sfDetailLineId: String? = nil,
+            sublineId: String? = nil,
+            targets: String? = nil,
+            timeCreated: String? = nil,
+            timeUpdated: String? = nil
+        ) {
+            self.activeStatus = activeStatus
+            self.adAccountId = adAccountId
+            self.flightEndDate = flightEndDate
+            self.flightStartDate = flightStartDate
             self.id = id
-            self.overrideValue = overrideValue
-            self.reason = reason
+            self.ioNumber = ioNumber
+            self.lineNumber = lineNumber
+            self.price = price
+            self.quantity = quantity
+            self.sfDetailLineId = sfDetailLineId
+            self.sublineId = sublineId
+            self.targets = targets
+            self.timeCreated = timeCreated
+            self.timeUpdated = timeUpdated
         }
     }
 }

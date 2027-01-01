@@ -22,23 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path.Dynamic {
-    public struct PriceConfigByDate: Sendable {
+extension Meta.Graph.Path.Dynamic.Item.Display {
+    public struct DynamicItemDisplayBundle: Sendable {
         package let contract: MetaGraphContracts.API
+        package let dynamicItemDisplayBundleId: String
     }
 }
 
-extension Meta.Graph.Path.Dynamic {
-    public var priceConfigByDate: Meta.Graph.Path.Dynamic.PriceConfigByDate { .init(contract: contract) }
-}
-
-extension Meta.Graph.Path.Dynamic {
-    public struct VideoMetadata: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Dynamic.Item.Display {
+    public func dynamicItemDisplayBundle(_ dynamicItemDisplayBundleId: String) -> Meta.Graph.Path.Dynamic.Item.Display.DynamicItemDisplayBundle {
+        .init(contract: contract, dynamicItemDisplayBundleId: dynamicItemDisplayBundleId)
     }
 }
 
-extension Meta.Graph.Path.Dynamic {
-    public var videoMetadata: Meta.Graph.Path.Dynamic.VideoMetadata { .init(contract: contract) }
+extension Meta.Graph.Path.Dynamic.Item.Display.DynamicItemDisplayBundle {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.DynamicItemDisplayBundle {
+        try await self.contract.dynamic.item.display.bundle.get(dynamicItemDisplayBundleId: self.dynamicItemDisplayBundleId)
+    }
 }

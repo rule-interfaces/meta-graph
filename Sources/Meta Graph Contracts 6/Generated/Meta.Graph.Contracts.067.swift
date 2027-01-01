@@ -21,52 +21,22 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CatalogProductSearch: CatalogProductSearch.Interface, Sendable {
+    public struct Catalog: Catalog.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String, _ query: MetaGraphContracts6.Ig.User.CatalogProductSearch.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var contentVersionConfig: MetaGraphContracts6.Catalog.ContentVersionConfig { get }
+            var generic: MetaGraphContracts6.Catalog.Generic { get }
+            var itemOverride: MetaGraphContracts6.Catalog.ItemOverride { get }
+            var smartPixelSettings: MetaGraphContracts6.Catalog.SmartPixelSettings { get }
+            var subscribedApps: MetaGraphContracts6.Catalog.SubscribedApps { get }
+            var website: MetaGraphContracts6.Catalog.Website { get }
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.CatalogProductSearch: HTTP.Interface {}
-
-extension MetaGraphContracts6.Ig.User.CatalogProductSearch.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.igUserId
-        "catalog_product_search"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.CatalogProductSearch.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.CatalogProductSearch {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.User.CatalogProductSearch.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var catalogId: String
-        public var q: String?
-
-        public init(catalogId: String, q: String? = nil) {
-            self.catalogId = catalogId
-            self.q = q
-        }
-    }
-}
+extension MetaGraphContracts6.Catalog: HTTP.Interface {}

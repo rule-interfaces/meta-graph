@@ -21,22 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct BrandSafetyCampaignConfigForm: Hashable, Sendable, Form.Coded {
-        public var commentModerationFilter: String?
-        public var fbCommentModerationFilter: String?
-        public var igCommentModerationFilter: String?
-        public var threadsCommentModerationFilter: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeRegionalRegulationDisclaimer: Hashable, Sendable, JSON.Coded {
+        public var australiaFinserv: JSON?
+        public var indiaFinserv: JSON?
+        public var singaporeUniversal: JSON?
+        public var taiwanFinserv: JSON?
+        public var taiwanUniversal: JSON?
 
-        public init(commentModerationFilter: String? = nil, fbCommentModerationFilter: String? = nil, igCommentModerationFilter: String? = nil, threadsCommentModerationFilter: String? = nil) {
-            self.commentModerationFilter = commentModerationFilter
-            self.fbCommentModerationFilter = fbCommentModerationFilter
-            self.igCommentModerationFilter = igCommentModerationFilter
-            self.threadsCommentModerationFilter = threadsCommentModerationFilter
+        public init(australiaFinserv: JSON? = nil, indiaFinserv: JSON? = nil, singaporeUniversal: JSON? = nil, taiwanFinserv: JSON? = nil, taiwanUniversal: JSON? = nil) {
+            self.australiaFinserv = australiaFinserv
+            self.indiaFinserv = indiaFinserv
+            self.singaporeUniversal = singaporeUniversal
+            self.taiwanFinserv = taiwanFinserv
+            self.taiwanUniversal = taiwanUniversal
         }
     }
 }

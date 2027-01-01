@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts9.ProductItem {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct LocalInfo: LocalInfo.Interface, Sendable {
+    public struct CollaborativeAdsShareSettings: CollaborativeAdsShareSettings.Interface, Sendable {
         public protocol Interface {
-            func get(productItemLocalInfoId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductItemLocalInfo
+            func get(productCatalogId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductItem.LocalInfo: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.CollaborativeAdsShareSettings: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductItem.LocalInfo.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.CollaborativeAdsShareSettings.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productItemLocalInfoId
+        \.productCatalogId
+        "collaborative_ads_share_settings"
     }
 }

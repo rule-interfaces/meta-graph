@@ -26,13 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PageStartInfo: Hashable, Sendable, JSON.Coded {
-        public var date: JSON?
-        public var type: String?
+    public struct WindowsAppLink: Hashable, Sendable, JSON.Coded {
+        public var appId: String?
+        public var appName: String?
+        public var packageFamilyName: String?
+        public var url: String?
 
-        public init(date: JSON? = nil, type: String? = nil) {
-            self.date = date
-            self.type = type
+        public init(appId: String? = nil, appName: String? = nil, packageFamilyName: String? = nil, url: String? = nil) {
+            self.appId = appId
+            self.appName = appName
+            self.packageFamilyName = packageFamilyName
+            self.url = url
         }
     }
 }

@@ -24,8 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct OwnedProductCatalogs: Sendable {
@@ -43,21 +42,21 @@ extension Meta.Graph.Path.BusinessStep.OwnedProductCatalogs {
 
     public func create(
         name: String,
-        additionalVerticalOption: MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create.AdditionalVerticalOption? = nil,
-        businessMetadata: [String: String]? = nil,
-        catalogSegmentFilter: [String: String]? = nil,
+        additionalVerticalOption: MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create.AdditionalVerticalOption? = nil,
+        businessMetadata: Meta.Graph.Encoded<JSON>? = nil,
+        catalogSegmentFilter: Meta.Graph.Encoded<JSON>? = nil,
         catalogSegmentProductSetId: String? = nil,
-        daDisplaySettings: [String: String]? = nil,
-        destinationCatalogSettings: [String: String]? = nil,
-        flightCatalogSettings: [String: String]? = nil,
+        daDisplaySettings: Meta.Graph.Encoded<JSON>? = nil,
+        destinationCatalogSettings: Meta.Graph.Encoded<JSON>? = nil,
+        flightCatalogSettings: Meta.Graph.Encoded<JSON>? = nil,
         parentCatalogId: String? = nil,
-        partnerIntegration: [String: String]? = nil,
-        storeCatalogSettings: [String: String]? = nil,
-        vertical: MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create.Vertical? = nil
+        partnerIntegration: Meta.Graph.Encoded<JSON>? = nil,
+        storeCatalogSettings: Meta.Graph.Encoded<JSON>? = nil,
+        vertical: MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create.Vertical? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalog {
         try await self.contract.business.ownedProductCatalogs.create(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create(
+            MetaGraphContracts3.Business.OwnedProductCatalogs.Request.Create(
                 name: name,
                 additionalVerticalOption: additionalVerticalOption,
                 businessMetadata: businessMetadata,

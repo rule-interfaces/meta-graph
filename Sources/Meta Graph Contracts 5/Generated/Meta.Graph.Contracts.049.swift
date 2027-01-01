@@ -28,23 +28,24 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Catalog {
+extension MetaGraphContracts5.Ads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SmartPixelSettings: SmartPixelSettings.Interface, Sendable {
+    public struct StartYourDayWidget: StartYourDayWidget.Interface, Sendable {
         public protocol Interface {
-            func get(catalogSmartPixelSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogSmartPixelSettings
+            func get(adsStartYourDayWidgetId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsStartYourDayWidget
         }
     }
 }
 
-extension MetaGraphContracts5.Catalog.SmartPixelSettings: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.StartYourDayWidget: HTTP.Interface {}
 
-extension MetaGraphContracts5.Catalog.SmartPixelSettings.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.StartYourDayWidget.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.catalogSmartPixelSettingsId
+        \.adsStartYourDayWidgetId
     }
 }

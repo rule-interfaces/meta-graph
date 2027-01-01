@@ -26,26 +26,37 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Hours: Hashable, Sendable, JSON.Coded {
+    public struct CopyrightOwnershipTransfer: Hashable, Sendable, JSON.Coded {
+        public var assets: [JSON]?
+        public var hasOwnershipBeenUpdated: Bool?
         public var id: String?
-        public var permanentStatus: String?
+        public var numAssets: Int64?
+        public var receivingRightsHolderOwner: JSON?
+        public var sendingRightsHolderOwner: JSON?
+        public var status: String?
+        public var transferTerritories: [String]?
+        public var transferTime: String?
 
-        public init(id: String? = nil, permanentStatus: String? = nil) {
+        public init(
+            assets: [JSON]? = nil,
+            hasOwnershipBeenUpdated: Bool? = nil,
+            id: String? = nil,
+            numAssets: Int64? = nil,
+            receivingRightsHolderOwner: JSON? = nil,
+            sendingRightsHolderOwner: JSON? = nil,
+            status: String? = nil,
+            transferTerritories: [String]? = nil,
+            transferTime: String? = nil
+        ) {
+            self.assets = assets
+            self.hasOwnershipBeenUpdated = hasOwnershipBeenUpdated
             self.id = id
-            self.permanentStatus = permanentStatus
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct IGBoostMediaAd: Hashable, Sendable, JSON.Coded {
-        public var adId: String?
-        public var adStatus: String?
-
-        public init(adId: String? = nil, adStatus: String? = nil) {
-            self.adId = adId
-            self.adStatus = adStatus
+            self.numAssets = numAssets
+            self.receivingRightsHolderOwner = receivingRightsHolderOwner
+            self.sendingRightsHolderOwner = sendingRightsHolderOwner
+            self.status = status
+            self.transferTerritories = transferTerritories
+            self.transferTime = transferTime
         }
     }
 }

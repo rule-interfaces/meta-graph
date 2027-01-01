@@ -21,7 +21,8 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Meta_Graph_Contracts_4
+public import JSON
+public import Meta_Graph_Contracts_5
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ads {
@@ -44,22 +45,22 @@ extension Meta.Graph.Path.Ads.AdsValueAdjustmentRuleCollection {
 
     public func update(
         name: String,
-        rules: [[String: String]],
-        entryPoint: MetaGraphContracts4.Ads.ValueAdjustmentRuleCollection.Request.Update.EntryPoint? = nil,
+        rules: Meta.Graph.Encoded<[JSON]>,
+        entryPoint: MetaGraphContracts5.Ads.ValueAdjustmentRuleCollection.Request.Update.EntryPoint? = nil,
         isDefaultSetting: Bool? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsValueAdjustmentRuleCollection {
         try await self.contract.ads.valueAdjustmentRuleCollection.update(
             adsValueAdjustmentRuleCollectionId: self.adsValueAdjustmentRuleCollectionId,
-            MetaGraphContracts4.Ads.ValueAdjustmentRuleCollection.Request.Update(name: name, rules: rules, entryPoint: entryPoint, isDefaultSetting: isDefaultSetting)
+            MetaGraphContracts5.Ads.ValueAdjustmentRuleCollection.Request.Update(name: name, rules: rules, entryPoint: entryPoint, isDefaultSetting: isDefaultSetting)
         )
     }
 
     public func deleteruleset(
-        status: MetaGraphContracts4.Ads.ValueAdjustmentRuleCollection.Request.Deleteruleset.Status? = nil
+        status: MetaGraphContracts5.Ads.ValueAdjustmentRuleCollection.Request.Deleteruleset.Status? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsValueAdjustmentRuleCollection {
         try await self.contract.ads.valueAdjustmentRuleCollection.deleteruleset(
             adsValueAdjustmentRuleCollectionId: self.adsValueAdjustmentRuleCollectionId,
-            MetaGraphContracts4.Ads.ValueAdjustmentRuleCollection.Request.Deleteruleset(status: status)
+            MetaGraphContracts5.Ads.ValueAdjustmentRuleCollection.Request.Deleteruleset(status: status)
         )
     }
 }

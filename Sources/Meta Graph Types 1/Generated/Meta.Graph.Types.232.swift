@@ -26,15 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdBidAdjustments: Hashable, Sendable, JSON.Coded {
-        public var ageRange: [String: Double]?
-        public var pageTypes: JSON?
-        public var userGroups: String?
+    public struct CustomAudienceGroup: Hashable, Sendable, JSON.Coded {
+        public var audienceTypeParamName: String?
+        public var existingCustomerTag: String?
+        public var newCustomerTag: String?
 
-        public init(ageRange: [String: Double]? = nil, pageTypes: JSON? = nil, userGroups: String? = nil) {
-            self.ageRange = ageRange
-            self.pageTypes = pageTypes
-            self.userGroups = userGroups
+        public init(audienceTypeParamName: String? = nil, existingCustomerTag: String? = nil, newCustomerTag: String? = nil) {
+            self.audienceTypeParamName = audienceTypeParamName
+            self.existingCustomerTag = existingCustomerTag
+            self.newCustomerTag = newCustomerTag
         }
     }
 }

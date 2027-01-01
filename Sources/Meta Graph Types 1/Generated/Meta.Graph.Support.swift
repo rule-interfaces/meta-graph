@@ -111,42 +111,6 @@ extension Meta.Graph.Change.Fields {
 }
 
 extension Meta.Graph {
-    public struct Looped<Value: Hashable & Sendable & Form.Coded>: Hashable, Sendable, Form.Coded {
-        private var storage: [Value]
-
-        public init(_ value: Value) { storage = [value] }
-    }
-}
-
-extension Meta.Graph.Looped {
-    public var value: Value {
-        get { storage[0] }
-        set { storage[0] = newValue }
-    }
-}
-
-extension Meta.Graph.Looped {
-    public struct Fields: Form.Coding, Hashable, Sendable {
-        public init() {}
-    }
-
-    public static var fields: Fields { Fields() }
-}
-
-extension Meta.Graph.Looped.Fields {
-    public typealias Input = Form.Node
-    public typealias Output = Meta.Graph.Looped<Value>
-    public typealias Buffer = Form.Node
-    public typealias Failure = Form.Error
-
-    public func parse(_ input: inout Form.Node) throws(Form.Error) -> Meta.Graph.Looped<Value> { .init(try Value.fields.parse(&input)) }
-
-    public func serialize(_ output: borrowing Meta.Graph.Looped<Value>, into buffer: inout Form.Node) throws(Form.Error) {
-        try Value.fields.serialize(output.value, into: &buffer)
-    }
-}
-
-extension Meta.Graph {
     // TRACKING: rule-codes/toolchain-issues#148. Swift 6.4.x crashes on a generic enum with an indirect case in a consumed input.
     public struct Indirect<Value: Hashable & Sendable & JSON.Coded>: Hashable, Sendable, JSON.Coded {
         private var storage: [Value]

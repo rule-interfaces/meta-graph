@@ -21,10 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct DeliveryEstimate: Sendable {
@@ -40,8 +41,8 @@ extension Meta.Graph.Path.Ad.AdAccount {
 extension Meta.Graph.Path.Ad.AdAccount.DeliveryEstimate {
     public func get(
         optimizationGoal: MetaGraphContracts1.Ad.Account.DeliveryEstimate.Request.GetQuery.OptimizationGoal,
-        targetingSpec: Meta.Graph.TargetingForm,
-        promotedObject: [String: String]? = nil
+        targetingSpec: JSON.Text<Meta.Graph.Targeting>,
+        promotedObject: JSON.Text<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.deliveryEstimate.get(
             adAccountId: self.adAccountId,

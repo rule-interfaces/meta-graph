@@ -21,9 +21,12 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Customaudiences: Sendable {
@@ -40,8 +43,8 @@ extension Meta.Graph.Path.Ad.AdAccount.Customaudiences {
     public func get(
         businessId: String? = nil,
         fetchPrimaryAudience: Bool? = nil,
-        fields: [String]? = nil,
-        filtering: [[String: String]]? = nil,
+        fields: Meta.Graph.Joined<String>? = nil,
+        filtering: JSON.Text<[JSON]>? = nil,
         pixelId: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.customaudiences.get(
@@ -51,28 +54,28 @@ extension Meta.Graph.Path.Ad.AdAccount.Customaudiences {
     }
 
     public func create(
-        allowedDomains: [String]? = nil,
+        allowedDomains: Meta.Graph.Encoded<[String]>? = nil,
         associatedAudienceId: Int64? = nil,
-        audienceLabels: [MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.AudienceLabels]? = nil,
+        audienceLabels: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.AudienceLabels]>? = nil,
         claimObjective: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.ClaimObjective? = nil,
         contentType: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.ContentType? = nil,
         countries: String? = nil,
-        creationParams: [String: String]? = nil,
+        creationParams: Meta.Graph.Encoded<JSON>? = nil,
         customerFileSource: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.CustomerFileSource? = nil,
         datasetId: String? = nil,
         description: String? = nil,
         enableFetchOrCreate: Bool? = nil,
         eventSourceGroup: String? = nil,
-        eventSources: [[String: String]]? = nil,
-        exclusions: [[String: String]]? = nil,
+        eventSources: Meta.Graph.Encoded<[JSON]>? = nil,
+        exclusions: Meta.Graph.Encoded<[JSON]>? = nil,
         facebookPageId: String? = nil,
         inclusionOperator: String? = nil,
-        inclusions: [[String: String]]? = nil,
+        inclusions: Meta.Graph.Encoded<[JSON]>? = nil,
         isSnapshot: Bool? = nil,
         isValueBased: Bool? = nil,
-        listOfAccounts: [Int64]? = nil,
+        listOfAccounts: Meta.Graph.Encoded<[Int64]>? = nil,
         lookalikeSpec: String? = nil,
-        marketingMessageChannels: [String: String]? = nil,
+        marketingMessageChannels: Meta.Graph.Encoded<JSON>? = nil,
         name: String? = nil,
         optOutLink: String? = nil,
         originAudienceId: String? = nil,
@@ -86,12 +89,12 @@ extension Meta.Graph.Path.Ad.AdAccount.Customaudiences {
         revSharePolicyId: Int64? = nil,
         rule: String? = nil,
         ruleAggregation: String? = nil,
-        subscriptionInfo: [MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.SubscriptionInfo]? = nil,
+        subscriptionInfo: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.SubscriptionInfo]>? = nil,
         subtype: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.Subtype? = nil,
         usageRestriction: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.UsageRestriction? = nil,
-        useForProducts: [MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.UseForProducts]? = nil,
+        useForProducts: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.UseForProducts]>? = nil,
         useInCampaigns: Bool? = nil,
-        videoGroupIds: [String]? = nil,
+        videoGroupIds: Meta.Graph.Encoded<[String]>? = nil,
         whatsAppBusinessPhoneNumberId: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomAudience {
         try await self.contract.ad.account.customaudiences.create(

@@ -31,57 +31,118 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Instagram.BusinessAsset {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CheckBatchRequestStatus: CheckBatchRequestStatus.Interface, Sendable {
+    public struct Agencies: Agencies.Interface, Sendable {
         public protocol Interface {
-            var checkBatchRequestStatus: MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus { get }
-            func get(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(instagramBusinessAssetId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(
+                instagramBusinessAssetId: String,
+                _ request: MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request.Create
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.InstagramBusinessAsset
+            func delete(instagramBusinessAssetId: String, _ query: MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus: HTTP.Interface {}
+extension MetaGraphContracts8.Instagram.BusinessAsset.Agencies: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.Get: HTTP.Operation {
+extension MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "check_batch_request_status"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery.self)
+        \.instagramBusinessAssetId
+        "agencies"
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus {
+extension MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.instagramBusinessAssetId
+        "agencies"
+        HTTP.Body.form(MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.instagramBusinessAssetId
+        "agencies"
+        HTTP.Query.form(MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts8.Instagram.BusinessAsset.Agencies {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.Request {
+extension MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var handle: String
-        public var errorPriority: MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority?
-        public var loadIdsOfInvalidRequests: Bool?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var business: String
+        public var permittedTasks: Meta.Graph.Encoded<[MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request.Create.PermittedTasks]>
 
-        public init(handle: String, errorPriority: MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority? = nil, loadIdsOfInvalidRequests: Bool? = nil) {
-            self.handle = handle
-            self.errorPriority = errorPriority
-            self.loadIdsOfInvalidRequests = loadIdsOfInvalidRequests
+        public init(business: String, permittedTasks: Meta.Graph.Encoded<[MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request.Create.PermittedTasks]>) {
+            self.business = business
+            self.permittedTasks = permittedTasks
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority {
-    public var description: String { rawValue }
+extension MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var business: String
+
+        public init(business: String) {
+            self.business = business
+        }
+    }
 }
 
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.Request.GetQuery {
-    public enum ErrorPriority: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case high = "HIGH"
-        case low = "LOW"
-        case medium = "MEDIUM"
+extension MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request.Create.PermittedTasks {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ADVERTISE": .advertise
+            case "ANALYZE": .analyze
+            case "COMMUNITY_ACTIVITY": .communityActivity
+            case "CONTENT": .content
+            case "MESSAGES": .messages
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .advertise: "ADVERTISE"
+        case .analyze: "ANALYZE"
+        case .communityActivity: "COMMUNITY_ACTIVITY"
+        case .content: "CONTENT"
+        case .messages: "MESSAGES"
+        case .other(let value): value
+        }
+    }
+}
+
+extension MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request.Create {
+    public enum PermittedTasks: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case advertise
+        case analyze
+        case communityActivity
+        case content
+        case messages
+        case other(String)
     }
 }

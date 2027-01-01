@@ -23,15 +23,29 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Offline.Conversion {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Data: Data.Interface, Sendable {
+    public struct AvailableCatalogs: AvailableCatalogs.Interface, Sendable {
         public protocol Interface {
-            var set: MetaGraphContracts7.Offline.Conversion.Data.Set { get }
+            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.AvailableCatalogs: HTTP.Interface {}
+
+extension MetaGraphContracts7.Ig.User.AvailableCatalogs.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.igUserId
+        "available_catalogs"
+    }
+}

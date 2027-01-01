@@ -26,26 +26,29 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.User {
+extension MetaGraphContracts9.ProductFeed.Upload {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedAdAccounts: AssignedAdAccounts.Interface, Sendable {
+    public struct Error: MetaGraphContracts9.ProductFeed.Upload.Error.Interface, Sendable {
         public protocol Interface {
-            func get(userId: String) async throws(Meta.Graph.Failure) -> JSON
+            var samples: MetaGraphContracts9.ProductFeed.Upload.Error.Samples { get }
+            var suggestedRules: MetaGraphContracts9.ProductFeed.Upload.Error.SuggestedRules { get }
+            var sample: MetaGraphContracts9.ProductFeed.Upload.Error.Sample { get }
+            func list(productFeedUploadErrorId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedUploadError
         }
     }
 }
 
-extension MetaGraphContracts9.User.AssignedAdAccounts: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Upload.Error: HTTP.Interface {}
 
-extension MetaGraphContracts9.User.AssignedAdAccounts.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Upload.Error.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.userId
-        "assigned_ad_accounts"
+        \.productFeedUploadErrorId
     }
 }

@@ -21,85 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CheckBatchRequestStatus: CheckBatchRequestStatus.Interface, Sendable {
+    public struct Image: Image.Interface, Sendable {
         public protocol Interface {
-            func get(
-                productCatalogCheckBatchRequestStatusId: String,
-                _ query: MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery
-            ) async throws(Meta.Graph.Failure) -> JSON
+            var copyright: MetaGraphContracts8.Image.Copyright { get }
+            var referenceMatch: MetaGraphContracts8.Image.ReferenceMatch { get }
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus: HTTP.Interface {}
-
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.productCatalogCheckBatchRequestStatusId
-        "check_batch_request_status"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var handle: String
-        public var after: String?
-        public var before: String?
-        public var errorPriority: MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority?
-        public var fields: String?
-        public var limit: Int64?
-        public var loadIdsOfInvalidRequests: Bool?
-
-        public init(
-            handle: String,
-            after: String? = nil,
-            before: String? = nil,
-            errorPriority: MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority? = nil,
-            fields: String? = nil,
-            limit: Int64? = nil,
-            loadIdsOfInvalidRequests: Bool? = nil
-        ) {
-            self.handle = handle
-            self.after = after
-            self.before = before
-            self.errorPriority = errorPriority
-            self.fields = fields
-            self.limit = limit
-            self.loadIdsOfInvalidRequests = loadIdsOfInvalidRequests
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery {
-    public enum ErrorPriority: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case high = "HIGH"
-        case low = "LOW"
-        case medium = "MEDIUM"
-    }
-}
+extension MetaGraphContracts8.Image: HTTP.Interface {}

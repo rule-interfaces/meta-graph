@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.AlbumStep {
     public struct Picture: Sendable {
@@ -37,7 +37,7 @@ extension Meta.Graph.Path.AlbumStep {
 }
 
 extension Meta.Graph.Path.AlbumStep.Picture {
-    public func get(redirect: Bool? = nil, type: MetaGraphContracts4.Album.Picture.Request.GetQuery.TypeValue? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.album.picture.get(albumId: self.albumId, MetaGraphContracts4.Album.Picture.Request.GetQuery(redirect: redirect, type: type))
+    public func get(redirect: Bool? = nil, type: MetaGraphContracts5.Album.Picture.Request.GetQuery.TypeValue? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.album.picture.get(albumId: self.albumId, MetaGraphContracts5.Album.Picture.Request.GetQuery(redirect: redirect, type: type))
     }
 }

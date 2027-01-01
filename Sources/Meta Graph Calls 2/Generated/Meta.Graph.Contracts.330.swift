@@ -22,34 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Payment {
-    public struct PaymentEnginePayment: Sendable {
+    public struct Subscription: Sendable {
         package let contract: MetaGraphContracts.API
-        package let paymentEnginePaymentId: String
     }
 }
 
 extension Meta.Graph.Path.Payment {
-    public func paymentEnginePayment(_ paymentEnginePaymentId: String) -> Meta.Graph.Path.Payment.PaymentEnginePayment { .init(contract: contract, paymentEnginePaymentId: paymentEnginePaymentId) }
-}
-
-extension Meta.Graph.Path.Payment.PaymentEnginePayment {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment { try await self.contract.payment.enginePayment.get(paymentEnginePaymentId: self.paymentEnginePaymentId) }
-
-    public func dispute(reason: MetaGraphContracts7.Payment.EnginePayment.Request.Dispute.Reason) async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment {
-        try await self.contract.payment.enginePayment.dispute(paymentEnginePaymentId: self.paymentEnginePaymentId, MetaGraphContracts7.Payment.EnginePayment.Request.Dispute(reason: reason))
-    }
-
-    public func refunds(
-        amount: Double,
-        currency: String,
-        reason: MetaGraphContracts7.Payment.EnginePayment.Request.Refunds.Reason? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment {
-        try await self.contract.payment.enginePayment.refunds(
-            paymentEnginePaymentId: self.paymentEnginePaymentId,
-            MetaGraphContracts7.Payment.EnginePayment.Request.Refunds(amount: amount, currency: currency, reason: reason)
-        )
-    }
+    public var subscription: Meta.Graph.Path.Payment.Subscription { .init(contract: contract) }
 }

@@ -23,7 +23,7 @@
 
 public import JSON
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_3
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Business.Asset.BusinessAssetGroup {
@@ -43,14 +43,14 @@ extension Meta.Graph.Path.Business.Asset.BusinessAssetGroup.ContainedAdaccounts 
     public func create(assetId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup {
         try await self.contract.business.asset.group.containedAdaccounts.create(
             businessAssetGroupId: self.businessAssetGroupId,
-            MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts.Request.Create(assetId: assetId)
+            MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts.Request.Create(assetId: assetId)
         )
     }
 
     public func delete(assetId: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.asset.group.containedAdaccounts.delete(
             businessAssetGroupId: self.businessAssetGroupId,
-            MetaGraphContracts2.Business.Asset.Group.ContainedAdaccounts.Request.DeleteQuery(assetId: assetId)
+            MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts.Request.DeleteQuery(assetId: assetId)
         )
     }
 }

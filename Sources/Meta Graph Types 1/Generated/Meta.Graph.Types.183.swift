@@ -21,22 +21,29 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DayPartForm: Hashable, Sendable, Form.Coded {
-        public var days: [Int64]?
-        public var endMinute: Int64?
-        public var startMinute: Int64?
-        public var timezoneType: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeOmnichannelLinkSpec: Hashable, Sendable, JSON.Coded {
+        public var app: JSON?
+        public var web: JSON?
 
-        public init(days: [Int64]? = nil, endMinute: Int64? = nil, startMinute: Int64? = nil, timezoneType: String? = nil) {
-            self.days = days
-            self.endMinute = endMinute
-            self.startMinute = startMinute
-            self.timezoneType = timezoneType
+        public init(app: JSON? = nil, web: JSON? = nil) {
+            self.app = app
+            self.web = web
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativePlatformCustomization: Hashable, Sendable, JSON.Coded {
+        public var instagram: JSON?
+
+        public init(instagram: JSON? = nil) {
+            self.instagram = instagram
         }
     }
 }

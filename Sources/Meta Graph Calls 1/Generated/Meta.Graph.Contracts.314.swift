@@ -21,7 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.Analytics.AnalyticsSegment {
     public func get(asyncTaskId: String? = nil, endDate: Int64? = nil, startDate: Int64? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AnalyticsSegment {
         try await self.contract.analytics.segment.get(
             analyticsSegmentId: self.analyticsSegmentId,
-            MetaGraphContracts4.Analytics.Segment.Request.GetQuery(asyncTaskId: asyncTaskId, endDate: endDate, startDate: startDate)
+            MetaGraphContracts5.Analytics.Segment.Request.GetQuery(asyncTaskId: asyncTaskId, endDate: endDate, startDate: startDate)
         )
     }
 }

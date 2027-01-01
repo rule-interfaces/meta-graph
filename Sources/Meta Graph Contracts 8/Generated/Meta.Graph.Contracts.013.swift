@@ -21,82 +21,30 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog.Destinations {
+extension MetaGraphContracts8.Lead.Gen {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Destinations: Destinations.Interface, Sendable {
+    public struct DataDraft: DataDraft.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogDestinationsId: String, _ query: MetaGraphContracts8.ProductCatalog.Destinations.Destinations.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(leadGenDataDraftId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.LeadGenDataDraft
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Destinations.Destinations: HTTP.Interface {}
+extension MetaGraphContracts8.Lead.Gen.DataDraft: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Destinations.Destinations.Get: HTTP.Operation {
+extension MetaGraphContracts8.Lead.Gen.DataDraft.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogDestinationsId
-        "destinations"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.Destinations.Destinations.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Destinations.Destinations {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.Destinations.Destinations.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var displayFormat: MetaGraphContracts8.ProductCatalog.Destinations.Destinations.Request.GetQuery.DisplayFormat?
-        public var fields: String?
-        public var filter: String?
-        public var limit: Int64?
-        public var summary: Bool?
-
-        public init(
-            after: String? = nil,
-            before: String? = nil,
-            displayFormat: MetaGraphContracts8.ProductCatalog.Destinations.Destinations.Request.GetQuery.DisplayFormat? = nil,
-            fields: String? = nil,
-            filter: String? = nil,
-            limit: Int64? = nil,
-            summary: Bool? = nil
-        ) {
-            self.after = after
-            self.before = before
-            self.displayFormat = displayFormat
-            self.fields = fields
-            self.filter = filter
-            self.limit = limit
-            self.summary = summary
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Destinations.Destinations.Request.GetQuery.DisplayFormat {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Destinations.Destinations.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
+        \.leadGenDataDraftId
     }
 }

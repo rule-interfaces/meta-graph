@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.AdStep {
     public struct Copies: Sendable {
@@ -38,26 +40,26 @@ extension Meta.Graph.Path.AdStep {
 
 extension Meta.Graph.Path.AdStep.Copies {
     public func get(
-        datePreset: MetaGraphContracts11.Ad.Copies.Request.GetQuery.DatePreset? = nil,
-        effectiveStatus: [String]? = nil,
-        timeRange: [String: String]? = nil,
+        datePreset: MetaGraphContracts2.Ad.Copies.Request.GetQuery.DatePreset? = nil,
+        effectiveStatus: JSON.Text<[String]>? = nil,
+        timeRange: JSON.Text<JSON>? = nil,
         updatedSince: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.copies.get(
             adId: self.adId,
-            MetaGraphContracts11.Ad.Copies.Request.GetQuery(datePreset: datePreset, effectiveStatus: effectiveStatus, timeRange: timeRange, updatedSince: updatedSince)
+            MetaGraphContracts2.Ad.Copies.Request.GetQuery(datePreset: datePreset, effectiveStatus: effectiveStatus, timeRange: timeRange, updatedSince: updatedSince)
         )
     }
 
     public func create(
         adsetId: String? = nil,
-        creativeParameters: Meta.Graph.Looped<Meta.Graph.AdCreativeForm>? = nil,
-        renameOptions: [String: String]? = nil,
-        statusOption: MetaGraphContracts11.Ad.Copies.Request.Create.StatusOption? = nil
+        creativeParameters: Meta.Graph.Encoded<Meta.Graph.AdCreative>? = nil,
+        renameOptions: Meta.Graph.Encoded<JSON>? = nil,
+        statusOption: MetaGraphContracts2.Ad.Copies.Request.Create.StatusOption? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Ad {
         try await self.contract.ad.copies.create(
             adId: self.adId,
-            MetaGraphContracts11.Ad.Copies.Request.Create(adsetId: adsetId, creativeParameters: creativeParameters, renameOptions: renameOptions, statusOption: statusOption)
+            MetaGraphContracts2.Ad.Copies.Request.Create(adsetId: adsetId, creativeParameters: creativeParameters, renameOptions: renameOptions, statusOption: statusOption)
         )
     }
 }

@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,92 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Ad.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AbTests: AbTests.Interface, Sendable {
+    public struct Tags: Tags.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.AbTests.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.PagePostExperiment
+            func get(adVideoId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.AbTests: HTTP.Interface {}
+extension MetaGraphContracts3.Ad.Video.Tags: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.AbTests.Get: HTTP.Operation {
+extension MetaGraphContracts3.Ad.Video.Tags.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "ab_tests"
-    }
-}
-
-extension MetaGraphContracts3.Page.AbTests.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.pageId
-        "ab_tests"
-        HTTP.Body.form(MetaGraphContracts3.Page.AbTests.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts3.Page.AbTests {
-    public enum Request {}
-}
-
-extension MetaGraphContracts3.Page.AbTests.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var controlVideoId: String
-        public var description: String
-        public var duration: Int64
-        public var experimentVideoIds: [String]
-        public var name: String
-        public var optimizationGoal: MetaGraphContracts3.Page.AbTests.Request.Create.OptimizationGoal
-        public var scheduledExperimentTimestamp: Int64?
-
-        public init(
-            controlVideoId: String,
-            description: String,
-            duration: Int64,
-            experimentVideoIds: [String],
-            name: String,
-            optimizationGoal: MetaGraphContracts3.Page.AbTests.Request.Create.OptimizationGoal,
-            scheduledExperimentTimestamp: Int64? = nil
-        ) {
-            self.controlVideoId = controlVideoId
-            self.description = description
-            self.duration = duration
-            self.experimentVideoIds = experimentVideoIds
-            self.name = name
-            self.optimizationGoal = optimizationGoal
-            self.scheduledExperimentTimestamp = scheduledExperimentTimestamp
-        }
-    }
-}
-
-extension MetaGraphContracts3.Page.AbTests.Request.Create.OptimizationGoal {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.AbTests.Request.Create {
-    public enum OptimizationGoal: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case autoResolveToControl = "AUTO_RESOLVE_TO_CONTROL"
-        case avgTimeWatched = "AVG_TIME_WATCHED"
-        case comments = "COMMENTS"
-        case impressions = "IMPRESSIONS"
-        case impressionsUnique = "IMPRESSIONS_UNIQUE"
-        case linkClicks = "LINK_CLICKS"
-        case other = "OTHER"
-        case reactions = "REACTIONS"
-        case reelsPlays = "REELS_PLAYS"
-        case shares = "SHARES"
-        case videoViews60S = "VIDEO_VIEWS_60S"
-        case viewers = "VIEWERS"
-        case views = "VIEWS"
+        \.adVideoId
+        "tags"
     }
 }

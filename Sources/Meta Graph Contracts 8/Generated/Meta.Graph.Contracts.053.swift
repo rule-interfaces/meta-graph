@@ -21,65 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct DestinationItem: DestinationItem.Interface, Sendable {
+    public struct Music: Music.Interface, Sendable {
         public protocol Interface {
-            func get(
-                productCatalogDestinationItemId: String,
-                _ query: MetaGraphContracts8.ProductCatalog.DestinationItem.Request.GetQuery
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogDestinationItemGet
+            var videoCopyright: MetaGraphContracts8.Music.VideoCopyright { get }
+            var workCopyright: MetaGraphContracts8.Music.WorkCopyright { get }
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.DestinationItem: HTTP.Interface {}
-
-extension MetaGraphContracts8.ProductCatalog.DestinationItem.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.productCatalogDestinationItemId
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.DestinationItem.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.DestinationItem {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.DestinationItem.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var displayFormat: MetaGraphContracts8.ProductCatalog.DestinationItem.Request.GetQuery.DisplayFormat?
-
-        public init(displayFormat: MetaGraphContracts8.ProductCatalog.DestinationItem.Request.GetQuery.DisplayFormat? = nil) {
-            self.displayFormat = displayFormat
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.DestinationItem.Request.GetQuery.DisplayFormat {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductCatalog.DestinationItem.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
-    }
-}
+extension MetaGraphContracts8.Music: HTTP.Interface {}

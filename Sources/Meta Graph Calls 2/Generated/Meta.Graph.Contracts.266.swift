@@ -21,14 +21,32 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+public import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.Offline {
-    public struct ProductItem: Sendable {
+extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
+    public struct Uploads: Sendable {
         package let contract: MetaGraphContracts.API
+        package let offlineConversionDataSetId: String
     }
 }
 
-extension Meta.Graph.Path.Offline {
-    public var productItem: Meta.Graph.Path.Offline.ProductItem { .init(contract: contract) }
+extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
+    public var uploads: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Uploads { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
+}
+
+extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Uploads {
+    public func get(
+        endTime: String? = nil,
+        order: MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.Order? = nil,
+        sortBy: MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.SortBy? = nil,
+        startTime: String? = nil,
+        uploadTag: String? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.offline.conversion.data.set.uploads.get(
+            offlineConversionDataSetId: self.offlineConversionDataSetId,
+            MetaGraphContracts8.Offline.Conversion.Data.Set.Uploads.Request.GetQuery(endTime: endTime, order: order, sortBy: sortBy, startTime: startTime, uploadTag: uploadTag)
+        )
+    }
 }

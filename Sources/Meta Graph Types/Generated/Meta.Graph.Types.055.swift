@@ -24,51 +24,40 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FranchiseProgram: Hashable, Sendable, JSON.Coded {
-        public var businessAssetGroup: Meta.Graph.BusinessAssetGroup?
-        public var creatorBusiness: Meta.Graph.Business?
-        public var description: String?
-        public var endDate: String?
+    public struct BusinessRequest: Hashable, Sendable, JSON.Coded {
+        public var accessor: Meta.Graph.Business?
+        public var creationTime: String?
         public var id: String?
-        public var name: String?
-        public var programAccessType: String?
-        public var programApprovalType: String?
-        public var programImageLink: String?
-        public var programUrl: String?
-        public var sharedCustomAudience: Meta.Graph.Indirect<Meta.Graph.CustomAudience>?
-        public var startDate: String?
+        public var objectId: String?
+        public var objectType: String?
+        public var permittedTasks: [String]?
+        public var requestStatus: String?
+        public var requestType: String?
+        public var requestor: String?
 
-        @inline(never)
         public init(
-            businessAssetGroup: Meta.Graph.BusinessAssetGroup? = nil,
-            creatorBusiness: Meta.Graph.Business? = nil,
-            description: String? = nil,
-            endDate: String? = nil,
+            accessor: Meta.Graph.Business? = nil,
+            creationTime: String? = nil,
             id: String? = nil,
-            name: String? = nil,
-            programAccessType: String? = nil,
-            programApprovalType: String? = nil,
-            programImageLink: String? = nil,
-            programUrl: String? = nil,
-            sharedCustomAudience: Meta.Graph.Indirect<Meta.Graph.CustomAudience>? = nil,
-            startDate: String? = nil
+            objectId: String? = nil,
+            objectType: String? = nil,
+            permittedTasks: [String]? = nil,
+            requestStatus: String? = nil,
+            requestType: String? = nil,
+            requestor: String? = nil
         ) {
-            self.businessAssetGroup = businessAssetGroup
-            self.creatorBusiness = creatorBusiness
-            self.description = description
-            self.endDate = endDate
+            self.accessor = accessor
+            self.creationTime = creationTime
             self.id = id
-            self.name = name
-            self.programAccessType = programAccessType
-            self.programApprovalType = programApprovalType
-            self.programImageLink = programImageLink
-            self.programUrl = programUrl
-            self.sharedCustomAudience = sharedCustomAudience
-            self.startDate = startDate
+            self.objectId = objectId
+            self.objectType = objectType
+            self.permittedTasks = permittedTasks
+            self.requestStatus = requestStatus
+            self.requestType = requestType
+            self.requestor = requestor
         }
     }
 }

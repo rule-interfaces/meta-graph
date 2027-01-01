@@ -29,103 +29,137 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Payment {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct EnginePayment: EnginePayment.Interface, Sendable {
+    public struct WelcomeMessageFlows: WelcomeMessageFlows.Interface, Sendable {
         public protocol Interface {
-            func get(paymentEnginePaymentId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment
-            func dispute(paymentEnginePaymentId: String, _ request: MetaGraphContracts7.Payment.EnginePayment.Request.Dispute) async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment
-            func refunds(paymentEnginePaymentId: String, _ request: MetaGraphContracts7.Payment.EnginePayment.Request.Refunds) async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment
+            func get(igUserId: String, _ query: MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(
+                igUserId: String,
+                _ request: MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.Create
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGUserCTXPartnerAppWelcomeMessageFlow
+            func delete(igUserId: String, _ query: MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Payment.EnginePayment: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.WelcomeMessageFlows: HTTP.Interface {}
 
-extension MetaGraphContracts7.Payment.EnginePayment.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.paymentEnginePaymentId
+        \.igUserId
+        "welcome_message_flows"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts7.Payment.EnginePayment.Dispute: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.paymentEnginePaymentId
-        "dispute"
-        HTTP.Body.form(MetaGraphContracts7.Payment.EnginePayment.Request.Dispute.self)
+        \.igUserId
+        "welcome_message_flows"
+        HTTP.Body.form(MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts7.Payment.EnginePayment.Refunds: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .delete
         "v27.0"
-        \.paymentEnginePaymentId
-        "refunds"
-        HTTP.Body.form(MetaGraphContracts7.Payment.EnginePayment.Request.Refunds.self)
+        \.igUserId
+        "welcome_message_flows"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.DeleteQuery.self)
     }
 }
 
-extension MetaGraphContracts7.Payment.EnginePayment {
+extension MetaGraphContracts7.Ig.User.WelcomeMessageFlows {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Payment.EnginePayment.Request {
+extension MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Dispute: Hashable, Sendable, Form.Coded {
-        public var reason: MetaGraphContracts7.Payment.EnginePayment.Request.Dispute.Reason
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var appId: String?
+        public var flowId: String?
 
-        public init(reason: MetaGraphContracts7.Payment.EnginePayment.Request.Dispute.Reason) {
-            self.reason = reason
+        public init(appId: String? = nil, flowId: String? = nil) {
+            self.appId = appId
+            self.flowId = flowId
         }
     }
 }
 
-extension MetaGraphContracts7.Payment.EnginePayment.Request {
+extension MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Refunds: Hashable, Sendable, Form.Coded {
-        public var amount: Double
-        public var currency: String
-        public var reason: MetaGraphContracts7.Payment.EnginePayment.Request.Refunds.Reason?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var eligiblePlatforms: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.Create.EligiblePlatforms]>?
+        public var flowId: String?
+        public var name: String?
+        public var welcomeMessageFlow: Meta.Graph.Encoded<[JSON]>?
 
-        public init(amount: Double, currency: String, reason: MetaGraphContracts7.Payment.EnginePayment.Request.Refunds.Reason? = nil) {
-            self.amount = amount
-            self.currency = currency
-            self.reason = reason
+        public init(
+            eligiblePlatforms: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.Create.EligiblePlatforms]>? = nil,
+            flowId: String? = nil,
+            name: String? = nil,
+            welcomeMessageFlow: Meta.Graph.Encoded<[JSON]>? = nil
+        ) {
+            self.eligiblePlatforms = eligiblePlatforms
+            self.flowId = flowId
+            self.name = name
+            self.welcomeMessageFlow = welcomeMessageFlow
         }
     }
 }
 
-extension MetaGraphContracts7.Payment.EnginePayment.Request.Dispute.Reason {
-    public var description: String { rawValue }
-}
+extension MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var flowId: String?
 
-extension MetaGraphContracts7.Payment.EnginePayment.Request.Dispute {
-    public enum Reason: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case bannedUser = "BANNED_USER"
-        case deniedRefund = "DENIED_REFUND"
-        case grantedReplacementItem = "GRANTED_REPLACEMENT_ITEM"
+        public init(flowId: String? = nil) {
+            self.flowId = flowId
+        }
     }
 }
 
-extension MetaGraphContracts7.Payment.EnginePayment.Request.Refunds.Reason {
-    public var description: String { rawValue }
+extension MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.Create.EligiblePlatforms {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "INSTAGRAM": .instagram
+            case "MESSENGER": .messenger
+            case "WHATSAPP": .whatsapp
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .instagram: "INSTAGRAM"
+        case .messenger: "MESSENGER"
+        case .whatsapp: "WHATSAPP"
+        case .other(let value): value
+        }
+    }
 }
 
-extension MetaGraphContracts7.Payment.EnginePayment.Request.Refunds {
-    public enum Reason: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case customerService = "CUSTOMER_SERVICE"
-        case friendlyFraud = "FRIENDLY_FRAUD"
-        case maliciousFraud = "MALICIOUS_FRAUD"
+extension MetaGraphContracts7.Ig.User.WelcomeMessageFlows.Request.Create {
+    public enum EligiblePlatforms: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case instagram
+        case messenger
+        case whatsapp
+        case other(String)
     }
 }

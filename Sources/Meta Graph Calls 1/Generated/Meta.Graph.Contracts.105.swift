@@ -23,8 +23,8 @@
 
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct AdPlacePageSets: Sendable {
@@ -43,7 +43,7 @@ extension Meta.Graph.Path.Ad.AdAccount.AdPlacePageSets {
     public func create(
         name: String,
         parentPage: String,
-        locationTypes: [MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.LocationTypes]? = nil,
+        locationTypes: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.LocationTypes]>? = nil,
         targetedAreaType: MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.TargetedAreaType? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdPlacePageSet {
         try await self.contract.ad.account.adPlacePageSets.create(

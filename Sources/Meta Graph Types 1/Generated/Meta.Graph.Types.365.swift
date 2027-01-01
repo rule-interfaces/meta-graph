@@ -21,22 +21,26 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ChildEventForm: Hashable, Sendable, Form.Coded {
-        public var endTime: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct WhatsAppBusinessHealthStatus: Hashable, Sendable, JSON.Coded {
+        public var additionalInfo: [String]?
+        public var canReceiveCallSip: String?
+        public var canSendMessage: String?
+        public var entityType: String?
+        public var errors: [JSON]?
         public var id: String?
-        public var startTime: String?
-        public var ticketUri: String?
 
-        public init(endTime: String? = nil, id: String? = nil, startTime: String? = nil, ticketUri: String? = nil) {
-            self.endTime = endTime
+        public init(additionalInfo: [String]? = nil, canReceiveCallSip: String? = nil, canSendMessage: String? = nil, entityType: String? = nil, errors: [JSON]? = nil, id: String? = nil) {
+            self.additionalInfo = additionalInfo
+            self.canReceiveCallSip = canReceiveCallSip
+            self.canSendMessage = canSendMessage
+            self.entityType = entityType
+            self.errors = errors
             self.id = id
-            self.startTime = startTime
-            self.ticketUri = ticketUri
         }
     }
 }

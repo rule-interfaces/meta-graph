@@ -26,58 +26,11 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeFeatureCustomizations: Hashable, Sendable, JSON.Coded {
-        public var aspectRatioConfig: JSON?
-        public var backgroundColor: String?
-        public var catalogFeedTagName: String?
-        public var fbFeedTagName: String?
-        public var fbReelsTagName: String?
-        public var fbStoryTagName: String?
-        public var fontName: String?
-        public var igFeedTagName: String?
-        public var igReelsTagName: String?
-        public var igStreamTagName: String?
-        public var imageCropStyle: String?
-        public var peCarousel: JSON?
-        public var recompositionType: JSON?
-        public var showcaseCardDisplay: String?
-        public var textExtraction: JSON?
-        public var textStyle: String?
+    public struct AdRecommendationData: Hashable, Sendable, JSON.Coded {
+        public var link: String?
 
-        public init(
-            aspectRatioConfig: JSON? = nil,
-            backgroundColor: String? = nil,
-            catalogFeedTagName: String? = nil,
-            fbFeedTagName: String? = nil,
-            fbReelsTagName: String? = nil,
-            fbStoryTagName: String? = nil,
-            fontName: String? = nil,
-            igFeedTagName: String? = nil,
-            igReelsTagName: String? = nil,
-            igStreamTagName: String? = nil,
-            imageCropStyle: String? = nil,
-            peCarousel: JSON? = nil,
-            recompositionType: JSON? = nil,
-            showcaseCardDisplay: String? = nil,
-            textExtraction: JSON? = nil,
-            textStyle: String? = nil
-        ) {
-            self.aspectRatioConfig = aspectRatioConfig
-            self.backgroundColor = backgroundColor
-            self.catalogFeedTagName = catalogFeedTagName
-            self.fbFeedTagName = fbFeedTagName
-            self.fbReelsTagName = fbReelsTagName
-            self.fbStoryTagName = fbStoryTagName
-            self.fontName = fontName
-            self.igFeedTagName = igFeedTagName
-            self.igReelsTagName = igReelsTagName
-            self.igStreamTagName = igStreamTagName
-            self.imageCropStyle = imageCropStyle
-            self.peCarousel = peCarousel
-            self.recompositionType = recompositionType
-            self.showcaseCardDisplay = showcaseCardDisplay
-            self.textExtraction = textExtraction
-            self.textStyle = textStyle
+        public init(link: String? = nil) {
+            self.link = link
         }
     }
 }

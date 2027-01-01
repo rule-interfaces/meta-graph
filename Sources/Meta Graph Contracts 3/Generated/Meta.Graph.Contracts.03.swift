@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,24 +32,50 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Business.User {
+extension MetaGraphContracts3.Ad.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedAdAccounts: AssignedAdAccounts.Interface, Sendable {
+    public struct Collaborators: Collaborators.Interface, Sendable {
         public protocol Interface {
-            var assignedAdAccounts: MetaGraphContracts3.Business.User.AssignedAdAccounts.AssignedAdAccounts { get }
-            func get(businessUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adVideoId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(adVideoId: String, _ request: MetaGraphContracts3.Ad.Video.Collaborators.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo
         }
     }
 }
 
-extension MetaGraphContracts3.Business.User.AssignedAdAccounts: HTTP.Interface {}
+extension MetaGraphContracts3.Ad.Video.Collaborators: HTTP.Interface {}
 
-extension MetaGraphContracts3.Business.User.AssignedAdAccounts.Get: HTTP.Operation {
+extension MetaGraphContracts3.Ad.Video.Collaborators.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessUserId
-        "assigned_ad_accounts"
+        \.adVideoId
+        "collaborators"
+    }
+}
+
+extension MetaGraphContracts3.Ad.Video.Collaborators.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adVideoId
+        "collaborators"
+        HTTP.Body.form(MetaGraphContracts3.Ad.Video.Collaborators.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts3.Ad.Video.Collaborators {
+    public enum Request {}
+}
+
+extension MetaGraphContracts3.Ad.Video.Collaborators.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var targetId: String
+
+        public init(targetId: String) {
+            self.targetId = targetId
+        }
     }
 }

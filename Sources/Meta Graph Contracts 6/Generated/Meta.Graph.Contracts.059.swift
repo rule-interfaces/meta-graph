@@ -21,51 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig {
+extension MetaGraphContracts6.Catalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct RefreshAccessTokenForIgOnlyApi: RefreshAccessTokenForIgOnlyApi.Interface, Sendable {
+    public struct Generic: Generic.Interface, Sendable {
         public protocol Interface {
-            func get(igRefreshAccessTokenForIgOnlyApiId: String, _ query: MetaGraphContracts6.Ig.RefreshAccessTokenForIgOnlyApi.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var feeds: MetaGraphContracts6.Catalog.Generic.Feeds { get }
+            var ingestionSessionErrors: MetaGraphContracts6.Catalog.Generic.IngestionSessionErrors { get }
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.RefreshAccessTokenForIgOnlyApi: HTTP.Interface {}
-
-extension MetaGraphContracts6.Ig.RefreshAccessTokenForIgOnlyApi.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.igRefreshAccessTokenForIgOnlyApiId
-        HTTP.Query.form(MetaGraphContracts6.Ig.RefreshAccessTokenForIgOnlyApi.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.RefreshAccessTokenForIgOnlyApi {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.RefreshAccessTokenForIgOnlyApi.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var accessToken: String
-        public var grantType: String
-
-        public init(accessToken: String, grantType: String) {
-            self.accessToken = accessToken
-            self.grantType = grantType
-        }
-    }
-}
+extension MetaGraphContracts6.Catalog.Generic: HTTP.Interface {}

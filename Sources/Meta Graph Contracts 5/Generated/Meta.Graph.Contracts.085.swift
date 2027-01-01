@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CreatorAssetCreative: CreatorAssetCreative.Interface, Sendable {
+    public struct CloudbridgeSettings: CloudbridgeSettings.Interface, Sendable {
         public protocol Interface {
-            func get(creatorAssetCreativeId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CreatorAssetCreative
+            func get(applicationId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.CreatorAssetCreative: HTTP.Interface {}
+extension MetaGraphContracts5.Application.CloudbridgeSettings: HTTP.Interface {}
 
-extension MetaGraphContracts5.CreatorAssetCreative.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.CloudbridgeSettings.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.creatorAssetCreativeId
+        \.applicationId
+        "cloudbridge_settings"
     }
 }

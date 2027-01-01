@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set {
+extension MetaGraphContracts7.Ig.Media {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ServerEventsPermittedBusiness: ServerEventsPermittedBusiness.Interface, Sendable {
+    public struct BoostEligibilityInfo: BoostEligibilityInfo.Interface, Sendable {
         public protocol Interface {
-            func get(offlineConversionDataSetId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(igMediaBoostEligibilityInfoId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.IGMediaBoostEligibilityInfo
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.ServerEventsPermittedBusiness: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.Media.BoostEligibilityInfo: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.ServerEventsPermittedBusiness.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.Media.BoostEligibilityInfo.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineConversionDataSetId
-        "server_events_permitted_business"
+        \.igMediaBoostEligibilityInfoId
     }
 }

@@ -24,39 +24,22 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FranchiseProgramMember: Hashable, Sendable, JSON.Coded {
+    public struct BusinessProject: Hashable, Sendable, JSON.Coded {
         public var business: Meta.Graph.Business?
-        public var endDate: String?
+        public var createdTime: String?
+        public var creator: JSON?
         public var id: String?
-        public var joinDate: String?
-        public var memberAdAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
-        public var memberUser: Meta.Graph.User?
-        public var membershipStatus: String?
-        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
+        public var name: String?
 
-        @inline(never)
-        public init(
-            business: Meta.Graph.Business? = nil,
-            endDate: String? = nil,
-            id: String? = nil,
-            joinDate: String? = nil,
-            memberAdAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil,
-            memberUser: Meta.Graph.User? = nil,
-            membershipStatus: String? = nil,
-            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil
-        ) {
+        public init(business: Meta.Graph.Business? = nil, createdTime: String? = nil, creator: JSON? = nil, id: String? = nil, name: String? = nil) {
             self.business = business
-            self.endDate = endDate
+            self.createdTime = createdTime
+            self.creator = creator
             self.id = id
-            self.joinDate = joinDate
-            self.memberAdAccount = memberAdAccount
-            self.memberUser = memberUser
-            self.membershipStatus = membershipStatus
-            self.page = page
+            self.name = name
         }
     }
 }

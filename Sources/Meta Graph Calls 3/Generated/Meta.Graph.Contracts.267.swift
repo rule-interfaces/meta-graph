@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct ClientAdAccounts: Sendable {
@@ -39,6 +39,6 @@ extension Meta.Graph.Path.BusinessStep {
 
 extension Meta.Graph.Path.BusinessStep.ClientAdAccounts {
     public func get(searchQuery: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.business.clientAdAccounts.get(businessId: self.businessId, MetaGraphContracts2.Business.ClientAdAccounts.Request.GetQuery(searchQuery: searchQuery))
+        try await self.contract.business.clientAdAccounts.get(businessId: self.businessId, MetaGraphContracts3.Business.ClientAdAccounts.Request.GetQuery(searchQuery: searchQuery))
     }
 }

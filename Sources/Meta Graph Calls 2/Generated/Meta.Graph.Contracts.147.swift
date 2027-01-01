@@ -23,24 +23,28 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public struct Tags: Sendable {
+    public struct SubscribedApps: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public var tags: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Tags { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
+    public var subscribedApps: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.SubscribedApps { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Tags {
-    public func get(mediaType: String? = nil, postedAfter: String? = nil, postedBefore: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.tags.get(
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.SubscribedApps {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.forIgOnlyApi.subscribedApps.get(igUserForIgOnlyApiId: self.igUserForIgOnlyApiId) }
+
+    public func create(subscribedFields: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.ForIgOnlyApi.SubscribedApps.Request.Create.SubscribedFields]>) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.subscribedApps.create(
             igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.Tags.Request.GetQuery(mediaType: mediaType, postedAfter: postedAfter, postedBefore: postedBefore)
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.SubscribedApps.Request.Create(subscribedFields: subscribedFields)
         )
     }
+
+    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.forIgOnlyApi.subscribedApps.delete(igUserForIgOnlyApiId: self.igUserForIgOnlyApiId) }
 }

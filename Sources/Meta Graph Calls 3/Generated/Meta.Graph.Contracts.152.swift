@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_10
+public import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business {
     public struct WhatsAppBusinessAccount: Sendable {
@@ -44,16 +44,16 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     }
 
     public func update(
-        creativeOptimizationsEnrollment: [String: String]? = nil,
-        degreesOfFreedomSpec: [String: String]? = nil,
+        creativeOptimizationsEnrollment: Meta.Graph.Encoded<JSON>? = nil,
+        degreesOfFreedomSpec: Meta.Graph.Encoded<JSON>? = nil,
         disableMarketingMessagesOnCloudApi: Bool? = nil,
         isEnabledForInsights: Bool? = nil,
         templateAutoArchivalEnabled: Bool? = nil,
-        whatsappManagerMarketingMessagesMaxPriceEnrollStatus: MetaGraphContracts10.Whats.App.Business.Account.Request.Update.WhatsappManagerMarketingMessagesMaxPriceEnrollStatus? = nil
+        whatsappManagerMarketingMessagesMaxPriceEnrollStatus: MetaGraphContracts11.Whats.App.Business.Account.Request.Update.WhatsappManagerMarketingMessagesMaxPriceEnrollStatus? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
         try await self.contract.whats.app.business.account.update(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.Request.Update(
+            MetaGraphContracts11.Whats.App.Business.Account.Request.Update(
                 creativeOptimizationsEnrollment: creativeOptimizationsEnrollment,
                 degreesOfFreedomSpec: degreesOfFreedomSpec,
                 disableMarketingMessagesOnCloudApi: disableMarketingMessagesOnCloudApi,
@@ -64,35 +64,35 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
         )
     }
 
-    public func businessMessagingFeatureStatus(features: [[String: String]]) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
+    public func businessMessagingFeatureStatus(features: Meta.Graph.Encoded<[JSON]>) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
         try await self.contract.whats.app.business.account.businessMessagingFeatureStatus(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.Request.BusinessMessagingFeatureStatus(features: features)
+            MetaGraphContracts11.Whats.App.Business.Account.Request.BusinessMessagingFeatureStatus(features: features)
         )
     }
 
     public func generatePaymentConfigurationOauthLink(configurationName: String, redirectUrl: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
         try await self.contract.whats.app.business.account.generatePaymentConfigurationOauthLink(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.Request.GeneratePaymentConfigurationOauthLink(configurationName: configurationName, redirectUrl: redirectUrl)
+            MetaGraphContracts11.Whats.App.Business.Account.Request.GeneratePaymentConfigurationOauthLink(configurationName: configurationName, redirectUrl: redirectUrl)
         )
     }
 
     public func messageSamples(
-        type: MetaGraphContracts10.Whats.App.Business.Account.Request.MessageSamples.TypeValue,
-        interactive: [String: String]? = nil,
-        text: [String: String]? = nil
+        type: MetaGraphContracts11.Whats.App.Business.Account.Request.MessageSamples.TypeValue,
+        interactive: Meta.Graph.Encoded<JSON>? = nil,
+        text: Meta.Graph.Encoded<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
         try await self.contract.whats.app.business.account.messageSamples(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.Request.MessageSamples(type: type, interactive: interactive, text: text)
+            MetaGraphContracts11.Whats.App.Business.Account.Request.MessageSamples(type: type, interactive: interactive, text: text)
         )
     }
 
-    public func migrateFlows(sourceWabaId: String, sourceFlowNames: [String]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
+    public func migrateFlows(sourceWabaId: String, sourceFlowNames: Meta.Graph.Encoded<[String]>? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
         try await self.contract.whats.app.business.account.migrateFlows(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.Request.MigrateFlows(sourceWabaId: sourceWabaId, sourceFlowNames: sourceFlowNames)
+            MetaGraphContracts11.Whats.App.Business.Account.Request.MigrateFlows(sourceWabaId: sourceWabaId, sourceFlowNames: sourceFlowNames)
         )
     }
 
@@ -100,30 +100,30 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
         sourceWabaId: String,
         count: Int64? = nil,
         pageNumber: Int64? = nil,
-        templateIds: [String]? = nil
+        templateIds: Meta.Graph.Encoded<[String]>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
         try await self.contract.whats.app.business.account.migrateMessageTemplates(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.Request.MigrateMessageTemplates(sourceWabaId: sourceWabaId, count: count, pageNumber: pageNumber, templateIds: templateIds)
+            MetaGraphContracts11.Whats.App.Business.Account.Request.MigrateMessageTemplates(sourceWabaId: sourceWabaId, count: count, pageNumber: pageNumber, templateIds: templateIds)
         )
     }
 
     public func setSolutionMigrationIntent(appId: String? = nil, solutionId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.setSolutionMigrationIntent(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.Request.SetSolutionMigrationIntent(appId: appId, solutionId: solutionId)
+            MetaGraphContracts11.Whats.App.Business.Account.Request.SetSolutionMigrationIntent(appId: appId, solutionId: solutionId)
         )
     }
 
     public func upsertMessageTemplates(
-        components: [[String: String]],
-        languages: [String],
+        components: Meta.Graph.Encoded<[JSON]>,
+        languages: Meta.Graph.Encoded<[String]>,
         name: String,
         messageSendTtlSeconds: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
         try await self.contract.whats.app.business.account.upsertMessageTemplates(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.Request.UpsertMessageTemplates(components: components, languages: languages, name: name, messageSendTtlSeconds: messageSendTtlSeconds)
+            MetaGraphContracts11.Whats.App.Business.Account.Request.UpsertMessageTemplates(components: components, languages: languages, name: name, messageSendTtlSeconds: messageSendTtlSeconds)
         )
     }
 }

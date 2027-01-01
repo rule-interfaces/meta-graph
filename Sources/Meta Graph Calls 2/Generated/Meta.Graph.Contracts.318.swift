@@ -21,14 +21,35 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_5
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path {
-    public struct Partner: Sendable {
+extension Meta.Graph.Path.Page.PageUserMessageThreadLabel {
+    public struct Label: Sendable {
         package let contract: MetaGraphContracts.API
+        package let pageUserMessageThreadLabelId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var partner: Meta.Graph.Path.Partner { .init(contract: contract) }
+extension Meta.Graph.Path.Page.PageUserMessageThreadLabel {
+    public var label: Meta.Graph.Path.Page.PageUserMessageThreadLabel.Label { .init(contract: contract, pageUserMessageThreadLabelId: pageUserMessageThreadLabelId) }
+}
+
+extension Meta.Graph.Path.Page.PageUserMessageThreadLabel.Label {
+    public func create(user: Int64) async throws(Meta.Graph.Failure) -> Meta.Graph.PageUserMessageThreadLabel {
+        try await self.contract.page.userMessageThreadLabel.label.create(
+            pageUserMessageThreadLabelId: self.pageUserMessageThreadLabelId,
+            MetaGraphContracts5.Page.UserMessageThreadLabel.Label.Request.Create(user: user)
+        )
+    }
+
+    public func delete(user: Int64) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.page.userMessageThreadLabel.label.delete(
+            pageUserMessageThreadLabelId: self.pageUserMessageThreadLabelId,
+            MetaGraphContracts5.Page.UserMessageThreadLabel.Label.Request.DeleteQuery(user: user)
+        )
+    }
 }

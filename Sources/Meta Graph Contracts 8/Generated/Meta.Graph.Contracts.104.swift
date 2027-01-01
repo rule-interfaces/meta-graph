@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,58 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error {
+extension MetaGraphContracts8.Photo {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SuggestedRules: SuggestedRules.Interface, Sendable {
+    public struct Likes: Likes.Interface, Sendable {
         public protocol Interface {
-            func get(productFeedUploadErrorId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(photoId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(photoId: String, _ request: MetaGraphContracts8.Photo.Likes.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Photo
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error.SuggestedRules: HTTP.Interface {}
+extension MetaGraphContracts8.Photo.Likes: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error.SuggestedRules.Get: HTTP.Operation {
+extension MetaGraphContracts8.Photo.Likes.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedUploadErrorId
-        "suggested_rules"
+        \.photoId
+        "likes"
+    }
+}
+
+extension MetaGraphContracts8.Photo.Likes.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.photoId
+        "likes"
+        HTTP.Body.form(MetaGraphContracts8.Photo.Likes.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts8.Photo.Likes {
+    public enum Request {}
+}
+
+extension MetaGraphContracts8.Photo.Likes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var attributionIdV2: String?
+        public var feedbackSource: String?
+        public var nectarModule: String?
+        public var notify: Bool?
+        public var tracking: String?
+
+        public init(attributionIdV2: String? = nil, feedbackSource: String? = nil, nectarModule: String? = nil, notify: Bool? = nil, tracking: String? = nil) {
+            self.attributionIdV2 = attributionIdV2
+            self.feedbackSource = feedbackSource
+            self.nectarModule = nectarModule
+            self.notify = notify
+            self.tracking = tracking
+        }
     }
 }

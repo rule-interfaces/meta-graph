@@ -21,50 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts9.PublisherBlockList {
+extension MetaGraphContracts9.ProductCatalog.Apps {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct PagedWebPublishers: PagedWebPublishers.Interface, Sendable {
+    public struct And: And.Interface, Sendable {
         public protocol Interface {
-            func get(publisherBlockListId: String, _ query: MetaGraphContracts9.PublisherBlockList.PagedWebPublishers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var software: MetaGraphContracts9.ProductCatalog.Apps.And.Software { get }
         }
     }
 }
 
-extension MetaGraphContracts9.PublisherBlockList.PagedWebPublishers: HTTP.Interface {}
-
-extension MetaGraphContracts9.PublisherBlockList.PagedWebPublishers.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.publisherBlockListId
-        "paged_web_publishers"
-        HTTP.Query.form(MetaGraphContracts9.PublisherBlockList.PagedWebPublishers.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts9.PublisherBlockList.PagedWebPublishers {
-    public enum Request {}
-}
-
-extension MetaGraphContracts9.PublisherBlockList.PagedWebPublishers.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var draftId: String?
-
-        public init(draftId: String? = nil) {
-            self.draftId = draftId
-        }
-    }
-}
+extension MetaGraphContracts9.ProductCatalog.Apps.And: HTTP.Interface {}

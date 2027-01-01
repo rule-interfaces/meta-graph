@@ -24,21 +24,24 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_4
 
 extension Meta.Graph.Path.Business.BusinessUser {
-    public struct AssignedPages: Sendable {
+    public struct AssignedBusinessAssetGroups: Sendable {
         package let contract: MetaGraphContracts.API
         package let businessUserId: String
     }
 }
 
 extension Meta.Graph.Path.Business.BusinessUser {
-    public var assignedPages: Meta.Graph.Path.Business.BusinessUser.AssignedPages { .init(contract: contract, businessUserId: businessUserId) }
+    public var assignedBusinessAssetGroups: Meta.Graph.Path.Business.BusinessUser.AssignedBusinessAssetGroups { .init(contract: contract, businessUserId: businessUserId) }
 }
 
-extension Meta.Graph.Path.Business.BusinessUser.AssignedPages {
-    public func get(pages: [Int64]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.business.user.assignedPages.get(businessUserId: self.businessUserId, MetaGraphContracts3.Business.User.AssignedPages.Request.GetQuery(pages: pages))
+extension Meta.Graph.Path.Business.BusinessUser.AssignedBusinessAssetGroups {
+    public func get(containedAssetId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.business.user.assignedBusinessAssetGroups.get(
+            businessUserId: self.businessUserId,
+            MetaGraphContracts4.Business.User.AssignedBusinessAssetGroups.Request.GetQuery(containedAssetId: containedAssetId)
+        )
     }
 }

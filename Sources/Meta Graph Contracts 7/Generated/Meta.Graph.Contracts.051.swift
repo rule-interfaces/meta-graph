@@ -21,31 +21,61 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts7.Music {
+extension MetaGraphContracts7.Ig.Comment {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VideoCopyright: VideoCopyright.Interface, Sendable {
+    public struct Replies: Replies.Interface, Sendable {
         public protocol Interface {
-            func get(musicVideoCopyrightId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MusicVideoCopyright
+            func get(igCommentId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(igCommentId: String, _ request: MetaGraphContracts7.Ig.Comment.Replies.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment
         }
     }
 }
 
-extension MetaGraphContracts7.Music.VideoCopyright: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.Comment.Replies: HTTP.Interface {}
 
-extension MetaGraphContracts7.Music.VideoCopyright.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.Comment.Replies.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.musicVideoCopyrightId
+        \.igCommentId
+        "replies"
+    }
+}
+
+extension MetaGraphContracts7.Ig.Comment.Replies.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igCommentId
+        "replies"
+        HTTP.Body.form(MetaGraphContracts7.Ig.Comment.Replies.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.Comment.Replies {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.Comment.Replies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var message: String?
+
+        public init(message: String? = nil) {
+            self.message = message
+        }
     }
 }

@@ -24,21 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Ig {
-    public struct User: Sendable {
+    public struct RefreshAccessTokenForIgOnlyApi: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Ig {
-    public var user: Meta.Graph.Path.Ig.User { .init(contract: contract) }
+    public var refreshAccessTokenForIgOnlyApi: Meta.Graph.Path.Ig.RefreshAccessTokenForIgOnlyApi { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Ig.User {
-    public struct ForIgOnlyApi: Sendable {
+extension Meta.Graph.Path.Ig {
+    public struct UpcomingEvent: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Ig.User {
-    public var forIgOnlyApi: Meta.Graph.Path.Ig.User.ForIgOnlyApi { .init(contract: contract) }
+extension Meta.Graph.Path.Ig {
+    public var upcomingEvent: Meta.Graph.Path.Ig.UpcomingEvent { .init(contract: contract) }
 }

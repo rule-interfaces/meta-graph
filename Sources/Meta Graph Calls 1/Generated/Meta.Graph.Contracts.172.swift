@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ad.AdAccount {
@@ -38,7 +40,7 @@ extension Meta.Graph.Path.Ad.AdAccount {
 }
 
 extension Meta.Graph.Path.Ad.AdAccount.Usersofanyaudience {
-    public func delete(namespace: String? = nil, payload: [String: String]? = nil, session: [String: String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func delete(namespace: String? = nil, payload: JSON.Text<JSON>? = nil, session: JSON.Text<JSON>? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.usersofanyaudience.delete(
             adAccountId: self.adAccountId,
             MetaGraphContracts1.Ad.Account.Usersofanyaudience.Request.DeleteQuery(namespace: namespace, payload: payload, session: session)

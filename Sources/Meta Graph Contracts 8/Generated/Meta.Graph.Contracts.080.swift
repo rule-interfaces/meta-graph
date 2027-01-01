@@ -21,62 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts8.ProductFeed {
+extension MetaGraphContracts8.Offsite.SignalContainerBusinessObject {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct UploadSchedules: UploadSchedules.Interface, Sendable {
+    public struct LinkedPage: LinkedPage.Interface, Sendable {
         public protocol Interface {
-            func get(productFeedId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(productFeedId: String, _ request: MetaGraphContracts8.ProductFeed.UploadSchedules.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeed
+            func get(offsiteSignalContainerBusinessObjectId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.UploadSchedules: HTTP.Interface {}
+extension MetaGraphContracts8.Offsite.SignalContainerBusinessObject.LinkedPage: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.UploadSchedules.Get: HTTP.Operation {
+extension MetaGraphContracts8.Offsite.SignalContainerBusinessObject.LinkedPage.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedId
-        "upload_schedules"
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.UploadSchedules.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productFeedId
-        "upload_schedules"
-        HTTP.Body.form(MetaGraphContracts8.ProductFeed.UploadSchedules.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.UploadSchedules {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductFeed.UploadSchedules.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var uploadSchedule: String?
-
-        public init(uploadSchedule: String? = nil) {
-            self.uploadSchedule = uploadSchedule
-        }
+        \.offsiteSignalContainerBusinessObjectId
+        "linked_page"
     }
 }

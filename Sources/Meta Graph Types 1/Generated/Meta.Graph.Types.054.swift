@@ -26,52 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CRMAddress: Hashable, Sendable, JSON.Coded {
-        public var city: String?
-        public var cnpjTaxId: String?
-        public var country: String?
+    public struct BlindPig: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var postalCode: String?
-        public var registrationLabel: String?
-        public var registrationNumber: String?
-        public var state: String?
-        public var street1: String?
-        public var street2: String?
-        public var street3: String?
-        public var street4: String?
-        public var validationStatus: String?
-        public var vatTaxId: String?
+        public var name: String?
 
-        public init(
-            city: String? = nil,
-            cnpjTaxId: String? = nil,
-            country: String? = nil,
-            id: String? = nil,
-            postalCode: String? = nil,
-            registrationLabel: String? = nil,
-            registrationNumber: String? = nil,
-            state: String? = nil,
-            street1: String? = nil,
-            street2: String? = nil,
-            street3: String? = nil,
-            street4: String? = nil,
-            validationStatus: String? = nil,
-            vatTaxId: String? = nil
-        ) {
-            self.city = city
-            self.cnpjTaxId = cnpjTaxId
-            self.country = country
+        public init(id: String? = nil, name: String? = nil) {
             self.id = id
-            self.postalCode = postalCode
-            self.registrationLabel = registrationLabel
-            self.registrationNumber = registrationNumber
-            self.state = state
-            self.street1 = street1
-            self.street2 = street2
-            self.street3 = street3
-            self.street4 = street4
-            self.validationStatus = validationStatus
-            self.vatTaxId = vatTaxId
+            self.name = name
         }
     }
 }

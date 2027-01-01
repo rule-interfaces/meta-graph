@@ -22,7 +22,7 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_6
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Audio.AudioCopyright {

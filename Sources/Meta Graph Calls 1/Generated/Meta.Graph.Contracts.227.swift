@@ -22,9 +22,10 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_3
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ad.AdVideo {
     public struct Polls: Sendable {
@@ -41,7 +42,7 @@ extension Meta.Graph.Path.Ad.AdVideo.Polls {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ad.video.polls.get(adVideoId: self.adVideoId) }
 
     public func create(
-        options: [String],
+        options: Meta.Graph.Encoded<[String]>,
         question: String,
         closeAfterVoting: Bool? = nil,
         correctOption: Int64? = nil,
@@ -51,7 +52,7 @@ extension Meta.Graph.Path.Ad.AdVideo.Polls {
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.VideoPoll {
         try await self.contract.ad.video.polls.create(
             adVideoId: self.adVideoId,
-            MetaGraphContracts11.Ad.Video.Polls.Request.Create(
+            MetaGraphContracts3.Ad.Video.Polls.Request.Create(
                 options: options,
                 question: question,
                 closeAfterVoting: closeAfterVoting,

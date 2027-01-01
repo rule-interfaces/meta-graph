@@ -21,89 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Ads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Canvas: Canvas.Interface, Sendable {
+    public struct QuickViews: QuickViews.Interface, Sendable {
         public protocol Interface {
-            var preview: MetaGraphContracts5.Canvas.Preview { get }
-            var previews: MetaGraphContracts5.Canvas.Previews { get }
-            var dynamicSetting: MetaGraphContracts5.Canvas.DynamicSetting { get }
-            var template: MetaGraphContracts5.Canvas.Template { get }
-            func get(canvasId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Canvas
-            func update(canvasId: String, _ request: MetaGraphContracts5.Canvas.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.Canvas
+            func get(adsQuickViewsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsQuickViews
         }
     }
 }
 
-extension MetaGraphContracts5.Canvas: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.QuickViews: HTTP.Interface {}
 
-extension MetaGraphContracts5.Canvas.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.QuickViews.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.canvasId
-    }
-}
-
-extension MetaGraphContracts5.Canvas.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.canvasId
-        HTTP.Body.form(MetaGraphContracts5.Canvas.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts5.Canvas {
-    public enum Request {}
-}
-
-extension MetaGraphContracts5.Canvas.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var backgroundColor: String?
-        public var bodyElementIds: [String]?
-        public var enableSwipeToOpen: Bool?
-        public var heroAssetFacebookPostId: String?
-        public var heroAssetInstagramMediaId: String?
-        public var isHidden: Bool?
-        public var isPublished: Bool?
-        public var name: String?
-        public var sourceTemplateId: String?
-
-        public init(
-            backgroundColor: String? = nil,
-            bodyElementIds: [String]? = nil,
-            enableSwipeToOpen: Bool? = nil,
-            heroAssetFacebookPostId: String? = nil,
-            heroAssetInstagramMediaId: String? = nil,
-            isHidden: Bool? = nil,
-            isPublished: Bool? = nil,
-            name: String? = nil,
-            sourceTemplateId: String? = nil
-        ) {
-            self.backgroundColor = backgroundColor
-            self.bodyElementIds = bodyElementIds
-            self.enableSwipeToOpen = enableSwipeToOpen
-            self.heroAssetFacebookPostId = heroAssetFacebookPostId
-            self.heroAssetInstagramMediaId = heroAssetInstagramMediaId
-            self.isHidden = isHidden
-            self.isPublished = isPublished
-            self.name = name
-            self.sourceTemplateId = sourceTemplateId
-        }
+        \.adsQuickViewsId
     }
 }

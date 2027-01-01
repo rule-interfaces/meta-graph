@@ -26,11 +26,70 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativePlatformCustomization: Hashable, Sendable, JSON.Coded {
-        public var instagram: JSON?
+    public struct AdCreativeSourcingSpec: Hashable, Sendable, JSON.Coded {
+        public var adExtensionsRelevancySpec: JSON?
+        public var associatedProductSetId: String?
+        public var brand: JSON?
+        public var destinationScreenshotSpec: JSON?
+        public var duplicationSource: String?
+        public var dynamicSiteLinksSpec: JSON?
+        public var enableSocialFeedbackPreservation: Bool?
+        public var featuredOfferingSpec: JSON?
+        public var intent: JSON?
+        public var ncsTestimonial: JSON?
+        public var pcaSpec: JSON?
+        public var productMediaMetadataSpec: JSON?
+        public var promotionMetadataSpec: [Meta.Graph.AdCreativePromotionMetadataSpec]?
+        public var selectedVideoId: String?
+        public var siteLinksDataConsented: JSON?
+        public var siteLinksSpec: [Meta.Graph.AdCreativeSiteLinksSpec]?
+        public var sourceUrl: String?
+        public var ugcSpec: JSON?
+        public var websiteMediaSpec: JSON?
+        public var websiteSummarySpec: JSON?
 
-        public init(instagram: JSON? = nil) {
-            self.instagram = instagram
+        public init(
+            adExtensionsRelevancySpec: JSON? = nil,
+            associatedProductSetId: String? = nil,
+            brand: JSON? = nil,
+            destinationScreenshotSpec: JSON? = nil,
+            duplicationSource: String? = nil,
+            dynamicSiteLinksSpec: JSON? = nil,
+            enableSocialFeedbackPreservation: Bool? = nil,
+            featuredOfferingSpec: JSON? = nil,
+            intent: JSON? = nil,
+            ncsTestimonial: JSON? = nil,
+            pcaSpec: JSON? = nil,
+            productMediaMetadataSpec: JSON? = nil,
+            promotionMetadataSpec: [Meta.Graph.AdCreativePromotionMetadataSpec]? = nil,
+            selectedVideoId: String? = nil,
+            siteLinksDataConsented: JSON? = nil,
+            siteLinksSpec: [Meta.Graph.AdCreativeSiteLinksSpec]? = nil,
+            sourceUrl: String? = nil,
+            ugcSpec: JSON? = nil,
+            websiteMediaSpec: JSON? = nil,
+            websiteSummarySpec: JSON? = nil
+        ) {
+            self.adExtensionsRelevancySpec = adExtensionsRelevancySpec
+            self.associatedProductSetId = associatedProductSetId
+            self.brand = brand
+            self.destinationScreenshotSpec = destinationScreenshotSpec
+            self.duplicationSource = duplicationSource
+            self.dynamicSiteLinksSpec = dynamicSiteLinksSpec
+            self.enableSocialFeedbackPreservation = enableSocialFeedbackPreservation
+            self.featuredOfferingSpec = featuredOfferingSpec
+            self.intent = intent
+            self.ncsTestimonial = ncsTestimonial
+            self.pcaSpec = pcaSpec
+            self.productMediaMetadataSpec = productMediaMetadataSpec
+            self.promotionMetadataSpec = promotionMetadataSpec
+            self.selectedVideoId = selectedVideoId
+            self.siteLinksDataConsented = siteLinksDataConsented
+            self.siteLinksSpec = siteLinksSpec
+            self.sourceUrl = sourceUrl
+            self.ugcSpec = ugcSpec
+            self.websiteMediaSpec = websiteMediaSpec
+            self.websiteSummarySpec = websiteSummarySpec
         }
     }
 }

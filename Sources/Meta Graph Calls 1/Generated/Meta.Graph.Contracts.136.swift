@@ -21,10 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Campaigns: Sendable {
@@ -40,9 +41,9 @@ extension Meta.Graph.Path.Ad.AdAccount {
 extension Meta.Graph.Path.Ad.AdAccount.Campaigns {
     public func get(
         datePreset: MetaGraphContracts1.Ad.Account.Campaigns.Request.GetQuery.DatePreset? = nil,
-        effectiveStatus: [MetaGraphContracts1.Ad.Account.Campaigns.Request.GetQuery.EffectiveStatus]? = nil,
+        effectiveStatus: JSON.Text<[MetaGraphContracts1.Ad.Account.Campaigns.Request.GetQuery.EffectiveStatus]>? = nil,
         isCompleted: Bool? = nil,
-        timeRange: [String: String]? = nil
+        timeRange: JSON.Text<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.campaigns.get(
             adAccountId: self.adAccountId,
@@ -51,14 +52,14 @@ extension Meta.Graph.Path.Ad.AdAccount.Campaigns {
     }
 
     public func create(
-        specialAdCategories: [MetaGraphContracts1.Ad.Account.Campaigns.Request.Create.SpecialAdCategories],
-        adlabels: [[String: String]]? = nil,
+        specialAdCategories: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Campaigns.Request.Create.SpecialAdCategories]>,
+        adlabels: Meta.Graph.Encoded<[JSON]>? = nil,
         bidStrategy: MetaGraphContracts1.Ad.Account.Campaigns.Request.Create.BidStrategy? = nil,
-        budgetScheduleSpecs: [[String: String]]? = nil,
+        budgetScheduleSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
         buyingType: String? = nil,
         dailyBudget: Int64? = nil,
-        executionOptions: [MetaGraphContracts1.Ad.Account.Campaigns.Request.Create.ExecutionOptions]? = nil,
-        frequencyControlSpecs: [[String: String]]? = nil,
+        executionOptions: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Campaigns.Request.Create.ExecutionOptions]>? = nil,
+        frequencyControlSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
         isAdsetBudgetSharingEnabled: Bool? = nil,
         isBudgetScheduleEnabled: Bool? = nil,
         isDirectSendCampaign: Bool? = nil,
@@ -67,15 +68,15 @@ extension Meta.Graph.Path.Ad.AdAccount.Campaigns {
         isPcaUnified: Bool? = nil,
         isReelsTrendingAdsEnabled: Bool? = nil,
         isSkadnetworkAttribution: Bool? = nil,
-        iterativeSplitTestConfigs: [[String: String]]? = nil,
+        iterativeSplitTestConfigs: Meta.Graph.Encoded<[JSON]>? = nil,
         lifetimeBudget: Int64? = nil,
         name: String? = nil,
         objective: MetaGraphContracts1.Ad.Account.Campaigns.Request.Create.Objective? = nil,
-        pacingType: [String]? = nil,
-        promotedObject: [String: String]? = nil,
+        pacingType: Meta.Graph.Encoded<[String]>? = nil,
+        promotedObject: Meta.Graph.Encoded<JSON>? = nil,
         smartPromotionType: MetaGraphContracts1.Ad.Account.Campaigns.Request.Create.SmartPromotionType? = nil,
         sourceCampaignId: String? = nil,
-        specialAdCategoryCountry: [MetaGraphContracts1.Ad.Account.Campaigns.Request.Create.SpecialAdCategoryCountry]? = nil,
+        specialAdCategoryCountry: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Campaigns.Request.Create.SpecialAdCategoryCountry]>? = nil,
         spendCap: Int64? = nil,
         startTime: String? = nil,
         status: MetaGraphContracts1.Ad.Account.Campaigns.Request.Create.Status? = nil,

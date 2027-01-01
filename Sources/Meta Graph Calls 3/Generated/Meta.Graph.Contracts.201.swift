@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ApplicationStep {
@@ -39,7 +39,7 @@ extension Meta.Graph.Path.ApplicationStep {
 
 extension Meta.Graph.Path.ApplicationStep.Accounts {
     public func get(type: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.application.accounts.get(applicationId: self.applicationId, MetaGraphContracts4.Application.Accounts.Request.GetQuery(type: type))
+        try await self.contract.application.accounts.get(applicationId: self.applicationId, MetaGraphContracts5.Application.Accounts.Request.GetQuery(type: type))
     }
 
     public func create(
@@ -47,17 +47,17 @@ extension Meta.Graph.Path.ApplicationStep.Accounts {
         minor: Bool? = nil,
         name: String? = nil,
         ownerAccessToken: String? = nil,
-        permissions: [Meta.Graph.PermissionForm]? = nil,
+        permissions: Meta.Graph.Encoded<[Meta.Graph.Permission]>? = nil,
         type: String? = nil,
         uid: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.accounts.create(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.Accounts.Request.Create(installed: installed, minor: minor, name: name, ownerAccessToken: ownerAccessToken, permissions: permissions, type: type, uid: uid)
+            MetaGraphContracts5.Application.Accounts.Request.Create(installed: installed, minor: minor, name: name, ownerAccessToken: ownerAccessToken, permissions: permissions, type: type, uid: uid)
         )
     }
 
     public func delete(uid: Int64, type: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.application.accounts.delete(applicationId: self.applicationId, MetaGraphContracts4.Application.Accounts.Request.DeleteQuery(uid: uid, type: type))
+        try await self.contract.application.accounts.delete(applicationId: self.applicationId, MetaGraphContracts5.Application.Accounts.Request.DeleteQuery(uid: uid, type: type))
     }
 }

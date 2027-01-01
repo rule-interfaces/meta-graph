@@ -23,29 +23,15 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts9.Third.Party.Partner {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ViewabilityRequest: ViewabilityRequest.Interface, Sendable {
+    public struct AppsAndSoftware: AppsAndSoftware.Interface, Sendable {
         public protocol Interface {
-            func get(thirdPartyPartnerViewabilityRequestId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ThirdPartyPartnerViewabilityRequest
+            var appsAndSoftware: MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware { get }
         }
     }
 }
 
-extension MetaGraphContracts9.Third.Party.Partner.ViewabilityRequest: HTTP.Interface {}
-
-extension MetaGraphContracts9.Third.Party.Partner.ViewabilityRequest.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.thirdPartyPartnerViewabilityRequestId
-    }
-}
+extension MetaGraphContracts9.ProductFeed.AppsAndSoftware: HTTP.Interface {}

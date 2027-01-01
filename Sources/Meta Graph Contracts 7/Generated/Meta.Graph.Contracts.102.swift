@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,165 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Photo {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Comments: Comments.Interface, Sendable {
+    public struct LiveMedia: LiveMedia.Interface, Sendable {
         public protocol Interface {
-            func get(photoId: String, _ query: MetaGraphContracts7.Photo.Comments.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(photoId: String, _ request: MetaGraphContracts7.Photo.Comments.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment
+            func get(igUserForIgOnlyApiId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Photo.Comments: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.LiveMedia: HTTP.Interface {}
 
-extension MetaGraphContracts7.Photo.Comments.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.LiveMedia.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.photoId
-        "comments"
-        HTTP.Query.form(MetaGraphContracts7.Photo.Comments.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts7.Photo.Comments.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.photoId
-        "comments"
-        HTTP.Body.form(MetaGraphContracts7.Photo.Comments.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts7.Photo.Comments {
-    public enum Request {}
-}
-
-extension MetaGraphContracts7.Photo.Comments.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var filter: MetaGraphContracts7.Photo.Comments.Request.GetQuery.Filter?
-        public var liveFilter: MetaGraphContracts7.Photo.Comments.Request.GetQuery.LiveFilter?
-        public var order: MetaGraphContracts7.Photo.Comments.Request.GetQuery.Order?
-        public var since: String?
-
-        public init(
-            filter: MetaGraphContracts7.Photo.Comments.Request.GetQuery.Filter? = nil,
-            liveFilter: MetaGraphContracts7.Photo.Comments.Request.GetQuery.LiveFilter? = nil,
-            order: MetaGraphContracts7.Photo.Comments.Request.GetQuery.Order? = nil,
-            since: String? = nil
-        ) {
-            self.filter = filter
-            self.liveFilter = liveFilter
-            self.order = order
-            self.since = since
-        }
-    }
-}
-
-extension MetaGraphContracts7.Photo.Comments.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var attachmentId: String?
-        public var attachmentShareUrl: String?
-        public var attachmentUrl: String?
-        public var commentPrivacyValue: MetaGraphContracts7.Photo.Comments.Request.Create.CommentPrivacyValue?
-        public var facepileMentionedIds: [String]?
-        public var feedbackSource: String?
-        public var isOffline: Bool?
-        public var message: String?
-        public var nectarModule: String?
-        public var objectId: String?
-        public var parentCommentId: [String: String]?
-        public var text: String?
-        public var tracking: String?
-
-        public init(
-            attachmentId: String? = nil,
-            attachmentShareUrl: String? = nil,
-            attachmentUrl: String? = nil,
-            commentPrivacyValue: MetaGraphContracts7.Photo.Comments.Request.Create.CommentPrivacyValue? = nil,
-            facepileMentionedIds: [String]? = nil,
-            feedbackSource: String? = nil,
-            isOffline: Bool? = nil,
-            message: String? = nil,
-            nectarModule: String? = nil,
-            objectId: String? = nil,
-            parentCommentId: [String: String]? = nil,
-            text: String? = nil,
-            tracking: String? = nil
-        ) {
-            self.attachmentId = attachmentId
-            self.attachmentShareUrl = attachmentShareUrl
-            self.attachmentUrl = attachmentUrl
-            self.commentPrivacyValue = commentPrivacyValue
-            self.facepileMentionedIds = facepileMentionedIds
-            self.feedbackSource = feedbackSource
-            self.isOffline = isOffline
-            self.message = message
-            self.nectarModule = nectarModule
-            self.objectId = objectId
-            self.parentCommentId = parentCommentId
-            self.text = text
-            self.tracking = tracking
-        }
-    }
-}
-
-extension MetaGraphContracts7.Photo.Comments.Request.GetQuery.Filter {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Photo.Comments.Request.GetQuery.LiveFilter {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Photo.Comments.Request.GetQuery.Order {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Photo.Comments.Request.GetQuery {
-    public enum Filter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case stream
-        case toplevel
-    }
-}
-
-extension MetaGraphContracts7.Photo.Comments.Request.GetQuery {
-    public enum LiveFilter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case filterLowQuality = "filter_low_quality"
-        case noFilter = "no_filter"
-    }
-}
-
-extension MetaGraphContracts7.Photo.Comments.Request.GetQuery {
-    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case chronological
-        case reverseChronological = "reverse_chronological"
-    }
-}
-
-extension MetaGraphContracts7.Photo.Comments.Request.Create.CommentPrivacyValue {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Photo.Comments.Request.Create {
-    public enum CommentPrivacyValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case declinedByAdminAssistant = "DECLINED_BY_ADMIN_ASSISTANT"
-        case defaultPrivacy = "DEFAULT_PRIVACY"
-        case friendsAndPostOwner = "FRIENDS_AND_POST_OWNER"
-        case friendsOnly = "FRIENDS_ONLY"
-        case graphqlMultipleValueHackDoNotUse = "GRAPHQL_MULTIPLE_VALUE_HACK_DO_NOT_USE"
-        case ownerOrCommenter = "OWNER_OR_COMMENTER"
-        case pendingApproval = "PENDING_APPROVAL"
-        case privateConversationParticipantsOnly = "PRIVATE_CONVERSATION_PARTICIPANTS_ONLY"
-        case removedByAdminAssistant = "REMOVED_BY_ADMIN_ASSISTANT"
-        case sideConversation = "SIDE_CONVERSATION"
-        case sideConversationAndPostOwner = "SIDE_CONVERSATION_AND_POST_OWNER"
-        case spotlightTab = "SPOTLIGHT_TAB"
+        \.igUserForIgOnlyApiId
+        "live_media"
     }
 }

@@ -22,8 +22,9 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ad.Async {
     public struct AdAsyncRequestSet: Sendable {
@@ -41,12 +42,12 @@ extension Meta.Graph.Path.Ad.Async.AdAsyncRequestSet {
 
     public func update(
         name: String? = nil,
-        notificationMode: MetaGraphContracts11.Ad.Async.RequestSet.Request.Update.NotificationMode? = nil,
+        notificationMode: MetaGraphContracts2.Ad.Async.RequestSet.Request.Update.NotificationMode? = nil,
         notificationUri: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAsyncRequestSet {
         try await self.contract.ad.async.requestSet.update(
             adAsyncRequestSetId: self.adAsyncRequestSetId,
-            MetaGraphContracts11.Ad.Async.RequestSet.Request.Update(name: name, notificationMode: notificationMode, notificationUri: notificationUri)
+            MetaGraphContracts2.Ad.Async.RequestSet.Request.Update(name: name, notificationMode: notificationMode, notificationUri: notificationUri)
         )
     }
 

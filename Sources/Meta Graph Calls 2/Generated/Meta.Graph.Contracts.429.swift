@@ -22,24 +22,41 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
+public import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogLocalizationSettings: Sendable {
+    public struct ProductCatalogItemsBatch: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogLocalizationSettingsId: String
+        package let productCatalogItemsBatchId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogLocalizationSettings(_ productCatalogLocalizationSettingsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogLocalizationSettings {
-        .init(contract: contract, productCatalogLocalizationSettingsId: productCatalogLocalizationSettingsId)
+    public func productCatalogItemsBatch(_ productCatalogItemsBatchId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogItemsBatch {
+        .init(contract: contract, productCatalogItemsBatchId: productCatalogItemsBatchId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogLocalizationSettings {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogLocalizationSettings {
-        try await self.contract.productCatalog.localizationSettings.get(productCatalogLocalizationSettingsId: self.productCatalogLocalizationSettingsId)
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogItemsBatch {
+    public func itemsBatch(
+        allowUpsert: Bool? = nil,
+        itemSubType: MetaGraphContracts9.ProductCatalog.ItemsBatch.Request.ItemsBatch.ItemSubType? = nil,
+        itemType: String? = nil,
+        requestOrigin: MetaGraphContracts9.ProductCatalog.ItemsBatch.Request.ItemsBatch.RequestOrigin? = nil,
+        requests: String? = nil,
+        version: Int64? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogItemsBatchPost {
+        try await self.contract.productCatalog.itemsBatch.itemsBatch(
+            productCatalogItemsBatchId: self.productCatalogItemsBatchId,
+            MetaGraphContracts9.ProductCatalog.ItemsBatch.Request.ItemsBatch(
+                allowUpsert: allowUpsert,
+                itemSubType: itemSubType,
+                itemType: itemType,
+                requestOrigin: requestOrigin,
+                requests: requests,
+                version: version
+            )
+        )
     }
 }

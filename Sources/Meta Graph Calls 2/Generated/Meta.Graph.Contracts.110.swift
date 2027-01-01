@@ -21,35 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Extended.Credit {
-    public struct ExtendedCreditInvoiceGroup: Sendable {
+    public struct ExtendedCreditApplication: Sendable {
         package let contract: MetaGraphContracts.API
-        package let extendedCreditInvoiceGroupId: String
+        package let extendedCreditApplicationId: String
     }
 }
 
 extension Meta.Graph.Path.Extended.Credit {
-    public func extendedCreditInvoiceGroup(_ extendedCreditInvoiceGroupId: String) -> Meta.Graph.Path.Extended.Credit.ExtendedCreditInvoiceGroup {
-        .init(contract: contract, extendedCreditInvoiceGroupId: extendedCreditInvoiceGroupId)
+    public func extendedCreditApplication(_ extendedCreditApplicationId: String) -> Meta.Graph.Path.Extended.Credit.ExtendedCreditApplication {
+        .init(contract: contract, extendedCreditApplicationId: extendedCreditApplicationId)
     }
 }
 
-extension Meta.Graph.Path.Extended.Credit.ExtendedCreditInvoiceGroup {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditInvoiceGroup {
-        try await self.contract.extended.credit.invoiceGroup.get(extendedCreditInvoiceGroupId: self.extendedCreditInvoiceGroupId)
+extension Meta.Graph.Path.Extended.Credit.ExtendedCreditApplication {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditApplication {
+        try await self.contract.extended.credit.application.get(extendedCreditApplicationId: self.extendedCreditApplicationId)
     }
-
-    public func update(emails: [String]? = nil, name: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditInvoiceGroup {
-        try await self.contract.extended.credit.invoiceGroup.update(
-            extendedCreditInvoiceGroupId: self.extendedCreditInvoiceGroupId,
-            MetaGraphContracts5.Extended.Credit.InvoiceGroup.Request.Update(emails: emails, name: name)
-        )
-    }
-
-    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.extended.credit.invoiceGroup.delete(extendedCreditInvoiceGroupId: self.extendedCreditInvoiceGroupId) }
 }

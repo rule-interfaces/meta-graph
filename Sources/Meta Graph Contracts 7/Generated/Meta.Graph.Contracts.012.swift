@@ -26,25 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Flight {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct JobOpening: JobOpening.Interface, Sendable {
+    public struct ChannelsToIntegrityStatus: ChannelsToIntegrityStatus.Interface, Sendable {
         public protocol Interface {
-            func get(jobOpeningId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.JobOpening
+            func get(flightId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.JobOpening: HTTP.Interface {}
+extension MetaGraphContracts7.Flight.ChannelsToIntegrityStatus: HTTP.Interface {}
 
-extension MetaGraphContracts7.JobOpening.Get: HTTP.Operation {
+extension MetaGraphContracts7.Flight.ChannelsToIntegrityStatus.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.jobOpeningId
+        \.flightId
+        "channels_to_integrity_status"
     }
 }

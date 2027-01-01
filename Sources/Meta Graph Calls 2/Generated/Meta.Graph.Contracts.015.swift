@@ -24,24 +24,19 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_4
 
 extension Meta.Graph.Path.Business.BusinessUser {
-    public struct AssignedBusinessAssetGroups: Sendable {
+    public struct AssignedAdAccounts: Sendable {
         package let contract: MetaGraphContracts.API
         package let businessUserId: String
     }
 }
 
 extension Meta.Graph.Path.Business.BusinessUser {
-    public var assignedBusinessAssetGroups: Meta.Graph.Path.Business.BusinessUser.AssignedBusinessAssetGroups { .init(contract: contract, businessUserId: businessUserId) }
+    public var assignedAdAccounts: Meta.Graph.Path.Business.BusinessUser.AssignedAdAccounts { .init(contract: contract, businessUserId: businessUserId) }
 }
 
-extension Meta.Graph.Path.Business.BusinessUser.AssignedBusinessAssetGroups {
-    public func get(containedAssetId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.business.user.assignedBusinessAssetGroups.get(
-            businessUserId: self.businessUserId,
-            MetaGraphContracts3.Business.User.AssignedBusinessAssetGroups.Request.GetQuery(containedAssetId: containedAssetId)
-        )
-    }
+extension Meta.Graph.Path.Business.BusinessUser.AssignedAdAccounts {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.business.user.assignedAdAccounts.get(businessUserId: self.businessUserId) }
 }

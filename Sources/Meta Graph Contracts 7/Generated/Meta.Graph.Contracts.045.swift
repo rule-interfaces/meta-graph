@@ -21,95 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-public import HTTP_Router
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import HTTP_Router_Multipart
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Media {
+extension MetaGraphContracts7.Hotel.Room {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Fingerprint: Fingerprint.Interface, Sendable {
+    public struct PricingVariables: PricingVariables.Interface, Sendable {
         public protocol Interface {
-            func get(mediaFingerprintId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MediaFingerprint
-            func update(mediaFingerprintId: String, _ request: MetaGraphContracts7.Media.Fingerprint.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.MediaFingerprint
+            func get(hotelRoomId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Media.Fingerprint: HTTP.Interface {}
+extension MetaGraphContracts7.Hotel.Room.PricingVariables: HTTP.Interface {}
 
-extension MetaGraphContracts7.Media.Fingerprint.Get: HTTP.Operation {
+extension MetaGraphContracts7.Hotel.Room.PricingVariables.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.mediaFingerprintId
-    }
-}
-
-extension MetaGraphContracts7.Media.Fingerprint.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.mediaFingerprintId
-        HTTP.Body.multipart(MetaGraphContracts7.Media.Fingerprint.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts7.Media.Fingerprint {
-    public enum Request {}
-}
-
-extension MetaGraphContracts7.Media.Fingerprint.Request {
-    public struct Update: Hashable, Sendable, HTTP.Body.Multipart.Upload {
-        public var source: HTTP.Body.Multipart.File?
-        public var metadata: [[String: String]]?
-        public var title: String?
-        public var universalContentId: String?
-
-        public init(source: HTTP.Body.Multipart.File? = nil, metadata: [[String: String]]? = nil, title: String? = nil, universalContentId: String? = nil) {
-            self.source = source
-            self.metadata = metadata
-            self.title = title
-            self.universalContentId = universalContentId
-        }
-    }
-}
-
-extension MetaGraphContracts7.Media.Fingerprint.Request.Update {
-    public init?(values: Values, files: [String: [HTTP.Body.Multipart.File]]) {
-        self.init(source: files["source"]?.first, metadata: values.metadata, title: values.title, universalContentId: values.universalContentId)
-    }
-
-    public var values: Values { .init(metadata: metadata, title: title, universalContentId: universalContentId) }
-
-    public var files: [String: [HTTP.Body.Multipart.File]] {
-        var parts: [String: [HTTP.Body.Multipart.File]] = [:]
-        parts["source"] = source.map { [$0] }
-        return parts
-    }
-}
-
-extension MetaGraphContracts7.Media.Fingerprint.Request.Update {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        public var metadata: [[String: String]]?
-        public var title: String?
-        public var universalContentId: String?
-
-        public init(metadata: [[String: String]]? = nil, title: String? = nil, universalContentId: String? = nil) {
-            self.metadata = metadata
-            self.title = title
-            self.universalContentId = universalContentId
-        }
+        \.hotelRoomId
+        "pricing_variables"
     }
 }

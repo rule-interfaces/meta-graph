@@ -32,53 +32,74 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductItem {
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OverrideDetails: OverrideDetails.Interface, Sendable {
+    public struct CheckBatchRequestStatus: CheckBatchRequestStatus.Interface, Sendable {
         public protocol Interface {
-            func get(productItemId: String, _ query: MetaGraphContracts9.ProductItem.OverrideDetails.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(
+                productCatalogCheckBatchRequestStatusId: String,
+                _ query: MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery
+            ) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductItem.OverrideDetails: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductItem.OverrideDetails.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productItemId
-        "override_details"
-        HTTP.Query.form(MetaGraphContracts9.ProductItem.OverrideDetails.Request.GetQuery.self)
+        \.productCatalogCheckBatchRequestStatusId
+        "check_batch_request_status"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.ProductItem.OverrideDetails {
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductItem.OverrideDetails.Request {
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var keys: [String]?
-        public var type: MetaGraphContracts9.ProductItem.OverrideDetails.Request.GetQuery.TypeValue?
+        public var handle: String
+        public var after: String?
+        public var before: String?
+        public var errorPriority: MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority?
+        public var fields: String?
+        public var limit: Int64?
+        public var loadIdsOfInvalidRequests: Bool?
 
-        public init(keys: [String]? = nil, type: MetaGraphContracts9.ProductItem.OverrideDetails.Request.GetQuery.TypeValue? = nil) {
-            self.keys = keys
-            self.type = type
+        public init(
+            handle: String,
+            after: String? = nil,
+            before: String? = nil,
+            errorPriority: MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority? = nil,
+            fields: String? = nil,
+            limit: Int64? = nil,
+            loadIdsOfInvalidRequests: Bool? = nil
+        ) {
+            self.handle = handle
+            self.after = after
+            self.before = before
+            self.errorPriority = errorPriority
+            self.fields = fields
+            self.limit = limit
+            self.loadIdsOfInvalidRequests = loadIdsOfInvalidRequests
         }
     }
 }
 
-extension MetaGraphContracts9.ProductItem.OverrideDetails.Request.GetQuery.TypeValue {
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery.ErrorPriority {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts9.ProductItem.OverrideDetails.Request.GetQuery {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case country = "COUNTRY"
-        case language = "LANGUAGE"
-        case languageAndCountry = "LANGUAGE_AND_COUNTRY"
+extension MetaGraphContracts9.ProductCatalog.CheckBatchRequestStatus.CheckBatchRequestStatus.Request.GetQuery {
+    public enum ErrorPriority: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case high = "HIGH"
+        case low = "LOW"
+        case medium = "MEDIUM"
     }
 }

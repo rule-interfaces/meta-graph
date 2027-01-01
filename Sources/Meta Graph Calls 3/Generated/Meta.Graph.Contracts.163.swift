@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_10
+public import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct MessageTemplates: Sendable {
@@ -38,20 +39,20 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.MessageTemplates {
     public func get(
-        category: [MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.GetQuery.Category]? = nil,
+        category: JSON.Text<[MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.GetQuery.Category]>? = nil,
         content: String? = nil,
-        language: [String]? = nil,
+        language: JSON.Text<[String]>? = nil,
         name: String? = nil,
         nameOrContent: String? = nil,
-        qualityScore: [MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.GetQuery.QualityScore]? = nil,
+        qualityScore: JSON.Text<[MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.GetQuery.QualityScore]>? = nil,
         since: String? = nil,
-        source: MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.GetQuery.Source? = nil,
-        status: [MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.GetQuery.Status]? = nil,
+        source: MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.GetQuery.Source? = nil,
+        status: JSON.Text<[MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.GetQuery.Status]>? = nil,
         until: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.messageTemplates.get(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.GetQuery(
+            MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.GetQuery(
                 category: category,
                 content: content,
                 language: language,
@@ -69,30 +70,30 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.MessageTemp
     public func create(
         name: String,
         allowCategoryChange: Bool? = nil,
-        category: MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.Create.Category? = nil,
-        components: [[String: String]]? = nil,
-        creativeSourcingSpec: [String: String]? = nil,
+        category: MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.Create.Category? = nil,
+        components: Meta.Graph.Encoded<[JSON]>? = nil,
+        creativeSourcingSpec: Meta.Graph.Encoded<JSON>? = nil,
         ctaUrlLinkTrackingOptedOut: Bool? = nil,
-        degreesOfFreedomSpec: [String: String]? = nil,
+        degreesOfFreedomSpec: Meta.Graph.Encoded<JSON>? = nil,
         displayFormat: String? = nil,
         isPrimaryDeviceDeliveryOnly: Bool? = nil,
         language: String? = nil,
-        libraryTemplateBodyInputs: [String: String]? = nil,
-        libraryTemplateBodyParamInputs: [[String: String]]? = nil,
-        libraryTemplateButtonInputs: [[String: String]]? = nil,
+        libraryTemplateBodyInputs: Meta.Graph.Encoded<JSON>? = nil,
+        libraryTemplateBodyParamInputs: Meta.Graph.Encoded<[JSON]>? = nil,
+        libraryTemplateButtonInputs: Meta.Graph.Encoded<[JSON]>? = nil,
         libraryTemplateName: String? = nil,
         messageSendTtlSeconds: Int64? = nil,
-        optimizationSpec: [String: String]? = nil,
-        parameterFormat: MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.Create.ParameterFormat? = nil,
+        optimizationSpec: Meta.Graph.Encoded<JSON>? = nil,
+        parameterFormat: MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.Create.ParameterFormat? = nil,
         productSetId: String? = nil,
-        routingEntrypoint: MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.Create.RoutingEntrypoint? = nil,
-        sendType: MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.Create.SendType? = nil,
+        routingEntrypoint: MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.Create.RoutingEntrypoint? = nil,
+        sendType: MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.Create.SendType? = nil,
         sourceTemplateId: Int64? = nil,
-        subCategory: MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.Create.SubCategory? = nil
+        subCategory: MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.Create.SubCategory? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
         try await self.contract.whats.app.business.account.messageTemplates.create(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.Create(
+            MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.Create(
                 name: name,
                 allowCategoryChange: allowCategoryChange,
                 category: category,
@@ -119,10 +120,10 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.MessageTemp
         )
     }
 
-    public func delete(hsmId: String? = nil, hsmIds: [String]? = nil, name: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func delete(hsmId: String? = nil, hsmIds: JSON.Text<[String]>? = nil, name: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.messageTemplates.delete(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.MessageTemplates.Request.DeleteQuery(hsmId: hsmId, hsmIds: hsmIds, name: name)
+            MetaGraphContracts11.Whats.App.Business.Account.MessageTemplates.Request.DeleteQuery(hsmId: hsmId, hsmIds: hsmIds, name: name)
         )
     }
 }

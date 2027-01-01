@@ -21,61 +21,30 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Event.SourceGroup {
+extension MetaGraphContracts5.Page {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SharedAccounts: SharedAccounts.Interface, Sendable {
+    public struct UpcomingChange: UpcomingChange.Interface, Sendable {
         public protocol Interface {
-            func get(eventSourceGroupId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(eventSourceGroupId: String, _ request: MetaGraphContracts5.Event.SourceGroup.SharedAccounts.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup
+            func get(pageUpcomingChangeId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PageUpcomingChange
         }
     }
 }
 
-extension MetaGraphContracts5.Event.SourceGroup.SharedAccounts: HTTP.Interface {}
+extension MetaGraphContracts5.Page.UpcomingChange: HTTP.Interface {}
 
-extension MetaGraphContracts5.Event.SourceGroup.SharedAccounts.Get: HTTP.Operation {
+extension MetaGraphContracts5.Page.UpcomingChange.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.eventSourceGroupId
-        "shared_accounts"
-    }
-}
-
-extension MetaGraphContracts5.Event.SourceGroup.SharedAccounts.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.eventSourceGroupId
-        "shared_accounts"
-        HTTP.Body.form(MetaGraphContracts5.Event.SourceGroup.SharedAccounts.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts5.Event.SourceGroup.SharedAccounts {
-    public enum Request {}
-}
-
-extension MetaGraphContracts5.Event.SourceGroup.SharedAccounts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var accounts: [String]
-
-        public init(accounts: [String]) {
-            self.accounts = accounts
-        }
+        \.pageUpcomingChangeId
     }
 }

@@ -23,12 +23,12 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Offline.Conversion {
-    public struct Data: Sendable {
+extension Meta.Graph.Path.Offline {
+    public struct Conversion: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Offline.Conversion {
-    public var data: Meta.Graph.Path.Offline.Conversion.Data { .init(contract: contract) }
+extension Meta.Graph.Path.Offline {
+    public var conversion: Meta.Graph.Path.Offline.Conversion { .init(contract: contract) }
 }

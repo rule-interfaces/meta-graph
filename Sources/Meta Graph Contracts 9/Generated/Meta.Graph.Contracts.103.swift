@@ -29,23 +29,24 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.User {
+extension MetaGraphContracts9.ProductFeed.Upload.Error {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Albums: Albums.Interface, Sendable {
+    public struct Samples: Samples.Interface, Sendable {
         public protocol Interface {
-            func get(userId: String) async throws(Meta.Graph.Failure) -> JSON
+            var samples: MetaGraphContracts9.ProductFeed.Upload.Error.Samples.Samples { get }
+            func get(productFeedUploadErrorId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.User.Albums: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Upload.Error.Samples: HTTP.Interface {}
 
-extension MetaGraphContracts9.User.Albums.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Upload.Error.Samples.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.userId
-        "albums"
+        \.productFeedUploadErrorId
+        "samples"
     }
 }

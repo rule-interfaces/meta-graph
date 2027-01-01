@@ -21,18 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeRecommenderSettingsForm: Hashable, Sendable, Form.Coded {
-        public var preferredEvents: [String]?
-        public var productSalesChannel: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SignalsIWLExtractor: Hashable, Sendable, JSON.Coded {
+        public var domainUri: String?
+        public var eventType: String?
+        public var extractorConfig: JSON?
+        public var extractorType: String?
+        public var id: String?
 
-        public init(preferredEvents: [String]? = nil, productSalesChannel: String? = nil) {
-            self.preferredEvents = preferredEvents
-            self.productSalesChannel = productSalesChannel
+        public init(domainUri: String? = nil, eventType: String? = nil, extractorConfig: JSON? = nil, extractorType: String? = nil, id: String? = nil) {
+            self.domainUri = domainUri
+            self.eventType = eventType
+            self.extractorConfig = extractorConfig
+            self.extractorType = extractorType
+            self.id = id
         }
     }
 }

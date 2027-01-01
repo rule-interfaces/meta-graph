@@ -26,60 +26,24 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdAccountAgencyFeeConfig: Hashable, Sendable, JSON.Coded {
-        public var canAddAgencyFeeToInvoice: Bool?
-        public var defaultAgencyFeePct: Double?
-        public var id: String?
-        public var isAgencyFeeDisabled: Bool?
-        public var status: Meta.Graph.AdAccountAgencyFeeConfig.Status?
+    public struct AdAccountRecommendations: Hashable, Sendable, JSON.Coded {
+        public var recommendations: [JSON]?
 
-        public init(
-            canAddAgencyFeeToInvoice: Bool? = nil,
-            defaultAgencyFeePct: Double? = nil,
-            id: String? = nil,
-            isAgencyFeeDisabled: Bool? = nil,
-            status: Meta.Graph.AdAccountAgencyFeeConfig.Status? = nil
-        ) {
-            self.canAddAgencyFeeToInvoice = canAddAgencyFeeToInvoice
-            self.defaultAgencyFeePct = defaultAgencyFeePct
-            self.id = id
-            self.isAgencyFeeDisabled = isAgencyFeeDisabled
-            self.status = status
+        public init(recommendations: [JSON]? = nil) {
+            self.recommendations = recommendations
         }
     }
 }
 
-extension Meta.Graph.AdAccountAgencyFeeConfig.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ACTIVE": .active
-            case "ARCHIVED": .archived
-            case "DRAFT": .draft
-            case "UNKNOWN": .unknown
-            default: .other(rawValue)
-            }
-    }
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAccountSubscribedApps: Hashable, Sendable, JSON.Coded {
+        public var appId: String?
+        public var appName: String?
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .active: "ACTIVE"
-        case .archived: "ARCHIVED"
-        case .draft: "DRAFT"
-        case .unknown: "UNKNOWN"
-        case .other(let value): value
+        public init(appId: String? = nil, appName: String? = nil) {
+            self.appId = appId
+            self.appName = appName
         }
-    }
-}
-
-extension Meta.Graph.AdAccountAgencyFeeConfig {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case active
-        case archived
-        case draft
-        case unknown
-        case other(String)
     }
 }

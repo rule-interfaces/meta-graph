@@ -21,53 +21,30 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Lead.Gen {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Destinations: Destinations.Interface, Sendable {
+    public struct DirectCrmIntegrationConfig: DirectCrmIntegrationConfig.Interface, Sendable {
         public protocol Interface {
-            var destinations: MetaGraphContracts8.ProductCatalog.Destinations.Destinations { get }
-            func get(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.Destinations.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(leadGenDirectCrmIntegrationConfigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.LeadGenDirectCRMIntegrationConfig
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Destinations: HTTP.Interface {}
+extension MetaGraphContracts8.Lead.Gen.DirectCrmIntegrationConfig: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Destinations.Get: HTTP.Operation {
+extension MetaGraphContracts8.Lead.Gen.DirectCrmIntegrationConfig.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "destinations"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.Destinations.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Destinations {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.Destinations.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var bulkPagination: Bool?
-        public var filter: [String: String]?
-
-        public init(bulkPagination: Bool? = nil, filter: [String: String]? = nil) {
-            self.bulkPagination = bulkPagination
-            self.filter = filter
-        }
+        \.leadGenDirectCrmIntegrationConfigId
     }
 }

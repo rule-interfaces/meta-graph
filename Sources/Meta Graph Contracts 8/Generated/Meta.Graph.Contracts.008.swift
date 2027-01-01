@@ -21,50 +21,33 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Instagram {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CheckMarketplacePartnerSellersStatus: CheckMarketplacePartnerSellersStatus.Interface, Sendable {
+    public struct BusinessAsset: BusinessAsset.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.CheckMarketplacePartnerSellersStatus.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var agencies: MetaGraphContracts8.Instagram.BusinessAsset.Agencies { get }
+            var assignedUsers: MetaGraphContracts8.Instagram.BusinessAsset.AssignedUsers { get }
+            func get(instagramBusinessAssetId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.InstagramBusinessAsset
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.CheckMarketplacePartnerSellersStatus: HTTP.Interface {}
+extension MetaGraphContracts8.Instagram.BusinessAsset: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.CheckMarketplacePartnerSellersStatus.Get: HTTP.Operation {
+extension MetaGraphContracts8.Instagram.BusinessAsset.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "check_marketplace_partner_sellers_status"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.CheckMarketplacePartnerSellersStatus.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.CheckMarketplacePartnerSellersStatus {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.CheckMarketplacePartnerSellersStatus.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var sessionId: String
-
-        public init(sessionId: String) {
-            self.sessionId = sessionId
-        }
+        \.instagramBusinessAssetId
     }
 }

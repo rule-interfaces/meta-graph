@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct BusinessInvoices: Sendable {
@@ -45,11 +45,11 @@ extension Meta.Graph.Path.BusinessStep.BusinessInvoices {
         issueStartDate: String? = nil,
         rootId: Int64? = nil,
         startDate: String? = nil,
-        type: MetaGraphContracts2.Business.BusinessInvoices.Request.GetQuery.TypeValue? = nil
+        type: MetaGraphContracts3.Business.BusinessInvoices.Request.GetQuery.TypeValue? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.businessInvoices.get(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.BusinessInvoices.Request.GetQuery(
+            MetaGraphContracts3.Business.BusinessInvoices.Request.GetQuery(
                 endDate: endDate,
                 invoiceId: invoiceId,
                 issueEndDate: issueEndDate,

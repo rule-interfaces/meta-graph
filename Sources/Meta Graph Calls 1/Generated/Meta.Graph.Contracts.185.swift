@@ -22,9 +22,9 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension Meta.Graph.Path.Ad {
     public struct AdLabel: Sendable {
@@ -41,7 +41,7 @@ extension Meta.Graph.Path.Ad.AdLabel {
     public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.AdLabel { try await self.contract.ad.label.get(adLabelId: self.adLabelId) }
 
     public func update(name: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdLabel {
-        try await self.contract.ad.label.update(adLabelId: self.adLabelId, MetaGraphContracts11.Ad.Label.Request.Update(name: name))
+        try await self.contract.ad.label.update(adLabelId: self.adLabelId, MetaGraphContracts2.Ad.Label.Request.Update(name: name))
     }
 
     public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ad.label.delete(adLabelId: self.adLabelId) }

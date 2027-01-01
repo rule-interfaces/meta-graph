@@ -21,31 +21,76 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductCatalog.Data.Sources {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ReachFrequencyPrediction: ReachFrequencyPrediction.Interface, Sendable {
+    public struct DataSources: DataSources.Interface, Sendable {
         public protocol Interface {
-            func get(reachFrequencyPredictionId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ReachFrequencyPrediction
+            func get(productCatalogDataSourcesId: String, _ query: MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ReachFrequencyPrediction: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources: HTTP.Interface {}
 
-extension MetaGraphContracts9.ReachFrequencyPrediction.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.reachFrequencyPredictionId
+        \.productCatalogDataSourcesId
+        "data_sources"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var fields: String?
+        public var ingestionSourceType: MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources.Request.GetQuery.IngestionSourceType?
+        public var limit: Int64?
+
+        public init(
+            after: String? = nil,
+            before: String? = nil,
+            fields: String? = nil,
+            ingestionSourceType: MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources.Request.GetQuery.IngestionSourceType? = nil,
+            limit: Int64? = nil
+        ) {
+            self.after = after
+            self.before = before
+            self.fields = fields
+            self.ingestionSourceType = ingestionSourceType
+            self.limit = limit
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources.Request.GetQuery.IngestionSourceType {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductCatalog.Data.Sources.DataSources.Request.GetQuery {
+    public enum IngestionSourceType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case all = "ALL"
+        case primary = "PRIMARY"
+        case supplementary = "SUPPLEMENTARY"
     }
 }

@@ -33,92 +33,98 @@ import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business.Owned {
+extension MetaGraphContracts2.Ad.Study {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductCatalogs: ProductCatalogs.Interface, Sendable {
+    public struct Cell: Cell.Interface, Sendable {
         public protocol Interface {
-            func ownedProductCatalogs(
-                businessOwnedProductCatalogsId: String,
-                _ request: MetaGraphContracts2.Business.Owned.ProductCatalogs.Request.OwnedProductCatalogs
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessOwnedProductCatalogsPost
+            var adaccounts: MetaGraphContracts2.Ad.Study.Cell.Adaccounts { get }
+            var adsets: MetaGraphContracts2.Ad.Study.Cell.Adsets { get }
+            var campaigns: MetaGraphContracts2.Ad.Study.Cell.Campaigns { get }
+            func get(adStudyCellId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudyCell
+            func update(adStudyCellId: String, _ request: MetaGraphContracts2.Ad.Study.Cell.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudyCell
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Owned.ProductCatalogs: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Study.Cell: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Owned.ProductCatalogs.OwnedProductCatalogs: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Study.Cell.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.adStudyCellId
+    }
+}
+
+extension MetaGraphContracts2.Ad.Study.Cell.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.businessOwnedProductCatalogsId
-        "owned_product_catalogs"
-        HTTP.Body.form(MetaGraphContracts2.Business.Owned.ProductCatalogs.Request.OwnedProductCatalogs.self)
+        \.adStudyCellId
+        HTTP.Body.form(MetaGraphContracts2.Ad.Study.Cell.Request.Update.self)
     }
 }
 
-extension MetaGraphContracts2.Business.Owned.ProductCatalogs {
+extension MetaGraphContracts2.Ad.Study.Cell {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Business.Owned.ProductCatalogs.Request {
+extension MetaGraphContracts2.Ad.Study.Cell.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct OwnedProductCatalogs: Hashable, Sendable, Form.Coded {
-        public var additionalVerticalOption: String?
-        public var businessMetadata: String?
-        public var capabilities: String?
-        public var catalogSegmentFilter: String?
-        public var catalogSegmentProductSetId: String?
-        public var daDisplaySettings: String?
-        public var destinationCatalogSettings: String?
-        public var fields: String?
-        public var flightCatalogSettings: String?
-        public var hotelCatalogSettings: String?
-        public var imageDisplaySettings: String?
-        public var localizationSettings: String?
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var adaccounts: Meta.Graph.Encoded<[Int64]>?
+        public var ads: Meta.Graph.Encoded<[String]>?
+        public var adsets: Meta.Graph.Encoded<[String]>?
+        public var campaigns: Meta.Graph.Encoded<[String]>?
+        public var creationTemplate: MetaGraphContracts2.Ad.Study.Cell.Request.Update.CreationTemplate?
+        public var description: String?
         public var name: String?
-        public var parentCatalogId: String?
-        public var partnerIntegration: String?
-        public var storeCatalogSettings: String?
-        public var vertical: String?
 
         public init(
-            additionalVerticalOption: String? = nil,
-            businessMetadata: String? = nil,
-            capabilities: String? = nil,
-            catalogSegmentFilter: String? = nil,
-            catalogSegmentProductSetId: String? = nil,
-            daDisplaySettings: String? = nil,
-            destinationCatalogSettings: String? = nil,
-            fields: String? = nil,
-            flightCatalogSettings: String? = nil,
-            hotelCatalogSettings: String? = nil,
-            imageDisplaySettings: String? = nil,
-            localizationSettings: String? = nil,
-            name: String? = nil,
-            parentCatalogId: String? = nil,
-            partnerIntegration: String? = nil,
-            storeCatalogSettings: String? = nil,
-            vertical: String? = nil
+            adaccounts: Meta.Graph.Encoded<[Int64]>? = nil,
+            ads: Meta.Graph.Encoded<[String]>? = nil,
+            adsets: Meta.Graph.Encoded<[String]>? = nil,
+            campaigns: Meta.Graph.Encoded<[String]>? = nil,
+            creationTemplate: MetaGraphContracts2.Ad.Study.Cell.Request.Update.CreationTemplate? = nil,
+            description: String? = nil,
+            name: String? = nil
         ) {
-            self.additionalVerticalOption = additionalVerticalOption
-            self.businessMetadata = businessMetadata
-            self.capabilities = capabilities
-            self.catalogSegmentFilter = catalogSegmentFilter
-            self.catalogSegmentProductSetId = catalogSegmentProductSetId
-            self.daDisplaySettings = daDisplaySettings
-            self.destinationCatalogSettings = destinationCatalogSettings
-            self.fields = fields
-            self.flightCatalogSettings = flightCatalogSettings
-            self.hotelCatalogSettings = hotelCatalogSettings
-            self.imageDisplaySettings = imageDisplaySettings
-            self.localizationSettings = localizationSettings
+            self.adaccounts = adaccounts
+            self.ads = ads
+            self.adsets = adsets
+            self.campaigns = campaigns
+            self.creationTemplate = creationTemplate
+            self.description = description
             self.name = name
-            self.parentCatalogId = parentCatalogId
-            self.partnerIntegration = partnerIntegration
-            self.storeCatalogSettings = storeCatalogSettings
-            self.vertical = vertical
         }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Study.Cell.Request.Update.CreationTemplate {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts2.Ad.Study.Cell.Request.Update {
+    public enum CreationTemplate: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case automaticPlacements = "AUTOMATIC_PLACEMENTS"
+        case brandAwareness = "BRAND_AWARENESS"
+        case facebook = "FACEBOOK"
+        case facebookAudienceNetwork = "FACEBOOK_AUDIENCE_NETWORK"
+        case facebookInstagram = "FACEBOOK_INSTAGRAM"
+        case facebookNewsFeed = "FACEBOOK_NEWS_FEED"
+        case facebookNewsFeedInStreamVideo = "FACEBOOK_NEWS_FEED_IN_STREAM_VIDEO"
+        case highFrequency = "HIGH_FREQUENCY"
+        case instagram = "INSTAGRAM"
+        case inStreamVideo = "IN_STREAM_VIDEO"
+        case lowFrequency = "LOW_FREQUENCY"
+        case mediumFrequency = "MEDIUM_FREQUENCY"
+        case mobileOptimizedVideo = "MOBILE_OPTIMIZED_VIDEO"
+        case pagePostEngagement = "PAGE_POST_ENGAGEMENT"
+        case reach = "REACH"
+        case tvCommercial = "TV_COMMERCIAL"
+        case tvFacebook = "TV_FACEBOOK"
+        case videoViewOptimization = "VIDEO_VIEW_OPTIMIZATION"
     }
 }

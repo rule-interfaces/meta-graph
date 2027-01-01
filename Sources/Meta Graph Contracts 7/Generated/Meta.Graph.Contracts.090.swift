@@ -26,25 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Organization: Organization.Interface, Sendable {
+    public struct RecentlySearchedHashtags: RecentlySearchedHashtags.Interface, Sendable {
         public protocol Interface {
-            func get(organizationId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Organization
+            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Organization: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.RecentlySearchedHashtags: HTTP.Interface {}
 
-extension MetaGraphContracts7.Organization.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.RecentlySearchedHashtags.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.organizationId
+        \.igUserId
+        "recently_searched_hashtags"
     }
 }

@@ -23,24 +23,21 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgMedia {
-    public struct ProductTags: Sendable {
+    public struct PartnershipAdCode: Sendable {
         package let contract: MetaGraphContracts.API
         package let igMediaId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgMedia {
-    public var productTags: Meta.Graph.Path.Ig.IgMedia.ProductTags { .init(contract: contract, igMediaId: igMediaId) }
+    public var partnershipAdCode: Meta.Graph.Path.Ig.IgMedia.PartnershipAdCode { .init(contract: contract, igMediaId: igMediaId) }
 }
 
-extension Meta.Graph.Path.Ig.IgMedia.ProductTags {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.productTags.get(igMediaId: self.igMediaId) }
+extension Meta.Graph.Path.Ig.IgMedia.PartnershipAdCode {
+    public func create() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.partnershipAdCode.create(igMediaId: self.igMediaId) }
 
-    public func create(updatedTags: [[String: String]], childIndex: Int64? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGMediaProductTags {
-        try await self.contract.ig.media.productTags.create(igMediaId: self.igMediaId, MetaGraphContracts6.Ig.Media.ProductTags.Request.Create(updatedTags: updatedTags, childIndex: childIndex))
-    }
+    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.partnershipAdCode.delete(igMediaId: self.igMediaId) }
 }

@@ -21,48 +21,33 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Coder_Macros
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdsImageCropsForm: Hashable, Sendable, Form.Coded {
-        @Named("100x100")
-        public var _100X100: [[[String: String]]]?
-        @Named("100x72")
-        public var _100X72: [[[String: String]]]?
-        @Named("191x100")
-        public var _191X100: [[[String: String]]]?
-        @Named("300x400")
-        public var _300X400: [[[String: String]]]?
-        @Named("400x150")
-        public var _400X150: [[[String: String]]]?
-        @Named("400x500")
-        public var _400X500: [[[String: String]]]?
-        @Named("600x360")
-        public var _600X360: [[[String: String]]]?
-        @Named("90x160")
-        public var _90X160: [[[String: String]]]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductGroupProductsPost: Hashable, Sendable, JSON.Coded {
+        public var id: Int64?
 
-        public init(
-            _100X100: [[[String: String]]]? = nil,
-            _100X72: [[[String: String]]]? = nil,
-            _191X100: [[[String: String]]]? = nil,
-            _300X400: [[[String: String]]]? = nil,
-            _400X150: [[[String: String]]]? = nil,
-            _400X500: [[[String: String]]]? = nil,
-            _600X360: [[[String: String]]]? = nil,
-            _90X160: [[[String: String]]]? = nil
-        ) {
-            self._100X100 = _100X100
-            self._100X72 = _100X72
-            self._191X100 = _191X100
-            self._300X400 = _300X400
-            self._400X150 = _400X150
-            self._400X500 = _400X500
-            self._600X360 = _600X360
-            self._90X160 = _90X160
+        public init(id: Int64? = nil) {
+            self.id = id
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductImage: Hashable, Sendable, JSON.Coded {
+        public var height: Int64?
+        public var id: String?
+        public var imageUrl: String?
+        public var width: Int64?
+
+        public init(height: Int64? = nil, id: String? = nil, imageUrl: String? = nil, width: Int64? = nil) {
+            self.height = height
+            self.id = id
+            self.imageUrl = imageUrl
+            self.width = width
         }
     }
 }

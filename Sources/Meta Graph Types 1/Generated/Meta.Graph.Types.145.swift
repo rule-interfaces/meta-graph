@@ -21,18 +21,48 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeOmnichannelLinkSpecForm: Hashable, Sendable, Form.Coded {
-        public var app: [String: String]?
-        public var web: [String: String]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct RTBDynamicPost: Hashable, Sendable, JSON.Coded {
+        public var childAttachments: [Meta.Graph.DynamicPostChildAttachment]?
+        public var created: String?
+        public var description: String?
+        public var id: String?
+        public var imageUrl: String?
+        public var link: String?
+        public var message: String?
+        public var ownerId: String?
+        public var placeId: String?
+        public var productId: String?
+        public var title: String?
 
-        public init(app: [String: String]? = nil, web: [String: String]? = nil) {
-            self.app = app
-            self.web = web
+        public init(
+            childAttachments: [Meta.Graph.DynamicPostChildAttachment]? = nil,
+            created: String? = nil,
+            description: String? = nil,
+            id: String? = nil,
+            imageUrl: String? = nil,
+            link: String? = nil,
+            message: String? = nil,
+            ownerId: String? = nil,
+            placeId: String? = nil,
+            productId: String? = nil,
+            title: String? = nil
+        ) {
+            self.childAttachments = childAttachments
+            self.created = created
+            self.description = description
+            self.id = id
+            self.imageUrl = imageUrl
+            self.link = link
+            self.message = message
+            self.ownerId = ownerId
+            self.placeId = placeId
+            self.productId = productId
+            self.title = title
         }
     }
 }

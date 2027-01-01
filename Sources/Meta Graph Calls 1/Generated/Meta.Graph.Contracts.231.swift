@@ -21,8 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.Ad.AdVideo {
     public struct VideoInsights: Sendable {
@@ -37,14 +39,14 @@ extension Meta.Graph.Path.Ad.AdVideo {
 
 extension Meta.Graph.Path.Ad.AdVideo.VideoInsights {
     public func get(
-        metric: [[String: String]]? = nil,
-        period: MetaGraphContracts11.Ad.Video.VideoInsights.Request.GetQuery.Period? = nil,
+        metric: JSON.Text<[JSON]>? = nil,
+        period: MetaGraphContracts3.Ad.Video.VideoInsights.Request.GetQuery.Period? = nil,
         since: String? = nil,
         until: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.video.videoInsights.get(
             adVideoId: self.adVideoId,
-            MetaGraphContracts11.Ad.Video.VideoInsights.Request.GetQuery(metric: metric, period: period, since: since, until: until)
+            MetaGraphContracts3.Ad.Video.VideoInsights.Request.GetQuery(metric: metric, period: period, since: since, until: until)
         )
     }
 }

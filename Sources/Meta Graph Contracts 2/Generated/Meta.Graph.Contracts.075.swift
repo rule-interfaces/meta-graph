@@ -21,50 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Saved {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SelfCertifiedWhatsappBusinessSubmissions: SelfCertifiedWhatsappBusinessSubmissions.Interface, Sendable {
+    public struct Location: Location.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.SelfCertifiedWhatsappBusinessSubmissions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adSavedLocationId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdSavedLocation
         }
     }
 }
 
-extension MetaGraphContracts2.Business.SelfCertifiedWhatsappBusinessSubmissions: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Saved.Location: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.SelfCertifiedWhatsappBusinessSubmissions.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Saved.Location.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "self_certified_whatsapp_business_submissions"
-        HTTP.Query.form(MetaGraphContracts2.Business.SelfCertifiedWhatsappBusinessSubmissions.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.SelfCertifiedWhatsappBusinessSubmissions {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.SelfCertifiedWhatsappBusinessSubmissions.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var endBusinessId: String?
-
-        public init(endBusinessId: String? = nil) {
-            self.endBusinessId = endBusinessId
-        }
+        \.adSavedLocationId
     }
 }

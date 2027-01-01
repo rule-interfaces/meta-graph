@@ -22,32 +22,77 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogProductGroups: Sendable {
+    public struct ProductCatalogProductFeeds: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogProductGroupsId: String
+        package let productCatalogProductFeedsId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogProductGroups(_ productCatalogProductGroupsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogProductGroups {
-        .init(contract: contract, productCatalogProductGroupsId: productCatalogProductGroupsId)
+    public func productCatalogProductFeeds(_ productCatalogProductFeedsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogProductFeeds {
+        .init(contract: contract, productCatalogProductFeedsId: productCatalogProductFeedsId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogProductGroups {
-    public func productGroups(
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogProductFeeds {
+    public func productFeeds(
+        configurationSourceName: String? = nil,
+        country: String? = nil,
+        defaultCurrency: String? = nil,
+        deletionEnabled: String? = nil,
+        delimiter: String? = nil,
+        encoding: String? = nil,
+        feedIngestionType: String? = nil,
+        feedType: String? = nil,
         fields: String? = nil,
-        retailerId: String? = nil,
-        retailerIdMode: String? = nil,
-        variants: String? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProductGroupsPost {
-        try await self.contract.productCatalog.productGroups.productGroups(
-            productCatalogProductGroupsId: self.productCatalogProductGroupsId,
-            MetaGraphContracts8.ProductCatalog.ProductGroups.Request.ProductGroups(fields: fields, retailerId: retailerId, retailerIdMode: retailerIdMode, variants: variants)
+        fileName: String? = nil,
+        ingestionSourceType: String? = nil,
+        itemSubType: String? = nil,
+        migratedFromFeedId: String? = nil,
+        name: String? = nil,
+        overrideType: String? = nil,
+        overrideValue: String? = nil,
+        primaryFeedIds: String? = nil,
+        quotedFieldsMode: String? = nil,
+        rules: String? = nil,
+        schedule: String? = nil,
+        selectedOverrideFields: String? = nil,
+        updateSchedule: String? = nil,
+        uploadableItemType: String? = nil,
+        useCase: String? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProductFeedsPost {
+        try await self.contract.productCatalog.productFeeds.productFeeds(
+            productCatalogProductFeedsId: self.productCatalogProductFeedsId,
+            MetaGraphContracts9.ProductCatalog.ProductFeeds.Request.ProductFeeds(
+                configurationSourceName: configurationSourceName,
+                country: country,
+                defaultCurrency: defaultCurrency,
+                deletionEnabled: deletionEnabled,
+                delimiter: delimiter,
+                encoding: encoding,
+                feedIngestionType: feedIngestionType,
+                feedType: feedType,
+                fields: fields,
+                fileName: fileName,
+                ingestionSourceType: ingestionSourceType,
+                itemSubType: itemSubType,
+                migratedFromFeedId: migratedFromFeedId,
+                name: name,
+                overrideType: overrideType,
+                overrideValue: overrideValue,
+                primaryFeedIds: primaryFeedIds,
+                quotedFieldsMode: quotedFieldsMode,
+                rules: rules,
+                schedule: schedule,
+                selectedOverrideFields: selectedOverrideFields,
+                updateSchedule: updateSchedule,
+                uploadableItemType: uploadableItemType,
+                useCase: useCase
+            )
         )
     }
 }

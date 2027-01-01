@@ -21,31 +21,65 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.Rtb.Dynamic.Post {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Likes: Likes.Interface, Sendable {
+    public struct AutomotiveItem: AutomotiveItem.Interface, Sendable {
         public protocol Interface {
-            func get(rtbDynamicPostId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(
+                productCatalogAutomotiveItemId: String,
+                _ query: MetaGraphContracts9.ProductCatalog.AutomotiveItem.Request.GetQuery
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAutomotiveItemGet
         }
     }
 }
 
-extension MetaGraphContracts9.Rtb.Dynamic.Post.Likes: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.AutomotiveItem: HTTP.Interface {}
 
-extension MetaGraphContracts9.Rtb.Dynamic.Post.Likes.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.AutomotiveItem.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.rtbDynamicPostId
-        "likes"
+        \.productCatalogAutomotiveItemId
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.AutomotiveItem.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.AutomotiveItem {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductCatalog.AutomotiveItem.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var displayFormat: MetaGraphContracts9.ProductCatalog.AutomotiveItem.Request.GetQuery.DisplayFormat?
+
+        public init(displayFormat: MetaGraphContracts9.ProductCatalog.AutomotiveItem.Request.GetQuery.DisplayFormat? = nil) {
+            self.displayFormat = displayFormat
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.AutomotiveItem.Request.GetQuery.DisplayFormat {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductCatalog.AutomotiveItem.Request.GetQuery {
+    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case carouselAd = "CAROUSEL_AD"
+        case shopsPdp = "SHOPS_PDP"
+        case singleAd = "SINGLE_AD"
     }
 }

@@ -21,24 +21,21 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path {
-    public struct JobOpening: Sendable {
+extension Meta.Graph.Path.Instagram.InstagramUser {
+    public struct UpcomingEvents: Sendable {
         package let contract: MetaGraphContracts.API
+        package let instagramUserId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var jobOpening: Meta.Graph.Path.JobOpening { .init(contract: contract) }
+extension Meta.Graph.Path.Instagram.InstagramUser {
+    public var upcomingEvents: Meta.Graph.Path.Instagram.InstagramUser.UpcomingEvents { .init(contract: contract, instagramUserId: instagramUserId) }
 }
 
-extension Meta.Graph.Path {
-    public struct Lead: Sendable {
-        package let contract: MetaGraphContracts.API
-    }
-}
-
-extension Meta.Graph.Path {
-    public var lead: Meta.Graph.Path.Lead { .init(contract: contract) }
+extension Meta.Graph.Path.Instagram.InstagramUser.UpcomingEvents {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.instagram.user.upcomingEvents.get(instagramUserId: self.instagramUserId) }
 }

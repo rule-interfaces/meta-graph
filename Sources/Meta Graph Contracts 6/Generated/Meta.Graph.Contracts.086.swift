@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,43 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.CommerceMerchantSettings {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Tags: Tags.Interface, Sendable {
+    public struct ProductCatalogs: ProductCatalogs.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String, _ query: MetaGraphContracts6.Ig.User.Tags.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(commerceMerchantSettingsId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.Tags: HTTP.Interface {}
+extension MetaGraphContracts6.CommerceMerchantSettings.ProductCatalogs: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.Tags.Get: HTTP.Operation {
+extension MetaGraphContracts6.CommerceMerchantSettings.ProductCatalogs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserId
-        "tags"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.Tags.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.Tags {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.User.Tags.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var mediaType: String?
-        public var postedAfter: String?
-        public var postedBefore: String?
-
-        public init(mediaType: String? = nil, postedAfter: String? = nil, postedBefore: String? = nil) {
-            self.mediaType = mediaType
-            self.postedAfter = postedAfter
-            self.postedBefore = postedBefore
-        }
+        \.commerceMerchantSettingsId
+        "product_catalogs"
     }
 }

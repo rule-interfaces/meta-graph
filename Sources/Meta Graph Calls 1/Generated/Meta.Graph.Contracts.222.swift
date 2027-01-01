@@ -22,9 +22,9 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_3
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension Meta.Graph.Path.Ad.AdVideo {
     public struct Collaborators: Sendable {
@@ -41,6 +41,6 @@ extension Meta.Graph.Path.Ad.AdVideo.Collaborators {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ad.video.collaborators.get(adVideoId: self.adVideoId) }
 
     public func create(targetId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo {
-        try await self.contract.ad.video.collaborators.create(adVideoId: self.adVideoId, MetaGraphContracts11.Ad.Video.Collaborators.Request.Create(targetId: targetId))
+        try await self.contract.ad.video.collaborators.create(adVideoId: self.adVideoId, MetaGraphContracts3.Ad.Video.Collaborators.Request.Create(targetId: targetId))
     }
 }

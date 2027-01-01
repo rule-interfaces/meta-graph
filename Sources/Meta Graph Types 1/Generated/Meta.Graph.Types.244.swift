@@ -26,17 +26,23 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChildEvent: Hashable, Sendable, JSON.Coded {
-        public var endTime: String?
+    public struct AppPublisher: Hashable, Sendable, JSON.Coded {
+        public var contentId: String?
+        public var iconUrl: String?
         public var id: String?
-        public var startTime: String?
-        public var ticketUri: String?
+        public var name: String?
+        public var platform: String?
+        public var storeName: String?
+        public var storeUrl: String?
 
-        public init(endTime: String? = nil, id: String? = nil, startTime: String? = nil, ticketUri: String? = nil) {
-            self.endTime = endTime
+        public init(contentId: String? = nil, iconUrl: String? = nil, id: String? = nil, name: String? = nil, platform: String? = nil, storeName: String? = nil, storeUrl: String? = nil) {
+            self.contentId = contentId
+            self.iconUrl = iconUrl
             self.id = id
-            self.startTime = startTime
-            self.ticketUri = ticketUri
+            self.name = name
+            self.platform = platform
+            self.storeName = storeName
+            self.storeUrl = storeUrl
         }
     }
 }

@@ -24,11 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Page {
-    public struct InsightsAsyncExportRun: Sendable {
+    public struct CallToAction: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Page {
-    public var insightsAsyncExportRun: Meta.Graph.Path.Page.InsightsAsyncExportRun { .init(contract: contract) }
+    public var callToAction: Meta.Graph.Path.Page.CallToAction { .init(contract: contract) }
 }

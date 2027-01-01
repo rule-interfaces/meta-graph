@@ -21,16 +21,26 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdRecommendationDataForm: Hashable, Sendable, Form.Coded {
-        public var link: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductItemImporterAddress: Hashable, Sendable, JSON.Coded {
+        public var city: String?
+        public var country: String?
+        public var postalCode: String?
+        public var region: String?
+        public var street1: String?
+        public var street2: String?
 
-        public init(link: String? = nil) {
-            self.link = link
+        public init(city: String? = nil, country: String? = nil, postalCode: String? = nil, region: String? = nil, street1: String? = nil, street2: String? = nil) {
+            self.city = city
+            self.country = country
+            self.postalCode = postalCode
+            self.region = region
+            self.street1 = street1
+            self.street2 = street2
         }
     }
 }

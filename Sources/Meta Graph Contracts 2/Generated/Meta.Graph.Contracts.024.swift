@@ -21,131 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Account.Light {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BusinessUsers: BusinessUsers.Interface, Sendable {
+    public struct Ads: Ads.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(businessId: String, _ request: MetaGraphContracts2.Business.BusinessUsers.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessUser
+            var lightads: MetaGraphContracts2.Ad.Account.Light.Ads.Lightads { get }
         }
     }
 }
 
-extension MetaGraphContracts2.Business.BusinessUsers: HTTP.Interface {}
-
-extension MetaGraphContracts2.Business.BusinessUsers.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.businessId
-        "business_users"
-    }
-}
-
-extension MetaGraphContracts2.Business.BusinessUsers.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessId
-        "business_users"
-        HTTP.Body.form(MetaGraphContracts2.Business.BusinessUsers.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.BusinessUsers {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.BusinessUsers.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var email: String
-        public var invitedUserType: [MetaGraphContracts2.Business.BusinessUsers.Request.Create.InvitedUserType]?
-        public var role: MetaGraphContracts2.Business.BusinessUsers.Request.Create.Role?
-        public var tasks: [MetaGraphContracts2.Business.BusinessUsers.Request.Create.Tasks]?
-
-        public init(
-            email: String,
-            invitedUserType: [MetaGraphContracts2.Business.BusinessUsers.Request.Create.InvitedUserType]? = nil,
-            role: MetaGraphContracts2.Business.BusinessUsers.Request.Create.Role? = nil,
-            tasks: [MetaGraphContracts2.Business.BusinessUsers.Request.Create.Tasks]? = nil
-        ) {
-            self.email = email
-            self.invitedUserType = invitedUserType
-            self.role = role
-            self.tasks = tasks
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.BusinessUsers.Request.Create.InvitedUserType {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.BusinessUsers.Request.Create.Role {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.BusinessUsers.Request.Create.Tasks {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.BusinessUsers.Request.Create {
-    public enum InvitedUserType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case fb = "FB"
-        case mwa = "MWA"
-    }
-}
-
-extension MetaGraphContracts2.Business.BusinessUsers.Request.Create {
-    public enum Role: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case admin = "ADMIN"
-        case adsRightsReviewer = "ADS_RIGHTS_REVIEWER"
-        case `default` = "DEFAULT"
-        case developer = "DEVELOPER"
-        case employee = "EMPLOYEE"
-        case financeAnalyst = "FINANCE_ANALYST"
-        case financeEdit = "FINANCE_EDIT"
-        case financeEditor = "FINANCE_EDITOR"
-        case financeView = "FINANCE_VIEW"
-        case manage = "MANAGE"
-        case partnerCenterAdmin = "PARTNER_CENTER_ADMIN"
-        case partnerCenterAnalyst = "PARTNER_CENTER_ANALYST"
-        case partnerCenterEducation = "PARTNER_CENTER_EDUCATION"
-        case partnerCenterMarketing = "PARTNER_CENTER_MARKETING"
-        case partnerCenterOperations = "PARTNER_CENTER_OPERATIONS"
-    }
-}
-
-extension MetaGraphContracts2.Business.BusinessUsers.Request.Create {
-    public enum Tasks: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case admin = "ADMIN"
-        case adsRightsReviewer = "ADS_RIGHTS_REVIEWER"
-        case `default` = "DEFAULT"
-        case developer = "DEVELOPER"
-        case employee = "EMPLOYEE"
-        case financeAnalyst = "FINANCE_ANALYST"
-        case financeEdit = "FINANCE_EDIT"
-        case financeEditor = "FINANCE_EDITOR"
-        case financeView = "FINANCE_VIEW"
-        case manage = "MANAGE"
-        case partnerCenterAdmin = "PARTNER_CENTER_ADMIN"
-        case partnerCenterAnalyst = "PARTNER_CENTER_ANALYST"
-        case partnerCenterEducation = "PARTNER_CENTER_EDUCATION"
-        case partnerCenterMarketing = "PARTNER_CENTER_MARKETING"
-        case partnerCenterOperations = "PARTNER_CENTER_OPERATIONS"
-    }
-}
+extension MetaGraphContracts2.Ad.Account.Light.Ads: HTTP.Interface {}

@@ -21,48 +21,86 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeMarketingMessageStructuredSpecForm: Hashable, Sendable, Form.Coded {
-        public var assetCustomization: [String: String]?
-        public var autoreply: [String: String]?
-        public var buttons: [[String: String]]?
-        public var conversationTemplateId: String?
-        public var footer: String?
-        public var greeting: String?
-        public var isOptimizedText: Bool?
-        public var language: String?
-        public var offer: [String: String]?
-        public var referencedAdgroupId: String?
-        public var whatsAppBusinessPhoneNumberId: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Profile: Hashable, Sendable, JSON.Coded {
+        public var canPost: Bool?
+        public var id: String?
+        public var link: String?
+        public var name: String?
+        public var pic: String?
+        public var picCrop: Meta.Graph.ProfilePictureSource?
+        public var picLarge: String?
+        public var picSmall: String?
+        public var picSquare: String?
+        public var profileType: Meta.Graph.Profile.ProfileType?
+        public var username: String?
 
         public init(
-            assetCustomization: [String: String]? = nil,
-            autoreply: [String: String]? = nil,
-            buttons: [[String: String]]? = nil,
-            conversationTemplateId: String? = nil,
-            footer: String? = nil,
-            greeting: String? = nil,
-            isOptimizedText: Bool? = nil,
-            language: String? = nil,
-            offer: [String: String]? = nil,
-            referencedAdgroupId: String? = nil,
-            whatsAppBusinessPhoneNumberId: String? = nil
+            canPost: Bool? = nil,
+            id: String? = nil,
+            link: String? = nil,
+            name: String? = nil,
+            pic: String? = nil,
+            picCrop: Meta.Graph.ProfilePictureSource? = nil,
+            picLarge: String? = nil,
+            picSmall: String? = nil,
+            picSquare: String? = nil,
+            profileType: Meta.Graph.Profile.ProfileType? = nil,
+            username: String? = nil
         ) {
-            self.assetCustomization = assetCustomization
-            self.autoreply = autoreply
-            self.buttons = buttons
-            self.conversationTemplateId = conversationTemplateId
-            self.footer = footer
-            self.greeting = greeting
-            self.isOptimizedText = isOptimizedText
-            self.language = language
-            self.offer = offer
-            self.referencedAdgroupId = referencedAdgroupId
-            self.whatsAppBusinessPhoneNumberId = whatsAppBusinessPhoneNumberId
+            self.canPost = canPost
+            self.id = id
+            self.link = link
+            self.name = name
+            self.pic = pic
+            self.picCrop = picCrop
+            self.picLarge = picLarge
+            self.picSmall = picSmall
+            self.picSquare = picSquare
+            self.profileType = profileType
+            self.username = username
         }
+    }
+}
+
+extension Meta.Graph.Profile.ProfileType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "application": .application
+            case "event": .event
+            case "group": .group
+            case "page": .page
+            case "user": .user
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .application: "application"
+        case .event: "event"
+        case .group: "group"
+        case .page: "page"
+        case .user: "user"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.Profile {
+    public enum ProfileType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case application
+        case event
+        case group
+        case page
+        case user
+        case other(String)
     }
 }

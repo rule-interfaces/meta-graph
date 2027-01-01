@@ -21,24 +21,36 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+public import Meta_Graph_Contracts_8
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path {
-    public struct Music: Sendable {
+extension Meta.Graph.Path.Messenger {
+    public struct MessengerBusinessTemplate: Sendable {
         package let contract: MetaGraphContracts.API
+        package let messengerBusinessTemplateId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var music: Meta.Graph.Path.Music { .init(contract: contract) }
-}
-
-extension Meta.Graph.Path.Music {
-    public struct VideoCopyright: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Messenger {
+    public func messengerBusinessTemplate(_ messengerBusinessTemplateId: String) -> Meta.Graph.Path.Messenger.MessengerBusinessTemplate {
+        .init(contract: contract, messengerBusinessTemplateId: messengerBusinessTemplateId)
     }
 }
 
-extension Meta.Graph.Path.Music {
-    public var videoCopyright: Meta.Graph.Path.Music.VideoCopyright { .init(contract: contract) }
+extension Meta.Graph.Path.Messenger.MessengerBusinessTemplate {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerBusinessTemplate {
+        try await self.contract.messenger.businessTemplate.get(messengerBusinessTemplateId: self.messengerBusinessTemplateId)
+    }
+
+    public func update(
+        components: Meta.Graph.Encoded<[JSON]>? = nil,
+        parameterFormat: MetaGraphContracts8.Messenger.BusinessTemplate.Request.Update.ParameterFormat? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerBusinessTemplate {
+        try await self.contract.messenger.businessTemplate.update(
+            messengerBusinessTemplateId: self.messengerBusinessTemplateId,
+            MetaGraphContracts8.Messenger.BusinessTemplate.Request.Update(components: components, parameterFormat: parameterFormat)
+        )
+    }
 }

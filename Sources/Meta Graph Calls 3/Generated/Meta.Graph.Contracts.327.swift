@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_5
+public import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.CampaignStep {
     public struct Adsets: Sendable {
@@ -38,14 +39,14 @@ extension Meta.Graph.Path.CampaignStep {
 
 extension Meta.Graph.Path.CampaignStep.Adsets {
     public func get(
-        datePreset: MetaGraphContracts5.Campaign.Adsets.Request.GetQuery.DatePreset? = nil,
-        effectiveStatus: [MetaGraphContracts5.Campaign.Adsets.Request.GetQuery.EffectiveStatus]? = nil,
+        datePreset: MetaGraphContracts6.Campaign.Adsets.Request.GetQuery.DatePreset? = nil,
+        effectiveStatus: JSON.Text<[MetaGraphContracts6.Campaign.Adsets.Request.GetQuery.EffectiveStatus]>? = nil,
         isCompleted: Bool? = nil,
-        timeRange: [String: String]? = nil
+        timeRange: JSON.Text<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.campaign.adsets.get(
             campaignId: self.campaignId,
-            MetaGraphContracts5.Campaign.Adsets.Request.GetQuery(datePreset: datePreset, effectiveStatus: effectiveStatus, isCompleted: isCompleted, timeRange: timeRange)
+            MetaGraphContracts6.Campaign.Adsets.Request.GetQuery(datePreset: datePreset, effectiveStatus: effectiveStatus, isCompleted: isCompleted, timeRange: timeRange)
         )
     }
 }

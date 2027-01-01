@@ -26,21 +26,32 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OffsitePixel: Hashable, Sendable, JSON.Coded {
-        public var creator: String?
-        public var id: String?
-        public var jsPixel: String?
-        public var lastFiringTime: String?
-        public var name: String?
-        public var tag: String?
+    public struct IGUserMessengerProfile: Hashable, Sendable, JSON.Coded {
+        public var iceBreakers: [JSON]?
+        public var persistentMenu: [JSON]?
 
-        public init(creator: String? = nil, id: String? = nil, jsPixel: String? = nil, lastFiringTime: String? = nil, name: String? = nil, tag: String? = nil) {
-            self.creator = creator
-            self.id = id
-            self.jsPixel = jsPixel
-            self.lastFiringTime = lastFiringTime
-            self.name = name
-            self.tag = tag
+        public init(iceBreakers: [JSON]? = nil, persistentMenu: [JSON]? = nil) {
+            self.iceBreakers = iceBreakers
+            self.persistentMenu = persistentMenu
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct IGShoppingProductAppeal: Hashable, Sendable, JSON.Coded {
+        public var eligibleForAppeal: Bool?
+        public var productAppealStatus: String?
+        public var productId: Int64?
+        public var rejectionReasons: [String]?
+        public var reviewStatus: String?
+
+        public init(eligibleForAppeal: Bool? = nil, productAppealStatus: String? = nil, productId: Int64? = nil, rejectionReasons: [String]? = nil, reviewStatus: String? = nil) {
+            self.eligibleForAppeal = eligibleForAppeal
+            self.productAppealStatus = productAppealStatus
+            self.productId = productId
+            self.rejectionReasons = rejectionReasons
+            self.reviewStatus = reviewStatus
         }
     }
 }

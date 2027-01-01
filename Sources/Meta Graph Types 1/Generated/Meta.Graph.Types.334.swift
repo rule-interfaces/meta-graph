@@ -21,20 +21,36 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct BusinessPartnerPremiumOptionsForm: Hashable, Sendable, Form.Coded {
-        public var enableBasketInsight: Bool?
-        public var enableExtendedAudienceRetargeting: Bool?
-        public var retailerCustomAudienceConfig: [String: String]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativePromotionMetadataSpec: Hashable, Sendable, JSON.Coded {
+        public var endDate: Int64?
+        public var id: String?
+        public var promotionSource: String?
+        public var promotionType: String?
+        public var promotionValue: Double?
+        public var requiredCode: String?
+        public var startDate: Int64?
 
-        public init(enableBasketInsight: Bool? = nil, enableExtendedAudienceRetargeting: Bool? = nil, retailerCustomAudienceConfig: [String: String]? = nil) {
-            self.enableBasketInsight = enableBasketInsight
-            self.enableExtendedAudienceRetargeting = enableExtendedAudienceRetargeting
-            self.retailerCustomAudienceConfig = retailerCustomAudienceConfig
+        public init(
+            endDate: Int64? = nil,
+            id: String? = nil,
+            promotionSource: String? = nil,
+            promotionType: String? = nil,
+            promotionValue: Double? = nil,
+            requiredCode: String? = nil,
+            startDate: Int64? = nil
+        ) {
+            self.endDate = endDate
+            self.id = id
+            self.promotionSource = promotionSource
+            self.promotionType = promotionType
+            self.promotionValue = promotionValue
+            self.requiredCode = requiredCode
+            self.startDate = startDate
         }
     }
 }

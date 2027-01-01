@@ -26,13 +26,23 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogBatchPost: Hashable, Sendable, JSON.Coded {
-        public var handles: [String]?
-        public var validationStatus: [JSON]?
+    public struct PlaceTopic: Hashable, Sendable, JSON.Coded {
+        public var count: Int64?
+        public var hasChildren: Bool?
+        public var iconUrl: String?
+        public var id: String?
+        public var name: String?
+        public var pluralName: String?
+        public var topSubtopicNames: [String]?
 
-        public init(handles: [String]? = nil, validationStatus: [JSON]? = nil) {
-            self.handles = handles
-            self.validationStatus = validationStatus
+        public init(count: Int64? = nil, hasChildren: Bool? = nil, iconUrl: String? = nil, id: String? = nil, name: String? = nil, pluralName: String? = nil, topSubtopicNames: [String]? = nil) {
+            self.count = count
+            self.hasChildren = hasChildren
+            self.iconUrl = iconUrl
+            self.id = id
+            self.name = name
+            self.pluralName = pluralName
+            self.topSubtopicNames = topSubtopicNames
         }
     }
 }

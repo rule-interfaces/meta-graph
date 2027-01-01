@@ -24,42 +24,50 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoCopyrightMatch: Hashable, Sendable, JSON.Coded {
-        public var createdDate: String?
+    public struct FranchiseProgram: Hashable, Sendable, JSON.Coded {
+        public var businessAssetGroup: Meta.Graph.BusinessAssetGroup?
+        public var creatorBusiness: Meta.Graph.Business?
+        public var description: String?
+        public var endDate: String?
         public var id: String?
-        public var lastModifiedUser: Meta.Graph.User?
-        public var matchData: [JSON]?
-        public var matchStatus: String?
-        public var notes: String?
-        public var permalink: String?
-        public var policyEvalModifyReasons: [JSON]?
-        public var ugcContentFormat: String?
+        public var name: String?
+        public var programAccessType: String?
+        public var programApprovalType: String?
+        public var programImageLink: String?
+        public var programUrl: String?
+        public var sharedCustomAudience: Meta.Graph.Indirect<Meta.Graph.CustomAudience>?
+        public var startDate: String?
 
         @inline(never)
         public init(
-            createdDate: String? = nil,
+            businessAssetGroup: Meta.Graph.BusinessAssetGroup? = nil,
+            creatorBusiness: Meta.Graph.Business? = nil,
+            description: String? = nil,
+            endDate: String? = nil,
             id: String? = nil,
-            lastModifiedUser: Meta.Graph.User? = nil,
-            matchData: [JSON]? = nil,
-            matchStatus: String? = nil,
-            notes: String? = nil,
-            permalink: String? = nil,
-            policyEvalModifyReasons: [JSON]? = nil,
-            ugcContentFormat: String? = nil
+            name: String? = nil,
+            programAccessType: String? = nil,
+            programApprovalType: String? = nil,
+            programImageLink: String? = nil,
+            programUrl: String? = nil,
+            sharedCustomAudience: Meta.Graph.Indirect<Meta.Graph.CustomAudience>? = nil,
+            startDate: String? = nil
         ) {
-            self.createdDate = createdDate
+            self.businessAssetGroup = businessAssetGroup
+            self.creatorBusiness = creatorBusiness
+            self.description = description
+            self.endDate = endDate
             self.id = id
-            self.lastModifiedUser = lastModifiedUser
-            self.matchData = matchData
-            self.matchStatus = matchStatus
-            self.notes = notes
-            self.permalink = permalink
-            self.policyEvalModifyReasons = policyEvalModifyReasons
-            self.ugcContentFormat = ugcContentFormat
+            self.name = name
+            self.programAccessType = programAccessType
+            self.programApprovalType = programApprovalType
+            self.programImageLink = programImageLink
+            self.programUrl = programUrl
+            self.sharedCustomAudience = sharedCustomAudience
+            self.startDate = startDate
         }
     }
 }

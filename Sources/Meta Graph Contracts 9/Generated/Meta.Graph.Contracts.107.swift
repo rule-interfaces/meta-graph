@@ -26,26 +26,39 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.User {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedApplications: AssignedApplications.Interface, Sendable {
+    public struct Upload: Upload.Interface, Sendable {
         public protocol Interface {
-            func get(userId: String) async throws(Meta.Graph.Failure) -> JSON
+            var errors: MetaGraphContracts9.ProductFeed.Upload.Errors { get }
+            var error: MetaGraphContracts9.ProductFeed.Upload.Error { get }
+            func get(productFeedUploadId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedUpload
+            func errorReport(productFeedUploadId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedUpload
         }
     }
 }
 
-extension MetaGraphContracts9.User.AssignedApplications: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Upload: HTTP.Interface {}
 
-extension MetaGraphContracts9.User.AssignedApplications.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Upload.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.userId
-        "assigned_applications"
+        \.productFeedUploadId
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.Upload.ErrorReport: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productFeedUploadId
+        "error_report"
     }
 }

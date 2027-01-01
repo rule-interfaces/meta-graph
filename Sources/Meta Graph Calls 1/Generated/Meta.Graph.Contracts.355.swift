@@ -21,7 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 

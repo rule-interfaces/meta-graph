@@ -26,13 +26,49 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IDName: Hashable, Sendable, JSON.Coded {
+    public struct CopyrightReferenceContainer: Hashable, Sendable, JSON.Coded {
+        public var contentType: String?
+        public var copyrightCreationTime: String?
+        public var downloadHdUrl: String?
+        public var durationInSec: Double?
         public var id: String?
-        public var name: String?
+        public var iswc: String?
+        public var metadata: JSON?
+        public var playableVideoUri: String?
+        public var publishedTime: String?
+        public var thumbnailUrl: String?
+        public var title: String?
+        public var universalContentId: String?
+        public var writerNames: [String]?
 
-        public init(id: String? = nil, name: String? = nil) {
+        public init(
+            contentType: String? = nil,
+            copyrightCreationTime: String? = nil,
+            downloadHdUrl: String? = nil,
+            durationInSec: Double? = nil,
+            id: String? = nil,
+            iswc: String? = nil,
+            metadata: JSON? = nil,
+            playableVideoUri: String? = nil,
+            publishedTime: String? = nil,
+            thumbnailUrl: String? = nil,
+            title: String? = nil,
+            universalContentId: String? = nil,
+            writerNames: [String]? = nil
+        ) {
+            self.contentType = contentType
+            self.copyrightCreationTime = copyrightCreationTime
+            self.downloadHdUrl = downloadHdUrl
+            self.durationInSec = durationInSec
             self.id = id
-            self.name = name
+            self.iswc = iswc
+            self.metadata = metadata
+            self.playableVideoUri = playableVideoUri
+            self.publishedTime = publishedTime
+            self.thumbnailUrl = thumbnailUrl
+            self.title = title
+            self.universalContentId = universalContentId
+            self.writerNames = writerNames
         }
     }
 }

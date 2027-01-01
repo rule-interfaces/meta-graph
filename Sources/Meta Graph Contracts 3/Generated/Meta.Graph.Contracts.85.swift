@@ -32,97 +32,76 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page.Post {
+extension MetaGraphContracts3.Business.Asset.Group {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Insights: Insights.Interface, Sendable {
+    public struct ContainedAdaccounts: ContainedAdaccounts.Interface, Sendable {
         public protocol Interface {
-            func get(pagePostId: String, _ query: MetaGraphContracts3.Page.Post.Insights.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessAssetGroupId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(
+                businessAssetGroupId: String,
+                _ request: MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts.Request.Create
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup
+            func delete(businessAssetGroupId: String, _ query: MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Insights: HTTP.Interface {}
+extension MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Post.Insights.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pagePostId
-        "insights"
-        HTTP.Query.form(MetaGraphContracts3.Page.Post.Insights.Request.GetQuery.self)
+        \.businessAssetGroupId
+        "contained_adaccounts"
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Insights {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.businessAssetGroupId
+        "contained_adaccounts"
+        HTTP.Body.form(MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.businessAssetGroupId
+        "contained_adaccounts"
+        HTTP.Query.form(MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Post.Insights.Request {
+extension MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var datePreset: MetaGraphContracts3.Page.Post.Insights.Request.GetQuery.DatePreset?
-        public var metric: [[String: String]]?
-        public var period: MetaGraphContracts3.Page.Post.Insights.Request.GetQuery.Period?
-        public var since: String?
-        public var until: String?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var assetId: String
 
-        public init(
-            datePreset: MetaGraphContracts3.Page.Post.Insights.Request.GetQuery.DatePreset? = nil,
-            metric: [[String: String]]? = nil,
-            period: MetaGraphContracts3.Page.Post.Insights.Request.GetQuery.Period? = nil,
-            since: String? = nil,
-            until: String? = nil
-        ) {
-            self.datePreset = datePreset
-            self.metric = metric
-            self.period = period
-            self.since = since
-            self.until = until
+        public init(assetId: String) {
+            self.assetId = assetId
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Insights.Request.GetQuery.DatePreset {
-    public var description: String { rawValue }
-}
+extension MetaGraphContracts3.Business.Asset.Group.ContainedAdaccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var assetId: String
 
-extension MetaGraphContracts3.Page.Post.Insights.Request.GetQuery.Period {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.Post.Insights.Request.GetQuery {
-    public enum DatePreset: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case dataMaximum = "data_maximum"
-        case last14D = "last_14d"
-        case last28D = "last_28d"
-        case last30D = "last_30d"
-        case last3D = "last_3d"
-        case last7D = "last_7d"
-        case last90D = "last_90d"
-        case lastMonth = "last_month"
-        case lastQuarter = "last_quarter"
-        case lastWeekMonSun = "last_week_mon_sun"
-        case lastWeekSunSat = "last_week_sun_sat"
-        case lastYear = "last_year"
-        case maximum
-        case thisMonth = "this_month"
-        case thisQuarter = "this_quarter"
-        case thisWeekMonToday = "this_week_mon_today"
-        case thisWeekSunToday = "this_week_sun_today"
-        case thisYear = "this_year"
-        case today
-        case yesterday
-    }
-}
-
-extension MetaGraphContracts3.Page.Post.Insights.Request.GetQuery {
-    public enum Period: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case day
-        case days28 = "days_28"
-        case lifetime
-        case month
-        case totalOverRange = "total_over_range"
-        case week
+        public init(assetId: String) {
+            self.assetId = assetId
+        }
     }
 }

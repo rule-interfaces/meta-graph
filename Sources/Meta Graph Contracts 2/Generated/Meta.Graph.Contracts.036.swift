@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,78 +33,104 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Campaign.Ads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CollaborativeAdsCollaborationRequests: CollaborativeAdsCollaborationRequests.Interface, Sendable {
+    public struct Ads: Ads.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adCampaignAdsId: String, _ query: MetaGraphContracts2.Ad.Campaign.Ads.Ads.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Campaign.Ads.Ads: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Campaign.Ads.Ads.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "collaborative_ads_collaboration_requests"
-        HTTP.Query.form(MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery.self)
+        \.adCampaignAdsId
+        "ads"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Campaign.Ads.Ads.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests {
+extension MetaGraphContracts2.Ad.Campaign.Ads.Ads {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request {
+extension MetaGraphContracts2.Ad.Campaign.Ads.Ads.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var requestRole: MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery.RequestRole?
+        public var adDraftId: String?
+        public var after: String?
+        public var amCallTags: String?
+        public var before: String?
+        public var comparisonTimeRanges: String?
+        public var dateFormat: String?
+        public var datePreset: String?
+        public var effectiveStatus: JSON.Text<[String]>?
+        public var fields: String?
+        public var filtering: String?
+        public var includeDeleted: String?
+        public var includeDrafts: String?
+        public var limit: Int64?
+        public var offset: String?
         public var since: String?
-        public var source: [MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery.Source]?
-        public var status: String?
+        public var sort: JSON.Text<[String]>?
+        public var summary: String?
+        public var timeRange: String?
+        public var timezone: String?
         public var until: String?
+        public var updatedSince: String?
+        public var useEmployeeDraft: String?
 
         public init(
-            requestRole: MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery.RequestRole? = nil,
+            adDraftId: String? = nil,
+            after: String? = nil,
+            amCallTags: String? = nil,
+            before: String? = nil,
+            comparisonTimeRanges: String? = nil,
+            dateFormat: String? = nil,
+            datePreset: String? = nil,
+            effectiveStatus: JSON.Text<[String]>? = nil,
+            fields: String? = nil,
+            filtering: String? = nil,
+            includeDeleted: String? = nil,
+            includeDrafts: String? = nil,
+            limit: Int64? = nil,
+            offset: String? = nil,
             since: String? = nil,
-            source: [MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery.Source]? = nil,
-            status: String? = nil,
-            until: String? = nil
+            sort: JSON.Text<[String]>? = nil,
+            summary: String? = nil,
+            timeRange: String? = nil,
+            timezone: String? = nil,
+            until: String? = nil,
+            updatedSince: String? = nil,
+            useEmployeeDraft: String? = nil
         ) {
-            self.requestRole = requestRole
+            self.adDraftId = adDraftId
+            self.after = after
+            self.amCallTags = amCallTags
+            self.before = before
+            self.comparisonTimeRanges = comparisonTimeRanges
+            self.dateFormat = dateFormat
+            self.datePreset = datePreset
+            self.effectiveStatus = effectiveStatus
+            self.fields = fields
+            self.filtering = filtering
+            self.includeDeleted = includeDeleted
+            self.includeDrafts = includeDrafts
+            self.limit = limit
+            self.offset = offset
             self.since = since
-            self.source = source
-            self.status = status
+            self.sort = sort
+            self.summary = summary
+            self.timeRange = timeRange
+            self.timezone = timezone
             self.until = until
+            self.updatedSince = updatedSince
+            self.useEmployeeDraft = useEmployeeDraft
         }
-    }
-}
-
-extension MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery.RequestRole {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery.Source {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery {
-    public enum RequestRole: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case receiver = "RECEIVER"
-        case sender = "SENDER"
-    }
-}
-
-extension MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery {
-    public enum Source: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case external = "EXTERNAL"
-        case `internal` = "INTERNAL"
-        case selfServe = "SELF_SERVE"
-        case selfServeAdsManager = "SELF_SERVE_ADS_MANAGER"
-        case selfServeContactForm = "SELF_SERVE_CONTACT_FORM"
     }
 }

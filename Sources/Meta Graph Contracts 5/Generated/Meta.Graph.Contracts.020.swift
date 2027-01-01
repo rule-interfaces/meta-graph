@@ -21,31 +21,54 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Cpas.LsbImageBank {
+extension MetaGraphContracts5.Ads.Insights.Report {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BackupImages: BackupImages.Interface, Sendable {
+    public struct Run: Run.Interface, Sendable {
         public protocol Interface {
-            func get(cpasLsbImageBankId: String) async throws(Meta.Graph.Failure) -> JSON
+            var insights: MetaGraphContracts5.Ads.Insights.Report.Run.Insights { get }
+            func delete(
+                adsInsightsReportRunId: String,
+                _ query: MetaGraphContracts5.Ads.Insights.Report.Run.Request.DeleteQuery
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsInsightsReportRunDelete
         }
     }
 }
 
-extension MetaGraphContracts5.Cpas.LsbImageBank.BackupImages: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Insights.Report.Run: HTTP.Interface {}
 
-extension MetaGraphContracts5.Cpas.LsbImageBank.BackupImages.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Insights.Report.Run.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .delete
         "v27.0"
-        \.cpasLsbImageBankId
-        "backup_images"
+        \.adsInsightsReportRunId
+        HTTP.Query.form(MetaGraphContracts5.Ads.Insights.Report.Run.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Ads.Insights.Report.Run {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Ads.Insights.Report.Run.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
     }
 }

@@ -23,22 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Catalog.Website {
-    public struct OnboardingSettings: Sendable {
+extension Meta.Graph.Path.Catalog {
+    public struct SubscribedApps: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Catalog.Website {
-    public var onboardingSettings: Meta.Graph.Path.Catalog.Website.OnboardingSettings { .init(contract: contract) }
+extension Meta.Graph.Path.Catalog {
+    public var subscribedApps: Meta.Graph.Path.Catalog.SubscribedApps { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Catalog.Website {
-    public struct Settings: Sendable {
+extension Meta.Graph.Path.Catalog {
+    public struct Website: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Catalog.Website {
-    public var settings: Meta.Graph.Path.Catalog.Website.Settings { .init(contract: contract) }
+extension Meta.Graph.Path.Catalog {
+    public var website: Meta.Graph.Path.Catalog.Website { .init(contract: contract) }
 }

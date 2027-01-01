@@ -23,19 +23,26 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct RecentlySearchedHashtags: Sendable {
+    public struct ProductAppeal: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var recentlySearchedHashtags: Meta.Graph.Path.Ig.IgUser.RecentlySearchedHashtags { .init(contract: contract, igUserId: igUserId) }
+    public var productAppeal: Meta.Graph.Path.Ig.IgUser.ProductAppeal { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.RecentlySearchedHashtags {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.recentlySearchedHashtags.get(igUserId: self.igUserId) }
+extension Meta.Graph.Path.Ig.IgUser.ProductAppeal {
+    public func get(productId: String) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.productAppeal.get(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.ProductAppeal.Request.GetQuery(productId: productId))
+    }
+
+    public func create(appealReason: String, productId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.IGShoppingProductAppeal {
+        try await self.contract.ig.user.productAppeal.create(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.ProductAppeal.Request.Create(appealReason: appealReason, productId: productId))
+    }
 }

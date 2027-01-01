@@ -21,17 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.App {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Category: Category.Interface, Sendable {
+    public struct EventConfig: EventConfig.Interface, Sendable {
         public protocol Interface {
-            var benchmark: MetaGraphContracts5.Category.Benchmark { get }
+            func get(appEventConfigId: String, _ query: MetaGraphContracts5.App.EventConfig.Request.GetQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.AppEventConfig
         }
     }
 }
 
-extension MetaGraphContracts5.Category: HTTP.Interface {}
+extension MetaGraphContracts5.App.EventConfig: HTTP.Interface {}
+
+extension MetaGraphContracts5.App.EventConfig.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.appEventConfigId
+        HTTP.Query.form(MetaGraphContracts5.App.EventConfig.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.App.EventConfig {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.App.EventConfig.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var eventName: String?
+
+        public init(eventName: String? = nil) {
+            self.eventName = eventName
+        }
+    }
+}

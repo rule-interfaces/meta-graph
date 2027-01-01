@@ -21,31 +21,52 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Dynamic {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ArMetadata: ArMetadata.Interface, Sendable {
+    public struct SgwInstallDeferralLink: SgwInstallDeferralLink.Interface, Sendable {
         public protocol Interface {
-            func get(dynamicArMetadataId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.DynamicARMetadata
+            func get(applicationId: String, _ query: MetaGraphContracts5.Application.SgwInstallDeferralLink.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Dynamic.ArMetadata: HTTP.Interface {}
+extension MetaGraphContracts5.Application.SgwInstallDeferralLink: HTTP.Interface {}
 
-extension MetaGraphContracts5.Dynamic.ArMetadata.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.SgwInstallDeferralLink.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.dynamicArMetadataId
+        \.applicationId
+        "sgw_install_deferral_link"
+        HTTP.Query.form(MetaGraphContracts5.Application.SgwInstallDeferralLink.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Application.SgwInstallDeferralLink {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Application.SgwInstallDeferralLink.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var datasetId: Int64
+        public var clientIp: String?
+
+        public init(datasetId: Int64, clientIp: String? = nil) {
+            self.datasetId = datasetId
+            self.clientIp = clientIp
+        }
     }
 }

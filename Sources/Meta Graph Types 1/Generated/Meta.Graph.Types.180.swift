@@ -26,23 +26,24 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeTemplateURLSpec: Hashable, Sendable, JSON.Coded {
-        public var android: JSON?
-        public var config: JSON?
-        public var ios: JSON?
-        public var ipad: JSON?
-        public var iphone: JSON?
-        public var web: JSON?
-        public var windowsPhone: JSON?
+    public struct AdCreativeInstagramBrandedContent: Hashable, Sendable, JSON.Coded {
+        public var sponsorId: String?
 
-        public init(android: JSON? = nil, config: JSON? = nil, ios: JSON? = nil, ipad: JSON? = nil, iphone: JSON? = nil, web: JSON? = nil, windowsPhone: JSON? = nil) {
-            self.android = android
-            self.config = config
-            self.ios = ios
-            self.ipad = ipad
-            self.iphone = iphone
-            self.web = web
-            self.windowsPhone = windowsPhone
+        public init(sponsorId: String? = nil) {
+            self.sponsorId = sponsorId
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeInteractiveComponentsSpec: Hashable, Sendable, JSON.Coded {
+        public var childAttachments: [JSON]?
+        public var components: [JSON]?
+
+        public init(childAttachments: [JSON]? = nil, components: [JSON]? = nil) {
+            self.childAttachments = childAttachments
+            self.components = components
         }
     }
 }

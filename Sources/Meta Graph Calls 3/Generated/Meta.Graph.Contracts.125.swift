@@ -22,8 +22,7 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_10
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Vehicle {
     public struct VehicleOffer: Sendable {

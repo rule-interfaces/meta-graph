@@ -23,16 +23,29 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Ig.Media {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Music: Music.Interface, Sendable {
+    public struct BoostAdsList: BoostAdsList.Interface, Sendable {
         public protocol Interface {
-            var videoCopyright: MetaGraphContracts7.Music.VideoCopyright { get }
-            var workCopyright: MetaGraphContracts7.Music.WorkCopyright { get }
+            func get(igMediaId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Music: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.Media.BoostAdsList: HTTP.Interface {}
+
+extension MetaGraphContracts7.Ig.Media.BoostAdsList.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.igMediaId
+        "boost_ads_list"
+    }
+}

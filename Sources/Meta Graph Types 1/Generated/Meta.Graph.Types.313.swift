@@ -26,15 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadGenConditionalQuestionsGroupQuestions: Hashable, Sendable, JSON.Coded {
-        public var fieldKey: String?
-        public var inputType: String?
-        public var name: String?
+    public struct ProductFeedUploadErrorReport: Hashable, Sendable, JSON.Coded {
+        public var fileHandle: String?
+        public var reportStatus: String?
 
-        public init(fieldKey: String? = nil, inputType: String? = nil, name: String? = nil) {
-            self.fieldKey = fieldKey
-            self.inputType = inputType
-            self.name = name
+        public init(fileHandle: String? = nil, reportStatus: String? = nil) {
+            self.fileHandle = fileHandle
+            self.reportStatus = reportStatus
         }
     }
 }

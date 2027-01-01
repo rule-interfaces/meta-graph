@@ -26,17 +26,52 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PageCategory: Hashable, Sendable, JSON.Coded {
-        public var apiEnum: String?
-        public var fbPageCategories: [Meta.Graph.PageCategory]?
-        public var id: String?
+    public struct TargetingGeoLocationCustomLocation: Hashable, Sendable, JSON.Coded {
+        public var addressString: String?
+        public var country: String?
+        public var countryGroup: String?
+        public var customType: String?
+        public var distanceUnit: String?
+        public var key: String?
+        public var latitude: Double?
+        public var longitude: Double?
+        public var maxPopulation: Int64?
+        public var minPopulation: Int64?
         public var name: String?
+        public var primaryCityId: Int64?
+        public var radius: Double?
+        public var regionId: Int64?
 
-        public init(apiEnum: String? = nil, fbPageCategories: [Meta.Graph.PageCategory]? = nil, id: String? = nil, name: String? = nil) {
-            self.apiEnum = apiEnum
-            self.fbPageCategories = fbPageCategories
-            self.id = id
+        public init(
+            addressString: String? = nil,
+            country: String? = nil,
+            countryGroup: String? = nil,
+            customType: String? = nil,
+            distanceUnit: String? = nil,
+            key: String? = nil,
+            latitude: Double? = nil,
+            longitude: Double? = nil,
+            maxPopulation: Int64? = nil,
+            minPopulation: Int64? = nil,
+            name: String? = nil,
+            primaryCityId: Int64? = nil,
+            radius: Double? = nil,
+            regionId: Int64? = nil
+        ) {
+            self.addressString = addressString
+            self.country = country
+            self.countryGroup = countryGroup
+            self.customType = customType
+            self.distanceUnit = distanceUnit
+            self.key = key
+            self.latitude = latitude
+            self.longitude = longitude
+            self.maxPopulation = maxPopulation
+            self.minPopulation = minPopulation
             self.name = name
+            self.primaryCityId = primaryCityId
+            self.radius = radius
+            self.regionId = regionId
         }
     }
 }

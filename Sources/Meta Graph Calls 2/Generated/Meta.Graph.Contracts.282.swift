@@ -21,81 +21,14 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Open {
-    public struct OpenBridgeConfiguration: Sendable {
+    public struct GraphContext: Sendable {
         package let contract: MetaGraphContracts.API
-        package let openBridgeConfigurationId: String
     }
 }
 
 extension Meta.Graph.Path.Open {
-    public func openBridgeConfiguration(_ openBridgeConfigurationId: String) -> Meta.Graph.Path.Open.OpenBridgeConfiguration {
-        .init(contract: contract, openBridgeConfigurationId: openBridgeConfigurationId)
-    }
-}
-
-extension Meta.Graph.Path.Open.OpenBridgeConfiguration {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.OpenBridgeConfiguration {
-        try await self.contract.open.bridgeConfiguration.get(openBridgeConfigurationId: self.openBridgeConfigurationId)
-    }
-
-    public func update(
-        active: Bool? = nil,
-        associatedSgwDataSourceId: Int64? = nil,
-        blockedEventTypes: [String]? = nil,
-        blockedWebsites: [String]? = nil,
-        capiPublishingState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.CapiPublishingState? = nil,
-        cloudProvider: String? = nil,
-        cloudRegion: String? = nil,
-        destinationId: String? = nil,
-        endpoint: String? = nil,
-        eventEnrichmentAdvertiserState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentAdvertiserState? = nil,
-        eventEnrichmentMetaState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentMetaState? = nil,
-        eventEnrichmentState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentState? = nil,
-        fallbackDomain: String? = nil,
-        hostBusinessId: Int64? = nil,
-        instanceId: String? = nil,
-        instanceVersion: String? = nil,
-        isSgwInstance: Bool? = nil,
-        isSgwPixelFromMetaPixel: Bool? = nil,
-        partnerName: String? = nil,
-        sgwAccountId: String? = nil,
-        sgwInstanceUrl: String? = nil,
-        sgwPixelId: Int64? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.OpenBridgeConfiguration {
-        try await self.contract.open.bridgeConfiguration.update(
-            openBridgeConfigurationId: self.openBridgeConfigurationId,
-            MetaGraphContracts7.Open.BridgeConfiguration.Request.Update(
-                active: active,
-                associatedSgwDataSourceId: associatedSgwDataSourceId,
-                blockedEventTypes: blockedEventTypes,
-                blockedWebsites: blockedWebsites,
-                capiPublishingState: capiPublishingState,
-                cloudProvider: cloudProvider,
-                cloudRegion: cloudRegion,
-                destinationId: destinationId,
-                endpoint: endpoint,
-                eventEnrichmentAdvertiserState: eventEnrichmentAdvertiserState,
-                eventEnrichmentMetaState: eventEnrichmentMetaState,
-                eventEnrichmentState: eventEnrichmentState,
-                fallbackDomain: fallbackDomain,
-                hostBusinessId: hostBusinessId,
-                instanceId: instanceId,
-                instanceVersion: instanceVersion,
-                isSgwInstance: isSgwInstance,
-                isSgwPixelFromMetaPixel: isSgwPixelFromMetaPixel,
-                partnerName: partnerName,
-                sgwAccountId: sgwAccountId,
-                sgwInstanceUrl: sgwInstanceUrl,
-                sgwPixelId: sgwPixelId
-            )
-        )
-    }
-
-    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.open.bridgeConfiguration.delete(openBridgeConfigurationId: self.openBridgeConfigurationId) }
+    public var graphContext: Meta.Graph.Path.Open.GraphContext { .init(contract: contract) }
 }

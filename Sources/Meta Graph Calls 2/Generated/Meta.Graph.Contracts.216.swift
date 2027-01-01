@@ -22,24 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Live.Video {
-    public struct LiveVideoAdCampaignConfig: Sendable {
+    public struct Error: Sendable {
         package let contract: MetaGraphContracts.API
-        package let liveVideoAdCampaignConfigId: String
     }
 }
 
 extension Meta.Graph.Path.Live.Video {
-    public func liveVideoAdCampaignConfig(_ liveVideoAdCampaignConfigId: String) -> Meta.Graph.Path.Live.Video.LiveVideoAdCampaignConfig {
-        .init(contract: contract, liveVideoAdCampaignConfigId: liveVideoAdCampaignConfigId)
+    public var error: Meta.Graph.Path.Live.Video.Error { .init(contract: contract) }
+}
+
+extension Meta.Graph.Path.Live.Video {
+    public struct InputStream: Sendable {
+        package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Live.Video.LiveVideoAdCampaignConfig {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.LiveVideoAdCampaignConfig {
-        try await self.contract.live.video.adCampaignConfig.get(liveVideoAdCampaignConfigId: self.liveVideoAdCampaignConfigId)
-    }
+extension Meta.Graph.Path.Live.Video {
+    public var inputStream: Meta.Graph.Path.Live.Video.InputStream { .init(contract: contract) }
 }

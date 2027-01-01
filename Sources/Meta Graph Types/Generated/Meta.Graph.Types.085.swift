@@ -24,68 +24,92 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PartnerStudy: Hashable, Sendable, JSON.Coded {
-        public var additionalInfo: String?
-        public var brand: String?
-        public var clientName: String?
-        public var emails: String?
+    public struct LiveVideo: Hashable, Sendable, JSON.Coded {
+        public var adBreakConfig: Meta.Graph.LiveVideoAdBreakConfig?
+        public var adBreakFailureReason: String?
+        public var broadcastStartTime: String?
+        public var copyright: Meta.Graph.VideoCopyright?
+        public var creationTime: String?
+        public var dashIngestUrl: String?
+        public var dashPreviewUrl: String?
+        public var description: String?
+        public var embedHtml: JSON?
+        public var from: JSON?
         public var id: String?
-        public var inputIds: [String]?
-        public var isExport: Bool?
-        public var liftStudy: Meta.Graph.Indirect<Meta.Graph.AdStudy>?
-        public var location: String?
-        public var matchFileDs: String?
-        public var name: String?
-        public var partnerDefinedId: String?
-        public var partnerHouseholdGraphDatasetId: String?
+        public var ingestStreams: [Meta.Graph.LiveVideoInputStream]?
+        public var isManualMode: Bool?
+        public var isReferenceOnly: Bool?
+        public var liveViews: Int64?
+        public var permalinkUrl: String?
+        public var plannedStartTime: String?
+        public var recommendedEncoderSettings: Meta.Graph.LiveVideoRecommendedEncoderSettings?
+        public var secondsLeft: Int64?
+        public var secureStreamUrl: String?
         public var status: String?
-        public var studyEndDate: String?
-        public var studyStartDate: String?
-        public var studyType: String?
-        public var submitDate: String?
+        public var streamUrl: String?
+        public var targeting: Meta.Graph.LiveVideoTargeting?
+        public var title: String?
+        public var totalViews: String?
+        public var video: Meta.Graph.Indirect<Meta.Graph.AdVideo>?
 
+        @inline(never)
         public init(
-            additionalInfo: String? = nil,
-            brand: String? = nil,
-            clientName: String? = nil,
-            emails: String? = nil,
+            adBreakConfig: Meta.Graph.LiveVideoAdBreakConfig? = nil,
+            adBreakFailureReason: String? = nil,
+            broadcastStartTime: String? = nil,
+            copyright: Meta.Graph.VideoCopyright? = nil,
+            creationTime: String? = nil,
+            dashIngestUrl: String? = nil,
+            dashPreviewUrl: String? = nil,
+            description: String? = nil,
+            embedHtml: JSON? = nil,
+            from: JSON? = nil,
             id: String? = nil,
-            inputIds: [String]? = nil,
-            isExport: Bool? = nil,
-            liftStudy: Meta.Graph.Indirect<Meta.Graph.AdStudy>? = nil,
-            location: String? = nil,
-            matchFileDs: String? = nil,
-            name: String? = nil,
-            partnerDefinedId: String? = nil,
-            partnerHouseholdGraphDatasetId: String? = nil,
+            ingestStreams: [Meta.Graph.LiveVideoInputStream]? = nil,
+            isManualMode: Bool? = nil,
+            isReferenceOnly: Bool? = nil,
+            liveViews: Int64? = nil,
+            permalinkUrl: String? = nil,
+            plannedStartTime: String? = nil,
+            recommendedEncoderSettings: Meta.Graph.LiveVideoRecommendedEncoderSettings? = nil,
+            secondsLeft: Int64? = nil,
+            secureStreamUrl: String? = nil,
             status: String? = nil,
-            studyEndDate: String? = nil,
-            studyStartDate: String? = nil,
-            studyType: String? = nil,
-            submitDate: String? = nil
+            streamUrl: String? = nil,
+            targeting: Meta.Graph.LiveVideoTargeting? = nil,
+            title: String? = nil,
+            totalViews: String? = nil,
+            video: Meta.Graph.Indirect<Meta.Graph.AdVideo>? = nil
         ) {
-            self.additionalInfo = additionalInfo
-            self.brand = brand
-            self.clientName = clientName
-            self.emails = emails
+            self.adBreakConfig = adBreakConfig
+            self.adBreakFailureReason = adBreakFailureReason
+            self.broadcastStartTime = broadcastStartTime
+            self.copyright = copyright
+            self.creationTime = creationTime
+            self.dashIngestUrl = dashIngestUrl
+            self.dashPreviewUrl = dashPreviewUrl
+            self.description = description
+            self.embedHtml = embedHtml
+            self.from = from
             self.id = id
-            self.inputIds = inputIds
-            self.isExport = isExport
-            self.liftStudy = liftStudy
-            self.location = location
-            self.matchFileDs = matchFileDs
-            self.name = name
-            self.partnerDefinedId = partnerDefinedId
-            self.partnerHouseholdGraphDatasetId = partnerHouseholdGraphDatasetId
+            self.ingestStreams = ingestStreams
+            self.isManualMode = isManualMode
+            self.isReferenceOnly = isReferenceOnly
+            self.liveViews = liveViews
+            self.permalinkUrl = permalinkUrl
+            self.plannedStartTime = plannedStartTime
+            self.recommendedEncoderSettings = recommendedEncoderSettings
+            self.secondsLeft = secondsLeft
+            self.secureStreamUrl = secureStreamUrl
             self.status = status
-            self.studyEndDate = studyEndDate
-            self.studyStartDate = studyStartDate
-            self.studyType = studyType
-            self.submitDate = submitDate
+            self.streamUrl = streamUrl
+            self.targeting = targeting
+            self.title = title
+            self.totalViews = totalViews
+            self.video = video
         }
     }
 }

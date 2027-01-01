@@ -21,8 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad.AdCreative {
     public struct Previews: Sendable {
@@ -37,24 +39,24 @@ extension Meta.Graph.Path.Ad.AdCreative {
 
 extension Meta.Graph.Path.Ad.AdCreative.Previews {
     public func get(
-        adFormat: MetaGraphContracts11.Ad.Creative.Previews.Request.GetQuery.AdFormat,
-        creativeFeature: MetaGraphContracts11.Ad.Creative.Previews.Request.GetQuery.CreativeFeature? = nil,
+        adFormat: MetaGraphContracts2.Ad.Creative.Previews.Request.GetQuery.AdFormat,
+        creativeFeature: MetaGraphContracts2.Ad.Creative.Previews.Request.GetQuery.CreativeFeature? = nil,
         dynamicAssetLabel: String? = nil,
-        dynamicCreativeSpec: [String: String]? = nil,
-        dynamicCustomization: [String: String]? = nil,
+        dynamicCreativeSpec: JSON.Text<JSON>? = nil,
+        dynamicCustomization: JSON.Text<JSON>? = nil,
         endDate: String? = nil,
         height: Int64? = nil,
         locale: String? = nil,
         placePageId: Int64? = nil,
-        post: [String: String]? = nil,
-        productItemIds: [String]? = nil,
+        post: JSON.Text<JSON>? = nil,
+        productItemIds: JSON.Text<[String]>? = nil,
         renderType: String? = nil,
         startDate: String? = nil,
         width: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.creative.previews.get(
             adCreativeId: self.adCreativeId,
-            MetaGraphContracts11.Ad.Creative.Previews.Request.GetQuery(
+            MetaGraphContracts2.Ad.Creative.Previews.Request.GetQuery(
                 adFormat: adFormat,
                 creativeFeature: creativeFeature,
                 dynamicAssetLabel: dynamicAssetLabel,

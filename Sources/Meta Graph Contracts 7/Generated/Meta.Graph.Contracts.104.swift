@@ -31,60 +31,96 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts7.Photo {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Likes: Likes.Interface, Sendable {
+    public struct MessengerProfile: MessengerProfile.Interface, Sendable {
         public protocol Interface {
-            func get(photoId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(photoId: String, _ request: MetaGraphContracts7.Photo.Likes.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Photo
+            func get(igUserForIgOnlyApiId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(igUserForIgOnlyApiId: String, _ request: MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request.Create) async throws(Meta.Graph.Failure) -> JSON
+            func delete(igUserForIgOnlyApiId: String, _ query: MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Photo.Likes: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile: HTTP.Interface {}
 
-extension MetaGraphContracts7.Photo.Likes.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.photoId
-        "likes"
+        \.igUserForIgOnlyApiId
+        "messenger_profile"
     }
 }
 
-extension MetaGraphContracts7.Photo.Likes.Create: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.photoId
-        "likes"
-        HTTP.Body.form(MetaGraphContracts7.Photo.Likes.Request.Create.self)
+        \.igUserForIgOnlyApiId
+        "messenger_profile"
+        HTTP.Body.form(MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts7.Photo.Likes {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.igUserForIgOnlyApiId
+        "messenger_profile"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request.DeleteQuery.self).minimum(1, "fields") { $0.fields.elements.count }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Photo.Likes.Request {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var attributionIdV2: String?
-        public var feedbackSource: String?
-        public var nectarModule: String?
-        public var notify: Bool?
-        public var tracking: String?
+        public var iceBreakers: Meta.Graph.Encoded<[JSON]>?
+        public var persistentMenu: Meta.Graph.Encoded<[JSON]>?
 
-        public init(attributionIdV2: String? = nil, feedbackSource: String? = nil, nectarModule: String? = nil, notify: Bool? = nil, tracking: String? = nil) {
-            self.attributionIdV2 = attributionIdV2
-            self.feedbackSource = feedbackSource
-            self.nectarModule = nectarModule
-            self.notify = notify
-            self.tracking = tracking
+        public init(iceBreakers: Meta.Graph.Encoded<[JSON]>? = nil, persistentMenu: Meta.Graph.Encoded<[JSON]>? = nil) {
+            self.iceBreakers = iceBreakers
+            self.persistentMenu = persistentMenu
         }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var fields: Meta.Graph.Joined<MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request.DeleteQuery.FieldsValue>
+
+        public init(fields: Meta.Graph.Joined<MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request.DeleteQuery.FieldsValue>) {
+            self.fields = fields
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request.DeleteQuery.FieldsValue {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request.DeleteQuery {
+    public enum FieldsValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case accountLinkingUrl = "ACCOUNT_LINKING_URL"
+        case commands = "COMMANDS"
+        case description = "DESCRIPTION"
+        case getStarted = "GET_STARTED"
+        case homeUrl = "HOME_URL"
+        case iceBreakers = "ICE_BREAKERS"
+        case persistentMenu = "PERSISTENT_MENU"
+        case platform = "PLATFORM"
+        case subjectToNewEuPrivacyRules = "SUBJECT_TO_NEW_EU_PRIVACY_RULES"
+        case title = "TITLE"
+        case whitelistedDomains = "WHITELISTED_DOMAINS"
     }
 }

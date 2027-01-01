@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_9
+import Meta_Graph_Contracts_10
 
 extension Meta.Graph.Path.ProductItem.ProductItemVideosMetadata {
     public struct VideosMetadata: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.ProductItem.ProductItemVideosMetadata.VideosMetadata {
     public func get(after: String? = nil, before: String? = nil, fields: String? = nil, limit: Int64? = nil, summary: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.productItem.videosMetadata.videosMetadata.get(
             productItemVideosMetadataId: self.productItemVideosMetadataId,
-            MetaGraphContracts9.ProductItem.VideosMetadata.VideosMetadata.Request.GetQuery(after: after, before: before, fields: fields, limit: limit, summary: summary)
+            MetaGraphContracts10.ProductItem.VideosMetadata.VideosMetadata.Request.GetQuery(after: after, before: before, fields: fields, limit: limit, summary: summary)
         )
     }
 }

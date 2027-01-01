@@ -23,19 +23,31 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+public import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct NotificationMessageTokens: Sendable {
+    public struct MessengerProfile: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var notificationMessageTokens: Meta.Graph.Path.Ig.IgUser.NotificationMessageTokens { .init(contract: contract, igUserId: igUserId) }
+    public var messengerProfile: Meta.Graph.Path.Ig.IgUser.MessengerProfile { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.NotificationMessageTokens {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.notificationMessageTokens.get(igUserId: self.igUserId) }
+extension Meta.Graph.Path.Ig.IgUser.MessengerProfile {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.messengerProfile.get(igUserId: self.igUserId) }
+
+    public func create(iceBreakers: Meta.Graph.Encoded<[JSON]>? = nil, persistentMenu: Meta.Graph.Encoded<[JSON]>? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUserMessengerProfile {
+        try await self.contract.ig.user.messengerProfile.create(
+            igUserId: self.igUserId,
+            MetaGraphContracts7.Ig.User.MessengerProfile.Request.Create(iceBreakers: iceBreakers, persistentMenu: persistentMenu)
+        )
+    }
+
+    public func delete(fields: Meta.Graph.Joined<MetaGraphContracts7.Ig.User.MessengerProfile.Request.DeleteQuery.FieldsValue>) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.messengerProfile.delete(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.MessengerProfile.Request.DeleteQuery(fields: fields))
+    }
 }

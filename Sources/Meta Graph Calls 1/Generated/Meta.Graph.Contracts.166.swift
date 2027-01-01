@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Targetingsearch: Sendable {
@@ -41,7 +43,7 @@ extension Meta.Graph.Path.Ad.AdAccount.Targetingsearch {
         q: String,
         allowOnlyFatHeadInterests: Bool? = nil,
         appStore: MetaGraphContracts1.Ad.Account.Targetingsearch.Request.GetQuery.AppStore? = nil,
-        countries: [String]? = nil,
+        countries: JSON.Text<[String]>? = nil,
         isAccountLevelBrandSafetyExclusion: Bool? = nil,
         isAccountLevelEmployerExclusion: Bool? = nil,
         isExclusion: Bool? = nil,
@@ -49,12 +51,12 @@ extension Meta.Graph.Path.Ad.AdAccount.Targetingsearch {
         limitType: MetaGraphContracts1.Ad.Account.Targetingsearch.Request.GetQuery.LimitType? = nil,
         objective: MetaGraphContracts1.Ad.Account.Targetingsearch.Request.GetQuery.Objective? = nil,
         optimizationGoal: MetaGraphContracts1.Ad.Account.Targetingsearch.Request.GetQuery.OptimizationGoal? = nil,
-        promotedObject: [String: String]? = nil,
-        regulatedCategories: [MetaGraphContracts1.Ad.Account.Targetingsearch.Request.GetQuery.RegulatedCategories]? = nil,
-        regulatedCountries: [MetaGraphContracts1.Ad.Account.Targetingsearch.Request.GetQuery.RegulatedCountries]? = nil,
+        promotedObject: JSON.Text<JSON>? = nil,
+        regulatedCategories: JSON.Text<[MetaGraphContracts1.Ad.Account.Targetingsearch.Request.GetQuery.RegulatedCategories]>? = nil,
+        regulatedCountries: JSON.Text<[MetaGraphContracts1.Ad.Account.Targetingsearch.Request.GetQuery.RegulatedCountries]>? = nil,
         sessionId: Int64? = nil,
-        targetingList: [[String: String]]? = nil,
-        whitelistedTypes: [MetaGraphContracts1.Ad.Account.Targetingsearch.Request.GetQuery.WhitelistedTypes]? = nil
+        targetingList: JSON.Text<[JSON]>? = nil,
+        whitelistedTypes: JSON.Text<[MetaGraphContracts1.Ad.Account.Targetingsearch.Request.GetQuery.WhitelistedTypes]>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.targetingsearch.get(
             adAccountId: self.adAccountId,

@@ -23,71 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public struct Media: Sendable {
+    public struct LiveMedia: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public var media: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Media { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
+    public var liveMedia: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.LiveMedia { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Media {
-    public func get(since: String? = nil, until: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.media.get(
-            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Request.GetQuery(since: since, until: until)
-        )
-    }
-
-    public func create(
-        altText: String? = nil,
-        audioConfiguration: String? = nil,
-        audioName: String? = nil,
-        caption: String? = nil,
-        children: [String]? = nil,
-        collaborators: [String]? = nil,
-        coverUrl: String? = nil,
-        imageUrl: String? = nil,
-        isAiGenerated: Bool? = nil,
-        isCarouselItem: Bool? = nil,
-        locationId: String? = nil,
-        mediaType: String? = nil,
-        productTags: [[String: String]]? = nil,
-        shareToFeed: Bool? = nil,
-        thumbOffset: String? = nil,
-        trialParams: [String: String]? = nil,
-        uploadType: String? = nil,
-        userTags: [[String: String]]? = nil,
-        videoUrl: String? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.media.create(
-            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Request.Create(
-                altText: altText,
-                audioConfiguration: audioConfiguration,
-                audioName: audioName,
-                caption: caption,
-                children: children,
-                collaborators: collaborators,
-                coverUrl: coverUrl,
-                imageUrl: imageUrl,
-                isAiGenerated: isAiGenerated,
-                isCarouselItem: isCarouselItem,
-                locationId: locationId,
-                mediaType: mediaType,
-                productTags: productTags,
-                shareToFeed: shareToFeed,
-                thumbOffset: thumbOffset,
-                trialParams: trialParams,
-                uploadType: uploadType,
-                userTags: userTags,
-                videoUrl: videoUrl
-            )
-        )
-    }
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.LiveMedia {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.forIgOnlyApi.liveMedia.get(igUserForIgOnlyApiId: self.igUserForIgOnlyApiId) }
 }

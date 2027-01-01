@@ -31,157 +31,90 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts5.Campaign {
+extension MetaGraphContracts5.Ads.Pixel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Copies: Copies.Interface, Sendable {
+    public struct SharedAccounts: SharedAccounts.Interface, Sendable {
         public protocol Interface {
-            func get(campaignId: String, _ query: MetaGraphContracts5.Campaign.Copies.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(campaignId: String, _ request: MetaGraphContracts5.Campaign.Copies.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Campaign
+            func get(adsPixelId: String, _ query: MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(adsPixelId: String, _ request: MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel
+            func delete(adsPixelId: String, _ query: MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Campaign.Copies: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Pixel.SharedAccounts: HTTP.Interface {}
 
-extension MetaGraphContracts5.Campaign.Copies.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Pixel.SharedAccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.campaignId
-        "copies"
-        HTTP.Query.form(MetaGraphContracts5.Campaign.Copies.Request.GetQuery.self)
+        \.adsPixelId
+        "shared_accounts"
+        HTTP.Query.form(MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts5.Campaign.Copies.Create: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Pixel.SharedAccounts.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.campaignId
-        "copies"
-        HTTP.Body.form(MetaGraphContracts5.Campaign.Copies.Request.Create.self)
+        \.adsPixelId
+        "shared_accounts"
+        HTTP.Body.form(MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts5.Campaign.Copies {
+extension MetaGraphContracts5.Ads.Pixel.SharedAccounts.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.adsPixelId
+        "shared_accounts"
+        HTTP.Query.form(MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.SharedAccounts {
     public enum Request {}
 }
 
-extension MetaGraphContracts5.Campaign.Copies.Request {
+extension MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var datePreset: MetaGraphContracts5.Campaign.Copies.Request.GetQuery.DatePreset?
-        public var effectiveStatus: [MetaGraphContracts5.Campaign.Copies.Request.GetQuery.EffectiveStatus]?
-        public var isCompleted: Bool?
-        public var timeRange: [String: String]?
+        public var business: String
 
-        public init(
-            datePreset: MetaGraphContracts5.Campaign.Copies.Request.GetQuery.DatePreset? = nil,
-            effectiveStatus: [MetaGraphContracts5.Campaign.Copies.Request.GetQuery.EffectiveStatus]? = nil,
-            isCompleted: Bool? = nil,
-            timeRange: [String: String]? = nil
-        ) {
-            self.datePreset = datePreset
-            self.effectiveStatus = effectiveStatus
-            self.isCompleted = isCompleted
-            self.timeRange = timeRange
+        public init(business: String) {
+            self.business = business
         }
     }
 }
 
-extension MetaGraphContracts5.Campaign.Copies.Request {
+extension MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var deepCopy: Bool?
-        public var endTime: String?
-        public var migrateToAdvantagePlus: Bool?
-        public var parameterOverrides: [String: String]?
-        public var renameOptions: [String: String]?
-        public var startTime: String?
-        public var statusOption: MetaGraphContracts5.Campaign.Copies.Request.Create.StatusOption?
+        public var accountId: String
+        public var business: String
 
-        public init(
-            deepCopy: Bool? = nil,
-            endTime: String? = nil,
-            migrateToAdvantagePlus: Bool? = nil,
-            parameterOverrides: [String: String]? = nil,
-            renameOptions: [String: String]? = nil,
-            startTime: String? = nil,
-            statusOption: MetaGraphContracts5.Campaign.Copies.Request.Create.StatusOption? = nil
-        ) {
-            self.deepCopy = deepCopy
-            self.endTime = endTime
-            self.migrateToAdvantagePlus = migrateToAdvantagePlus
-            self.parameterOverrides = parameterOverrides
-            self.renameOptions = renameOptions
-            self.startTime = startTime
-            self.statusOption = statusOption
+        public init(accountId: String, business: String) {
+            self.accountId = accountId
+            self.business = business
         }
     }
 }
 
-extension MetaGraphContracts5.Campaign.Copies.Request.GetQuery.DatePreset {
-    public var description: String { rawValue }
-}
+extension MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var accountId: String
+        public var business: String
 
-extension MetaGraphContracts5.Campaign.Copies.Request.GetQuery.EffectiveStatus {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts5.Campaign.Copies.Request.GetQuery {
-    public enum DatePreset: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case dataMaximum = "data_maximum"
-        case last14D = "last_14d"
-        case last28D = "last_28d"
-        case last30D = "last_30d"
-        case last3D = "last_3d"
-        case last7D = "last_7d"
-        case last90D = "last_90d"
-        case lastMonth = "last_month"
-        case lastQuarter = "last_quarter"
-        case lastWeekMonSun = "last_week_mon_sun"
-        case lastWeekSunSat = "last_week_sun_sat"
-        case lastYear = "last_year"
-        case maximum
-        case thisMonth = "this_month"
-        case thisQuarter = "this_quarter"
-        case thisWeekMonToday = "this_week_mon_today"
-        case thisWeekSunToday = "this_week_sun_today"
-        case thisYear = "this_year"
-        case today
-        case yesterday
-    }
-}
-
-extension MetaGraphContracts5.Campaign.Copies.Request.GetQuery {
-    public enum EffectiveStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case active = "ACTIVE"
-        case adsetPaused = "ADSET_PAUSED"
-        case archived = "ARCHIVED"
-        case campaignPaused = "CAMPAIGN_PAUSED"
-        case deleted = "DELETED"
-        case disapproved = "DISAPPROVED"
-        case inProcess = "IN_PROCESS"
-        case paused = "PAUSED"
-        case pendingBillingInfo = "PENDING_BILLING_INFO"
-        case pendingReview = "PENDING_REVIEW"
-        case preapproved = "PREAPPROVED"
-        case withIssues = "WITH_ISSUES"
-    }
-}
-
-extension MetaGraphContracts5.Campaign.Copies.Request.Create.StatusOption {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts5.Campaign.Copies.Request.Create {
-    public enum StatusOption: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case active = "ACTIVE"
-        case inheritedFromSource = "INHERITED_FROM_SOURCE"
-        case paused = "PAUSED"
+        public init(accountId: String, business: String) {
+            self.accountId = accountId
+            self.business = business
+        }
     }
 }

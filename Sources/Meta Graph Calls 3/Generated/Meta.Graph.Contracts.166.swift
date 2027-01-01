@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_10
+import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct PhoneNumbers: Sendable {
@@ -48,7 +48,7 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.PhoneNumber
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.phoneNumbers.create(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.PhoneNumbers.Request.Create(
+            MetaGraphContracts11.Whats.App.Business.Account.PhoneNumbers.Request.Create(
                 cc: cc,
                 migratePhoneNumber: migratePhoneNumber,
                 phoneNumber: phoneNumber,

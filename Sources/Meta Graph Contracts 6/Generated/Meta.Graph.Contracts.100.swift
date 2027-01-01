@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,110 +33,41 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi {
+extension MetaGraphContracts6.Custom.Audience {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct WelcomeMessageFlows: WelcomeMessageFlows.Interface, Sendable {
+    public struct Ads: Ads.Interface, Sendable {
         public protocol Interface {
-            func get(igUserForIgOnlyApiId: String, _ query: MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(igUserForIgOnlyApiId: String, _ request: MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create) async throws(Meta.Graph.Failure) -> JSON
-            func delete(igUserForIgOnlyApiId: String, _ query: MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(customAudienceId: String, _ query: MetaGraphContracts6.Custom.Audience.Ads.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows: HTTP.Interface {}
+extension MetaGraphContracts6.Custom.Audience.Ads: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Get: HTTP.Operation {
+extension MetaGraphContracts6.Custom.Audience.Ads.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserForIgOnlyApiId
-        "welcome_message_flows"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.GetQuery.self)
+        \.customAudienceId
+        "ads"
+        HTTP.Query.form(MetaGraphContracts6.Custom.Audience.Ads.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igUserForIgOnlyApiId
-        "welcome_message_flows"
-        HTTP.Body.form(MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.igUserForIgOnlyApiId
-        "welcome_message_flows"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows {
+extension MetaGraphContracts6.Custom.Audience.Ads {
     public enum Request {}
 }
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request {
+extension MetaGraphContracts6.Custom.Audience.Ads.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var appId: String?
-        public var flowId: String?
+        public var effectiveStatus: JSON.Text<[String]>?
+        public var status: JSON.Text<[String]>?
 
-        public init(appId: String? = nil, flowId: String? = nil) {
-            self.appId = appId
-            self.flowId = flowId
+        public init(effectiveStatus: JSON.Text<[String]>? = nil, status: JSON.Text<[String]>? = nil) {
+            self.effectiveStatus = effectiveStatus
+            self.status = status
         }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var eligiblePlatforms: [MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create.EligiblePlatforms]?
-        public var flowId: String?
-        public var name: String?
-        public var welcomeMessageFlow: [[String: String]]?
-
-        public init(
-            eligiblePlatforms: [MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create.EligiblePlatforms]? = nil,
-            flowId: String? = nil,
-            name: String? = nil,
-            welcomeMessageFlow: [[String: String]]? = nil
-        ) {
-            self.eligiblePlatforms = eligiblePlatforms
-            self.flowId = flowId
-            self.name = name
-            self.welcomeMessageFlow = welcomeMessageFlow
-        }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var flowId: String?
-
-        public init(flowId: String? = nil) {
-            self.flowId = flowId
-        }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create.EligiblePlatforms {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create {
-    public enum EligiblePlatforms: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case instagram = "INSTAGRAM"
-        case messenger = "MESSENGER"
-        case whatsapp = "WHATSAPP"
     }
 }

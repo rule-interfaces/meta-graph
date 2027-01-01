@@ -31,48 +31,57 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.MyTopProducts.Insights {
+extension MetaGraphContracts7.Ig.Media {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MyTopProducts: MyTopProducts.Interface, Sendable {
+    public struct BrandedContentPartnerPromote: BrandedContentPartnerPromote.Interface, Sendable {
         public protocol Interface {
-            func get(myTopProductsId: String, _ query: MetaGraphContracts7.MyTopProducts.Insights.MyTopProducts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(igMediaId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(
+                igMediaId: String,
+                _ request: MetaGraphContracts7.Ig.Media.BrandedContentPartnerPromote.Request.Create
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.BrandedContentShadowIGUserID
         }
     }
 }
 
-extension MetaGraphContracts7.MyTopProducts.Insights.MyTopProducts: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.Media.BrandedContentPartnerPromote: HTTP.Interface {}
 
-extension MetaGraphContracts7.MyTopProducts.Insights.MyTopProducts.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.Media.BrandedContentPartnerPromote.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.myTopProductsId
-        "insights/my-top-products"
-        HTTP.Query.form(MetaGraphContracts7.MyTopProducts.Insights.MyTopProducts.Request.GetQuery.self)
+        \.igMediaId
+        "branded_content_partner_promote"
     }
 }
 
-extension MetaGraphContracts7.MyTopProducts.Insights.MyTopProducts {
+extension MetaGraphContracts7.Ig.Media.BrandedContentPartnerPromote.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igMediaId
+        "branded_content_partner_promote"
+        HTTP.Body.form(MetaGraphContracts7.Ig.Media.BrandedContentPartnerPromote.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.Media.BrandedContentPartnerPromote {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.MyTopProducts.Insights.MyTopProducts.Request {
+extension MetaGraphContracts7.Ig.Media.BrandedContentPartnerPromote.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var category: String
-        public var country: String?
-        public var datePreset: String?
-        public var entity: String?
-        public var sortBy: String?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var permission: Bool
+        public var sponsorId: Int64
 
-        public init(category: String, country: String? = nil, datePreset: String? = nil, entity: String? = nil, sortBy: String? = nil) {
-            self.category = category
-            self.country = country
-            self.datePreset = datePreset
-            self.entity = entity
-            self.sortBy = sortBy
+        public init(permission: Bool, sponsorId: Int64) {
+            self.permission = permission
+            self.sponsorId = sponsorId
         }
     }
 }

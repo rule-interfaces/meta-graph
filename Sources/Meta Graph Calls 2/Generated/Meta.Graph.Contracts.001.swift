@@ -22,16 +22,31 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_12
+public import Meta_Graph_Contracts_3
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Business {
-    public struct BusinessCatalogAdvertiserInsights: Sendable {
+    public struct BusinessAgreement: Sendable {
         package let contract: MetaGraphContracts.API
-        package let businessCatalogAdvertiserInsightsId: String
+        package let businessAgreementId: String
     }
 }
 
 extension Meta.Graph.Path.Business {
-    public func businessCatalogAdvertiserInsights(_ businessCatalogAdvertiserInsightsId: String) -> Meta.Graph.Path.Business.BusinessCatalogAdvertiserInsights {
-        .init(contract: contract, businessCatalogAdvertiserInsightsId: businessCatalogAdvertiserInsightsId)
+    public func businessAgreement(_ businessAgreementId: String) -> Meta.Graph.Path.Business.BusinessAgreement { .init(contract: contract, businessAgreementId: businessAgreementId) }
+}
+
+extension Meta.Graph.Path.Business.BusinessAgreement {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAgreement { try await self.contract.business.agreement.get(businessAgreementId: self.businessAgreementId) }
+
+    public func update(
+        assetId: Int64? = nil,
+        requestStatus: MetaGraphContracts3.Business.Agreement.Request.Update.RequestStatus? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAgreement {
+        try await self.contract.business.agreement.update(
+            businessAgreementId: self.businessAgreementId,
+            MetaGraphContracts3.Business.Agreement.Request.Update(assetId: assetId, requestStatus: requestStatus)
+        )
     }
 }

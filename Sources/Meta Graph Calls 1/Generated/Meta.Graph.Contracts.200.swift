@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad {
     public struct AdSet: Sendable {
@@ -38,47 +39,47 @@ extension Meta.Graph.Path.Ad {
 
 extension Meta.Graph.Path.Ad.AdSet {
     public func get(
-        amCallTags: [String: String]? = nil,
-        datePreset: MetaGraphContracts11.Ad.Set.Request.GetQuery.DatePreset? = nil,
+        amCallTags: JSON.Text<JSON>? = nil,
+        datePreset: MetaGraphContracts2.Ad.Set.Request.GetQuery.DatePreset? = nil,
         fromAdtable: Bool? = nil,
-        timeRange: [String: String]? = nil
+        timeRange: JSON.Text<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdSet {
         try await self.contract.ad.set.get(
             adSetId: self.adSetId,
-            MetaGraphContracts11.Ad.Set.Request.GetQuery(amCallTags: amCallTags, datePreset: datePreset, fromAdtable: fromAdtable, timeRange: timeRange)
+            MetaGraphContracts2.Ad.Set.Request.GetQuery(amCallTags: amCallTags, datePreset: datePreset, fromAdtable: fromAdtable, timeRange: timeRange)
         )
     }
 
     public func update(
         accountId: String? = nil,
-        adSetGoal: [String: String]? = nil,
-        adlabels: [[String: String]]? = nil,
-        adsetSchedule: [[String: String]]? = nil,
-        attributionSpec: [[String: String]]? = nil,
-        automaticManualState: MetaGraphContracts11.Ad.Set.Request.Update.AutomaticManualState? = nil,
-        bidAdjustments: [String: String]? = nil,
+        adSetGoal: Meta.Graph.Encoded<JSON>? = nil,
+        adlabels: Meta.Graph.Encoded<[JSON]>? = nil,
+        adsetSchedule: Meta.Graph.Encoded<[JSON]>? = nil,
+        attributionSpec: Meta.Graph.Encoded<[JSON]>? = nil,
+        automaticManualState: MetaGraphContracts2.Ad.Set.Request.Update.AutomaticManualState? = nil,
+        bidAdjustments: Meta.Graph.Encoded<JSON>? = nil,
         bidAmount: Int64? = nil,
-        bidConstraints: [String: [String: String]]? = nil,
-        bidStrategy: MetaGraphContracts11.Ad.Set.Request.Update.BidStrategy? = nil,
-        billingEvent: MetaGraphContracts11.Ad.Set.Request.Update.BillingEvent? = nil,
-        budgetScheduleSpecs: [[String: String]]? = nil,
-        campaignAttribution: [String: String]? = nil,
-        campaignSpec: [String: String]? = nil,
-        creativeSequence: [String]? = nil,
-        creativeSequenceRepetitionPattern: MetaGraphContracts11.Ad.Set.Request.Update.CreativeSequenceRepetitionPattern? = nil,
+        bidConstraints: Meta.Graph.Encoded<[String: JSON]>? = nil,
+        bidStrategy: MetaGraphContracts2.Ad.Set.Request.Update.BidStrategy? = nil,
+        billingEvent: MetaGraphContracts2.Ad.Set.Request.Update.BillingEvent? = nil,
+        budgetScheduleSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
+        campaignAttribution: Meta.Graph.Encoded<JSON>? = nil,
+        campaignSpec: Meta.Graph.Encoded<JSON>? = nil,
+        creativeSequence: Meta.Graph.Encoded<[String]>? = nil,
+        creativeSequenceRepetitionPattern: MetaGraphContracts2.Ad.Set.Request.Update.CreativeSequenceRepetitionPattern? = nil,
         dailyBudget: Int64? = nil,
         dailyImps: Int64? = nil,
         dailyMinSpendTarget: Int64? = nil,
         dailySpendCap: Int64? = nil,
         dateFormat: String? = nil,
-        destinationType: MetaGraphContracts11.Ad.Set.Request.Update.DestinationType? = nil,
+        destinationType: MetaGraphContracts2.Ad.Set.Request.Update.DestinationType? = nil,
         dsaBeneficiary: String? = nil,
         dsaPayor: String? = nil,
         endTime: String? = nil,
-        executionOptions: [MetaGraphContracts11.Ad.Set.Request.Update.ExecutionOptions]? = nil,
+        executionOptions: Meta.Graph.Encoded<[MetaGraphContracts2.Ad.Set.Request.Update.ExecutionOptions]>? = nil,
         existingCustomerBudgetPercentage: Int64? = nil,
-        frequencyControlSpecs: [[String: String]]? = nil,
-        fullFunnelExplorationMode: MetaGraphContracts11.Ad.Set.Request.Update.FullFunnelExplorationMode? = nil,
+        frequencyControlSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
+        fullFunnelExplorationMode: MetaGraphContracts2.Ad.Set.Request.Update.FullFunnelExplorationMode? = nil,
         isBaSkipDelayedEligible: Bool? = nil,
         isBudgetScheduleEnabled: Bool? = nil,
         isDcFollowOptimized: Bool? = nil,
@@ -89,37 +90,37 @@ extension Meta.Graph.Path.Ad.AdSet {
         lifetimeImps: Int64? = nil,
         lifetimeMinSpendTarget: Int64? = nil,
         lifetimeSpendCap: Int64? = nil,
-        liveVideoAdCampaignConfig: [String: String]? = nil,
+        liveVideoAdCampaignConfig: Meta.Graph.Encoded<JSON>? = nil,
         maxBudgetSpendPercentage: Int64? = nil,
         minBudgetSpendPercentage: Int64? = nil,
         multiEventConversionAttributionWindowSeconds: Int64? = nil,
-        multiOptimizationGoalWeight: MetaGraphContracts11.Ad.Set.Request.Update.MultiOptimizationGoalWeight? = nil,
+        multiOptimizationGoalWeight: MetaGraphContracts2.Ad.Set.Request.Update.MultiOptimizationGoalWeight? = nil,
         name: String? = nil,
-        optimizationGoal: MetaGraphContracts11.Ad.Set.Request.Update.OptimizationGoal? = nil,
-        optimizationSubEvent: MetaGraphContracts11.Ad.Set.Request.Update.OptimizationSubEvent? = nil,
-        pacingType: [String]? = nil,
-        placementSoftOptOut: [String: String]? = nil,
-        promotedObject: [String: String]? = nil,
+        optimizationGoal: MetaGraphContracts2.Ad.Set.Request.Update.OptimizationGoal? = nil,
+        optimizationSubEvent: MetaGraphContracts2.Ad.Set.Request.Update.OptimizationSubEvent? = nil,
+        pacingType: Meta.Graph.Encoded<[String]>? = nil,
+        placementSoftOptOut: Meta.Graph.Encoded<JSON>? = nil,
+        promotedObject: Meta.Graph.Encoded<JSON>? = nil,
         rbPredictionId: String? = nil,
-        regionalRegulatedCategories: [MetaGraphContracts11.Ad.Set.Request.Update.RegionalRegulatedCategories]? = nil,
-        regionalRegulationIdentities: [String: String]? = nil,
+        regionalRegulatedCategories: Meta.Graph.Encoded<[MetaGraphContracts2.Ad.Set.Request.Update.RegionalRegulatedCategories]>? = nil,
+        regionalRegulationIdentities: Meta.Graph.Encoded<JSON>? = nil,
         relativeValue: Double? = nil,
         rfPredictionId: String? = nil,
         startTime: String? = nil,
-        status: MetaGraphContracts11.Ad.Set.Request.Update.Status? = nil,
-        targeting: Meta.Graph.TargetingForm? = nil,
-        timeBasedAdRotationIdBlocks: [[Int64]]? = nil,
-        timeBasedAdRotationIntervals: [Int64]? = nil,
+        status: MetaGraphContracts2.Ad.Set.Request.Update.Status? = nil,
+        targeting: Meta.Graph.Encoded<Meta.Graph.Targeting>? = nil,
+        timeBasedAdRotationIdBlocks: Meta.Graph.Encoded<[[Int64]]>? = nil,
+        timeBasedAdRotationIntervals: Meta.Graph.Encoded<[Int64]>? = nil,
         timeStart: String? = nil,
         timeStop: String? = nil,
-        trendingTopicsSpec: [String: String]? = nil,
-        tuneForCategory: MetaGraphContracts11.Ad.Set.Request.Update.TuneForCategory? = nil,
+        trendingTopicsSpec: Meta.Graph.Encoded<JSON>? = nil,
+        tuneForCategory: MetaGraphContracts2.Ad.Set.Request.Update.TuneForCategory? = nil,
         valueRuleSetId: String? = nil,
         valueRulesApplied: Bool? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdSet {
         try await self.contract.ad.set.update(
             adSetId: self.adSetId,
-            MetaGraphContracts11.Ad.Set.Request.Update(
+            MetaGraphContracts2.Ad.Set.Request.Update(
                 accountId: accountId,
                 adSetGoal: adSetGoal,
                 adlabels: adlabels,

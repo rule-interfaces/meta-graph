@@ -21,10 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path {
     public struct CampaignStep: Sendable {
@@ -39,27 +39,27 @@ extension Meta.Graph.Path {
 
 extension Meta.Graph.Path.CampaignStep {
     public func get(
-        amCallTags: [String: String]? = nil,
-        datePreset: MetaGraphContracts5.Campaign.Request.GetQuery.DatePreset? = nil,
+        amCallTags: JSON.Text<JSON>? = nil,
+        datePreset: MetaGraphContracts6.Campaign.Request.GetQuery.DatePreset? = nil,
         fromAdtable: Bool? = nil,
-        timeRange: [String: String]? = nil
+        timeRange: JSON.Text<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Campaign {
         try await self.contract.campaign.get(
             campaignId: self.campaignId,
-            MetaGraphContracts5.Campaign.Request.GetQuery(amCallTags: amCallTags, datePreset: datePreset, fromAdtable: fromAdtable, timeRange: timeRange)
+            MetaGraphContracts6.Campaign.Request.GetQuery(amCallTags: amCallTags, datePreset: datePreset, fromAdtable: fromAdtable, timeRange: timeRange)
         )
     }
 
     public func update(
-        adlabels: [[String: String]]? = nil,
-        adsetBidAmounts: [String: String]? = nil,
-        adsetBudgets: [[String: String]]? = nil,
-        bidStrategy: MetaGraphContracts5.Campaign.Request.Update.BidStrategy? = nil,
+        adlabels: Meta.Graph.Encoded<[JSON]>? = nil,
+        adsetBidAmounts: Meta.Graph.Encoded<JSON>? = nil,
+        adsetBudgets: Meta.Graph.Encoded<[JSON]>? = nil,
+        bidStrategy: MetaGraphContracts6.Campaign.Request.Update.BidStrategy? = nil,
         budgetRebalanceFlag: Bool? = nil,
-        budgetScheduleSpecs: [[String: String]]? = nil,
+        budgetScheduleSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
         dailyBudget: Int64? = nil,
-        executionOptions: [MetaGraphContracts5.Campaign.Request.Update.ExecutionOptions]? = nil,
-        frequencyControlSpecs: [[String: String]]? = nil,
+        executionOptions: Meta.Graph.Encoded<[MetaGraphContracts6.Campaign.Request.Update.ExecutionOptions]>? = nil,
+        frequencyControlSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
         isAdsetBudgetSharingEnabled: Bool? = nil,
         isBudgetScheduleEnabled: Bool? = nil,
         isDirectSendCampaign: Bool? = nil,
@@ -68,25 +68,25 @@ extension Meta.Graph.Path.CampaignStep {
         isPcaUnified: Bool? = nil,
         isReelsTrendingAdsEnabled: Bool? = nil,
         isSkadnetworkAttribution: Bool? = nil,
-        iterativeSplitTestConfigs: [[String: String]]? = nil,
+        iterativeSplitTestConfigs: Meta.Graph.Encoded<[JSON]>? = nil,
         lifetimeBudget: Int64? = nil,
         migrateToAdvantagePlus: Bool? = nil,
         name: String? = nil,
-        objective: MetaGraphContracts5.Campaign.Request.Update.Objective? = nil,
-        pacingType: [String]? = nil,
-        promotedObject: [String: String]? = nil,
-        smartPromotionType: MetaGraphContracts5.Campaign.Request.Update.SmartPromotionType? = nil,
-        specialAdCategories: [MetaGraphContracts5.Campaign.Request.Update.SpecialAdCategories]? = nil,
-        specialAdCategory: MetaGraphContracts5.Campaign.Request.Update.SpecialAdCategory? = nil,
-        specialAdCategoryCountry: [MetaGraphContracts5.Campaign.Request.Update.SpecialAdCategoryCountry]? = nil,
+        objective: MetaGraphContracts6.Campaign.Request.Update.Objective? = nil,
+        pacingType: Meta.Graph.Encoded<[String]>? = nil,
+        promotedObject: Meta.Graph.Encoded<JSON>? = nil,
+        smartPromotionType: MetaGraphContracts6.Campaign.Request.Update.SmartPromotionType? = nil,
+        specialAdCategories: Meta.Graph.Encoded<[MetaGraphContracts6.Campaign.Request.Update.SpecialAdCategories]>? = nil,
+        specialAdCategory: MetaGraphContracts6.Campaign.Request.Update.SpecialAdCategory? = nil,
+        specialAdCategoryCountry: Meta.Graph.Encoded<[MetaGraphContracts6.Campaign.Request.Update.SpecialAdCategoryCountry]>? = nil,
         spendCap: Int64? = nil,
         startTime: String? = nil,
-        status: MetaGraphContracts5.Campaign.Request.Update.Status? = nil,
+        status: MetaGraphContracts6.Campaign.Request.Update.Status? = nil,
         stopTime: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Campaign {
         try await self.contract.campaign.update(
             campaignId: self.campaignId,
-            MetaGraphContracts5.Campaign.Request.Update(
+            MetaGraphContracts6.Campaign.Request.Update(
                 adlabels: adlabels,
                 adsetBidAmounts: adsetBidAmounts,
                 adsetBudgets: adsetBudgets,
@@ -125,7 +125,7 @@ extension Meta.Graph.Path.CampaignStep {
 
     public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.campaign.delete(campaignId: self.campaignId) }
 
-    public func adlabels(adlabels: [[String: String]], executionOptions: [String]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.Campaign {
-        try await self.contract.campaign.adlabels(campaignId: self.campaignId, MetaGraphContracts5.Campaign.Request.Adlabels(adlabels: adlabels, executionOptions: executionOptions))
+    public func adlabels(adlabels: Meta.Graph.Encoded<[JSON]>, executionOptions: Meta.Graph.Encoded<[String]>? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.Campaign {
+        try await self.contract.campaign.adlabels(campaignId: self.campaignId, MetaGraphContracts6.Campaign.Request.Adlabels(adlabels: adlabels, executionOptions: executionOptions))
     }
 }

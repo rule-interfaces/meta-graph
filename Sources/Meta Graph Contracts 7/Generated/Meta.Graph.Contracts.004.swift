@@ -29,22 +29,22 @@ public import Interface
 import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Image {
+extension MetaGraphContracts7.Extended.Credit {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ReferenceMatch: ReferenceMatch.Interface, Sendable {
+    public struct Application: Application.Interface, Sendable {
         public protocol Interface {
-            func get(imageReferenceMatchId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ImageReferenceMatch
+            func get(extendedCreditApplicationId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditApplication
         }
     }
 }
 
-extension MetaGraphContracts7.Image.ReferenceMatch: HTTP.Interface {}
+extension MetaGraphContracts7.Extended.Credit.Application: HTTP.Interface {}
 
-extension MetaGraphContracts7.Image.ReferenceMatch.Get: HTTP.Operation {
+extension MetaGraphContracts7.Extended.Credit.Application.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.imageReferenceMatchId
+        \.extendedCreditApplicationId
     }
 }

@@ -26,49 +26,23 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CopyrightReferenceContainer: Hashable, Sendable, JSON.Coded {
-        public var contentType: String?
-        public var copyrightCreationTime: String?
-        public var downloadHdUrl: String?
-        public var durationInSec: Double?
-        public var id: String?
-        public var iswc: String?
-        public var metadata: JSON?
-        public var playableVideoUri: String?
-        public var publishedTime: String?
-        public var thumbnailUrl: String?
-        public var title: String?
-        public var universalContentId: String?
-        public var writerNames: [String]?
+    public struct TargetingGeoLocationCity: Hashable, Sendable, JSON.Coded {
+        public var country: String?
+        public var distanceUnit: String?
+        public var key: String?
+        public var name: String?
+        public var radius: Int64?
+        public var region: String?
+        public var regionId: String?
 
-        public init(
-            contentType: String? = nil,
-            copyrightCreationTime: String? = nil,
-            downloadHdUrl: String? = nil,
-            durationInSec: Double? = nil,
-            id: String? = nil,
-            iswc: String? = nil,
-            metadata: JSON? = nil,
-            playableVideoUri: String? = nil,
-            publishedTime: String? = nil,
-            thumbnailUrl: String? = nil,
-            title: String? = nil,
-            universalContentId: String? = nil,
-            writerNames: [String]? = nil
-        ) {
-            self.contentType = contentType
-            self.copyrightCreationTime = copyrightCreationTime
-            self.downloadHdUrl = downloadHdUrl
-            self.durationInSec = durationInSec
-            self.id = id
-            self.iswc = iswc
-            self.metadata = metadata
-            self.playableVideoUri = playableVideoUri
-            self.publishedTime = publishedTime
-            self.thumbnailUrl = thumbnailUrl
-            self.title = title
-            self.universalContentId = universalContentId
-            self.writerNames = writerNames
+        public init(country: String? = nil, distanceUnit: String? = nil, key: String? = nil, name: String? = nil, radius: Int64? = nil, region: String? = nil, regionId: String? = nil) {
+            self.country = country
+            self.distanceUnit = distanceUnit
+            self.key = key
+            self.name = name
+            self.radius = radius
+            self.region = region
+            self.regionId = regionId
         }
     }
 }

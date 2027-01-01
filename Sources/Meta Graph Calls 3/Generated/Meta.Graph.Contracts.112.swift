@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_9
+import Meta_Graph_Contracts_10
 
 extension Meta.Graph.Path.User.UserPersonalAdAccounts {
     public struct PersonalAdAccounts: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.User.UserPersonalAdAccounts.PersonalAdAccounts {
     public func get(after: String? = nil, before: String? = nil, fields: String? = nil, limit: Int64? = nil, summary: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.user.personalAdAccounts.personalAdAccounts.get(
             userPersonalAdAccountsId: self.userPersonalAdAccountsId,
-            MetaGraphContracts9.User.PersonalAdAccounts.PersonalAdAccounts.Request.GetQuery(after: after, before: before, fields: fields, limit: limit, summary: summary)
+            MetaGraphContracts10.User.PersonalAdAccounts.PersonalAdAccounts.Request.GetQuery(after: after, before: before, fields: fields, limit: limit, summary: summary)
         )
     }
 }

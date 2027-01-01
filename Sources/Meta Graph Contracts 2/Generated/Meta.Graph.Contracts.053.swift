@@ -21,62 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Label {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OwnedApps: OwnedApps.Interface, Sendable {
+    public struct Adcreatives: Adcreatives.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(businessId: String, _ request: MetaGraphContracts2.Business.OwnedApps.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func get(adLabelId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.OwnedApps: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Label.Adcreatives: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.OwnedApps.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Label.Adcreatives.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "owned_apps"
-    }
-}
-
-extension MetaGraphContracts2.Business.OwnedApps.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessId
-        "owned_apps"
-        HTTP.Body.form(MetaGraphContracts2.Business.OwnedApps.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.OwnedApps {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.OwnedApps.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var appId: [String: String]
-
-        public init(appId: [String: String]) {
-            self.appId = appId
-        }
+        \.adLabelId
+        "adcreatives"
     }
 }

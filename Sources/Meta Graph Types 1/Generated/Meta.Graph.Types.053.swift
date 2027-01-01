@@ -26,17 +26,34 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CPASParentCatalogSettings: Hashable, Sendable, JSON.Coded {
-        public var attributionWindows: [String]?
-        public var defaultCurrency: String?
-        public var disableUseAsParentCatalog: Bool?
+    public struct BidSchedule: Hashable, Sendable, JSON.Coded {
+        public var adObjectId: String?
+        public var bidRecurrenceType: String?
+        public var bidTimezone: String?
+        public var bidValue: Int64?
         public var id: String?
+        public var status: String?
+        public var timeEnd: String?
+        public var timeStart: String?
 
-        public init(attributionWindows: [String]? = nil, defaultCurrency: String? = nil, disableUseAsParentCatalog: Bool? = nil, id: String? = nil) {
-            self.attributionWindows = attributionWindows
-            self.defaultCurrency = defaultCurrency
-            self.disableUseAsParentCatalog = disableUseAsParentCatalog
+        public init(
+            adObjectId: String? = nil,
+            bidRecurrenceType: String? = nil,
+            bidTimezone: String? = nil,
+            bidValue: Int64? = nil,
+            id: String? = nil,
+            status: String? = nil,
+            timeEnd: String? = nil,
+            timeStart: String? = nil
+        ) {
+            self.adObjectId = adObjectId
+            self.bidRecurrenceType = bidRecurrenceType
+            self.bidTimezone = bidTimezone
+            self.bidValue = bidValue
             self.id = id
+            self.status = status
+            self.timeEnd = timeEnd
+            self.timeStart = timeStart
         }
     }
 }

@@ -21,47 +21,41 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ProductSetForm: Hashable, Sendable, Form.Coded {
-        public var autoCreationUrl: String?
-        public var filter: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VideoCopyrightRule: Hashable, Sendable, JSON.Coded {
+        public var conditionGroups: [Meta.Graph.VideoCopyrightConditionGroup]?
+        public var copyrights: [String]?
+        public var createdDate: String?
+        public var creator: Meta.Graph.User?
         public var id: String?
-        public var latestMetadata: Meta.Graph.ProductSetMetadataForm?
-        public var liveMetadata: Meta.Graph.ProductSetMetadataForm?
+        public var isInMigration: Bool?
         public var name: String?
-        public var orderingInfo: [Int64]?
-        public var productCatalog: Meta.Graph.ProductCatalogForm?
-        public var productCount: Int64?
-        public var retailerId: String?
+        public var validityStatus: String?
 
         @inline(never)
         public init(
-            autoCreationUrl: String? = nil,
-            filter: String? = nil,
+            conditionGroups: [Meta.Graph.VideoCopyrightConditionGroup]? = nil,
+            copyrights: [String]? = nil,
+            createdDate: String? = nil,
+            creator: Meta.Graph.User? = nil,
             id: String? = nil,
-            latestMetadata: Meta.Graph.ProductSetMetadataForm? = nil,
-            liveMetadata: Meta.Graph.ProductSetMetadataForm? = nil,
+            isInMigration: Bool? = nil,
             name: String? = nil,
-            orderingInfo: [Int64]? = nil,
-            productCatalog: Meta.Graph.ProductCatalogForm? = nil,
-            productCount: Int64? = nil,
-            retailerId: String? = nil
+            validityStatus: String? = nil
         ) {
-            self.autoCreationUrl = autoCreationUrl
-            self.filter = filter
+            self.conditionGroups = conditionGroups
+            self.copyrights = copyrights
+            self.createdDate = createdDate
+            self.creator = creator
             self.id = id
-            self.latestMetadata = latestMetadata
-            self.liveMetadata = liveMetadata
+            self.isInMigration = isInMigration
             self.name = name
-            self.orderingInfo = orderingInfo
-            self.productCatalog = productCatalog
-            self.productCount = productCount
-            self.retailerId = retailerId
+            self.validityStatus = validityStatus
         }
     }
 }

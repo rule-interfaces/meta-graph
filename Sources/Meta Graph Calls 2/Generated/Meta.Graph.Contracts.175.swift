@@ -23,21 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct ContentPublishingLimit: Sendable {
+    public struct ConnectedThreadsUser: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var contentPublishingLimit: Meta.Graph.Path.Ig.IgUser.ContentPublishingLimit { .init(contract: contract, igUserId: igUserId) }
+    public var connectedThreadsUser: Meta.Graph.Path.Ig.IgUser.ConnectedThreadsUser { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.ContentPublishingLimit {
-    public func get(since: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.contentPublishingLimit.get(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.ContentPublishingLimit.Request.GetQuery(since: since))
-    }
+extension Meta.Graph.Path.Ig.IgUser.ConnectedThreadsUser {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.connectedThreadsUser.get(igUserId: self.igUserId) }
 }

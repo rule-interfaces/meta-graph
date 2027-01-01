@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_5
+public import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.CommentStep {
     public struct Reactions: Sendable {
@@ -37,7 +37,7 @@ extension Meta.Graph.Path.CommentStep {
 }
 
 extension Meta.Graph.Path.CommentStep.Reactions {
-    public func get(type: MetaGraphContracts5.Comment.Reactions.Request.GetQuery.TypeValue? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.comment.reactions.get(commentId: self.commentId, MetaGraphContracts5.Comment.Reactions.Request.GetQuery(type: type))
+    public func get(type: MetaGraphContracts6.Comment.Reactions.Request.GetQuery.TypeValue? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.comment.reactions.get(commentId: self.commentId, MetaGraphContracts6.Comment.Reactions.Request.GetQuery(type: type))
     }
 }

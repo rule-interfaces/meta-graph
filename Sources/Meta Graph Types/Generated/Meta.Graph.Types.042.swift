@@ -24,75 +24,28 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CPASCollaborationRequest: Hashable, Sendable, JSON.Coded {
-        public var adAccountId: String?
-        public var adAccountName: String?
-        public var archivedTime: String?
-        public var brands: [String]?
-        public var catalogSegment: Meta.Graph.ProductCatalog?
-        public var collaborativeAdsShareSettings: Meta.Graph.CollaborativeAdsShareSettings?
-        public var contactEmail: String?
-        public var contactFirstName: String?
-        public var contactLastName: String?
-        public var creationTime: String?
+    public struct CPASBusinessSetupConfig: Hashable, Sendable, JSON.Coded {
+        public var acceptedCollabAdsTos: Bool?
+        public var business: Meta.Graph.Business?
+        public var businessCapabilitiesStatus: [[String: String]]?
+        public var capabilitiesComplianceStatus: [[String: JSON]]?
         public var id: String?
-        public var phoneNumber: String?
-        public var receiverBusiness: Meta.Graph.Business?
-        public var requesterAgencyOrBrand: String?
-        public var sellerId: String?
-        public var senderBusiness: Meta.Graph.Business?
-        public var senderClientBusiness: Meta.Graph.Business?
-        public var shopUrl: String?
-        public var source: String?
-        public var status: String?
 
-        @inline(never)
         public init(
-            adAccountId: String? = nil,
-            adAccountName: String? = nil,
-            archivedTime: String? = nil,
-            brands: [String]? = nil,
-            catalogSegment: Meta.Graph.ProductCatalog? = nil,
-            collaborativeAdsShareSettings: Meta.Graph.CollaborativeAdsShareSettings? = nil,
-            contactEmail: String? = nil,
-            contactFirstName: String? = nil,
-            contactLastName: String? = nil,
-            creationTime: String? = nil,
-            id: String? = nil,
-            phoneNumber: String? = nil,
-            receiverBusiness: Meta.Graph.Business? = nil,
-            requesterAgencyOrBrand: String? = nil,
-            sellerId: String? = nil,
-            senderBusiness: Meta.Graph.Business? = nil,
-            senderClientBusiness: Meta.Graph.Business? = nil,
-            shopUrl: String? = nil,
-            source: String? = nil,
-            status: String? = nil
+            acceptedCollabAdsTos: Bool? = nil,
+            business: Meta.Graph.Business? = nil,
+            businessCapabilitiesStatus: [[String: String]]? = nil,
+            capabilitiesComplianceStatus: [[String: JSON]]? = nil,
+            id: String? = nil
         ) {
-            self.adAccountId = adAccountId
-            self.adAccountName = adAccountName
-            self.archivedTime = archivedTime
-            self.brands = brands
-            self.catalogSegment = catalogSegment
-            self.collaborativeAdsShareSettings = collaborativeAdsShareSettings
-            self.contactEmail = contactEmail
-            self.contactFirstName = contactFirstName
-            self.contactLastName = contactLastName
-            self.creationTime = creationTime
+            self.acceptedCollabAdsTos = acceptedCollabAdsTos
+            self.business = business
+            self.businessCapabilitiesStatus = businessCapabilitiesStatus
+            self.capabilitiesComplianceStatus = capabilitiesComplianceStatus
             self.id = id
-            self.phoneNumber = phoneNumber
-            self.receiverBusiness = receiverBusiness
-            self.requesterAgencyOrBrand = requesterAgencyOrBrand
-            self.sellerId = sellerId
-            self.senderBusiness = senderBusiness
-            self.senderClientBusiness = senderClientBusiness
-            self.shopUrl = shopUrl
-            self.source = source
-            self.status = status
         }
     }
 }

@@ -26,52 +26,37 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdToplineDetail: Hashable, Sendable, JSON.Coded {
-        public var activeStatus: Int64?
-        public var adAccountId: String?
-        public var flightEndDate: String?
-        public var flightStartDate: String?
+    public struct AdPlacement: Hashable, Sendable, JSON.Coded {
+        public var bundleId: String?
+        public var displayFormat: String?
+        public var externalPlacementId: String?
+        public var googleDisplayFormat: String?
         public var id: String?
-        public var ioNumber: Int64?
-        public var lineNumber: Int64?
-        public var price: Double?
-        public var quantity: Double?
-        public var sfDetailLineId: String?
-        public var sublineId: String?
-        public var targets: String?
-        public var timeCreated: String?
-        public var timeUpdated: String?
+        public var name: String?
+        public var placementGroup: JSON?
+        public var platform: String?
+        public var status: String?
 
         public init(
-            activeStatus: Int64? = nil,
-            adAccountId: String? = nil,
-            flightEndDate: String? = nil,
-            flightStartDate: String? = nil,
+            bundleId: String? = nil,
+            displayFormat: String? = nil,
+            externalPlacementId: String? = nil,
+            googleDisplayFormat: String? = nil,
             id: String? = nil,
-            ioNumber: Int64? = nil,
-            lineNumber: Int64? = nil,
-            price: Double? = nil,
-            quantity: Double? = nil,
-            sfDetailLineId: String? = nil,
-            sublineId: String? = nil,
-            targets: String? = nil,
-            timeCreated: String? = nil,
-            timeUpdated: String? = nil
+            name: String? = nil,
+            placementGroup: JSON? = nil,
+            platform: String? = nil,
+            status: String? = nil
         ) {
-            self.activeStatus = activeStatus
-            self.adAccountId = adAccountId
-            self.flightEndDate = flightEndDate
-            self.flightStartDate = flightStartDate
+            self.bundleId = bundleId
+            self.displayFormat = displayFormat
+            self.externalPlacementId = externalPlacementId
+            self.googleDisplayFormat = googleDisplayFormat
             self.id = id
-            self.ioNumber = ioNumber
-            self.lineNumber = lineNumber
-            self.price = price
-            self.quantity = quantity
-            self.sfDetailLineId = sfDetailLineId
-            self.sublineId = sublineId
-            self.targets = targets
-            self.timeCreated = timeCreated
-            self.timeUpdated = timeUpdated
+            self.name = name
+            self.placementGroup = placementGroup
+            self.platform = platform
+            self.status = status
         }
     }
 }

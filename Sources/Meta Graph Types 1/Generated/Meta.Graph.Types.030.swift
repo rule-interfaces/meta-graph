@@ -26,58 +26,115 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsReportBuilderExportCore: Hashable, Sendable, JSON.Coded {
-        public var asyncPercentCompletion: Int64?
-        public var asyncReportUrl: String?
-        public var asyncStatus: String?
-        public var clientCreationValue: String?
-        public var expiryTime: String?
-        public var exportDownloadTime: String?
-        public var exportFormat: String?
-        public var exportName: String?
-        public var exportType: String?
-        public var hasSeen: Bool?
+    public struct AdTopline: Hashable, Sendable, JSON.Coded {
+        public var accountId: String?
+        public var clientApprovalDate: String?
+        public var createdBy: String?
+        public var createdDate: String?
+        public var description: String?
+        public var flightEndDate: String?
+        public var flightStartDate: String?
+        public var funcCapAmount: String?
+        public var funcCapAmountWithOffset: String?
+        public var funcLineAmount: String?
+        public var funcLineAmountWithOffset: String?
+        public var funcPrice: String?
+        public var funcPriceWithOffset: String?
+        public var gender: String?
         public var id: String?
-        public var isSharing: Bool?
-        public var linkSharingExpirationTime: String?
-        public var linkSharingUri: String?
-        public var timeCompleted: String?
-        public var timeStart: String?
+        public var impressions: Int64?
+        public var ioNumber: Int64?
+        public var isBonusLine: Int64?
+        public var keywords: String?
+        public var lastUpdatedBy: String?
+        public var lastUpdatedDate: String?
+        public var lineNumber: Int64?
+        public var linePosition: Int64?
+        public var lineType: String?
+        public var location: String?
+        public var maxAge: String?
+        public var maxBudget: String?
+        public var minAge: String?
+        public var pricePerTrp: String?
+        public var productType: String?
+        public var revAssuranceApprovalDate: String?
+        public var targets: String?
+        public var trpUpdatedTime: Int64?
+        public var trpValue: String?
+        public var uom: String?
 
         public init(
-            asyncPercentCompletion: Int64? = nil,
-            asyncReportUrl: String? = nil,
-            asyncStatus: String? = nil,
-            clientCreationValue: String? = nil,
-            expiryTime: String? = nil,
-            exportDownloadTime: String? = nil,
-            exportFormat: String? = nil,
-            exportName: String? = nil,
-            exportType: String? = nil,
-            hasSeen: Bool? = nil,
+            accountId: String? = nil,
+            clientApprovalDate: String? = nil,
+            createdBy: String? = nil,
+            createdDate: String? = nil,
+            description: String? = nil,
+            flightEndDate: String? = nil,
+            flightStartDate: String? = nil,
+            funcCapAmount: String? = nil,
+            funcCapAmountWithOffset: String? = nil,
+            funcLineAmount: String? = nil,
+            funcLineAmountWithOffset: String? = nil,
+            funcPrice: String? = nil,
+            funcPriceWithOffset: String? = nil,
+            gender: String? = nil,
             id: String? = nil,
-            isSharing: Bool? = nil,
-            linkSharingExpirationTime: String? = nil,
-            linkSharingUri: String? = nil,
-            timeCompleted: String? = nil,
-            timeStart: String? = nil
+            impressions: Int64? = nil,
+            ioNumber: Int64? = nil,
+            isBonusLine: Int64? = nil,
+            keywords: String? = nil,
+            lastUpdatedBy: String? = nil,
+            lastUpdatedDate: String? = nil,
+            lineNumber: Int64? = nil,
+            linePosition: Int64? = nil,
+            lineType: String? = nil,
+            location: String? = nil,
+            maxAge: String? = nil,
+            maxBudget: String? = nil,
+            minAge: String? = nil,
+            pricePerTrp: String? = nil,
+            productType: String? = nil,
+            revAssuranceApprovalDate: String? = nil,
+            targets: String? = nil,
+            trpUpdatedTime: Int64? = nil,
+            trpValue: String? = nil,
+            uom: String? = nil
         ) {
-            self.asyncPercentCompletion = asyncPercentCompletion
-            self.asyncReportUrl = asyncReportUrl
-            self.asyncStatus = asyncStatus
-            self.clientCreationValue = clientCreationValue
-            self.expiryTime = expiryTime
-            self.exportDownloadTime = exportDownloadTime
-            self.exportFormat = exportFormat
-            self.exportName = exportName
-            self.exportType = exportType
-            self.hasSeen = hasSeen
+            self.accountId = accountId
+            self.clientApprovalDate = clientApprovalDate
+            self.createdBy = createdBy
+            self.createdDate = createdDate
+            self.description = description
+            self.flightEndDate = flightEndDate
+            self.flightStartDate = flightStartDate
+            self.funcCapAmount = funcCapAmount
+            self.funcCapAmountWithOffset = funcCapAmountWithOffset
+            self.funcLineAmount = funcLineAmount
+            self.funcLineAmountWithOffset = funcLineAmountWithOffset
+            self.funcPrice = funcPrice
+            self.funcPriceWithOffset = funcPriceWithOffset
+            self.gender = gender
             self.id = id
-            self.isSharing = isSharing
-            self.linkSharingExpirationTime = linkSharingExpirationTime
-            self.linkSharingUri = linkSharingUri
-            self.timeCompleted = timeCompleted
-            self.timeStart = timeStart
+            self.impressions = impressions
+            self.ioNumber = ioNumber
+            self.isBonusLine = isBonusLine
+            self.keywords = keywords
+            self.lastUpdatedBy = lastUpdatedBy
+            self.lastUpdatedDate = lastUpdatedDate
+            self.lineNumber = lineNumber
+            self.linePosition = linePosition
+            self.lineType = lineType
+            self.location = location
+            self.maxAge = maxAge
+            self.maxBudget = maxBudget
+            self.minAge = minAge
+            self.pricePerTrp = pricePerTrp
+            self.productType = productType
+            self.revAssuranceApprovalDate = revAssuranceApprovalDate
+            self.targets = targets
+            self.trpUpdatedTime = trpUpdatedTime
+            self.trpValue = trpValue
+            self.uom = uom
         }
     }
 }

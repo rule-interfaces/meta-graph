@@ -21,76 +21,41 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business.ClientProductCatalogs {
+extension MetaGraphContracts2.Ad.Async {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ClientProductCatalogs: ClientProductCatalogs.Interface, Sendable {
+    public struct RequestNode: RequestNode.Interface, Sendable {
         public protocol Interface {
-            func get(
-                businessClientProductCatalogsId: String,
-                _ query: MetaGraphContracts2.Business.ClientProductCatalogs.ClientProductCatalogs.Request.GetQuery
-            ) async throws(Meta.Graph.Failure) -> JSON
+            func get(adAsyncRequestId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAsyncRequest
+            func delete(adAsyncRequestId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.ClientProductCatalogs.ClientProductCatalogs: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Async.RequestNode: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.ClientProductCatalogs.ClientProductCatalogs.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Async.RequestNode.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessClientProductCatalogsId
-        "client_product_catalogs"
-        HTTP.Query.form(MetaGraphContracts2.Business.ClientProductCatalogs.ClientProductCatalogs.Request.GetQuery.self)
+        \.adAsyncRequestId
     }
 }
 
-extension MetaGraphContracts2.Business.ClientProductCatalogs.ClientProductCatalogs {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.ClientProductCatalogs.ClientProductCatalogs.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var dateFormat: String?
-        public var fields: String?
-        public var filtering: String?
-        public var limit: Int64?
-        public var sort: String?
-        public var summary: String?
-
-        public init(
-            after: String? = nil,
-            before: String? = nil,
-            dateFormat: String? = nil,
-            fields: String? = nil,
-            filtering: String? = nil,
-            limit: Int64? = nil,
-            sort: String? = nil,
-            summary: String? = nil
-        ) {
-            self.after = after
-            self.before = before
-            self.dateFormat = dateFormat
-            self.fields = fields
-            self.filtering = filtering
-            self.limit = limit
-            self.sort = sort
-            self.summary = summary
-        }
+extension MetaGraphContracts2.Ad.Async.RequestNode.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.adAsyncRequestId
     }
 }

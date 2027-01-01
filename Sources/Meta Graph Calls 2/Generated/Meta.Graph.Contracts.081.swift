@@ -23,19 +23,21 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public struct SharedAccountInfo: Sendable {
+    public struct Sessions: Sendable {
         package let contract: MetaGraphContracts.API
         package let customAudienceId: String
     }
 }
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public var sharedAccountInfo: Meta.Graph.Path.Custom.CustomAudience.SharedAccountInfo { .init(contract: contract, customAudienceId: customAudienceId) }
+    public var sessions: Meta.Graph.Path.Custom.CustomAudience.Sessions { .init(contract: contract, customAudienceId: customAudienceId) }
 }
 
-extension Meta.Graph.Path.Custom.CustomAudience.SharedAccountInfo {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.custom.audience.sharedAccountInfo.get(customAudienceId: self.customAudienceId) }
+extension Meta.Graph.Path.Custom.CustomAudience.Sessions {
+    public func get(sessionId: Int64? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.custom.audience.sessions.get(customAudienceId: self.customAudienceId, MetaGraphContracts6.Custom.Audience.Sessions.Request.GetQuery(sessionId: sessionId))
+    }
 }

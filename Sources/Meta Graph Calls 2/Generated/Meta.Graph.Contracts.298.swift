@@ -24,11 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Page {
-    public struct UserMessageThreadLabel: Sendable {
+    public struct UpcomingChange: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Page {
-    public var userMessageThreadLabel: Meta.Graph.Path.Page.UserMessageThreadLabel { .init(contract: contract) }
+    public var upcomingChange: Meta.Graph.Path.Page.UpcomingChange { .init(contract: contract) }
 }

@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,111 +33,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.Media {
+extension MetaGraphContracts6.Canvas {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Insights: Insights.Interface, Sendable {
+    public struct Previews: Previews.Interface, Sendable {
         public protocol Interface {
-            func get(igMediaId: String, _ query: MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(canvasId: String, _ query: MetaGraphContracts6.Canvas.Previews.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.Media.Insights: HTTP.Interface {}
+extension MetaGraphContracts6.Canvas.Previews: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.Media.Insights.Get: HTTP.Operation {
+extension MetaGraphContracts6.Canvas.Previews.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igMediaId
-        "insights"
-        HTTP.Query.form(MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery.self)
+        \.canvasId
+        "previews"
+        HTTP.Query.form(MetaGraphContracts6.Canvas.Previews.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts6.Ig.Media.Insights {
+extension MetaGraphContracts6.Canvas.Previews {
     public enum Request {}
 }
 
-extension MetaGraphContracts6.Ig.Media.Insights.Request {
+extension MetaGraphContracts6.Canvas.Previews.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var metric: [MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery.Metric]
-        public var breakdown: [MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery.Breakdown]?
-        public var period: [MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery.Period]?
+        public var userIds: JSON.Text<[Int64]>?
 
-        public init(
-            metric: [MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery.Metric],
-            breakdown: [MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery.Breakdown]? = nil,
-            period: [MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery.Period]? = nil
-        ) {
-            self.metric = metric
-            self.breakdown = breakdown
-            self.period = period
+        public init(userIds: JSON.Text<[Int64]>? = nil) {
+            self.userIds = userIds
         }
-    }
-}
-
-extension MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery.Breakdown {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery.Metric {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery.Period {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery {
-    public enum Breakdown: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case actionType = "action_type"
-        case followType = "follow_type"
-        case storyNavigationActionType = "story_navigation_action_type"
-        case surfaceType = "surface_type"
-    }
-}
-
-extension MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery {
-    public enum Metric: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case combinedFollows = "combined_follows"
-        case combinedViews = "combined_views"
-        case comments
-        case crosspostedViews = "crossposted_views"
-        case facebookViews = "facebook_views"
-        case follows
-        case igReelsAvgWatchTime = "ig_reels_avg_watch_time"
-        case igReelsVideoViewTotalTime = "ig_reels_video_view_total_time"
-        case impressions
-        case likes
-        case linkClicks = "link_clicks"
-        case navigation
-        case profileActivity = "profile_activity"
-        case profileVisits = "profile_visits"
-        case reach
-        case reelsSkipRate = "reels_skip_rate"
-        case replies
-        case reposts
-        case saved
-        case shares
-        case totalComments = "total_comments"
-        case totalInteractions = "total_interactions"
-        case totalLikes = "total_likes"
-        case totalViewers = "total_viewers"
-        case totalViews = "total_views"
-        case viewers
-        case views
-    }
-}
-
-extension MetaGraphContracts6.Ig.Media.Insights.Request.GetQuery {
-    public enum Period: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case day
-        case days28 = "days_28"
-        case lifetime
-        case month
-        case totalOverRange = "total_over_range"
-        case week
     }
 }

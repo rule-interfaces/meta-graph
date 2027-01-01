@@ -21,22 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
-public import Meta_Graph_Types_1
+public import Meta_Graph_Contracts_4
 
 extension Meta.Graph.Path.Business {
-    public struct BusinessTag: Sendable {
+    public struct BusinessRoleRequest: Sendable {
         package let contract: MetaGraphContracts.API
-        package let businessTagId: String
+        package let businessRoleRequestId: String
     }
 }
 
 extension Meta.Graph.Path.Business {
-    public func businessTag(_ businessTagId: String) -> Meta.Graph.Path.Business.BusinessTag { .init(contract: contract, businessTagId: businessTagId) }
+    public func businessRoleRequest(_ businessRoleRequestId: String) -> Meta.Graph.Path.Business.BusinessRoleRequest { .init(contract: contract, businessRoleRequestId: businessRoleRequestId) }
 }
 
-extension Meta.Graph.Path.Business.BusinessTag {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessTag { try await self.contract.business.tag.get(businessTagId: self.businessTagId) }
+extension Meta.Graph.Path.Business.BusinessRoleRequest {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessRoleRequest { try await self.contract.business.roleRequest.get(businessRoleRequestId: self.businessRoleRequestId) }
+
+    public func update(
+        role: MetaGraphContracts4.Business.RoleRequest.Request.Update.Role? = nil,
+        tasks: Meta.Graph.Encoded<[MetaGraphContracts4.Business.RoleRequest.Request.Update.Tasks]>? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessRoleRequest {
+        try await self.contract.business.roleRequest.update(businessRoleRequestId: self.businessRoleRequestId, MetaGraphContracts4.Business.RoleRequest.Request.Update(role: role, tasks: tasks))
+    }
+
+    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.business.roleRequest.delete(businessRoleRequestId: self.businessRoleRequestId) }
 }

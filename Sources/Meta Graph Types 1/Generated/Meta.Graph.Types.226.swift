@@ -26,77 +26,21 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdRuleFilters: Hashable, Sendable, JSON.Coded {
-        public var field: String?
-        public var `operator`: Meta.Graph.AdRuleFilters.Operator?
-        public var value: JSON?
+    public struct Privacy: Hashable, Sendable, JSON.Coded {
+        public var allow: String?
+        public var deny: String?
+        public var description: String?
+        public var friends: String?
+        public var networks: String?
+        public var value: String?
 
-        public init(field: String? = nil, operator: Meta.Graph.AdRuleFilters.Operator? = nil, value: JSON? = nil) {
-            self.field = field
-            self.`operator` = `operator`
+        public init(allow: String? = nil, deny: String? = nil, description: String? = nil, friends: String? = nil, networks: String? = nil, value: String? = nil) {
+            self.allow = allow
+            self.deny = deny
+            self.description = description
+            self.friends = friends
+            self.networks = networks
             self.value = value
         }
-    }
-}
-
-extension Meta.Graph.AdRuleFilters.Operator {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ALL": .all
-            case "ANY": .any
-            case "CONTAIN": .contain
-            case "EQUAL": .equal
-            case "GREATER_THAN": .greaterThan
-            case "IN": .`in`
-            case "IN_RANGE": .inRange
-            case "LESS_THAN": .lessThan
-            case "NONE": .none
-            case "NOT_CONTAIN": .notContain
-            case "NOT_EQUAL": .notEqual
-            case "NOT_IN": .notIn
-            case "NOT_IN_RANGE": .notInRange
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .all: "ALL"
-        case .any: "ANY"
-        case .contain: "CONTAIN"
-        case .equal: "EQUAL"
-        case .greaterThan: "GREATER_THAN"
-        case .`in`: "IN"
-        case .inRange: "IN_RANGE"
-        case .lessThan: "LESS_THAN"
-        case .none: "NONE"
-        case .notContain: "NOT_CONTAIN"
-        case .notEqual: "NOT_EQUAL"
-        case .notIn: "NOT_IN"
-        case .notInRange: "NOT_IN_RANGE"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Meta.Graph.AdRuleFilters {
-    public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case all
-        case any
-        case contain
-        case equal
-        case greaterThan
-        case `in`
-        case inRange
-        case lessThan
-        case none
-        case notContain
-        case notEqual
-        case notIn
-        case notInRange
-        case other(String)
     }
 }

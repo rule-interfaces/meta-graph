@@ -21,19 +21,79 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts9.Third.Party {
+extension MetaGraphContracts9.ProductFeed.ArticlesAndPublications {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Partner: Partner.Interface, Sendable {
+    public struct ArticlesAndPublications: ArticlesAndPublications.Interface, Sendable {
         public protocol Interface {
-            var liftRequest: MetaGraphContracts9.Third.Party.Partner.LiftRequest { get }
-            var panel: MetaGraphContracts9.Third.Party.Partner.Panel { get }
-            var viewabilityRequest: MetaGraphContracts9.Third.Party.Partner.ViewabilityRequest { get }
+            func get(
+                productFeedArticlesAndPublicationsId: String,
+                _ query: MetaGraphContracts9.ProductFeed.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery
+            ) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.Third.Party.Partner: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.ArticlesAndPublications.ArticlesAndPublications: HTTP.Interface {}
+
+extension MetaGraphContracts9.ProductFeed.ArticlesAndPublications.ArticlesAndPublications.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.productFeedArticlesAndPublicationsId
+        "articles_and_publications"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.ArticlesAndPublications.ArticlesAndPublications {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductFeed.ArticlesAndPublications.ArticlesAndPublications.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var displayFormat: MetaGraphContracts9.ProductFeed.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery.DisplayFormat?
+        public var limit: Int64?
+        public var summary: Bool?
+
+        public init(
+            after: String? = nil,
+            before: String? = nil,
+            displayFormat: MetaGraphContracts9.ProductFeed.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery.DisplayFormat? = nil,
+            limit: Int64? = nil,
+            summary: Bool? = nil
+        ) {
+            self.after = after
+            self.before = before
+            self.displayFormat = displayFormat
+            self.limit = limit
+            self.summary = summary
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery.DisplayFormat {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductFeed.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery {
+    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case carouselAd = "CAROUSEL_AD"
+        case shopsPdp = "SHOPS_PDP"
+        case singleAd = "SINGLE_AD"
+    }
+}

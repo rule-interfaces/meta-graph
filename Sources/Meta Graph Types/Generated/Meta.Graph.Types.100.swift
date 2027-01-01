@@ -24,22 +24,86 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WoodhengePurchasedPAYGReceipt: Hashable, Sendable, JSON.Coded {
+    public struct LeadgenForm: Hashable, Sendable, JSON.Coded {
+        public var allowOrganicLead: Bool?
+        public var blockDisplayForNonTargetedViewer: Bool?
+        public var contextCard: Meta.Graph.LeadGenContextCard?
+        public var createdTime: String?
+        public var creator: Meta.Graph.User?
+        public var expiredLeadsCount: Int64?
+        public var followUpActionText: String?
+        public var followUpActionUrl: String?
         public var id: String?
-        public var numberOfSubscriptionsPurchased: Int64?
-        public var purchaseTime: String?
-        public var user: Meta.Graph.User?
+        public var isOptimizedForQuality: Bool?
+        public var leadsCount: Int64?
+        public var legalContent: Meta.Graph.LeadGenLegalContent?
+        public var locale: String?
+        public var name: String?
+        public var organicLeadsCount: Int64?
+        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
+        public var pageId: String?
+        public var phoneOtpVerificationType: String?
+        public var privacyPolicyUrl: String?
+        public var questionPageCustomHeadline: String?
+        public var questions: [Meta.Graph.LeadGenQuestion]?
+        public var status: String?
+        public var thankYouPage: Meta.Graph.LeadGenThankYouPage?
+        public var trackingParameters: [[String: String]]?
 
         @inline(never)
-        public init(id: String? = nil, numberOfSubscriptionsPurchased: Int64? = nil, purchaseTime: String? = nil, user: Meta.Graph.User? = nil) {
+        public init(
+            allowOrganicLead: Bool? = nil,
+            blockDisplayForNonTargetedViewer: Bool? = nil,
+            contextCard: Meta.Graph.LeadGenContextCard? = nil,
+            createdTime: String? = nil,
+            creator: Meta.Graph.User? = nil,
+            expiredLeadsCount: Int64? = nil,
+            followUpActionText: String? = nil,
+            followUpActionUrl: String? = nil,
+            id: String? = nil,
+            isOptimizedForQuality: Bool? = nil,
+            leadsCount: Int64? = nil,
+            legalContent: Meta.Graph.LeadGenLegalContent? = nil,
+            locale: String? = nil,
+            name: String? = nil,
+            organicLeadsCount: Int64? = nil,
+            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
+            pageId: String? = nil,
+            phoneOtpVerificationType: String? = nil,
+            privacyPolicyUrl: String? = nil,
+            questionPageCustomHeadline: String? = nil,
+            questions: [Meta.Graph.LeadGenQuestion]? = nil,
+            status: String? = nil,
+            thankYouPage: Meta.Graph.LeadGenThankYouPage? = nil,
+            trackingParameters: [[String: String]]? = nil
+        ) {
+            self.allowOrganicLead = allowOrganicLead
+            self.blockDisplayForNonTargetedViewer = blockDisplayForNonTargetedViewer
+            self.contextCard = contextCard
+            self.createdTime = createdTime
+            self.creator = creator
+            self.expiredLeadsCount = expiredLeadsCount
+            self.followUpActionText = followUpActionText
+            self.followUpActionUrl = followUpActionUrl
             self.id = id
-            self.numberOfSubscriptionsPurchased = numberOfSubscriptionsPurchased
-            self.purchaseTime = purchaseTime
-            self.user = user
+            self.isOptimizedForQuality = isOptimizedForQuality
+            self.leadsCount = leadsCount
+            self.legalContent = legalContent
+            self.locale = locale
+            self.name = name
+            self.organicLeadsCount = organicLeadsCount
+            self.page = page
+            self.pageId = pageId
+            self.phoneOtpVerificationType = phoneOtpVerificationType
+            self.privacyPolicyUrl = privacyPolicyUrl
+            self.questionPageCustomHeadline = questionPageCustomHeadline
+            self.questions = questions
+            self.status = status
+            self.thankYouPage = thankYouPage
+            self.trackingParameters = trackingParameters
         }
     }
 }

@@ -24,69 +24,59 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Robot: Hashable, Sendable, JSON.Coded {
-        public var bringupVars: [[String: String]]?
-        public var configurations: [[String: String]]?
-        public var dataCenter: String?
-        public var fwImage: String?
+    public struct ImageCopyright: Hashable, Sendable, JSON.Coded {
+        public var artist: String?
+        public var copyrightMonitoringStatus: String?
+        public var creationTime: String?
+        public var creator: String?
+        public var customId: String?
+        public var description: String?
+        public var filename: String?
         public var id: String?
-        public var initPos: [[String: Double]]?
-        public var lastPos: [[String: Double]]?
-        public var meetupLinkHash: String?
-        public var releaseImage: String?
-        public var robotNotes: String?
-        public var suite: String?
-        public var targetFwImage: String?
-        public var targetFwImageUri: String?
-        public var targetMapImageUri: String?
-        public var targetOsImageUri: String?
-        public var targetReleaseImage: String?
-        public var targetSwImageUri: String?
-        public var user: Meta.Graph.User?
+        public var image: Meta.Graph.Photo?
+        public var matchesCount: Int64?
+        public var originalContentCreationDate: String?
+        public var ownershipCountries: Meta.Graph.VideoCopyrightGeoGate?
+        public var tags: [String]?
+        public var title: String?
+        public var updateTime: String?
 
         @inline(never)
         public init(
-            bringupVars: [[String: String]]? = nil,
-            configurations: [[String: String]]? = nil,
-            dataCenter: String? = nil,
-            fwImage: String? = nil,
+            artist: String? = nil,
+            copyrightMonitoringStatus: String? = nil,
+            creationTime: String? = nil,
+            creator: String? = nil,
+            customId: String? = nil,
+            description: String? = nil,
+            filename: String? = nil,
             id: String? = nil,
-            initPos: [[String: Double]]? = nil,
-            lastPos: [[String: Double]]? = nil,
-            meetupLinkHash: String? = nil,
-            releaseImage: String? = nil,
-            robotNotes: String? = nil,
-            suite: String? = nil,
-            targetFwImage: String? = nil,
-            targetFwImageUri: String? = nil,
-            targetMapImageUri: String? = nil,
-            targetOsImageUri: String? = nil,
-            targetReleaseImage: String? = nil,
-            targetSwImageUri: String? = nil,
-            user: Meta.Graph.User? = nil
+            image: Meta.Graph.Photo? = nil,
+            matchesCount: Int64? = nil,
+            originalContentCreationDate: String? = nil,
+            ownershipCountries: Meta.Graph.VideoCopyrightGeoGate? = nil,
+            tags: [String]? = nil,
+            title: String? = nil,
+            updateTime: String? = nil
         ) {
-            self.bringupVars = bringupVars
-            self.configurations = configurations
-            self.dataCenter = dataCenter
-            self.fwImage = fwImage
+            self.artist = artist
+            self.copyrightMonitoringStatus = copyrightMonitoringStatus
+            self.creationTime = creationTime
+            self.creator = creator
+            self.customId = customId
+            self.description = description
+            self.filename = filename
             self.id = id
-            self.initPos = initPos
-            self.lastPos = lastPos
-            self.meetupLinkHash = meetupLinkHash
-            self.releaseImage = releaseImage
-            self.robotNotes = robotNotes
-            self.suite = suite
-            self.targetFwImage = targetFwImage
-            self.targetFwImageUri = targetFwImageUri
-            self.targetMapImageUri = targetMapImageUri
-            self.targetOsImageUri = targetOsImageUri
-            self.targetReleaseImage = targetReleaseImage
-            self.targetSwImageUri = targetSwImageUri
-            self.user = user
+            self.image = image
+            self.matchesCount = matchesCount
+            self.originalContentCreationDate = originalContentCreationDate
+            self.ownershipCountries = ownershipCountries
+            self.tags = tags
+            self.title = title
+            self.updateTime = updateTime
         }
     }
 }

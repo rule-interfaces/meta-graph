@@ -23,22 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
+extension Meta.Graph.Path {
+    public struct Cpas: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path {
+    public var cpas: Meta.Graph.Path.Cpas { .init(contract: contract) }
+}
+
 extension Meta.Graph.Path.Cpas {
-    public struct AdvertiserPartnershipRecommendation: Sendable {
+    public struct AdCreationTemplate: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Cpas {
-    public var advertiserPartnershipRecommendation: Meta.Graph.Path.Cpas.AdvertiserPartnershipRecommendation { .init(contract: contract) }
-}
-
-extension Meta.Graph.Path.Cpas {
-    public struct BusinessSetupConfig: Sendable {
-        package let contract: MetaGraphContracts.API
-    }
-}
-
-extension Meta.Graph.Path.Cpas {
-    public var businessSetupConfig: Meta.Graph.Path.Cpas.BusinessSetupConfig { .init(contract: contract) }
+    public var adCreationTemplate: Meta.Graph.Path.Cpas.AdCreationTemplate { .init(contract: contract) }
 }

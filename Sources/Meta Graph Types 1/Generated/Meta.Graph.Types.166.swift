@@ -26,15 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeFormatTransformationSpec: Hashable, Sendable, JSON.Coded {
-        public var customizations: [JSON]?
-        public var dataSource: [String]?
-        public var format: String?
+    public struct WebsiteCreativeInfo: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var imageUrls: [String]?
+        public var linkUrl: String?
 
-        public init(customizations: [JSON]? = nil, dataSource: [String]? = nil, format: String? = nil) {
-            self.customizations = customizations
-            self.dataSource = dataSource
-            self.format = format
+        public init(id: String? = nil, imageUrls: [String]? = nil, linkUrl: String? = nil) {
+            self.id = id
+            self.imageUrls = imageUrls
+            self.linkUrl = linkUrl
         }
     }
 }

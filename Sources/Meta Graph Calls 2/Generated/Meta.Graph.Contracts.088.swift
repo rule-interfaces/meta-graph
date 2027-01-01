@@ -23,12 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Dynamic.Item.Display.Bundle {
-    public struct Folder: Sendable {
+extension Meta.Graph.Path.Dynamic.Item {
+    public struct Display: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Dynamic.Item.Display.Bundle {
-    public var folder: Meta.Graph.Path.Dynamic.Item.Display.Bundle.Folder { .init(contract: contract) }
+extension Meta.Graph.Path.Dynamic.Item {
+    public var display: Meta.Graph.Path.Dynamic.Item.Display { .init(contract: contract) }
+}
+
+extension Meta.Graph.Path.Dynamic.Item.Display {
+    public struct Bundle: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path.Dynamic.Item.Display {
+    public var bundle: Meta.Graph.Path.Dynamic.Item.Display.Bundle { .init(contract: contract) }
 }

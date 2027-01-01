@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct MobileSdkGk: Sendable {
@@ -38,15 +39,15 @@ extension Meta.Graph.Path.ApplicationStep {
 
 extension Meta.Graph.Path.ApplicationStep.MobileSdkGk {
     public func get(
-        platform: MetaGraphContracts4.Application.MobileSdkGk.Request.GetQuery.Platform,
+        platform: MetaGraphContracts5.Application.MobileSdkGk.Request.GetQuery.Platform,
         sdkVersion: String,
         deviceId: String? = nil,
-        extinfo: [String: String]? = nil,
+        extinfo: JSON.Text<JSON>? = nil,
         osVersion: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.mobileSdkGk.get(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.MobileSdkGk.Request.GetQuery(platform: platform, sdkVersion: sdkVersion, deviceId: deviceId, extinfo: extinfo, osVersion: osVersion)
+            MetaGraphContracts5.Application.MobileSdkGk.Request.GetQuery(platform: platform, sdkVersion: sdkVersion, deviceId: deviceId, extinfo: extinfo, osVersion: osVersion)
         )
     }
 }

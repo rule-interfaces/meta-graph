@@ -31,176 +31,42 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Open {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BridgeConfiguration: BridgeConfiguration.Interface, Sendable {
+    public struct LiveMedia: LiveMedia.Interface, Sendable {
         public protocol Interface {
-            func get(openBridgeConfigurationId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.OpenBridgeConfiguration
-            func update(
-                openBridgeConfigurationId: String,
-                _ request: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.OpenBridgeConfiguration
-            func delete(openBridgeConfigurationId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(igUserId: String, _ query: MetaGraphContracts7.Ig.User.LiveMedia.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Open.BridgeConfiguration: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.LiveMedia: HTTP.Interface {}
 
-extension MetaGraphContracts7.Open.BridgeConfiguration.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.LiveMedia.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.openBridgeConfigurationId
+        \.igUserId
+        "live_media"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.LiveMedia.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts7.Open.BridgeConfiguration.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.openBridgeConfigurationId
-        HTTP.Body.form(MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts7.Open.BridgeConfiguration.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.openBridgeConfigurationId
-    }
-}
-
-extension MetaGraphContracts7.Open.BridgeConfiguration {
+extension MetaGraphContracts7.Ig.User.LiveMedia {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Open.BridgeConfiguration.Request {
+extension MetaGraphContracts7.Ig.User.LiveMedia.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var active: Bool?
-        public var associatedSgwDataSourceId: Int64?
-        public var blockedEventTypes: [String]?
-        public var blockedWebsites: [String]?
-        public var capiPublishingState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.CapiPublishingState?
-        public var cloudProvider: String?
-        public var cloudRegion: String?
-        public var destinationId: String?
-        public var endpoint: String?
-        public var eventEnrichmentAdvertiserState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentAdvertiserState?
-        public var eventEnrichmentMetaState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentMetaState?
-        public var eventEnrichmentState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentState?
-        public var fallbackDomain: String?
-        public var hostBusinessId: Int64?
-        public var instanceId: String?
-        public var instanceVersion: String?
-        public var isSgwInstance: Bool?
-        public var isSgwPixelFromMetaPixel: Bool?
-        public var partnerName: String?
-        public var sgwAccountId: String?
-        public var sgwInstanceUrl: String?
-        public var sgwPixelId: Int64?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var since: String?
+        public var until: String?
 
-        public init(
-            active: Bool? = nil,
-            associatedSgwDataSourceId: Int64? = nil,
-            blockedEventTypes: [String]? = nil,
-            blockedWebsites: [String]? = nil,
-            capiPublishingState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.CapiPublishingState? = nil,
-            cloudProvider: String? = nil,
-            cloudRegion: String? = nil,
-            destinationId: String? = nil,
-            endpoint: String? = nil,
-            eventEnrichmentAdvertiserState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentAdvertiserState? = nil,
-            eventEnrichmentMetaState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentMetaState? = nil,
-            eventEnrichmentState: MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentState? = nil,
-            fallbackDomain: String? = nil,
-            hostBusinessId: Int64? = nil,
-            instanceId: String? = nil,
-            instanceVersion: String? = nil,
-            isSgwInstance: Bool? = nil,
-            isSgwPixelFromMetaPixel: Bool? = nil,
-            partnerName: String? = nil,
-            sgwAccountId: String? = nil,
-            sgwInstanceUrl: String? = nil,
-            sgwPixelId: Int64? = nil
-        ) {
-            self.active = active
-            self.associatedSgwDataSourceId = associatedSgwDataSourceId
-            self.blockedEventTypes = blockedEventTypes
-            self.blockedWebsites = blockedWebsites
-            self.capiPublishingState = capiPublishingState
-            self.cloudProvider = cloudProvider
-            self.cloudRegion = cloudRegion
-            self.destinationId = destinationId
-            self.endpoint = endpoint
-            self.eventEnrichmentAdvertiserState = eventEnrichmentAdvertiserState
-            self.eventEnrichmentMetaState = eventEnrichmentMetaState
-            self.eventEnrichmentState = eventEnrichmentState
-            self.fallbackDomain = fallbackDomain
-            self.hostBusinessId = hostBusinessId
-            self.instanceId = instanceId
-            self.instanceVersion = instanceVersion
-            self.isSgwInstance = isSgwInstance
-            self.isSgwPixelFromMetaPixel = isSgwPixelFromMetaPixel
-            self.partnerName = partnerName
-            self.sgwAccountId = sgwAccountId
-            self.sgwInstanceUrl = sgwInstanceUrl
-            self.sgwPixelId = sgwPixelId
+        public init(since: String? = nil, until: String? = nil) {
+            self.since = since
+            self.until = until
         }
-    }
-}
-
-extension MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.CapiPublishingState {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentAdvertiserState {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentMetaState {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Open.BridgeConfiguration.Request.Update.EventEnrichmentState {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Open.BridgeConfiguration.Request.Update {
-    public enum CapiPublishingState: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case disabled = "DISABLED"
-        case enabled = "ENABLED"
-        case notInitialized = "NOT_INITIALIZED"
-    }
-}
-
-extension MetaGraphContracts7.Open.BridgeConfiguration.Request.Update {
-    public enum EventEnrichmentAdvertiserState: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case disabled = "DISABLED"
-        case enabled = "ENABLED"
-        case notInitialized = "NOT_INITIALIZED"
-    }
-}
-
-extension MetaGraphContracts7.Open.BridgeConfiguration.Request.Update {
-    public enum EventEnrichmentMetaState: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case allowed = "ALLOWED"
-        case blocked = "BLOCKED"
-        case notInitialized = "NOT_INITIALIZED"
-    }
-}
-
-extension MetaGraphContracts7.Open.BridgeConfiguration.Request.Update {
-    public enum EventEnrichmentState: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case no = "NO"
-        case notInitialized = "NOT_INITIALIZED"
-        case yes = "YES"
     }
 }

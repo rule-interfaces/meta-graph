@@ -32,68 +32,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductSet.ArticlesAndPublications {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ArticlesAndPublications: ArticlesAndPublications.Interface, Sendable {
+    public struct ProductSetsBatch: ProductSetsBatch.Interface, Sendable {
         public protocol Interface {
-            func get(
-                productSetArticlesAndPublicationsId: String,
-                _ query: MetaGraphContracts9.ProductSet.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery
-            ) async throws(Meta.Graph.Failure) -> JSON
+            func get(productCatalogId: String, _ query: MetaGraphContracts9.ProductCatalog.ProductSetsBatch.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductSet.ArticlesAndPublications.ArticlesAndPublications: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.ProductSetsBatch: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductSet.ArticlesAndPublications.ArticlesAndPublications.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.ProductSetsBatch.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productSetArticlesAndPublicationsId
-        "articles_and_publications"
-        HTTP.Query.form(MetaGraphContracts9.ProductSet.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery.self)
+        \.productCatalogId
+        "product_sets_batch"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.ProductSetsBatch.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.ProductSet.ArticlesAndPublications.ArticlesAndPublications {
+extension MetaGraphContracts9.ProductCatalog.ProductSetsBatch {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductSet.ArticlesAndPublications.ArticlesAndPublications.Request {
+extension MetaGraphContracts9.ProductCatalog.ProductSetsBatch.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var displayFormat: MetaGraphContracts9.ProductSet.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery.DisplayFormat?
-        public var limit: Int64?
-        public var summary: Bool?
+        public var handle: String
 
-        public init(
-            after: String? = nil,
-            before: String? = nil,
-            displayFormat: MetaGraphContracts9.ProductSet.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery.DisplayFormat? = nil,
-            limit: Int64? = nil,
-            summary: Bool? = nil
-        ) {
-            self.after = after
-            self.before = before
-            self.displayFormat = displayFormat
-            self.limit = limit
-            self.summary = summary
+        public init(handle: String) {
+            self.handle = handle
         }
-    }
-}
-
-extension MetaGraphContracts9.ProductSet.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery.DisplayFormat {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts9.ProductSet.ArticlesAndPublications.ArticlesAndPublications.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
     }
 }

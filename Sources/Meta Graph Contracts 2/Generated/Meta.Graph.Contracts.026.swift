@@ -21,50 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Account.Light {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ClientAdAccounts: ClientAdAccounts.Interface, Sendable {
+    public struct Adsets: Adsets.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.ClientAdAccounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var lightAdsets: MetaGraphContracts2.Ad.Account.Light.Adsets.LightAdsets { get }
         }
     }
 }
 
-extension MetaGraphContracts2.Business.ClientAdAccounts: HTTP.Interface {}
-
-extension MetaGraphContracts2.Business.ClientAdAccounts.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.businessId
-        "client_ad_accounts"
-        HTTP.Query.form(MetaGraphContracts2.Business.ClientAdAccounts.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.ClientAdAccounts {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.ClientAdAccounts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var searchQuery: String?
-
-        public init(searchQuery: String? = nil) {
-            self.searchQuery = searchQuery
-        }
-    }
-}
+extension MetaGraphContracts2.Ad.Account.Light.Adsets: HTTP.Interface {}

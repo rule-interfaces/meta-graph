@@ -21,97 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.Catalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BrandedContentTagApproval: BrandedContentTagApproval.Interface, Sendable {
+    public struct Website: Website.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String, _ query: MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(igUserId: String, _ request: MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.BrandedContentShadowIGUserID
-            func delete(igUserId: String, _ query: MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            var onboardingSettings: MetaGraphContracts6.Catalog.Website.OnboardingSettings { get }
+            var settings: MetaGraphContracts6.Catalog.Website.Settings { get }
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.BrandedContentTagApproval: HTTP.Interface {}
-
-extension MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.igUserId
-        "branded_content_tag_approval"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igUserId
-        "branded_content_tag_approval"
-        HTTP.Body.form(MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.igUserId
-        "branded_content_tag_approval"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request.DeleteQuery.self).minimum(1, "user_ids") { $0.userIds.count }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.BrandedContentTagApproval {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var userIds: [Int64]
-
-        public init(userIds: [Int64]) {
-            self.userIds = userIds
-        }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var userIds: [Int64]
-
-        public init(userIds: [Int64]) {
-            self.userIds = userIds
-        }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var userIds: [Int64]
-
-        public init(userIds: [Int64]) {
-            self.userIds = userIds
-        }
-    }
-}
+extension MetaGraphContracts6.Catalog.Website: HTTP.Interface {}

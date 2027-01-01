@@ -22,23 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_6
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path {
-    public struct CrmAddress: Sendable {
+extension Meta.Graph.Path.Cpas {
+    public struct CpasParentCatalogSettings: Sendable {
         package let contract: MetaGraphContracts.API
+        package let cpasParentCatalogSettingsId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var crmAddress: Meta.Graph.Path.CrmAddress { .init(contract: contract) }
-}
-
-extension Meta.Graph.Path {
-    public struct CtxPartnerAppWelcomeMessageFlow: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Cpas {
+    public func cpasParentCatalogSettings(_ cpasParentCatalogSettingsId: String) -> Meta.Graph.Path.Cpas.CpasParentCatalogSettings {
+        .init(contract: contract, cpasParentCatalogSettingsId: cpasParentCatalogSettingsId)
     }
 }
 
-extension Meta.Graph.Path {
-    public var ctxPartnerAppWelcomeMessageFlow: Meta.Graph.Path.CtxPartnerAppWelcomeMessageFlow { .init(contract: contract) }
+extension Meta.Graph.Path.Cpas.CpasParentCatalogSettings {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CPASParentCatalogSettings {
+        try await self.contract.cpas.parentCatalogSettings.get(cpasParentCatalogSettingsId: self.cpasParentCatalogSettingsId)
+    }
 }

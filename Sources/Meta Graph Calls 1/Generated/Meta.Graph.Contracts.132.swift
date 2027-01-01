@@ -23,8 +23,9 @@
 
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Asyncadrequestsets: Sendable {
@@ -43,7 +44,7 @@ extension Meta.Graph.Path.Ad.AdAccount.Asyncadrequestsets {
     }
 
     public func create(
-        adSpecs: [[String: String]],
+        adSpecs: Meta.Graph.Encoded<[JSON]>,
         name: String,
         notificationMode: MetaGraphContracts1.Ad.Account.Asyncadrequestsets.Request.Create.NotificationMode? = nil,
         notificationUri: String? = nil

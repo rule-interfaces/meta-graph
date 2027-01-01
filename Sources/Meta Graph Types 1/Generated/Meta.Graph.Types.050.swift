@@ -26,37 +26,31 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CPASAdvertiserPartnershipRecommendation: Hashable, Sendable, JSON.Coded {
-        public var advertiserBusinessId: String?
-        public var brandBusinessId: String?
-        public var brands: [String]?
-        public var countries: [String]?
+    public struct AudioSubLabel: Hashable, Sendable, JSON.Coded {
+        public var expirationTimestamp: String?
+        public var flaggedTimestamp: String?
         public var id: String?
-        public var merchantBusinessId: String?
-        public var merchantCategories: [String]?
-        public var status: String?
-        public var statusReason: String?
+        public var labelName: String?
+        public var lastUpdateTimestamp: String?
+        public var numAudioTracks: Int64?
+        public var state: String?
 
         public init(
-            advertiserBusinessId: String? = nil,
-            brandBusinessId: String? = nil,
-            brands: [String]? = nil,
-            countries: [String]? = nil,
+            expirationTimestamp: String? = nil,
+            flaggedTimestamp: String? = nil,
             id: String? = nil,
-            merchantBusinessId: String? = nil,
-            merchantCategories: [String]? = nil,
-            status: String? = nil,
-            statusReason: String? = nil
+            labelName: String? = nil,
+            lastUpdateTimestamp: String? = nil,
+            numAudioTracks: Int64? = nil,
+            state: String? = nil
         ) {
-            self.advertiserBusinessId = advertiserBusinessId
-            self.brandBusinessId = brandBusinessId
-            self.brands = brands
-            self.countries = countries
+            self.expirationTimestamp = expirationTimestamp
+            self.flaggedTimestamp = flaggedTimestamp
             self.id = id
-            self.merchantBusinessId = merchantBusinessId
-            self.merchantCategories = merchantCategories
-            self.status = status
-            self.statusReason = statusReason
+            self.labelName = labelName
+            self.lastUpdateTimestamp = lastUpdateTimestamp
+            self.numAudioTracks = numAudioTracks
+            self.state = state
         }
     }
 }

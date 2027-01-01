@@ -26,21 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdgroupIssuesInfo: Hashable, Sendable, JSON.Coded {
-        public var errorCode: Int64?
-        public var errorMessage: String?
-        public var errorSummary: String?
-        public var errorType: String?
-        public var level: String?
-        public var mid: String?
+    public struct URL: Hashable, Sendable, JSON.Coded {
+        public var engagement: JSON?
+        public var id: String?
+        public var ogObject: JSON?
+        public var ownershipPermissions: JSON?
+        public var scopes: JSON?
 
-        public init(errorCode: Int64? = nil, errorMessage: String? = nil, errorSummary: String? = nil, errorType: String? = nil, level: String? = nil, mid: String? = nil) {
-            self.errorCode = errorCode
-            self.errorMessage = errorMessage
-            self.errorSummary = errorSummary
-            self.errorType = errorType
-            self.level = level
-            self.mid = mid
+        public init(engagement: JSON? = nil, id: String? = nil, ogObject: JSON? = nil, ownershipPermissions: JSON? = nil, scopes: JSON? = nil) {
+            self.engagement = engagement
+            self.id = id
+            self.ogObject = ogObject
+            self.ownershipPermissions = ownershipPermissions
+            self.scopes = scopes
         }
     }
 }

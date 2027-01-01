@@ -22,23 +22,19 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path {
-    public struct EducationExperience: Sendable {
+extension Meta.Graph.Path.Dynamic {
+    public struct DynamicVideoMetadata: Sendable {
         package let contract: MetaGraphContracts.API
+        package let dynamicVideoMetadataId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var educationExperience: Meta.Graph.Path.EducationExperience { .init(contract: contract) }
+extension Meta.Graph.Path.Dynamic {
+    public func dynamicVideoMetadata(_ dynamicVideoMetadataId: String) -> Meta.Graph.Path.Dynamic.DynamicVideoMetadata { .init(contract: contract, dynamicVideoMetadataId: dynamicVideoMetadataId) }
 }
 
-extension Meta.Graph.Path {
-    public struct Event: Sendable {
-        package let contract: MetaGraphContracts.API
-    }
-}
-
-extension Meta.Graph.Path {
-    public var event: Meta.Graph.Path.Event { .init(contract: contract) }
+extension Meta.Graph.Path.Dynamic.DynamicVideoMetadata {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.DynamicVideoMetadata { try await self.contract.dynamic.videoMetadata.get(dynamicVideoMetadataId: self.dynamicVideoMetadataId) }
 }

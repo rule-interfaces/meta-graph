@@ -24,33 +24,20 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BusinessAssetSharingAgreement: Hashable, Sendable, JSON.Coded {
+    public struct AdvAInstance: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var initiator: Meta.Graph.Business?
-        public var recipient: Meta.Graph.Business?
-        public var relationshipType: [String]?
-        public var requestStatus: String?
-        public var requestType: String?
+        public var instanceType: String?
+        public var name: String?
+        public var ownerBusiness: Meta.Graph.Business?
 
-        @inline(never)
-        public init(
-            id: String? = nil,
-            initiator: Meta.Graph.Business? = nil,
-            recipient: Meta.Graph.Business? = nil,
-            relationshipType: [String]? = nil,
-            requestStatus: String? = nil,
-            requestType: String? = nil
-        ) {
+        public init(id: String? = nil, instanceType: String? = nil, name: String? = nil, ownerBusiness: Meta.Graph.Business? = nil) {
             self.id = id
-            self.initiator = initiator
-            self.recipient = recipient
-            self.relationshipType = relationshipType
-            self.requestStatus = requestStatus
-            self.requestType = requestType
+            self.instanceType = instanceType
+            self.name = name
+            self.ownerBusiness = ownerBusiness
         }
     }
 }

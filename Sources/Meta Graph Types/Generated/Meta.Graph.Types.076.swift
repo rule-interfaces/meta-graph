@@ -24,23 +24,44 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OwnedDomain: Hashable, Sendable, JSON.Coded {
-        public var domainName: String?
+    public struct ExtendedCreditAllocationConfig: Hashable, Sendable, JSON.Coded {
+        public var currencyAmount: Meta.Graph.CurrencyAmount?
         public var id: String?
-        public var ownerBusiness: Meta.Graph.Business?
-        public var status: String?
-        public var verificationCode: String?
+        public var liabilityType: String?
+        public var owningBusiness: Meta.Graph.Indirect<Meta.Graph.Business>?
+        public var owningCredential: Meta.Graph.ExtendedCredit?
+        public var partitionType: String?
+        public var receivingBusiness: Meta.Graph.Indirect<Meta.Graph.Business>?
+        public var receivingCredential: Meta.Graph.ExtendedCredit?
+        public var requestStatus: String?
+        public var sendBillTo: String?
 
-        public init(domainName: String? = nil, id: String? = nil, ownerBusiness: Meta.Graph.Business? = nil, status: String? = nil, verificationCode: String? = nil) {
-            self.domainName = domainName
+        @inline(never)
+        public init(
+            currencyAmount: Meta.Graph.CurrencyAmount? = nil,
+            id: String? = nil,
+            liabilityType: String? = nil,
+            owningBusiness: Meta.Graph.Indirect<Meta.Graph.Business>? = nil,
+            owningCredential: Meta.Graph.ExtendedCredit? = nil,
+            partitionType: String? = nil,
+            receivingBusiness: Meta.Graph.Indirect<Meta.Graph.Business>? = nil,
+            receivingCredential: Meta.Graph.ExtendedCredit? = nil,
+            requestStatus: String? = nil,
+            sendBillTo: String? = nil
+        ) {
+            self.currencyAmount = currencyAmount
             self.id = id
-            self.ownerBusiness = ownerBusiness
-            self.status = status
-            self.verificationCode = verificationCode
+            self.liabilityType = liabilityType
+            self.owningBusiness = owningBusiness
+            self.owningCredential = owningCredential
+            self.partitionType = partitionType
+            self.receivingBusiness = receivingBusiness
+            self.receivingCredential = receivingCredential
+            self.requestStatus = requestStatus
+            self.sendBillTo = sendBillTo
         }
     }
 }

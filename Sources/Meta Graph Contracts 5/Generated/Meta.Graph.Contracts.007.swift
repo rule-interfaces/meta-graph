@@ -21,52 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts5.BenchmarkAvailability.Insights {
+extension MetaGraphContracts5 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BenchmarkAvailability: BenchmarkAvailability.Interface, Sendable {
+    public struct Ar: Ar.Interface, Sendable {
         public protocol Interface {
-            func get(benchmarkAvailabilityId: String, _ query: MetaGraphContracts5.BenchmarkAvailability.Insights.BenchmarkAvailability.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var effect: MetaGraphContracts5.Ar.Effect { get }
+            var adsDataContainer: MetaGraphContracts5.Ar.AdsDataContainer { get }
         }
     }
 }
 
-extension MetaGraphContracts5.BenchmarkAvailability.Insights.BenchmarkAvailability: HTTP.Interface {}
-
-extension MetaGraphContracts5.BenchmarkAvailability.Insights.BenchmarkAvailability.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.benchmarkAvailabilityId
-        "insights/benchmark-availability"
-        HTTP.Query.form(MetaGraphContracts5.BenchmarkAvailability.Insights.BenchmarkAvailability.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts5.BenchmarkAvailability.Insights.BenchmarkAvailability {
-    public enum Request {}
-}
-
-extension MetaGraphContracts5.BenchmarkAvailability.Insights.BenchmarkAvailability.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var country: String
-        public var entity: String?
-
-        public init(country: String, entity: String? = nil) {
-            self.country = country
-            self.entity = entity
-        }
-    }
-}
+extension MetaGraphContracts5.Ar: HTTP.Interface {}

@@ -21,7 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
@@ -78,7 +78,7 @@ extension Meta.Graph.Path.Ads.Insights.Campaign.AdsInsightsCampaignGroup {
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsInsightsCampaignGroupPost {
         try await self.contract.ads.insights.campaign.group.insights(
             adsInsightsCampaignGroupId: self.adsInsightsCampaignGroupId,
-            MetaGraphContracts4.Ads.Insights.Campaign.Group.Request.Insights(
+            MetaGraphContracts5.Ads.Insights.Campaign.Group.Request.Insights(
                 actionAttributionWindows: actionAttributionWindows,
                 actionBreakdowns: actionBreakdowns,
                 actionReportTime: actionReportTime,

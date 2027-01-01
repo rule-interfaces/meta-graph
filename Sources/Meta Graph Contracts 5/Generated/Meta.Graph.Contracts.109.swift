@@ -23,18 +23,30 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Page {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Dynamic: Dynamic.Interface, Sendable {
+    public struct OwnedProductCatalog: OwnedProductCatalog.Interface, Sendable {
         public protocol Interface {
-            var arMetadata: MetaGraphContracts5.Dynamic.ArMetadata { get }
-            var item: MetaGraphContracts5.Dynamic.Item { get }
-            var priceConfigByDate: MetaGraphContracts5.Dynamic.PriceConfigByDate { get }
-            var videoMetadata: MetaGraphContracts5.Dynamic.VideoMetadata { get }
+            func ownedProductCatalogs(pageOwnedProductCatalogId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PageOwnedProductCatalogPost
         }
     }
 }
 
-extension MetaGraphContracts5.Dynamic: HTTP.Interface {}
+extension MetaGraphContracts5.Page.OwnedProductCatalog: HTTP.Interface {}
+
+extension MetaGraphContracts5.Page.OwnedProductCatalog.OwnedProductCatalogs: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.pageOwnedProductCatalogId
+        "owned_product_catalogs"
+    }
+}

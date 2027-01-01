@@ -32,39 +32,169 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.User {
+extension MetaGraphContracts9 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedBusinessAssetGroups: AssignedBusinessAssetGroups.Interface, Sendable {
+    public struct ProductFeed: ProductFeed.Interface, Sendable {
         public protocol Interface {
-            func get(userId: String, _ query: MetaGraphContracts9.User.AssignedBusinessAssetGroups.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var automotiveModels: MetaGraphContracts9.ProductFeed.AutomotiveModels { get }
+            var destinations: MetaGraphContracts9.ProductFeed.Destinations { get }
+            var flights: MetaGraphContracts9.ProductFeed.Flights { get }
+            var homeListings: MetaGraphContracts9.ProductFeed.HomeListings { get }
+            var hotels: MetaGraphContracts9.ProductFeed.Hotels { get }
+            var products: MetaGraphContracts9.ProductFeed.Products { get }
+            var rules: MetaGraphContracts9.ProductFeed.Rules { get }
+            var uploadSchedules: MetaGraphContracts9.ProductFeed.UploadSchedules { get }
+            var uploads: MetaGraphContracts9.ProductFeed.Uploads { get }
+            var vehicleOffers: MetaGraphContracts9.ProductFeed.VehicleOffers { get }
+            var vehicles: MetaGraphContracts9.ProductFeed.Vehicles { get }
+            var activities: MetaGraphContracts9.ProductFeed.Activities { get }
+            var appsAndSoftware: MetaGraphContracts9.ProductFeed.AppsAndSoftware { get }
+            var articlesAndPublications: MetaGraphContracts9.ProductFeed.ArticlesAndPublications { get }
+            var mediaTitles: MetaGraphContracts9.ProductFeed.MediaTitles { get }
+            var professionalServices: MetaGraphContracts9.ProductFeed.ProfessionalServices { get }
+            var rule: MetaGraphContracts9.ProductFeed.Rule { get }
+            var schedule: MetaGraphContracts9.ProductFeed.Schedule { get }
+            var upload: MetaGraphContracts9.ProductFeed.Upload { get }
+            func get(productFeedId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeed
+            func update(productFeedId: String, _ request: MetaGraphContracts9.ProductFeed.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeed
+            func delete(productFeedId: String) async throws(Meta.Graph.Failure) -> JSON
+            func supplementaryFeedAssocs(productFeedId: String, _ request: MetaGraphContracts9.ProductFeed.Request.SupplementaryFeedAssocs) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.User.AssignedBusinessAssetGroups: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed: HTTP.Interface {}
 
-extension MetaGraphContracts9.User.AssignedBusinessAssetGroups.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.userId
-        "assigned_business_asset_groups"
-        HTTP.Query.form(MetaGraphContracts9.User.AssignedBusinessAssetGroups.Request.GetQuery.self)
+        \.productFeedId
     }
 }
 
-extension MetaGraphContracts9.User.AssignedBusinessAssetGroups {
+extension MetaGraphContracts9.ProductFeed.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productFeedId
+        HTTP.Body.form(MetaGraphContracts9.ProductFeed.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.productFeedId
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.SupplementaryFeedAssocs: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productFeedId
+        "supplementary_feed_assocs"
+        HTTP.Body.form(MetaGraphContracts9.ProductFeed.Request.SupplementaryFeedAssocs.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.User.AssignedBusinessAssetGroups.Request {
+extension MetaGraphContracts9.ProductFeed.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var containedAssetId: String?
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var defaultCurrency: String?
+        public var deletionEnabled: Bool?
+        public var delimiter: MetaGraphContracts9.ProductFeed.Request.Update.Delimiter?
+        public var encoding: MetaGraphContracts9.ProductFeed.Request.Update.Encoding?
+        public var migratedFromFeedId: String?
+        public var name: String?
+        public var quotedFieldsMode: MetaGraphContracts9.ProductFeed.Request.Update.QuotedFieldsMode?
+        public var schedule: String?
+        public var updateSchedule: String?
 
-        public init(containedAssetId: String? = nil) {
-            self.containedAssetId = containedAssetId
+        public init(
+            defaultCurrency: String? = nil,
+            deletionEnabled: Bool? = nil,
+            delimiter: MetaGraphContracts9.ProductFeed.Request.Update.Delimiter? = nil,
+            encoding: MetaGraphContracts9.ProductFeed.Request.Update.Encoding? = nil,
+            migratedFromFeedId: String? = nil,
+            name: String? = nil,
+            quotedFieldsMode: MetaGraphContracts9.ProductFeed.Request.Update.QuotedFieldsMode? = nil,
+            schedule: String? = nil,
+            updateSchedule: String? = nil
+        ) {
+            self.defaultCurrency = defaultCurrency
+            self.deletionEnabled = deletionEnabled
+            self.delimiter = delimiter
+            self.encoding = encoding
+            self.migratedFromFeedId = migratedFromFeedId
+            self.name = name
+            self.quotedFieldsMode = quotedFieldsMode
+            self.schedule = schedule
+            self.updateSchedule = updateSchedule
         }
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SupplementaryFeedAssocs: Hashable, Sendable, Form.Coded {
+        public var assocData: Meta.Graph.Encoded<[JSON]>
+
+        public init(assocData: Meta.Graph.Encoded<[JSON]>) {
+            self.assocData = assocData
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.Request.Update.Delimiter {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductFeed.Request.Update.Encoding {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductFeed.Request.Update.QuotedFieldsMode {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductFeed.Request.Update {
+    public enum Delimiter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case autodetect = "AUTODETECT"
+        case bar = "BAR"
+        case comma = "COMMA"
+        case semicolon = "SEMICOLON"
+        case tab = "TAB"
+        case tilde = "TILDE"
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.Request.Update {
+    public enum Encoding: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case autodetect = "AUTODETECT"
+        case latin1 = "LATIN1"
+        case utf16be = "UTF16BE"
+        case utf16le = "UTF16LE"
+        case utf32be = "UTF32BE"
+        case utf32le = "UTF32LE"
+        case utf8 = "UTF8"
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.Request.Update {
+    public enum QuotedFieldsMode: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case autodetect
+        case off
+        case on
     }
 }

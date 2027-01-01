@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,83 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Event {
+extension MetaGraphContracts5.Page.Post {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Photos: Photos.Interface, Sendable {
+    public struct Likes: Likes.Interface, Sendable {
         public protocol Interface {
-            func get(eventId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(pagePostId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(pagePostId: String, _ request: MetaGraphContracts5.Page.Post.Likes.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.PagePost
+            func delete(pagePostId: String, _ query: MetaGraphContracts5.Page.Post.Likes.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Event.Photos: HTTP.Interface {}
+extension MetaGraphContracts5.Page.Post.Likes: HTTP.Interface {}
 
-extension MetaGraphContracts5.Event.Photos.Get: HTTP.Operation {
+extension MetaGraphContracts5.Page.Post.Likes.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.eventId
-        "photos"
+        \.pagePostId
+        "likes"
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Likes.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.pagePostId
+        "likes"
+        HTTP.Body.form(MetaGraphContracts5.Page.Post.Likes.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Likes.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.pagePostId
+        "likes"
+        HTTP.Query.form(MetaGraphContracts5.Page.Post.Likes.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Likes {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Page.Post.Likes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var attributionIdV2: String?
+        public var feedbackSource: String?
+        public var nectarModule: String?
+        public var tracking: String?
+
+        public init(attributionIdV2: String? = nil, feedbackSource: String? = nil, nectarModule: String? = nil, tracking: String? = nil) {
+            self.attributionIdV2 = attributionIdV2
+            self.feedbackSource = feedbackSource
+            self.nectarModule = nectarModule
+            self.tracking = tracking
+        }
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Likes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var attributionIdV2: String?
+        public var nectarModule: String?
+        public var tracking: String?
+
+        public init(attributionIdV2: String? = nil, nectarModule: String? = nil, tracking: String? = nil) {
+            self.attributionIdV2 = attributionIdV2
+            self.nectarModule = nectarModule
+            self.tracking = tracking
+        }
     }
 }

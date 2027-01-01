@@ -21,10 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct CollaborativeAdsCollaborationRequests: Sendable {
@@ -39,15 +40,15 @@ extension Meta.Graph.Path.BusinessStep {
 
 extension Meta.Graph.Path.BusinessStep.CollaborativeAdsCollaborationRequests {
     public func get(
-        requestRole: MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery.RequestRole? = nil,
+        requestRole: MetaGraphContracts3.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery.RequestRole? = nil,
         since: String? = nil,
-        source: [MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery.Source]? = nil,
+        source: JSON.Text<[MetaGraphContracts3.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery.Source]>? = nil,
         status: String? = nil,
         until: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.collaborativeAdsCollaborationRequests.get(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery(requestRole: requestRole, since: since, source: source, status: status, until: until)
+            MetaGraphContracts3.Business.CollaborativeAdsCollaborationRequests.Request.GetQuery(requestRole: requestRole, since: since, source: source, status: status, until: until)
         )
     }
 }

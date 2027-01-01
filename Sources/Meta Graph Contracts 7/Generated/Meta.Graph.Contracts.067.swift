@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,40 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Upload {
+extension MetaGraphContracts7.Ig {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Progress: Progress.Interface, Sendable {
+    public struct RefreshAccessTokenForIgOnlyApi: RefreshAccessTokenForIgOnlyApi.Interface, Sendable {
         public protocol Interface {
-            func get(offlineConversionDataSetUploadId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(igRefreshAccessTokenForIgOnlyApiId: String, _ query: MetaGraphContracts7.Ig.RefreshAccessTokenForIgOnlyApi.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Upload.Progress: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.RefreshAccessTokenForIgOnlyApi: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Upload.Progress.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.RefreshAccessTokenForIgOnlyApi.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineConversionDataSetUploadId
-        "progress"
+        \.igRefreshAccessTokenForIgOnlyApiId
+        HTTP.Query.form(MetaGraphContracts7.Ig.RefreshAccessTokenForIgOnlyApi.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.RefreshAccessTokenForIgOnlyApi {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.RefreshAccessTokenForIgOnlyApi.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var accessToken: String
+        public var grantType: String
+
+        public init(accessToken: String, grantType: String) {
+            self.accessToken = accessToken
+            self.grantType = grantType
+        }
     }
 }

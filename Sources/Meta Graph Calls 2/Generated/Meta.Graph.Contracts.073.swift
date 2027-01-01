@@ -24,21 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path {
-    public struct Custom: Sendable {
+    public struct CreatorAssetCreative: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var custom: Meta.Graph.Path.Custom { .init(contract: contract) }
+    public var creatorAssetCreative: Meta.Graph.Path.CreatorAssetCreative { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Custom {
-    public struct Audience: Sendable {
+extension Meta.Graph.Path {
+    public struct CreditCard: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Custom {
-    public var audience: Meta.Graph.Path.Custom.Audience { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var creditCard: Meta.Graph.Path.CreditCard { .init(contract: contract) }
 }

@@ -22,22 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Offsite {
-    public struct OffsitePixel: Sendable {
+    public struct SignalContainerBusinessObject: Sendable {
         package let contract: MetaGraphContracts.API
-        package let offsitePixelId: String
     }
 }
 
 extension Meta.Graph.Path.Offsite {
-    public func offsitePixel(_ offsitePixelId: String) -> Meta.Graph.Path.Offsite.OffsitePixel { .init(contract: contract, offsitePixelId: offsitePixelId) }
-}
-
-extension Meta.Graph.Path.Offsite.OffsitePixel {
-    public func get(value: Int64? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.OffsitePixel {
-        try await self.contract.offsite.pixel.get(offsitePixelId: self.offsitePixelId, MetaGraphContracts7.Offsite.Pixel.Request.GetQuery(value: value))
-    }
+    public var signalContainerBusinessObject: Meta.Graph.Path.Offsite.SignalContainerBusinessObject { .init(contract: contract) }
 }

@@ -21,16 +21,36 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativePlatformCustomizationForm: Hashable, Sendable, Form.Coded {
-        public var instagram: [String: String]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct RightsManagerDataExport: Hashable, Sendable, JSON.Coded {
+        public var downloadUri: String?
+        public var exportScope: String?
+        public var id: String?
+        public var name: String?
+        public var recordType: String?
+        public var timeRangeEnd: String?
+        public var timeRangeStart: String?
 
-        public init(instagram: [String: String]? = nil) {
-            self.instagram = instagram
+        public init(
+            downloadUri: String? = nil,
+            exportScope: String? = nil,
+            id: String? = nil,
+            name: String? = nil,
+            recordType: String? = nil,
+            timeRangeEnd: String? = nil,
+            timeRangeStart: String? = nil
+        ) {
+            self.downloadUri = downloadUri
+            self.exportScope = exportScope
+            self.id = id
+            self.name = name
+            self.recordType = recordType
+            self.timeRangeEnd = timeRangeEnd
+            self.timeRangeStart = timeRangeStart
         }
     }
 }

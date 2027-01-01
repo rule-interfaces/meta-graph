@@ -23,43 +23,24 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public struct WelcomeMessageFlows: Sendable {
+    public struct Tags: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public var welcomeMessageFlows: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.WelcomeMessageFlows { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
+    public var tags: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Tags { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.WelcomeMessageFlows {
-    public func get(appId: String? = nil, flowId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.welcomeMessageFlows.get(
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Tags {
+    public func get(mediaType: String? = nil, postedAfter: String? = nil, postedBefore: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.tags.get(
             igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.GetQuery(appId: appId, flowId: flowId)
-        )
-    }
-
-    public func create(
-        eligiblePlatforms: [MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create.EligiblePlatforms]? = nil,
-        flowId: String? = nil,
-        name: String? = nil,
-        welcomeMessageFlow: [[String: String]]? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.welcomeMessageFlows.create(
-            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create(eligiblePlatforms: eligiblePlatforms, flowId: flowId, name: name, welcomeMessageFlow: welcomeMessageFlow)
-        )
-    }
-
-    public func delete(flowId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.welcomeMessageFlows.delete(
-            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.DeleteQuery(flowId: flowId)
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.Tags.Request.GetQuery(mediaType: mediaType, postedAfter: postedAfter, postedBefore: postedBefore)
         )
     }
 }

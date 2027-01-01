@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts3.Business {
+extension MetaGraphContracts3.Ad.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Tag: Tag.Interface, Sendable {
+    public struct BoostAdsList: BoostAdsList.Interface, Sendable {
         public protocol Interface {
-            func get(businessTagId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessTag
+            func get(adVideoId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Business.Tag: HTTP.Interface {}
+extension MetaGraphContracts3.Ad.Video.BoostAdsList: HTTP.Interface {}
 
-extension MetaGraphContracts3.Business.Tag.Get: HTTP.Operation {
+extension MetaGraphContracts3.Ad.Video.BoostAdsList.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessTagId
+        \.adVideoId
+        "boost_ads_list"
     }
 }

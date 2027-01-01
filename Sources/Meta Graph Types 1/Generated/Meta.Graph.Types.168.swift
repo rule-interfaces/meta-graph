@@ -21,48 +21,39 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdsImageCrops: Hashable, Sendable, JSON.Coded {
-        @Named("100x100")
-        public var _100X100: [[JSON]]?
-        @Named("100x72")
-        public var _100X72: [[JSON]]?
-        @Named("191x100")
-        public var _191X100: [[JSON]]?
-        @Named("300x400")
-        public var _300X400: [[JSON]]?
-        @Named("400x150")
-        public var _400X150: [[JSON]]?
-        @Named("400x500")
-        public var _400X500: [[JSON]]?
-        @Named("600x360")
-        public var _600X360: [[JSON]]?
-        @Named("90x160")
-        public var _90X160: [[JSON]]?
+    public struct WhitehatFBDLRun: Hashable, Sendable, JSON.Coded {
+        public var creationTime: String?
+        public var id: String?
+        public var isPinned: Bool?
+        public var note: String?
+        public var result: [[String: String]]?
+        public var runCode: String?
+        public var status: String?
+        public var userType: String?
 
         public init(
-            _100X100: [[JSON]]? = nil,
-            _100X72: [[JSON]]? = nil,
-            _191X100: [[JSON]]? = nil,
-            _300X400: [[JSON]]? = nil,
-            _400X150: [[JSON]]? = nil,
-            _400X500: [[JSON]]? = nil,
-            _600X360: [[JSON]]? = nil,
-            _90X160: [[JSON]]? = nil
+            creationTime: String? = nil,
+            id: String? = nil,
+            isPinned: Bool? = nil,
+            note: String? = nil,
+            result: [[String: String]]? = nil,
+            runCode: String? = nil,
+            status: String? = nil,
+            userType: String? = nil
         ) {
-            self._100X100 = _100X100
-            self._100X72 = _100X72
-            self._191X100 = _191X100
-            self._300X400 = _300X400
-            self._400X150 = _400X150
-            self._400X500 = _400X500
-            self._600X360 = _600X360
-            self._90X160 = _90X160
+            self.creationTime = creationTime
+            self.id = id
+            self.isPinned = isPinned
+            self.note = note
+            self.result = result
+            self.runCode = runCode
+            self.status = status
+            self.userType = userType
         }
     }
 }

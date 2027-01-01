@@ -24,21 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path {
-    public struct FantasyGame: Sendable {
+    public struct FameKumo: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var fantasyGame: Meta.Graph.Path.FantasyGame { .init(contract: contract) }
+    public var fameKumo: Meta.Graph.Path.FameKumo { .init(contract: contract) }
 }
 
 extension Meta.Graph.Path {
-    public struct Flight: Sendable {
+    public struct FbImageCopyrightMatch: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var flight: Meta.Graph.Path.Flight { .init(contract: contract) }
+    public var fbImageCopyrightMatch: Meta.Graph.Path.FbImageCopyrightMatch { .init(contract: contract) }
 }

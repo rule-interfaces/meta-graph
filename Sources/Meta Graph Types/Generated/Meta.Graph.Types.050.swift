@@ -24,33 +24,53 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DynamicItemDisplayBundleFolder: Hashable, Sendable, JSON.Coded {
-        public var categorizationCriteria: String?
+    public struct BusinessFranchiseConfig: Hashable, Sendable, JSON.Coded {
+        public var activePartnerCount: Int64?
+        public var agencyBusiness: Meta.Graph.Business?
+        public var agencyBusinessAssetGroup: Meta.Graph.BusinessAssetGroup?
+        public var brandName: String?
+        public var business: Meta.Graph.Business?
+        public var businessVertical: String?
         public var id: String?
-        public var name: String?
-        public var productCatalog: Meta.Graph.ProductCatalog?
-        public var productSet: Meta.Graph.Indirect<Meta.Graph.ProductSet>?
-        public var validLabels: [[String: [String]]]?
+        public var partnerCount: Int64?
+        public var pendingAgencyBusiness: String?
+        public var programCount: Int64?
+        public var sharedBusinessAssetGroup: Meta.Graph.BusinessAssetGroup?
+        public var sharedCreativeFolderCount: Int64?
+        public var sharedCustomAudienceCount: Int64?
 
         @inline(never)
         public init(
-            categorizationCriteria: String? = nil,
+            activePartnerCount: Int64? = nil,
+            agencyBusiness: Meta.Graph.Business? = nil,
+            agencyBusinessAssetGroup: Meta.Graph.BusinessAssetGroup? = nil,
+            brandName: String? = nil,
+            business: Meta.Graph.Business? = nil,
+            businessVertical: String? = nil,
             id: String? = nil,
-            name: String? = nil,
-            productCatalog: Meta.Graph.ProductCatalog? = nil,
-            productSet: Meta.Graph.Indirect<Meta.Graph.ProductSet>? = nil,
-            validLabels: [[String: [String]]]? = nil
+            partnerCount: Int64? = nil,
+            pendingAgencyBusiness: String? = nil,
+            programCount: Int64? = nil,
+            sharedBusinessAssetGroup: Meta.Graph.BusinessAssetGroup? = nil,
+            sharedCreativeFolderCount: Int64? = nil,
+            sharedCustomAudienceCount: Int64? = nil
         ) {
-            self.categorizationCriteria = categorizationCriteria
+            self.activePartnerCount = activePartnerCount
+            self.agencyBusiness = agencyBusiness
+            self.agencyBusinessAssetGroup = agencyBusinessAssetGroup
+            self.brandName = brandName
+            self.business = business
+            self.businessVertical = businessVertical
             self.id = id
-            self.name = name
-            self.productCatalog = productCatalog
-            self.productSet = productSet
-            self.validLabels = validLabels
+            self.partnerCount = partnerCount
+            self.pendingAgencyBusiness = pendingAgencyBusiness
+            self.programCount = programCount
+            self.sharedBusinessAssetGroup = sharedBusinessAssetGroup
+            self.sharedCreativeFolderCount = sharedCreativeFolderCount
+            self.sharedCustomAudienceCount = sharedCustomAudienceCount
         }
     }
 }

@@ -25,14 +25,15 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension MetaGraphContracts5.Catalog {
+extension MetaGraphContracts5.Ads.Report {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Generic: Generic.Interface, Sendable {
+    public struct Builder: Builder.Interface, Sendable {
         public protocol Interface {
-            var feeds: MetaGraphContracts5.Catalog.Generic.Feeds { get }
-            var ingestionSessionErrors: MetaGraphContracts5.Catalog.Generic.IngestionSessionErrors { get }
+            var exportCore: MetaGraphContracts5.Ads.Report.Builder.ExportCore { get }
+            var mmm: MetaGraphContracts5.Ads.Report.Builder.Mmm { get }
+            var savedReport: MetaGraphContracts5.Ads.Report.Builder.SavedReport { get }
         }
     }
 }
 
-extension MetaGraphContracts5.Catalog.Generic: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Report.Builder: HTTP.Interface {}

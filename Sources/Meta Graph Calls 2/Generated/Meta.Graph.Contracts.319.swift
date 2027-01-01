@@ -23,12 +23,12 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Partner {
-    public struct AccountLinking: Sendable {
+extension Meta.Graph.Path {
+    public struct Partner: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Partner {
-    public var accountLinking: Meta.Graph.Path.Partner.AccountLinking { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var partner: Meta.Graph.Path.Partner { .init(contract: contract) }
 }

@@ -23,15 +23,28 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog.Apps {
+extension MetaGraphContracts8.Media.Copyright {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct And: And.Interface, Sendable {
+    public struct UpdateRecord: UpdateRecord.Interface, Sendable {
         public protocol Interface {
-            var software: MetaGraphContracts8.ProductCatalog.Apps.And.Software { get }
+            func get(mediaCopyrightUpdateRecordId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MediaCopyrightUpdateRecord
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Apps.And: HTTP.Interface {}
+extension MetaGraphContracts8.Media.Copyright.UpdateRecord: HTTP.Interface {}
+
+extension MetaGraphContracts8.Media.Copyright.UpdateRecord.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.mediaCopyrightUpdateRecordId
+    }
+}

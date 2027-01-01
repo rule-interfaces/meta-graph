@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Business.User {
+extension MetaGraphContracts3.Ad.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedWhatsappBusinessAccounts: AssignedWhatsappBusinessAccounts.Interface, Sendable {
+    public struct PollSettings: PollSettings.Interface, Sendable {
         public protocol Interface {
-            func get(businessUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adVideoId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Business.User.AssignedWhatsappBusinessAccounts: HTTP.Interface {}
+extension MetaGraphContracts3.Ad.Video.PollSettings: HTTP.Interface {}
 
-extension MetaGraphContracts3.Business.User.AssignedWhatsappBusinessAccounts.Get: HTTP.Operation {
+extension MetaGraphContracts3.Ad.Video.PollSettings.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessUserId
-        "assigned_whatsapp_business_accounts"
+        \.adVideoId
+        "poll_settings"
     }
 }

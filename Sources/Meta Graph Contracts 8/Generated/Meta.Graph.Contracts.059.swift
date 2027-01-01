@@ -21,32 +21,63 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog.Media {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Titles: Titles.Interface, Sendable {
+    public struct Audiences: Audiences.Interface, Sendable {
         public protocol Interface {
-            func mediaTitles(productCatalogMediaTitlesId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogMediaTitlesPost
+            func get(offlineConversionDataSetId: String, _ query: MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Media.Titles: HTTP.Interface {}
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Media.Titles.MediaTitles: HTTP.Operation {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .get
         "v27.0"
-        \.productCatalogMediaTitlesId
-        "media_titles"
+        \.offlineConversionDataSetId
+        "audiences"
+        HTTP.Query.form(MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences {
+    public enum Request {}
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var actionSource: MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences.Request.GetQuery.ActionSource?
+        public var adAccount: String?
+
+        public init(actionSource: MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences.Request.GetQuery.ActionSource? = nil, adAccount: String? = nil) {
+            self.actionSource = actionSource
+            self.adAccount = adAccount
+        }
+    }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences.Request.GetQuery.ActionSource {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences.Request.GetQuery {
+    public enum ActionSource: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case physicalStore = "PHYSICAL_STORE"
+        case website = "WEBSITE"
     }
 }

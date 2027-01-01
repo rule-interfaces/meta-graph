@@ -21,18 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct IGMediaBoostEligibilityInfoForm: Hashable, Sendable, Form.Coded {
-        public var boostIneligibleReason: String?
-        public var eligibleToBoost: Bool?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct LeadGenConditionalQuestionsGroupQuestions: Hashable, Sendable, JSON.Coded {
+        public var fieldKey: String?
+        public var inputType: String?
+        public var name: String?
 
-        public init(boostIneligibleReason: String? = nil, eligibleToBoost: Bool? = nil) {
-            self.boostIneligibleReason = boostIneligibleReason
-            self.eligibleToBoost = eligibleToBoost
+        public init(fieldKey: String? = nil, inputType: String? = nil, name: String? = nil) {
+            self.fieldKey = fieldKey
+            self.inputType = inputType
+            self.name = name
         }
     }
 }

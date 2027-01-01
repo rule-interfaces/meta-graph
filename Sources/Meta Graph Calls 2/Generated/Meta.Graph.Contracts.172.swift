@@ -23,24 +23,21 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct CollaborationInvites: Sendable {
+    public struct CatalogProductSearch: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var collaborationInvites: Meta.Graph.Path.Ig.IgUser.CollaborationInvites { .init(contract: contract, igUserId: igUserId) }
+    public var catalogProductSearch: Meta.Graph.Path.Ig.IgUser.CatalogProductSearch { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.CollaborationInvites {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.collaborationInvites.get(igUserId: self.igUserId) }
-
-    public func create(accept: Bool, mediaId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGUserCollaborationInvites {
-        try await self.contract.ig.user.collaborationInvites.create(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.CollaborationInvites.Request.Create(accept: accept, mediaId: mediaId))
+extension Meta.Graph.Path.Ig.IgUser.CatalogProductSearch {
+    public func get(catalogId: String, q: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.catalogProductSearch.get(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.CatalogProductSearch.Request.GetQuery(catalogId: catalogId, q: q))
     }
 }

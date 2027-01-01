@@ -21,34 +21,15 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
 
-extension Meta.Graph.Path.Page.PageProductCatalogs {
-    public struct ProductCatalogs: Sendable {
+extension Meta.Graph.Path.Page {
+    public struct PageProductCatalogs: Sendable {
         package let contract: MetaGraphContracts.API
         package let pageProductCatalogsId: String
     }
 }
 
-extension Meta.Graph.Path.Page.PageProductCatalogs {
-    public var productCatalogs: Meta.Graph.Path.Page.PageProductCatalogs.ProductCatalogs { .init(contract: contract, pageProductCatalogsId: pageProductCatalogsId) }
-}
-
-extension Meta.Graph.Path.Page.PageProductCatalogs.ProductCatalogs {
-    public func get(
-        after: String? = nil,
-        before: String? = nil,
-        dateFormat: String? = nil,
-        fields: String? = nil,
-        limit: Int64? = nil,
-        summary: String? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.page.productCatalogs.productCatalogs.get(
-            pageProductCatalogsId: self.pageProductCatalogsId,
-            MetaGraphContracts3.Page.ProductCatalogs.ProductCatalogs.Request.GetQuery(after: after, before: before, dateFormat: dateFormat, fields: fields, limit: limit, summary: summary)
-        )
-    }
+extension Meta.Graph.Path.Page {
+    public func pageProductCatalogs(_ pageProductCatalogsId: String) -> Meta.Graph.Path.Page.PageProductCatalogs { .init(contract: contract, pageProductCatalogsId: pageProductCatalogsId) }
 }

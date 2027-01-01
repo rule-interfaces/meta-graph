@@ -23,12 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Media.Copyright {
-    public struct Attribution: Sendable {
+extension Meta.Graph.Path {
+    public struct Media: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Media.Copyright {
-    public var attribution: Meta.Graph.Path.Media.Copyright.Attribution { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var media: Meta.Graph.Path.Media { .init(contract: contract) }
+}
+
+extension Meta.Graph.Path.Media {
+    public struct Copyright: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path.Media {
+    public var copyright: Meta.Graph.Path.Media.Copyright { .init(contract: contract) }
 }

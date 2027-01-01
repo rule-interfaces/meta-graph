@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_10
+import Meta_Graph_Contracts_11
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
@@ -43,7 +43,7 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.Dataset {
     public func create(datasetName: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.Dataset {
         try await self.contract.whats.app.business.account.dataset.create(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.Dataset.Request.Create(datasetName: datasetName)
+            MetaGraphContracts11.Whats.App.Business.Account.Dataset.Request.Create(datasetName: datasetName)
         )
     }
 }

@@ -24,19 +24,60 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Page.PagePost {
-    public struct DynamicPosts: Sendable {
+    public struct Comments: Sendable {
         package let contract: MetaGraphContracts.API
         package let pagePostId: String
     }
 }
 
 extension Meta.Graph.Path.Page.PagePost {
-    public var dynamicPosts: Meta.Graph.Path.Page.PagePost.DynamicPosts { .init(contract: contract, pagePostId: pagePostId) }
+    public var comments: Meta.Graph.Path.Page.PagePost.Comments { .init(contract: contract, pagePostId: pagePostId) }
 }
 
-extension Meta.Graph.Path.Page.PagePost.DynamicPosts {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.dynamicPosts.get(pagePostId: self.pagePostId) }
+extension Meta.Graph.Path.Page.PagePost.Comments {
+    public func get(
+        filter: MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.Filter? = nil,
+        liveFilter: MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.LiveFilter? = nil,
+        order: MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.Order? = nil,
+        since: String? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.page.post.comments.get(
+            pagePostId: self.pagePostId,
+            MetaGraphContracts5.Page.Post.Comments.Request.GetQuery(filter: filter, liveFilter: liveFilter, order: order, since: since)
+        )
+    }
+
+    public func create(
+        attachmentId: String? = nil,
+        attachmentShareUrl: String? = nil,
+        attachmentUrl: String? = nil,
+        comment: String? = nil,
+        commentPrivacyValue: MetaGraphContracts5.Page.Post.Comments.Request.Create.CommentPrivacyValue? = nil,
+        feedbackSource: String? = nil,
+        message: String? = nil,
+        nectarModule: String? = nil,
+        parentCommentId: Meta.Graph.Encoded<JSON>? = nil,
+        postId: String? = nil,
+        tracking: String? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment {
+        try await self.contract.page.post.comments.create(
+            pagePostId: self.pagePostId,
+            MetaGraphContracts5.Page.Post.Comments.Request.Create(
+                attachmentId: attachmentId,
+                attachmentShareUrl: attachmentShareUrl,
+                attachmentUrl: attachmentUrl,
+                comment: comment,
+                commentPrivacyValue: commentPrivacyValue,
+                feedbackSource: feedbackSource,
+                message: message,
+                nectarModule: nectarModule,
+                parentCommentId: parentCommentId,
+                postId: postId,
+                tracking: tracking
+            )
+        )
+    }
 }

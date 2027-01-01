@@ -31,52 +31,55 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Settings: Settings.Interface, Sendable {
+    public struct OwnedPages: OwnedPages.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.Settings.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.OwnedPages.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Settings: HTTP.Interface {}
+extension MetaGraphContracts3.Business.OwnedPages: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Settings.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.OwnedPages.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "settings"
+        \.businessId
+        "owned_pages"
     }
 }
 
-extension MetaGraphContracts3.Page.Settings.Create: HTTP.Operation {
+extension MetaGraphContracts3.Business.OwnedPages.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "settings"
-        HTTP.Body.form(MetaGraphContracts3.Page.Settings.Request.Create.self)
+        \.businessId
+        "owned_pages"
+        HTTP.Body.form(MetaGraphContracts3.Business.OwnedPages.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts3.Page.Settings {
+extension MetaGraphContracts3.Business.OwnedPages {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Settings.Request {
+extension MetaGraphContracts3.Business.OwnedPages.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var option: [String: String]?
+        public var pageId: Int64
+        public var code: String?
+        public var entryPoint: String?
 
-        public init(option: [String: String]? = nil) {
-            self.option = option
+        public init(pageId: Int64, code: String? = nil, entryPoint: String? = nil) {
+            self.pageId = pageId
+            self.code = code
+            self.entryPoint = entryPoint
         }
     }
 }

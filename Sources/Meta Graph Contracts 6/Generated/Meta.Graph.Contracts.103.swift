@@ -21,23 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts6 {
+extension MetaGraphContracts6.Custom.Audience {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Ig: Ig.Interface, Sendable {
+    public struct Sessions: Sessions.Interface, Sendable {
         public protocol Interface {
-            var accessTokenForIgOnlyApi: MetaGraphContracts6.Ig.AccessTokenForIgOnlyApi { get }
-            var boostMediaAd: MetaGraphContracts6.Ig.BoostMediaAd { get }
-            var comment: MetaGraphContracts6.Ig.Comment { get }
-            var media: MetaGraphContracts6.Ig.Media { get }
-            var refreshAccessTokenForIgOnlyApi: MetaGraphContracts6.Ig.RefreshAccessTokenForIgOnlyApi { get }
-            var upcomingEvent: MetaGraphContracts6.Ig.UpcomingEvent { get }
-            var user: MetaGraphContracts6.Ig.User { get }
+            func get(customAudienceId: String, _ query: MetaGraphContracts6.Custom.Audience.Sessions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig: HTTP.Interface {}
+extension MetaGraphContracts6.Custom.Audience.Sessions: HTTP.Interface {}
+
+extension MetaGraphContracts6.Custom.Audience.Sessions.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.customAudienceId
+        "sessions"
+        HTTP.Query.form(MetaGraphContracts6.Custom.Audience.Sessions.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts6.Custom.Audience.Sessions {
+    public enum Request {}
+}
+
+extension MetaGraphContracts6.Custom.Audience.Sessions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var sessionId: Int64?
+
+        public init(sessionId: Int64? = nil) {
+            self.sessionId = sessionId
+        }
+    }
+}

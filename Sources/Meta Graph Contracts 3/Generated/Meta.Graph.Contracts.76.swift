@@ -32,45 +32,53 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VisitorPosts: VisitorPosts.Interface, Sendable {
+    public struct PreverifiedNumbers: PreverifiedNumbers.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.VisitorPosts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.PreverifiedNumbers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.VisitorPosts: HTTP.Interface {}
+extension MetaGraphContracts3.Business.PreverifiedNumbers: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.VisitorPosts.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.PreverifiedNumbers.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "visitor_posts"
-        HTTP.Query.form(MetaGraphContracts3.Page.VisitorPosts.Request.GetQuery.self)
+        \.businessId
+        "preverified_numbers"
+        HTTP.Query.form(MetaGraphContracts3.Business.PreverifiedNumbers.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.VisitorPosts {
+extension MetaGraphContracts3.Business.PreverifiedNumbers {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.VisitorPosts.Request {
+extension MetaGraphContracts3.Business.PreverifiedNumbers.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var includeHidden: Bool?
-        public var limit: Int64?
-        public var showExpired: Bool?
-        public var with: String?
+        public var codeVerificationStatus: MetaGraphContracts3.Business.PreverifiedNumbers.Request.GetQuery.CodeVerificationStatus?
+        public var phoneNumber: String?
 
-        public init(includeHidden: Bool? = nil, limit: Int64? = nil, showExpired: Bool? = nil, with: String? = nil) {
-            self.includeHidden = includeHidden
-            self.limit = limit
-            self.showExpired = showExpired
-            self.with = with
+        public init(codeVerificationStatus: MetaGraphContracts3.Business.PreverifiedNumbers.Request.GetQuery.CodeVerificationStatus? = nil, phoneNumber: String? = nil) {
+            self.codeVerificationStatus = codeVerificationStatus
+            self.phoneNumber = phoneNumber
         }
+    }
+}
+
+extension MetaGraphContracts3.Business.PreverifiedNumbers.Request.GetQuery.CodeVerificationStatus {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts3.Business.PreverifiedNumbers.Request.GetQuery {
+    public enum CodeVerificationStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case expired = "EXPIRED"
+        case notVerified = "NOT_VERIFIED"
+        case verified = "VERIFIED"
     }
 }

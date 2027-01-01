@@ -21,40 +21,41 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct EducationExperienceForm: Hashable, Sendable, Form.Coded {
-        public var classes: [Meta.Graph.ExperienceForm]?
-        public var concentration: [Meta.Graph.PageForm]?
-        public var degree: Meta.Graph.Looped<Meta.Graph.PageForm>?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PartnerAccountLinking: Hashable, Sendable, JSON.Coded {
+        public var adaccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
+        public var app: Meta.Graph.Application?
+        public var business: Meta.Graph.Business?
+        public var externalidentifier: String?
+        public var externalidentifieruri: String?
         public var id: String?
-        public var school: Meta.Graph.Looped<Meta.Graph.PageForm>?
-        public var type: String?
-        public var with: [Meta.Graph.UserForm]?
-        public var year: Meta.Graph.Looped<Meta.Graph.PageForm>?
+        public var partnername: String?
+        public var pixel: String?
 
+        @inline(never)
         public init(
-            classes: [Meta.Graph.ExperienceForm]? = nil,
-            concentration: [Meta.Graph.PageForm]? = nil,
-            degree: Meta.Graph.Looped<Meta.Graph.PageForm>? = nil,
+            adaccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil,
+            app: Meta.Graph.Application? = nil,
+            business: Meta.Graph.Business? = nil,
+            externalidentifier: String? = nil,
+            externalidentifieruri: String? = nil,
             id: String? = nil,
-            school: Meta.Graph.Looped<Meta.Graph.PageForm>? = nil,
-            type: String? = nil,
-            with: [Meta.Graph.UserForm]? = nil,
-            year: Meta.Graph.Looped<Meta.Graph.PageForm>? = nil
+            partnername: String? = nil,
+            pixel: String? = nil
         ) {
-            self.classes = classes
-            self.concentration = concentration
-            self.degree = degree
+            self.adaccount = adaccount
+            self.app = app
+            self.business = business
+            self.externalidentifier = externalidentifier
+            self.externalidentifieruri = externalidentifieruri
             self.id = id
-            self.school = school
-            self.type = type
-            self.with = with
-            self.year = year
+            self.partnername = partnername
+            self.pixel = pixel
         }
     }
 }

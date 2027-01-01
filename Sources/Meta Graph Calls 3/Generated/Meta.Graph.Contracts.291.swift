@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
+public import Meta_Graph_Contracts_3
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.BusinessStep {
@@ -45,16 +45,16 @@ extension Meta.Graph.Path.BusinessStep.OpenbridgeConfigurations {
         pixelId: Int64,
         active: Bool? = nil,
         associatedSgwDataSourceId: Int64? = nil,
-        blockedEventTypes: [String]? = nil,
-        blockedWebsites: [String]? = nil,
-        capiPublishingState: MetaGraphContracts2.Business.OpenbridgeConfigurations.Request.Create.CapiPublishingState? = nil,
+        blockedEventTypes: Meta.Graph.Encoded<[String]>? = nil,
+        blockedWebsites: Meta.Graph.Encoded<[String]>? = nil,
+        capiPublishingState: MetaGraphContracts3.Business.OpenbridgeConfigurations.Request.Create.CapiPublishingState? = nil,
         cloudProvider: String? = nil,
         cloudRegion: String? = nil,
         destinationId: String? = nil,
         endpoint: String? = nil,
-        eventEnrichmentAdvertiserState: MetaGraphContracts2.Business.OpenbridgeConfigurations.Request.Create.EventEnrichmentAdvertiserState? = nil,
-        eventEnrichmentMetaState: MetaGraphContracts2.Business.OpenbridgeConfigurations.Request.Create.EventEnrichmentMetaState? = nil,
-        eventEnrichmentState: MetaGraphContracts2.Business.OpenbridgeConfigurations.Request.Create.EventEnrichmentState? = nil,
+        eventEnrichmentAdvertiserState: MetaGraphContracts3.Business.OpenbridgeConfigurations.Request.Create.EventEnrichmentAdvertiserState? = nil,
+        eventEnrichmentMetaState: MetaGraphContracts3.Business.OpenbridgeConfigurations.Request.Create.EventEnrichmentMetaState? = nil,
+        eventEnrichmentState: MetaGraphContracts3.Business.OpenbridgeConfigurations.Request.Create.EventEnrichmentState? = nil,
         fallbackDomain: String? = nil,
         hostBusinessId: Int64? = nil,
         instanceId: String? = nil,
@@ -68,7 +68,7 @@ extension Meta.Graph.Path.BusinessStep.OpenbridgeConfigurations {
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.OpenBridgeConfiguration {
         try await self.contract.business.openbridgeConfigurations.create(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.OpenbridgeConfigurations.Request.Create(
+            MetaGraphContracts3.Business.OpenbridgeConfigurations.Request.Create(
                 pixelId: pixelId,
                 active: active,
                 associatedSgwDataSourceId: associatedSgwDataSourceId,

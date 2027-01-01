@@ -24,24 +24,22 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventSourceGroup: Hashable, Sendable, JSON.Coded {
-        public var business: Meta.Graph.Business?
-        public var eventSources: [Meta.Graph.ExternalEventSource]?
+    public struct AdsCreationSavedState: Hashable, Sendable, JSON.Coded {
+        public var adAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
         public var id: String?
-        public var name: String?
-        public var ownerBusiness: Meta.Graph.Business?
+        public var serializedStoreData: String?
+        public var timeUpdated: String?
+        public var user: JSON?
 
-        @inline(never)
-        public init(business: Meta.Graph.Business? = nil, eventSources: [Meta.Graph.ExternalEventSource]? = nil, id: String? = nil, name: String? = nil, ownerBusiness: Meta.Graph.Business? = nil) {
-            self.business = business
-            self.eventSources = eventSources
+        public init(adAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil, id: String? = nil, serializedStoreData: String? = nil, timeUpdated: String? = nil, user: JSON? = nil) {
+            self.adAccount = adAccount
             self.id = id
-            self.name = name
-            self.ownerBusiness = ownerBusiness
+            self.serializedStoreData = serializedStoreData
+            self.timeUpdated = timeUpdated
+            self.user = user
         }
     }
 }

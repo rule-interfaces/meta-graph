@@ -21,84 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_2
 
-extension Meta.Graph.Path.Ig.User {
-    public struct IgUserForIgOnlyApi: Sendable {
+extension Meta.Graph.Path.Ig {
+    public struct User: Sendable {
         package let contract: MetaGraphContracts.API
-        package let igUserForIgOnlyApiId: String
+    }
+}
+
+extension Meta.Graph.Path.Ig {
+    public var user: Meta.Graph.Path.Ig.User { .init(contract: contract) }
+}
+
+extension Meta.Graph.Path.Ig.User {
+    public struct ForIgOnlyApi: Sendable {
+        package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Ig.User {
-    public func igUserForIgOnlyApi(_ igUserForIgOnlyApiId: String) -> Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
-}
-
-extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.User { try await self.contract.ig.user.forIgOnlyApi.get(igUserForIgOnlyApiId: self.igUserForIgOnlyApiId) }
-
-    public func mediapublish(creationId: Int64) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.mediapublish(
-            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.Request.Mediapublish(creationId: creationId)
-        )
-    }
-
-    public func mentions(mediaId: String, message: String, commentId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.mentions(
-            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.Request.Mentions(mediaId: mediaId, message: message, commentId: commentId)
-        )
-    }
-
-    public func messageattachments(message: [String: String]) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.messageattachments(
-            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.Request.Messageattachments(message: message)
-        )
-    }
-
-    public func messages(
-        folder: String? = nil,
-        message: [String: String]? = nil,
-        messagingType: MetaGraphContracts6.Ig.User.ForIgOnlyApi.Request.Messages.MessagingType? = nil,
-        payload: String? = nil,
-        recipient: [String: String]? = nil,
-        replyTo: [String: String]? = nil,
-        senderAction: MetaGraphContracts6.Ig.User.ForIgOnlyApi.Request.Messages.SenderAction? = nil,
-        tag: [String: String]? = nil,
-        threadControl: [String: String]? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.messages(
-            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.Request.Messages(
-                folder: folder,
-                message: message,
-                messagingType: messagingType,
-                payload: payload,
-                recipient: recipient,
-                replyTo: replyTo,
-                senderAction: senderAction,
-                tag: tag,
-                threadControl: threadControl
-            )
-        )
-    }
-
-    public func passthreadcontrol(metadata: String? = nil, recipient: [String: String]? = nil, targetAppId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.passthreadcontrol(
-            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.Request.Passthreadcontrol(metadata: metadata, recipient: recipient, targetAppId: targetAppId)
-        )
-    }
-
-    public func releasethreadcontrol(recipient: [String: String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.releasethreadcontrol(
-            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.Request.Releasethreadcontrol(recipient: recipient)
-        )
-    }
+    public var forIgOnlyApi: Meta.Graph.Path.Ig.User.ForIgOnlyApi { .init(contract: contract) }
 }

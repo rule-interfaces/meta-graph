@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct Extendedcredits: Sendable {
@@ -41,7 +41,7 @@ extension Meta.Graph.Path.BusinessStep.Extendedcredits {
     public func get(orderByIsOwnedCredential: Bool? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.extendedcredits.get(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.Extendedcredits.Request.GetQuery(orderByIsOwnedCredential: orderByIsOwnedCredential)
+            MetaGraphContracts3.Business.Extendedcredits.Request.GetQuery(orderByIsOwnedCredential: orderByIsOwnedCredential)
         )
     }
 }

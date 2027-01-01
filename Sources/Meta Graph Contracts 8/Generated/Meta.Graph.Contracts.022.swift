@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,71 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog.HomeListings {
+extension MetaGraphContracts8.Link {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct HomeListings: HomeListings.Interface, Sendable {
+    public struct Likes: Likes.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogHomeListingsId: String, _ query: MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(linkId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings: HTTP.Interface {}
+extension MetaGraphContracts8.Link.Likes: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings.Get: HTTP.Operation {
+extension MetaGraphContracts8.Link.Likes.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogHomeListingsId
-        "home_listings"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var displayFormat: MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings.Request.GetQuery.DisplayFormat?
-        public var fields: String?
-        public var filter: String?
-        public var limit: Int64?
-        public var summary: Bool?
-
-        public init(
-            after: String? = nil,
-            before: String? = nil,
-            displayFormat: MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings.Request.GetQuery.DisplayFormat? = nil,
-            fields: String? = nil,
-            filter: String? = nil,
-            limit: Int64? = nil,
-            summary: Bool? = nil
-        ) {
-            self.after = after
-            self.before = before
-            self.displayFormat = displayFormat
-            self.fields = fields
-            self.filter = filter
-            self.limit = limit
-            self.summary = summary
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings.Request.GetQuery.DisplayFormat {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductCatalog.HomeListings.HomeListings.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
+        \.linkId
+        "likes"
     }
 }

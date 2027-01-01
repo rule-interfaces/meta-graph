@@ -21,17 +21,111 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed.Rule {
+extension MetaGraphContracts8.Payment {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct PreviewSamples: PreviewSamples.Interface, Sendable {
+    public struct EnginePayment: EnginePayment.Interface, Sendable {
         public protocol Interface {
-            var rulePreviewSamples: MetaGraphContracts8.ProductFeed.Rule.PreviewSamples.RulePreviewSamples { get }
+            func get(paymentEnginePaymentId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment
+            func dispute(paymentEnginePaymentId: String, _ request: MetaGraphContracts8.Payment.EnginePayment.Request.Dispute) async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment
+            func refunds(paymentEnginePaymentId: String, _ request: MetaGraphContracts8.Payment.EnginePayment.Request.Refunds) async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentEnginePayment
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Rule.PreviewSamples: HTTP.Interface {}
+extension MetaGraphContracts8.Payment.EnginePayment: HTTP.Interface {}
+
+extension MetaGraphContracts8.Payment.EnginePayment.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.paymentEnginePaymentId
+    }
+}
+
+extension MetaGraphContracts8.Payment.EnginePayment.Dispute: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.paymentEnginePaymentId
+        "dispute"
+        HTTP.Body.form(MetaGraphContracts8.Payment.EnginePayment.Request.Dispute.self)
+    }
+}
+
+extension MetaGraphContracts8.Payment.EnginePayment.Refunds: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.paymentEnginePaymentId
+        "refunds"
+        HTTP.Body.form(MetaGraphContracts8.Payment.EnginePayment.Request.Refunds.self)
+    }
+}
+
+extension MetaGraphContracts8.Payment.EnginePayment {
+    public enum Request {}
+}
+
+extension MetaGraphContracts8.Payment.EnginePayment.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Dispute: Hashable, Sendable, Form.Coded {
+        public var reason: MetaGraphContracts8.Payment.EnginePayment.Request.Dispute.Reason
+
+        public init(reason: MetaGraphContracts8.Payment.EnginePayment.Request.Dispute.Reason) {
+            self.reason = reason
+        }
+    }
+}
+
+extension MetaGraphContracts8.Payment.EnginePayment.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Refunds: Hashable, Sendable, Form.Coded {
+        public var amount: Double
+        public var currency: String
+        public var reason: MetaGraphContracts8.Payment.EnginePayment.Request.Refunds.Reason?
+
+        public init(amount: Double, currency: String, reason: MetaGraphContracts8.Payment.EnginePayment.Request.Refunds.Reason? = nil) {
+            self.amount = amount
+            self.currency = currency
+            self.reason = reason
+        }
+    }
+}
+
+extension MetaGraphContracts8.Payment.EnginePayment.Request.Dispute.Reason {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Payment.EnginePayment.Request.Dispute {
+    public enum Reason: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case bannedUser = "BANNED_USER"
+        case deniedRefund = "DENIED_REFUND"
+        case grantedReplacementItem = "GRANTED_REPLACEMENT_ITEM"
+    }
+}
+
+extension MetaGraphContracts8.Payment.EnginePayment.Request.Refunds.Reason {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Payment.EnginePayment.Request.Refunds {
+    public enum Reason: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case customerService = "CUSTOMER_SERVICE"
+        case friendlyFraud = "FRIENDLY_FRAUD"
+        case maliciousFraud = "MALICIOUS_FRAUD"
+    }
+}

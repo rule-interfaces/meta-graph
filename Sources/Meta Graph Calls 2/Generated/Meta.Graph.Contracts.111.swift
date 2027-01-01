@@ -23,34 +23,33 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path.Extended.Credit.ExtendedCreditInvoiceGroup {
-    public struct AdAccounts: Sendable {
+extension Meta.Graph.Path.Extended.Credit {
+    public struct ExtendedCreditInvoiceGroup: Sendable {
         package let contract: MetaGraphContracts.API
         package let extendedCreditInvoiceGroupId: String
     }
 }
 
-extension Meta.Graph.Path.Extended.Credit.ExtendedCreditInvoiceGroup {
-    public var adAccounts: Meta.Graph.Path.Extended.Credit.ExtendedCreditInvoiceGroup.AdAccounts { .init(contract: contract, extendedCreditInvoiceGroupId: extendedCreditInvoiceGroupId) }
+extension Meta.Graph.Path.Extended.Credit {
+    public func extendedCreditInvoiceGroup(_ extendedCreditInvoiceGroupId: String) -> Meta.Graph.Path.Extended.Credit.ExtendedCreditInvoiceGroup {
+        .init(contract: contract, extendedCreditInvoiceGroupId: extendedCreditInvoiceGroupId)
+    }
 }
 
-extension Meta.Graph.Path.Extended.Credit.ExtendedCreditInvoiceGroup.AdAccounts {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.extended.credit.invoiceGroup.adAccounts.get(extendedCreditInvoiceGroupId: self.extendedCreditInvoiceGroupId) }
+extension Meta.Graph.Path.Extended.Credit.ExtendedCreditInvoiceGroup {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditInvoiceGroup {
+        try await self.contract.extended.credit.invoiceGroup.get(extendedCreditInvoiceGroupId: self.extendedCreditInvoiceGroupId)
+    }
 
-    public func create(adAccountId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccount {
-        try await self.contract.extended.credit.invoiceGroup.adAccounts.create(
+    public func update(emails: Meta.Graph.Encoded<[String]>? = nil, name: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditInvoiceGroup {
+        try await self.contract.extended.credit.invoiceGroup.update(
             extendedCreditInvoiceGroupId: self.extendedCreditInvoiceGroupId,
-            MetaGraphContracts5.Extended.Credit.InvoiceGroup.AdAccounts.Request.Create(adAccountId: adAccountId)
+            MetaGraphContracts7.Extended.Credit.InvoiceGroup.Request.Update(emails: emails, name: name)
         )
     }
 
-    public func delete(adAccountId: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.extended.credit.invoiceGroup.adAccounts.delete(
-            extendedCreditInvoiceGroupId: self.extendedCreditInvoiceGroupId,
-            MetaGraphContracts5.Extended.Credit.InvoiceGroup.AdAccounts.Request.DeleteQuery(adAccountId: adAccountId)
-        )
-    }
+    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.extended.credit.invoiceGroup.delete(extendedCreditInvoiceGroupId: self.extendedCreditInvoiceGroupId) }
 }

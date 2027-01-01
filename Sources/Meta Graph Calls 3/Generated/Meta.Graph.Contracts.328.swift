@@ -23,8 +23,8 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_6
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.CampaignStep {
     public struct BudgetSchedules: Sendable {
@@ -39,18 +39,18 @@ extension Meta.Graph.Path.CampaignStep {
 
 extension Meta.Graph.Path.CampaignStep.BudgetSchedules {
     public func get(timeStart: String? = nil, timeStop: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.campaign.budgetSchedules.get(campaignId: self.campaignId, MetaGraphContracts5.Campaign.BudgetSchedules.Request.GetQuery(timeStart: timeStart, timeStop: timeStop))
+        try await self.contract.campaign.budgetSchedules.get(campaignId: self.campaignId, MetaGraphContracts6.Campaign.BudgetSchedules.Request.GetQuery(timeStart: timeStart, timeStop: timeStop))
     }
 
     public func create(
         budgetValue: Int64,
-        budgetValueType: MetaGraphContracts5.Campaign.BudgetSchedules.Request.Create.BudgetValueType,
+        budgetValueType: MetaGraphContracts6.Campaign.BudgetSchedules.Request.Create.BudgetValueType,
         timeEnd: Int64,
         timeStart: Int64
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.HighDemandPeriod {
         try await self.contract.campaign.budgetSchedules.create(
             campaignId: self.campaignId,
-            MetaGraphContracts5.Campaign.BudgetSchedules.Request.Create(budgetValue: budgetValue, budgetValueType: budgetValueType, timeEnd: timeEnd, timeStart: timeStart)
+            MetaGraphContracts6.Campaign.BudgetSchedules.Request.Create(budgetValue: budgetValue, budgetValueType: budgetValueType, timeEnd: timeEnd, timeStart: timeStart)
         )
     }
 }

@@ -26,19 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PageRestaurantSpecialties: Hashable, Sendable, JSON.Coded {
-        public var breakfast: Int64?
-        public var coffee: Int64?
-        public var dinner: Int64?
-        public var drinks: Int64?
-        public var lunch: Int64?
+    public struct WebAppLink: Hashable, Sendable, JSON.Coded {
+        public var shouldFallback: Bool?
+        public var url: String?
 
-        public init(breakfast: Int64? = nil, coffee: Int64? = nil, dinner: Int64? = nil, drinks: Int64? = nil, lunch: Int64? = nil) {
-            self.breakfast = breakfast
-            self.coffee = coffee
-            self.dinner = dinner
-            self.drinks = drinks
-            self.lunch = lunch
+        public init(shouldFallback: Bool? = nil, url: String? = nil) {
+            self.shouldFallback = shouldFallback
+            self.url = url
         }
     }
 }

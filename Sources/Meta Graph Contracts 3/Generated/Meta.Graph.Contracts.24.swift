@@ -32,67 +32,50 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Conversations: Conversations.Interface, Sendable {
+    public struct Agencies: Agencies.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.Conversations.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func delete(businessId: String, _ query: MetaGraphContracts3.Business.Agencies.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Conversations: HTTP.Interface {}
+extension MetaGraphContracts3.Business.Agencies: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Conversations.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.Agencies.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "conversations"
-        HTTP.Query.form(MetaGraphContracts3.Page.Conversations.Request.GetQuery.self)
+        \.businessId
+        "agencies"
     }
 }
 
-extension MetaGraphContracts3.Page.Conversations {
+extension MetaGraphContracts3.Business.Agencies.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.businessId
+        "agencies"
+        HTTP.Query.form(MetaGraphContracts3.Business.Agencies.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.Agencies {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Conversations.Request {
+extension MetaGraphContracts3.Business.Agencies.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var folder: String?
-        public var platform: MetaGraphContracts3.Page.Conversations.Request.GetQuery.Platform?
-        public var tags: [String]?
-        public var updatedAfterMs: Int64?
-        public var updatedBeforeMs: Int64?
-        public var userId: String?
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var business: String
 
-        public init(
-            folder: String? = nil,
-            platform: MetaGraphContracts3.Page.Conversations.Request.GetQuery.Platform? = nil,
-            tags: [String]? = nil,
-            updatedAfterMs: Int64? = nil,
-            updatedBeforeMs: Int64? = nil,
-            userId: String? = nil
-        ) {
-            self.folder = folder
-            self.platform = platform
-            self.tags = tags
-            self.updatedAfterMs = updatedAfterMs
-            self.updatedBeforeMs = updatedBeforeMs
-            self.userId = userId
+        public init(business: String) {
+            self.business = business
         }
-    }
-}
-
-extension MetaGraphContracts3.Page.Conversations.Request.GetQuery.Platform {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.Conversations.Request.GetQuery {
-    public enum Platform: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case instagram = "INSTAGRAM"
-        case messenger = "MESSENGER"
     }
 }

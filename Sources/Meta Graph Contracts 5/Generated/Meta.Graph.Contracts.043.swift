@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Catalog.Generic.Feeds {
+extension MetaGraphContracts5.Ads.Report.Builder.Mmm.Report {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Uploads: Uploads.Interface, Sendable {
+    public struct Scheduler: Scheduler.Interface, Sendable {
         public protocol Interface {
-            func get(catalogGenericFeedsId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adsReportBuilderMmmReportSchedulerId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsReportBuilderMMMReportScheduler
         }
     }
 }
 
-extension MetaGraphContracts5.Catalog.Generic.Feeds.Uploads: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Report.Builder.Mmm.Report.Scheduler: HTTP.Interface {}
 
-extension MetaGraphContracts5.Catalog.Generic.Feeds.Uploads.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Report.Builder.Mmm.Report.Scheduler.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.catalogGenericFeedsId
-        "uploads"
+        \.adsReportBuilderMmmReportSchedulerId
     }
 }

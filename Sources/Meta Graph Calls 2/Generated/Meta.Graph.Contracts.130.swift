@@ -22,24 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ig.Media {
-    public struct IgMediaBoostEligibilityInfo: Sendable {
+    public struct BoostEligibilityInfo: Sendable {
         package let contract: MetaGraphContracts.API
-        package let igMediaBoostEligibilityInfoId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.Media {
-    public func igMediaBoostEligibilityInfo(_ igMediaBoostEligibilityInfoId: String) -> Meta.Graph.Path.Ig.Media.IgMediaBoostEligibilityInfo {
-        .init(contract: contract, igMediaBoostEligibilityInfoId: igMediaBoostEligibilityInfoId)
+    public var boostEligibilityInfo: Meta.Graph.Path.Ig.Media.BoostEligibilityInfo { .init(contract: contract) }
+}
+
+extension Meta.Graph.Path.Ig.Media {
+    public struct ForIgOnlyApi: Sendable {
+        package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Ig.Media.IgMediaBoostEligibilityInfo {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.IGMediaBoostEligibilityInfo {
-        try await self.contract.ig.media.boostEligibilityInfo.get(igMediaBoostEligibilityInfoId: self.igMediaBoostEligibilityInfoId)
-    }
+extension Meta.Graph.Path.Ig.Media {
+    public var forIgOnlyApi: Meta.Graph.Path.Ig.Media.ForIgOnlyApi { .init(contract: contract) }
 }

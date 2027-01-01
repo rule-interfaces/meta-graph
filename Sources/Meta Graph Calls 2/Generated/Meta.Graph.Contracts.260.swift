@@ -23,26 +23,24 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+public import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public struct Customconversions: Sendable {
+    public struct Audiences: Sendable {
         package let contract: MetaGraphContracts.API
         package let offlineConversionDataSetId: String
     }
 }
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public var customconversions: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Customconversions {
-        .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId)
-    }
+    public var audiences: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Audiences { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Customconversions {
-    public func get(adAccount: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.offline.conversion.data.set.customconversions.get(
+extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Audiences {
+    public func get(actionSource: MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences.Request.GetQuery.ActionSource? = nil, adAccount: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.offline.conversion.data.set.audiences.get(
             offlineConversionDataSetId: self.offlineConversionDataSetId,
-            MetaGraphContracts7.Offline.Conversion.Data.Set.Customconversions.Request.GetQuery(adAccount: adAccount)
+            MetaGraphContracts8.Offline.Conversion.Data.Set.Audiences.Request.GetQuery(actionSource: actionSource, adAccount: adAccount)
         )
     }
 }

@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_9
+import Meta_Graph_Contracts_10
 
 extension Meta.Graph.Path.Shadow.Ig.ShadowIgHashtag {
     public struct RecentMedia: Sendable {
@@ -38,6 +38,6 @@ extension Meta.Graph.Path.Shadow.Ig.ShadowIgHashtag {
 
 extension Meta.Graph.Path.Shadow.Ig.ShadowIgHashtag.RecentMedia {
     public func get(userId: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.shadow.ig.hashtag.recentMedia.get(shadowIgHashtagId: self.shadowIgHashtagId, MetaGraphContracts9.Shadow.Ig.Hashtag.RecentMedia.Request.GetQuery(userId: userId))
+        try await self.contract.shadow.ig.hashtag.recentMedia.get(shadowIgHashtagId: self.shadowIgHashtagId, MetaGraphContracts10.Shadow.Ig.Hashtag.RecentMedia.Request.GetQuery(userId: userId))
     }
 }

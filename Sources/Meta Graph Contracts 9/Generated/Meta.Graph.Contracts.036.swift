@@ -32,62 +32,68 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductSet.MediaTitles {
+extension MetaGraphContracts9.ProductCatalog.Vehicles {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MediaTitles: MediaTitles.Interface, Sendable {
+    public struct Vehicles: Vehicles.Interface, Sendable {
         public protocol Interface {
-            func get(productSetMediaTitlesId: String, _ query: MetaGraphContracts9.ProductSet.MediaTitles.MediaTitles.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(productCatalogVehiclesId: String, _ query: MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductSet.MediaTitles.MediaTitles: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductSet.MediaTitles.MediaTitles.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productSetMediaTitlesId
-        "media_titles"
-        HTTP.Query.form(MetaGraphContracts9.ProductSet.MediaTitles.MediaTitles.Request.GetQuery.self)
+        \.productCatalogVehiclesId
+        "vehicles"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.ProductSet.MediaTitles.MediaTitles {
+extension MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductSet.MediaTitles.MediaTitles.Request {
+extension MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var after: String?
         public var before: String?
-        public var displayFormat: MetaGraphContracts9.ProductSet.MediaTitles.MediaTitles.Request.GetQuery.DisplayFormat?
+        public var displayFormat: MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles.Request.GetQuery.DisplayFormat?
+        public var fields: String?
+        public var filter: String?
         public var limit: Int64?
         public var summary: Bool?
 
         public init(
             after: String? = nil,
             before: String? = nil,
-            displayFormat: MetaGraphContracts9.ProductSet.MediaTitles.MediaTitles.Request.GetQuery.DisplayFormat? = nil,
+            displayFormat: MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles.Request.GetQuery.DisplayFormat? = nil,
+            fields: String? = nil,
+            filter: String? = nil,
             limit: Int64? = nil,
             summary: Bool? = nil
         ) {
             self.after = after
             self.before = before
             self.displayFormat = displayFormat
+            self.fields = fields
+            self.filter = filter
             self.limit = limit
             self.summary = summary
         }
     }
 }
 
-extension MetaGraphContracts9.ProductSet.MediaTitles.MediaTitles.Request.GetQuery.DisplayFormat {
+extension MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles.Request.GetQuery.DisplayFormat {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts9.ProductSet.MediaTitles.MediaTitles.Request.GetQuery {
+extension MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles.Request.GetQuery {
     public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
         case carouselAd = "CAROUSEL_AD"
         case shopsPdp = "SHOPS_PDP"

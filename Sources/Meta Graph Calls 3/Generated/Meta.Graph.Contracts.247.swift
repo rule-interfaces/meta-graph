@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.BenchmarkAvailabilityStep.Insights {
     public struct BenchmarkAvailability: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.BenchmarkAvailabilityStep.Insights.BenchmarkAvailabili
     public func get(country: String, entity: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.benchmarkAvailability.insights.benchmarkAvailability.get(
             benchmarkAvailabilityId: self.benchmarkAvailabilityId,
-            MetaGraphContracts5.BenchmarkAvailability.Insights.BenchmarkAvailability.Request.GetQuery(country: country, entity: entity)
+            MetaGraphContracts6.BenchmarkAvailability.Insights.BenchmarkAvailability.Request.GetQuery(country: country, entity: entity)
         )
     }
 }

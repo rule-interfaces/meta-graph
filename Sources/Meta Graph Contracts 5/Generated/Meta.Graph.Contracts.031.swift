@@ -32,74 +32,95 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Campaign {
+extension MetaGraphContracts5.Ads.Pixel.OfflineEventUploads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Ads: Ads.Interface, Sendable {
+    public struct OfflineEventUploads: OfflineEventUploads.Interface, Sendable {
         public protocol Interface {
-            func get(campaignId: String, _ query: MetaGraphContracts5.Campaign.Ads.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adsPixelOfflineEventUploadsId: String, _ query: MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Campaign.Ads: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads: HTTP.Interface {}
 
-extension MetaGraphContracts5.Campaign.Ads.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.campaignId
-        "ads"
-        HTTP.Query.form(MetaGraphContracts5.Campaign.Ads.Request.GetQuery.self)
+        \.adsPixelOfflineEventUploadsId
+        "offline_event_uploads"
+        HTTP.Query.form(MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts5.Campaign.Ads {
+extension MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads {
     public enum Request {}
 }
 
-extension MetaGraphContracts5.Campaign.Ads.Request {
+extension MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var datePreset: MetaGraphContracts5.Campaign.Ads.Request.GetQuery.DatePreset?
-        public var effectiveStatus: [String]?
-        public var timeRange: [String: String]?
-        public var updatedSince: Int64?
+        public var after: String?
+        public var before: String?
+        public var dateFormat: String?
+        public var endTime: String?
+        public var fields: String?
+        public var limit: Int64?
+        public var order: MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery.Order?
+        public var sortBy: MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery.SortBy?
+        public var startTime: String?
+        public var uploadTag: String?
 
-        public init(datePreset: MetaGraphContracts5.Campaign.Ads.Request.GetQuery.DatePreset? = nil, effectiveStatus: [String]? = nil, timeRange: [String: String]? = nil, updatedSince: Int64? = nil) {
-            self.datePreset = datePreset
-            self.effectiveStatus = effectiveStatus
-            self.timeRange = timeRange
-            self.updatedSince = updatedSince
+        public init(
+            after: String? = nil,
+            before: String? = nil,
+            dateFormat: String? = nil,
+            endTime: String? = nil,
+            fields: String? = nil,
+            limit: Int64? = nil,
+            order: MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery.Order? = nil,
+            sortBy: MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery.SortBy? = nil,
+            startTime: String? = nil,
+            uploadTag: String? = nil
+        ) {
+            self.after = after
+            self.before = before
+            self.dateFormat = dateFormat
+            self.endTime = endTime
+            self.fields = fields
+            self.limit = limit
+            self.order = order
+            self.sortBy = sortBy
+            self.startTime = startTime
+            self.uploadTag = uploadTag
         }
     }
 }
 
-extension MetaGraphContracts5.Campaign.Ads.Request.GetQuery.DatePreset {
+extension MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery.Order {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts5.Campaign.Ads.Request.GetQuery {
-    public enum DatePreset: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case dataMaximum = "data_maximum"
-        case last14D = "last_14d"
-        case last28D = "last_28d"
-        case last30D = "last_30d"
-        case last3D = "last_3d"
-        case last7D = "last_7d"
-        case last90D = "last_90d"
-        case lastMonth = "last_month"
-        case lastQuarter = "last_quarter"
-        case lastWeekMonSun = "last_week_mon_sun"
-        case lastWeekSunSat = "last_week_sun_sat"
-        case lastYear = "last_year"
-        case maximum
-        case thisMonth = "this_month"
-        case thisQuarter = "this_quarter"
-        case thisWeekMonToday = "this_week_mon_today"
-        case thisWeekSunToday = "this_week_sun_today"
-        case thisYear = "this_year"
-        case today
-        case yesterday
+extension MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery.SortBy {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery {
+    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case ascending = "ASCENDING"
+        case descending = "DESCENDING"
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery {
+    public enum SortBy: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case apiCalls = "API_CALLS"
+        case creationTime = "CREATION_TIME"
+        case eventTimeMax = "EVENT_TIME_MAX"
+        case eventTimeMin = "EVENT_TIME_MIN"
+        case firstUploadTime = "FIRST_UPLOAD_TIME"
+        case isExcludedForLift = "IS_EXCLUDED_FOR_LIFT"
+        case lastUploadTime = "LAST_UPLOAD_TIME"
     }
 }

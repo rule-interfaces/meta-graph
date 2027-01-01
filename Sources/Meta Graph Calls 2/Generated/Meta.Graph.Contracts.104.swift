@@ -21,28 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path.Event.EventSourceGroup {
-    public struct SharedAccounts: Sendable {
+extension Meta.Graph.Path.Event {
+    public struct EventSourceGroup: Sendable {
         package let contract: MetaGraphContracts.API
         package let eventSourceGroupId: String
     }
 }
 
-extension Meta.Graph.Path.Event.EventSourceGroup {
-    public var sharedAccounts: Meta.Graph.Path.Event.EventSourceGroup.SharedAccounts { .init(contract: contract, eventSourceGroupId: eventSourceGroupId) }
+extension Meta.Graph.Path.Event {
+    public func eventSourceGroup(_ eventSourceGroupId: String) -> Meta.Graph.Path.Event.EventSourceGroup { .init(contract: contract, eventSourceGroupId: eventSourceGroupId) }
 }
 
-extension Meta.Graph.Path.Event.EventSourceGroup.SharedAccounts {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.event.sourceGroup.sharedAccounts.get(eventSourceGroupId: self.eventSourceGroupId) }
+extension Meta.Graph.Path.Event.EventSourceGroup {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup { try await self.contract.event.sourceGroup.get(eventSourceGroupId: self.eventSourceGroupId) }
 
-    public func create(accounts: [String]) async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup {
-        try await self.contract.event.sourceGroup.sharedAccounts.create(
-            eventSourceGroupId: self.eventSourceGroupId,
-            MetaGraphContracts5.Event.SourceGroup.SharedAccounts.Request.Create(accounts: accounts)
-        )
+    public func update(eventSources: Meta.Graph.Encoded<[String]>, name: String) async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup {
+        try await self.contract.event.sourceGroup.update(eventSourceGroupId: self.eventSourceGroupId, MetaGraphContracts6.Event.SourceGroup.Request.Update(eventSources: eventSources, name: name))
     }
 }

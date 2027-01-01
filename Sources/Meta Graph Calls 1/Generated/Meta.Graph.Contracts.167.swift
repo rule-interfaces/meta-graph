@@ -21,11 +21,12 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Targetingsentencelines: Sendable {
@@ -40,7 +41,7 @@ extension Meta.Graph.Path.Ad.AdAccount {
 
 extension Meta.Graph.Path.Ad.AdAccount.Targetingsentencelines {
     public func get(
-        targetingSpec: Meta.Graph.TargetingForm,
+        targetingSpec: JSON.Text<Meta.Graph.Targeting>,
         discardAges: Bool? = nil,
         discardPlacements: Bool? = nil,
         hideTargetingSpecFromReturn: Bool? = nil

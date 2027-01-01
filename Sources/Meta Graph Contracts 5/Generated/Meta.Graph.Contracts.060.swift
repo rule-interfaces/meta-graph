@@ -32,52 +32,53 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Category.Benchmark.Subcategories.Insights.CategoryBenchmark {
+extension MetaGraphContracts5.Album {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Subcategories: Subcategories.Interface, Sendable {
+    public struct Picture: Picture.Interface, Sendable {
         public protocol Interface {
-            func get(
-                categoryBenchmarkSubcategoriesId: String,
-                _ query: MetaGraphContracts5.Category.Benchmark.Subcategories.Insights.CategoryBenchmark.Subcategories.Request.GetQuery
-            ) async throws(Meta.Graph.Failure) -> JSON
+            func get(albumId: String, _ query: MetaGraphContracts5.Album.Picture.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Category.Benchmark.Subcategories.Insights.CategoryBenchmark.Subcategories: HTTP.Interface {}
+extension MetaGraphContracts5.Album.Picture: HTTP.Interface {}
 
-extension MetaGraphContracts5.Category.Benchmark.Subcategories.Insights.CategoryBenchmark.Subcategories.Get: HTTP.Operation {
+extension MetaGraphContracts5.Album.Picture.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.categoryBenchmarkSubcategoriesId
-        "insights/category-benchmark/subcategories"
-        HTTP.Query.form(MetaGraphContracts5.Category.Benchmark.Subcategories.Insights.CategoryBenchmark.Subcategories.Request.GetQuery.self)
+        \.albumId
+        "picture"
+        HTTP.Query.form(MetaGraphContracts5.Album.Picture.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts5.Category.Benchmark.Subcategories.Insights.CategoryBenchmark.Subcategories {
+extension MetaGraphContracts5.Album.Picture {
     public enum Request {}
 }
 
-extension MetaGraphContracts5.Category.Benchmark.Subcategories.Insights.CategoryBenchmark.Subcategories.Request {
+extension MetaGraphContracts5.Album.Picture.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var category: String
-        public var country: String
-        public var compareWith: String?
-        public var datePreset: String?
-        public var entity: String?
-        public var sortBy: String?
+        public var redirect: Bool?
+        public var type: MetaGraphContracts5.Album.Picture.Request.GetQuery.TypeValue?
 
-        public init(category: String, country: String, compareWith: String? = nil, datePreset: String? = nil, entity: String? = nil, sortBy: String? = nil) {
-            self.category = category
-            self.country = country
-            self.compareWith = compareWith
-            self.datePreset = datePreset
-            self.entity = entity
-            self.sortBy = sortBy
+        public init(redirect: Bool? = nil, type: MetaGraphContracts5.Album.Picture.Request.GetQuery.TypeValue? = nil) {
+            self.redirect = redirect
+            self.type = type
         }
+    }
+}
+
+extension MetaGraphContracts5.Album.Picture.Request.GetQuery.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts5.Album.Picture.Request.GetQuery {
+    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case album
+        case small
+        case thumbnail
     }
 }

@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_11
+public import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path {
     public struct AdStep: Sendable {
@@ -38,43 +39,43 @@ extension Meta.Graph.Path {
 
 extension Meta.Graph.Path.AdStep {
     public func get(
-        amCallTags: [String: String]? = nil,
-        datePreset: MetaGraphContracts11.Ad.Request.GetQuery.DatePreset? = nil,
+        amCallTags: JSON.Text<JSON>? = nil,
+        datePreset: MetaGraphContracts13.Ad.Request.GetQuery.DatePreset? = nil,
         fromAdtable: Bool? = nil,
         reviewFeedbackBreakdown: Bool? = nil,
-        timeRange: [String: String]? = nil
+        timeRange: JSON.Text<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Ad {
         try await self.contract.ad.get(
             adId: self.adId,
-            MetaGraphContracts11.Ad.Request.GetQuery(amCallTags: amCallTags, datePreset: datePreset, fromAdtable: fromAdtable, reviewFeedbackBreakdown: reviewFeedbackBreakdown, timeRange: timeRange)
+            MetaGraphContracts13.Ad.Request.GetQuery(amCallTags: amCallTags, datePreset: datePreset, fromAdtable: fromAdtable, reviewFeedbackBreakdown: reviewFeedbackBreakdown, timeRange: timeRange)
         )
     }
 
     public func update(
         adScheduleEndTime: String? = nil,
         adScheduleStartTime: String? = nil,
-        adlabels: [[String: String]]? = nil,
-        adsetSpec: Meta.Graph.Looped<Meta.Graph.AdSetForm>? = nil,
+        adlabels: Meta.Graph.Encoded<[JSON]>? = nil,
+        adsetSpec: Meta.Graph.Encoded<Meta.Graph.AdSet>? = nil,
         audienceId: String? = nil,
         bidAmount: Int64? = nil,
         conversionDomain: String? = nil,
-        creative: Meta.Graph.Looped<Meta.Graph.AdCreativeForm>? = nil,
-        creativeAssetGroupsSpec: [String: String]? = nil,
-        creativeAudiencePairingPersona: [String: String]? = nil,
-        creativeAutomationSpec: [String: String]? = nil,
+        creative: Meta.Graph.Encoded<Meta.Graph.AdCreative>? = nil,
+        creativeAssetGroupsSpec: Meta.Graph.Encoded<JSON>? = nil,
+        creativeAudiencePairingPersona: Meta.Graph.Encoded<JSON>? = nil,
+        creativeAutomationSpec: Meta.Graph.Encoded<JSON>? = nil,
         displaySequence: Int64? = nil,
         draftAdgroupId: String? = nil,
         engagementAudience: Bool? = nil,
-        executionOptions: [MetaGraphContracts11.Ad.Request.Update.ExecutionOptions]? = nil,
+        executionOptions: Meta.Graph.Encoded<[MetaGraphContracts13.Ad.Request.Update.ExecutionOptions]>? = nil,
         includeDemolinkHashes: Bool? = nil,
         name: String? = nil,
         priority: Int64? = nil,
-        status: MetaGraphContracts11.Ad.Request.Update.Status? = nil,
-        trackingSpecs: [String: String]? = nil
+        status: MetaGraphContracts13.Ad.Request.Update.Status? = nil,
+        trackingSpecs: Meta.Graph.Encoded<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Ad {
         try await self.contract.ad.update(
             adId: self.adId,
-            MetaGraphContracts11.Ad.Request.Update(
+            MetaGraphContracts13.Ad.Request.Update(
                 adScheduleEndTime: adScheduleEndTime,
                 adScheduleStartTime: adScheduleStartTime,
                 adlabels: adlabels,
@@ -101,7 +102,7 @@ extension Meta.Graph.Path.AdStep {
 
     public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ad.delete(adId: self.adId) }
 
-    public func adlabels(adlabels: [[String: String]], executionOptions: [String]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.Ad {
-        try await self.contract.ad.adlabels(adId: self.adId, MetaGraphContracts11.Ad.Request.Adlabels(adlabels: adlabels, executionOptions: executionOptions))
+    public func adlabels(adlabels: Meta.Graph.Encoded<[JSON]>, executionOptions: Meta.Graph.Encoded<[String]>? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.Ad {
+        try await self.contract.ad.adlabels(adId: self.adId, MetaGraphContracts13.Ad.Request.Adlabels(adlabels: adlabels, executionOptions: executionOptions))
     }
 }

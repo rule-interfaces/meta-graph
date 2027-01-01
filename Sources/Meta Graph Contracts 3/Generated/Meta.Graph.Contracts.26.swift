@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CtxOptimizationEligibility: CtxOptimizationEligibility.Interface, Sendable {
+    public struct BusinessAssetGroups: BusinessAssetGroups.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.CtxOptimizationEligibility: HTTP.Interface {}
+extension MetaGraphContracts3.Business.BusinessAssetGroups: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.CtxOptimizationEligibility.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.BusinessAssetGroups.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "ctx_optimization_eligibility"
+        \.businessId
+        "business_asset_groups"
     }
 }

@@ -22,8 +22,9 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ad.Account.Ad.AdAccountAdCreatives {
@@ -50,7 +51,7 @@ extension Meta.Graph.Path.Ad.Account.Ad.AdAccountAdCreatives.Adcreatives {
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.ad.creatives.adcreatives.get(
             adAccountAdCreativesId: self.adAccountAdCreativesId,
-            MetaGraphContracts1.Ad.Account.Ad.Creatives.Adcreatives.Request.GetQuery(
+            MetaGraphContracts2.Ad.Account.Ad.Creatives.Adcreatives.Request.GetQuery(
                 after: after,
                 before: before,
                 fields: fields,

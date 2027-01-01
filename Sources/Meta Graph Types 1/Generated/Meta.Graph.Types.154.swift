@@ -21,106 +21,101 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ConversionActionQuery: Hashable, Sendable, JSON.Coded {
-        @Named("action.type")
-        public var actionType: [JSON]?
-        public var application: [JSON]?
-        public var conversionId: [String]?
-        public var creative: [JSON]?
-        public var dataset: [String]?
-        public var datasetSplit: [String]?
-        public var event: [String]?
-        @Named("event.creator")
-        public var eventCreator: [String]?
-        public var eventType: [String]?
-        public var fbPixel: [String]?
-        public var fbPixelEvent: [String]?
-        public var leadgen: [String]?
-        public var object: [String]?
-        @Named("object.domain")
-        public var objectDomain: [String]?
-        public var offer: [String]?
-        @Named("offer.creator")
-        public var offerCreator: [String]?
-        public var offsitePixel: [String]?
-        public var page: [String]?
-        @Named("page.parent")
-        public var pageParent: [String]?
-        public var post: [String]?
-        @Named("post.object")
-        public var postObject: [String]?
-        @Named("post.object.wall")
-        public var postObjectWall: [String]?
-        @Named("post.wall")
-        public var postWall: [String]?
-        public var question: [String]?
-        @Named("question.creator")
-        public var questionCreator: [String]?
-        public var response: [String]?
-        public var subtype: [String]?
+    public struct ThirdPartyPartnerLiftRequest: Hashable, Sendable, JSON.Coded {
+        public var adEntities: [String]?
+        public var country: String?
+        public var createdTime: String?
+        public var description: String?
+        public var holdoutSize: Double?
+        public var id: String?
+        public var legacyAdsDataPartnerId: String?
+        public var legacyAdsDataPartnerName: String?
+        public var modifiedTime: String?
+        public var ownerInstanceId: String?
+        public var partnerHouseholdGraphDatasetId: String?
+        public var region: String?
+        public var status: Meta.Graph.ThirdPartyPartnerLiftRequest.Status?
+        public var studyCells: [String]?
+        public var studyEndTime: String?
+        public var studyStartTime: String?
 
         public init(
-            actionType: [JSON]? = nil,
-            application: [JSON]? = nil,
-            conversionId: [String]? = nil,
-            creative: [JSON]? = nil,
-            dataset: [String]? = nil,
-            datasetSplit: [String]? = nil,
-            event: [String]? = nil,
-            eventCreator: [String]? = nil,
-            eventType: [String]? = nil,
-            fbPixel: [String]? = nil,
-            fbPixelEvent: [String]? = nil,
-            leadgen: [String]? = nil,
-            object: [String]? = nil,
-            objectDomain: [String]? = nil,
-            offer: [String]? = nil,
-            offerCreator: [String]? = nil,
-            offsitePixel: [String]? = nil,
-            page: [String]? = nil,
-            pageParent: [String]? = nil,
-            post: [String]? = nil,
-            postObject: [String]? = nil,
-            postObjectWall: [String]? = nil,
-            postWall: [String]? = nil,
-            question: [String]? = nil,
-            questionCreator: [String]? = nil,
-            response: [String]? = nil,
-            subtype: [String]? = nil
+            adEntities: [String]? = nil,
+            country: String? = nil,
+            createdTime: String? = nil,
+            description: String? = nil,
+            holdoutSize: Double? = nil,
+            id: String? = nil,
+            legacyAdsDataPartnerId: String? = nil,
+            legacyAdsDataPartnerName: String? = nil,
+            modifiedTime: String? = nil,
+            ownerInstanceId: String? = nil,
+            partnerHouseholdGraphDatasetId: String? = nil,
+            region: String? = nil,
+            status: Meta.Graph.ThirdPartyPartnerLiftRequest.Status? = nil,
+            studyCells: [String]? = nil,
+            studyEndTime: String? = nil,
+            studyStartTime: String? = nil
         ) {
-            self.actionType = actionType
-            self.application = application
-            self.conversionId = conversionId
-            self.creative = creative
-            self.dataset = dataset
-            self.datasetSplit = datasetSplit
-            self.event = event
-            self.eventCreator = eventCreator
-            self.eventType = eventType
-            self.fbPixel = fbPixel
-            self.fbPixelEvent = fbPixelEvent
-            self.leadgen = leadgen
-            self.object = object
-            self.objectDomain = objectDomain
-            self.offer = offer
-            self.offerCreator = offerCreator
-            self.offsitePixel = offsitePixel
-            self.page = page
-            self.pageParent = pageParent
-            self.post = post
-            self.postObject = postObject
-            self.postObjectWall = postObjectWall
-            self.postWall = postWall
-            self.question = question
-            self.questionCreator = questionCreator
-            self.response = response
-            self.subtype = subtype
+            self.adEntities = adEntities
+            self.country = country
+            self.createdTime = createdTime
+            self.description = description
+            self.holdoutSize = holdoutSize
+            self.id = id
+            self.legacyAdsDataPartnerId = legacyAdsDataPartnerId
+            self.legacyAdsDataPartnerName = legacyAdsDataPartnerName
+            self.modifiedTime = modifiedTime
+            self.ownerInstanceId = ownerInstanceId
+            self.partnerHouseholdGraphDatasetId = partnerHouseholdGraphDatasetId
+            self.region = region
+            self.status = status
+            self.studyCells = studyCells
+            self.studyEndTime = studyEndTime
+            self.studyStartTime = studyStartTime
         }
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerLiftRequest.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "CREATED": .created
+            case "FAILURE": .failure
+            case "IN_PROGRESS": .inProgress
+            case "SCHEDULED": .scheduled
+            case "SUCCESS": .success
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .created: "CREATED"
+        case .failure: "FAILURE"
+        case .inProgress: "IN_PROGRESS"
+        case .scheduled: "SCHEDULED"
+        case .success: "SUCCESS"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.ThirdPartyPartnerLiftRequest {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case created
+        case failure
+        case inProgress
+        case scheduled
+        case success
+        case other(String)
     }
 }

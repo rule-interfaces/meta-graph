@@ -26,17 +26,34 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BrandSafetyCampaignConfig: Hashable, Sendable, JSON.Coded {
-        public var commentModerationFilter: String?
-        public var fbCommentModerationFilter: String?
-        public var igCommentModerationFilter: String?
-        public var threadsCommentModerationFilter: String?
+    public struct ReachFrequencySpec: Hashable, Sendable, JSON.Coded {
+        public var countries: [String]?
+        public var defaultCreationData: JSON?
+        public var globalIoMaxCampaignDuration: Int64?
+        public var maxCampaignDuration: JSON?
+        public var maxDaysToFinish: JSON?
+        public var maxPauseWithoutPredictionRerun: JSON?
+        public var minCampaignDuration: JSON?
+        public var minReachLimits: JSON?
 
-        public init(commentModerationFilter: String? = nil, fbCommentModerationFilter: String? = nil, igCommentModerationFilter: String? = nil, threadsCommentModerationFilter: String? = nil) {
-            self.commentModerationFilter = commentModerationFilter
-            self.fbCommentModerationFilter = fbCommentModerationFilter
-            self.igCommentModerationFilter = igCommentModerationFilter
-            self.threadsCommentModerationFilter = threadsCommentModerationFilter
+        public init(
+            countries: [String]? = nil,
+            defaultCreationData: JSON? = nil,
+            globalIoMaxCampaignDuration: Int64? = nil,
+            maxCampaignDuration: JSON? = nil,
+            maxDaysToFinish: JSON? = nil,
+            maxPauseWithoutPredictionRerun: JSON? = nil,
+            minCampaignDuration: JSON? = nil,
+            minReachLimits: JSON? = nil
+        ) {
+            self.countries = countries
+            self.defaultCreationData = defaultCreationData
+            self.globalIoMaxCampaignDuration = globalIoMaxCampaignDuration
+            self.maxCampaignDuration = maxCampaignDuration
+            self.maxDaysToFinish = maxDaysToFinish
+            self.maxPauseWithoutPredictionRerun = maxPauseWithoutPredictionRerun
+            self.minCampaignDuration = minCampaignDuration
+            self.minReachLimits = minReachLimits
         }
     }
 }

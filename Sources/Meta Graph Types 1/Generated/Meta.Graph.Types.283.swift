@@ -21,24 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeBrandedContentAdsPartnersForm: Hashable, Sendable, Form.Coded {
-        public var fbPageId: String?
-        public var hasCreateAdsAccess: Bool?
-        public var identityType: String?
-        public var igAssetId: String?
-        public var igUserId: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct IGVideoCopyrightCheckMatchesInformation: Hashable, Sendable, JSON.Coded {
+        public var copyrightMatches: [JSON]?
+        public var status: Meta.Graph.IGVideoCopyrightCheckStatus?
 
-        public init(fbPageId: String? = nil, hasCreateAdsAccess: Bool? = nil, identityType: String? = nil, igAssetId: String? = nil, igUserId: String? = nil) {
-            self.fbPageId = fbPageId
-            self.hasCreateAdsAccess = hasCreateAdsAccess
-            self.identityType = identityType
-            self.igAssetId = igAssetId
-            self.igUserId = igUserId
+        public init(copyrightMatches: [JSON]? = nil, status: Meta.Graph.IGVideoCopyrightCheckStatus? = nil) {
+            self.copyrightMatches = copyrightMatches
+            self.status = status
         }
     }
 }

@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_5
+public import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.CommentStep {
     public struct Comments: Sendable {
@@ -38,14 +38,14 @@ extension Meta.Graph.Path.CommentStep {
 
 extension Meta.Graph.Path.CommentStep.Comments {
     public func get(
-        filter: MetaGraphContracts5.Comment.Comments.Request.GetQuery.Filter? = nil,
-        liveFilter: MetaGraphContracts5.Comment.Comments.Request.GetQuery.LiveFilter? = nil,
-        order: MetaGraphContracts5.Comment.Comments.Request.GetQuery.Order? = nil,
+        filter: MetaGraphContracts6.Comment.Comments.Request.GetQuery.Filter? = nil,
+        liveFilter: MetaGraphContracts6.Comment.Comments.Request.GetQuery.LiveFilter? = nil,
+        order: MetaGraphContracts6.Comment.Comments.Request.GetQuery.Order? = nil,
         since: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.comment.comments.get(
             commentId: self.commentId,
-            MetaGraphContracts5.Comment.Comments.Request.GetQuery(filter: filter, liveFilter: liveFilter, order: order, since: since)
+            MetaGraphContracts6.Comment.Comments.Request.GetQuery(filter: filter, liveFilter: liveFilter, order: order, since: since)
         )
     }
 
@@ -53,20 +53,20 @@ extension Meta.Graph.Path.CommentStep.Comments {
         attachmentId: String? = nil,
         attachmentShareUrl: String? = nil,
         attachmentUrl: String? = nil,
-        commentPrivacyValue: MetaGraphContracts5.Comment.Comments.Request.Create.CommentPrivacyValue? = nil,
-        facepileMentionedIds: [String]? = nil,
+        commentPrivacyValue: MetaGraphContracts6.Comment.Comments.Request.Create.CommentPrivacyValue? = nil,
+        facepileMentionedIds: Meta.Graph.Encoded<[String]>? = nil,
         feedbackSource: String? = nil,
         isOffline: Bool? = nil,
         message: String? = nil,
         nectarModule: String? = nil,
         objectId: String? = nil,
-        parentCommentId: [String: String]? = nil,
+        parentCommentId: Meta.Graph.Encoded<JSON>? = nil,
         text: String? = nil,
         tracking: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment {
         try await self.contract.comment.comments.create(
             commentId: self.commentId,
-            MetaGraphContracts5.Comment.Comments.Request.Create(
+            MetaGraphContracts6.Comment.Comments.Request.Create(
                 attachmentId: attachmentId,
                 attachmentShareUrl: attachmentShareUrl,
                 attachmentUrl: attachmentUrl,

@@ -21,50 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Canvas {
+extension MetaGraphContracts5.Ads.Pixel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Previews: Previews.Interface, Sendable {
+    public struct Activities: Activities.Interface, Sendable {
         public protocol Interface {
-            func get(canvasId: String, _ query: MetaGraphContracts5.Canvas.Previews.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var activities: MetaGraphContracts5.Ads.Pixel.Activities.Activities { get }
         }
     }
 }
 
-extension MetaGraphContracts5.Canvas.Previews: HTTP.Interface {}
-
-extension MetaGraphContracts5.Canvas.Previews.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.canvasId
-        "previews"
-        HTTP.Query.form(MetaGraphContracts5.Canvas.Previews.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts5.Canvas.Previews {
-    public enum Request {}
-}
-
-extension MetaGraphContracts5.Canvas.Previews.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var userIds: [Int64]?
-
-        public init(userIds: [Int64]? = nil) {
-            self.userIds = userIds
-        }
-    }
-}
+extension MetaGraphContracts5.Ads.Pixel.Activities: HTTP.Interface {}

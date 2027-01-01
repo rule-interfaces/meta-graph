@@ -21,42 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogDiagnostics {
-    public struct Diagnostics: Sendable {
+extension Meta.Graph.Path.ProductCatalog {
+    public struct ProductCatalogDiagnostics: Sendable {
         package let contract: MetaGraphContracts.API
         package let productCatalogDiagnosticsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogDiagnostics {
-    public var diagnostics: Meta.Graph.Path.ProductCatalog.ProductCatalogDiagnostics.Diagnostics { .init(contract: contract, productCatalogDiagnosticsId: productCatalogDiagnosticsId) }
-}
-
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogDiagnostics.Diagnostics {
-    public func get(
-        affectedChannels: String? = nil,
-        affectedEntities: String? = nil,
-        affectedFeatures: String? = nil,
-        fields: String? = nil,
-        severities: String? = nil,
-        summary: String? = nil,
-        types: String? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.productCatalog.diagnostics.diagnostics.get(
-            productCatalogDiagnosticsId: self.productCatalogDiagnosticsId,
-            MetaGraphContracts8.ProductCatalog.Diagnostics.Diagnostics.Request.GetQuery(
-                affectedChannels: affectedChannels,
-                affectedEntities: affectedEntities,
-                affectedFeatures: affectedFeatures,
-                fields: fields,
-                severities: severities,
-                summary: summary,
-                types: types
-            )
-        )
+extension Meta.Graph.Path.ProductCatalog {
+    public func productCatalogDiagnostics(_ productCatalogDiagnosticsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogDiagnostics {
+        .init(contract: contract, productCatalogDiagnosticsId: productCatalogDiagnosticsId)
     }
 }

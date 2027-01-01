@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -31,43 +32,103 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.ProductSet {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct HomeListings: HomeListings.Interface, Sendable {
+    public struct ExternalEventSources: ExternalEventSources.Interface, Sendable {
         public protocol Interface {
-            var homeListings: MetaGraphContracts9.ProductSet.HomeListings.HomeListings { get }
-            func get(productSetId: String, _ query: MetaGraphContracts9.ProductSet.HomeListings.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(productCatalogId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(productCatalogId: String, _ request: MetaGraphContracts9.ProductCatalog.ExternalEventSources.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalog
+            func delete(productCatalogId: String, _ query: MetaGraphContracts9.ProductCatalog.ExternalEventSources.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func externalEventSources(
+                productCatalogExternalEventSourcesId: String,
+                _ request: MetaGraphContracts9.ProductCatalog.ExternalEventSources.Request.ExternalEventSources
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogExternalEventSourcesPost
         }
     }
 }
 
-extension MetaGraphContracts9.ProductSet.HomeListings: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.ExternalEventSources: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductSet.HomeListings.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.ExternalEventSources.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productSetId
-        "home_listings"
-        HTTP.Query.form(MetaGraphContracts9.ProductSet.HomeListings.Request.GetQuery.self)
+        \.productCatalogId
+        "external_event_sources"
     }
 }
 
-extension MetaGraphContracts9.ProductSet.HomeListings {
+extension MetaGraphContracts9.ProductCatalog.ExternalEventSources.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productCatalogId
+        "external_event_sources"
+        HTTP.Body.form(MetaGraphContracts9.ProductCatalog.ExternalEventSources.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.ExternalEventSources.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.productCatalogId
+        "external_event_sources"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.ExternalEventSources.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.ExternalEventSources.ExternalEventSources: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.productCatalogExternalEventSourcesId
+        "external_event_sources"
+        HTTP.Body.form(MetaGraphContracts9.ProductCatalog.ExternalEventSources.Request.ExternalEventSources.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.ExternalEventSources {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductSet.HomeListings.Request {
+extension MetaGraphContracts9.ProductCatalog.ExternalEventSources.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var bulkPagination: Bool?
-        public var filter: [String: String]?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var externalEventSources: Meta.Graph.Encoded<JSON>?
 
-        public init(bulkPagination: Bool? = nil, filter: [String: String]? = nil) {
-            self.bulkPagination = bulkPagination
-            self.filter = filter
+        public init(externalEventSources: Meta.Graph.Encoded<JSON>? = nil) {
+            self.externalEventSources = externalEventSources
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.ExternalEventSources.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var externalEventSources: JSON.Text<JSON>?
+
+        public init(externalEventSources: JSON.Text<JSON>? = nil) {
+            self.externalEventSources = externalEventSources
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.ExternalEventSources.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ExternalEventSources: Hashable, Sendable, Form.Coded {
+        public var externalEventSources: String?
+        public var fields: String?
+
+        public init(externalEventSources: String? = nil, fields: String? = nil) {
+            self.externalEventSources = externalEventSources
+            self.fields = fields
         }
     }
 }

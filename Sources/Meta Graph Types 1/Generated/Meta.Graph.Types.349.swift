@@ -21,54 +21,24 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct LocationForm: Hashable, Sendable, Form.Coded {
-        public var city: String?
-        public var cityId: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TargetingGeoLocationElectoralDistrict: Hashable, Sendable, JSON.Coded {
         public var country: String?
-        public var countryCode: String?
-        public var latitude: Double?
-        public var locatedIn: String?
-        public var longitude: Double?
+        public var deprecationCode: String?
+        public var electoralDistrict: String?
+        public var key: String?
         public var name: String?
-        public var region: String?
-        public var regionId: Int64?
-        public var state: String?
-        public var street: String?
-        public var zip: String?
 
-        public init(
-            city: String? = nil,
-            cityId: Int64? = nil,
-            country: String? = nil,
-            countryCode: String? = nil,
-            latitude: Double? = nil,
-            locatedIn: String? = nil,
-            longitude: Double? = nil,
-            name: String? = nil,
-            region: String? = nil,
-            regionId: Int64? = nil,
-            state: String? = nil,
-            street: String? = nil,
-            zip: String? = nil
-        ) {
-            self.city = city
-            self.cityId = cityId
+        public init(country: String? = nil, deprecationCode: String? = nil, electoralDistrict: String? = nil, key: String? = nil, name: String? = nil) {
             self.country = country
-            self.countryCode = countryCode
-            self.latitude = latitude
-            self.locatedIn = locatedIn
-            self.longitude = longitude
+            self.deprecationCode = deprecationCode
+            self.electoralDistrict = electoralDistrict
+            self.key = key
             self.name = name
-            self.region = region
-            self.regionId = regionId
-            self.state = state
-            self.street = street
-            self.zip = zip
         }
     }
 }

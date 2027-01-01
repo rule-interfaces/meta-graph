@@ -31,54 +31,73 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CustomLabels: CustomLabels.Interface, Sendable {
+    public struct BusinessInvoices: BusinessInvoices.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.CustomLabels.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.PageUserMessageThreadLabel
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.BusinessInvoices.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.CustomLabels: HTTP.Interface {}
+extension MetaGraphContracts3.Business.BusinessInvoices: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.CustomLabels.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.BusinessInvoices.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "custom_labels"
+        \.businessId
+        "business_invoices"
+        HTTP.Query.form(MetaGraphContracts3.Business.BusinessInvoices.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.CustomLabels.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.pageId
-        "custom_labels"
-        HTTP.Body.form(MetaGraphContracts3.Page.CustomLabels.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts3.Page.CustomLabels {
+extension MetaGraphContracts3.Business.BusinessInvoices {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.CustomLabels.Request {
+extension MetaGraphContracts3.Business.BusinessInvoices.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var pageLabelName: String
-        public var name: String?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var endDate: String?
+        public var invoiceId: String?
+        public var issueEndDate: String?
+        public var issueStartDate: String?
+        public var rootId: Int64?
+        public var startDate: String?
+        public var type: MetaGraphContracts3.Business.BusinessInvoices.Request.GetQuery.TypeValue?
 
-        public init(pageLabelName: String, name: String? = nil) {
-            self.pageLabelName = pageLabelName
-            self.name = name
+        public init(
+            endDate: String? = nil,
+            invoiceId: String? = nil,
+            issueEndDate: String? = nil,
+            issueStartDate: String? = nil,
+            rootId: Int64? = nil,
+            startDate: String? = nil,
+            type: MetaGraphContracts3.Business.BusinessInvoices.Request.GetQuery.TypeValue? = nil
+        ) {
+            self.endDate = endDate
+            self.invoiceId = invoiceId
+            self.issueEndDate = issueEndDate
+            self.issueStartDate = issueStartDate
+            self.rootId = rootId
+            self.startDate = startDate
+            self.type = type
         }
+    }
+}
+
+extension MetaGraphContracts3.Business.BusinessInvoices.Request.GetQuery.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts3.Business.BusinessInvoices.Request.GetQuery {
+    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case cm = "CM"
+        case dm = "DM"
+        case inv = "INV"
+        case proForma = "PRO_FORMA"
     }
 }

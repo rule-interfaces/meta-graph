@@ -24,19 +24,21 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Page.PagePost {
-    public struct Sharedposts: Sendable {
+    public struct Reactions: Sendable {
         package let contract: MetaGraphContracts.API
         package let pagePostId: String
     }
 }
 
 extension Meta.Graph.Path.Page.PagePost {
-    public var sharedposts: Meta.Graph.Path.Page.PagePost.Sharedposts { .init(contract: contract, pagePostId: pagePostId) }
+    public var reactions: Meta.Graph.Path.Page.PagePost.Reactions { .init(contract: contract, pagePostId: pagePostId) }
 }
 
-extension Meta.Graph.Path.Page.PagePost.Sharedposts {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.sharedposts.get(pagePostId: self.pagePostId) }
+extension Meta.Graph.Path.Page.PagePost.Reactions {
+    public func get(type: MetaGraphContracts5.Page.Post.Reactions.Request.GetQuery.TypeValue? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.page.post.reactions.get(pagePostId: self.pagePostId, MetaGraphContracts5.Page.Post.Reactions.Request.GetQuery(type: type))
+    }
 }

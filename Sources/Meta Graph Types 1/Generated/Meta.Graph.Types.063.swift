@@ -26,46 +26,31 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DynamicARMetadata: Hashable, Sendable, JSON.Coded {
-        public var anchorPoint: [Double]?
-        public var containerEffectEnum: Int64?
-        public var effectIconUrl: String?
-        public var effectId: String?
+    public struct CPASMerchantConfig: Hashable, Sendable, JSON.Coded {
+        public var acceptedTos: Bool?
+        public var betaFeatures: [String]?
+        public var businessOutcomesStatus: [[String: String]]?
         public var id: String?
-        public var platforms: [String]?
-        public var scaleFactor: [Double]?
-        public var shadowTextureUrl: String?
-        public var sourceUrl: String?
-        public var state: String?
-        public var tags: [String]?
-        public var variantPickerUrl: String?
+        public var isTestMerchant: Bool?
+        public var outcomesComplianceStatus: [[String: JSON]]?
+        public var qualifiedToOnboard: Bool?
 
         public init(
-            anchorPoint: [Double]? = nil,
-            containerEffectEnum: Int64? = nil,
-            effectIconUrl: String? = nil,
-            effectId: String? = nil,
+            acceptedTos: Bool? = nil,
+            betaFeatures: [String]? = nil,
+            businessOutcomesStatus: [[String: String]]? = nil,
             id: String? = nil,
-            platforms: [String]? = nil,
-            scaleFactor: [Double]? = nil,
-            shadowTextureUrl: String? = nil,
-            sourceUrl: String? = nil,
-            state: String? = nil,
-            tags: [String]? = nil,
-            variantPickerUrl: String? = nil
+            isTestMerchant: Bool? = nil,
+            outcomesComplianceStatus: [[String: JSON]]? = nil,
+            qualifiedToOnboard: Bool? = nil
         ) {
-            self.anchorPoint = anchorPoint
-            self.containerEffectEnum = containerEffectEnum
-            self.effectIconUrl = effectIconUrl
-            self.effectId = effectId
+            self.acceptedTos = acceptedTos
+            self.betaFeatures = betaFeatures
+            self.businessOutcomesStatus = businessOutcomesStatus
             self.id = id
-            self.platforms = platforms
-            self.scaleFactor = scaleFactor
-            self.shadowTextureUrl = shadowTextureUrl
-            self.sourceUrl = sourceUrl
-            self.state = state
-            self.tags = tags
-            self.variantPickerUrl = variantPickerUrl
+            self.isTestMerchant = isTestMerchant
+            self.outcomesComplianceStatus = outcomesComplianceStatus
+            self.qualifiedToOnboard = qualifiedToOnboard
         }
     }
 }

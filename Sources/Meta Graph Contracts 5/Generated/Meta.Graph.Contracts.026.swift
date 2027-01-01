@@ -21,31 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Ads.Pixel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CtxPartnerAppWelcomeMessageFlow: CtxPartnerAppWelcomeMessageFlow.Interface, Sendable {
+    public struct Adaccounts: Adaccounts.Interface, Sendable {
         public protocol Interface {
-            func get(ctxPartnerAppWelcomeMessageFlowId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CTXPartnerAppWelcomeMessageFlow
+            func get(adsPixelId: String, _ query: MetaGraphContracts5.Ads.Pixel.Adaccounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.CtxPartnerAppWelcomeMessageFlow: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Pixel.Adaccounts: HTTP.Interface {}
 
-extension MetaGraphContracts5.CtxPartnerAppWelcomeMessageFlow.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Pixel.Adaccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.ctxPartnerAppWelcomeMessageFlowId
+        \.adsPixelId
+        "adaccounts"
+        HTTP.Query.form(MetaGraphContracts5.Ads.Pixel.Adaccounts.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.Adaccounts {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Ads.Pixel.Adaccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var business: String
+
+        public init(business: String) {
+            self.business = business
+        }
     }
 }

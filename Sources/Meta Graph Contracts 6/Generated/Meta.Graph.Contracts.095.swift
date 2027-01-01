@@ -21,131 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi {
+extension MetaGraphContracts6.Copyright {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Media: Media.Interface, Sendable {
+    public struct OwnershipTransfer: OwnershipTransfer.Interface, Sendable {
         public protocol Interface {
-            func get(igUserForIgOnlyApiId: String, _ query: MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(igUserForIgOnlyApiId: String, _ request: MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Request.Create) async throws(Meta.Graph.Failure) -> JSON
+            func get(copyrightOwnershipTransferId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CopyrightOwnershipTransfer
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media: HTTP.Interface {}
+extension MetaGraphContracts6.Copyright.OwnershipTransfer: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Get: HTTP.Operation {
+extension MetaGraphContracts6.Copyright.OwnershipTransfer.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserForIgOnlyApiId
-        "media"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igUserForIgOnlyApiId
-        "media"
-        HTTP.Body.form(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var since: String?
-        public var until: String?
-
-        public init(since: String? = nil, until: String? = nil) {
-            self.since = since
-            self.until = until
-        }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var altText: String?
-        public var audioConfiguration: String?
-        public var audioName: String?
-        public var caption: String?
-        public var children: [String]?
-        public var collaborators: [String]?
-        public var coverUrl: String?
-        public var imageUrl: String?
-        public var isAiGenerated: Bool?
-        public var isCarouselItem: Bool?
-        public var locationId: String?
-        public var mediaType: String?
-        public var productTags: [[String: String]]?
-        public var shareToFeed: Bool?
-        public var thumbOffset: String?
-        public var trialParams: [String: String]?
-        public var uploadType: String?
-        public var userTags: [[String: String]]?
-        public var videoUrl: String?
-
-        public init(
-            altText: String? = nil,
-            audioConfiguration: String? = nil,
-            audioName: String? = nil,
-            caption: String? = nil,
-            children: [String]? = nil,
-            collaborators: [String]? = nil,
-            coverUrl: String? = nil,
-            imageUrl: String? = nil,
-            isAiGenerated: Bool? = nil,
-            isCarouselItem: Bool? = nil,
-            locationId: String? = nil,
-            mediaType: String? = nil,
-            productTags: [[String: String]]? = nil,
-            shareToFeed: Bool? = nil,
-            thumbOffset: String? = nil,
-            trialParams: [String: String]? = nil,
-            uploadType: String? = nil,
-            userTags: [[String: String]]? = nil,
-            videoUrl: String? = nil
-        ) {
-            self.altText = altText
-            self.audioConfiguration = audioConfiguration
-            self.audioName = audioName
-            self.caption = caption
-            self.children = children
-            self.collaborators = collaborators
-            self.coverUrl = coverUrl
-            self.imageUrl = imageUrl
-            self.isAiGenerated = isAiGenerated
-            self.isCarouselItem = isCarouselItem
-            self.locationId = locationId
-            self.mediaType = mediaType
-            self.productTags = productTags
-            self.shareToFeed = shareToFeed
-            self.thumbOffset = thumbOffset
-            self.trialParams = trialParams
-            self.uploadType = uploadType
-            self.userTags = userTags
-            self.videoUrl = videoUrl
-        }
+        \.copyrightOwnershipTransferId
     }
 }

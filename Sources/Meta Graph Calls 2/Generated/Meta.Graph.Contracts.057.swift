@@ -24,14 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Category.Benchmark {
-    public struct CategoryBenchmarkCountries: Sendable {
+    public struct Countries: Sendable {
         package let contract: MetaGraphContracts.API
-        package let categoryBenchmarkCountriesId: String
     }
 }
 
 extension Meta.Graph.Path.Category.Benchmark {
-    public func categoryBenchmarkCountries(_ categoryBenchmarkCountriesId: String) -> Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkCountries {
-        .init(contract: contract, categoryBenchmarkCountriesId: categoryBenchmarkCountriesId)
+    public var countries: Meta.Graph.Path.Category.Benchmark.Countries { .init(contract: contract) }
+}
+
+extension Meta.Graph.Path.Category.Benchmark {
+    public struct Subcategories: Sendable {
+        package let contract: MetaGraphContracts.API
     }
+}
+
+extension Meta.Graph.Path.Category.Benchmark {
+    public var subcategories: Meta.Graph.Path.Category.Benchmark.Subcategories { .init(contract: contract) }
 }

@@ -21,18 +21,27 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdAssetFeedSpecAssetLabelForm: Hashable, Sendable, Form.Coded {
-        public var id: String?
-        public var name: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAssetFeedSpecCarousel: Hashable, Sendable, JSON.Coded {
+        public var adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]?
+        public var childAttachments: [Meta.Graph.AdAssetFeedSpecCarouselChildAttachment]?
+        public var multiShareEndCard: Bool?
+        public var multiShareOptimized: Bool?
 
-        public init(id: String? = nil, name: String? = nil) {
-            self.id = id
-            self.name = name
+        public init(
+            adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]? = nil,
+            childAttachments: [Meta.Graph.AdAssetFeedSpecCarouselChildAttachment]? = nil,
+            multiShareEndCard: Bool? = nil,
+            multiShareOptimized: Bool? = nil
+        ) {
+            self.adlabels = adlabels
+            self.childAttachments = childAttachments
+            self.multiShareEndCard = multiShareEndCard
+            self.multiShareOptimized = multiShareOptimized
         }
     }
 }

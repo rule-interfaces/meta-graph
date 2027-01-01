@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,60 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Custom.Conversion {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Stats: Stats.Interface, Sendable {
+    public struct Objects: Objects.Interface, Sendable {
         public protocol Interface {
-            func get(customConversionId: String, _ query: MetaGraphContracts5.Custom.Conversion.Stats.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(applicationId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Custom.Conversion.Stats: HTTP.Interface {}
+extension MetaGraphContracts5.Application.Objects: HTTP.Interface {}
 
-extension MetaGraphContracts5.Custom.Conversion.Stats.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.Objects.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.customConversionId
-        "stats"
-        HTTP.Query.form(MetaGraphContracts5.Custom.Conversion.Stats.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts5.Custom.Conversion.Stats {
-    public enum Request {}
-}
-
-extension MetaGraphContracts5.Custom.Conversion.Stats.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var aggregation: MetaGraphContracts5.Custom.Conversion.Stats.Request.GetQuery.Aggregation?
-        public var endTime: String?
-        public var startTime: String?
-
-        public init(aggregation: MetaGraphContracts5.Custom.Conversion.Stats.Request.GetQuery.Aggregation? = nil, endTime: String? = nil, startTime: String? = nil) {
-            self.aggregation = aggregation
-            self.endTime = endTime
-            self.startTime = startTime
-        }
-    }
-}
-
-extension MetaGraphContracts5.Custom.Conversion.Stats.Request.GetQuery.Aggregation {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts5.Custom.Conversion.Stats.Request.GetQuery {
-    public enum Aggregation: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case count
-        case deviceType = "device_type"
-        case host
-        case pixelFire = "pixel_fire"
-        case unmatchedCount = "unmatched_count"
-        case unmatchedUsdAmount = "unmatched_usd_amount"
-        case url
-        case usdAmount = "usd_amount"
+        \.applicationId
+        "objects"
     }
 }

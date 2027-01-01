@@ -23,21 +23,29 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Ads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Cpas: Cpas.Interface, Sendable {
+    public struct NamingTemplate: NamingTemplate.Interface, Sendable {
         public protocol Interface {
-            var adCreationTemplate: MetaGraphContracts5.Cpas.AdCreationTemplate { get }
-            var advertiserPartnershipRecommendation: MetaGraphContracts5.Cpas.AdvertiserPartnershipRecommendation { get }
-            var businessSetupConfig: MetaGraphContracts5.Cpas.BusinessSetupConfig { get }
-            var collaborationRequest: MetaGraphContracts5.Cpas.CollaborationRequest { get }
-            var lsbImageBank: MetaGraphContracts5.Cpas.LsbImageBank { get }
-            var merchantConfig: MetaGraphContracts5.Cpas.MerchantConfig { get }
-            var parentCatalogSettings: MetaGraphContracts5.Cpas.ParentCatalogSettings { get }
+            func get(adsNamingTemplateId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsNamingTemplate
         }
     }
 }
 
-extension MetaGraphContracts5.Cpas: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.NamingTemplate: HTTP.Interface {}
+
+extension MetaGraphContracts5.Ads.NamingTemplate.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.adsNamingTemplateId
+    }
+}

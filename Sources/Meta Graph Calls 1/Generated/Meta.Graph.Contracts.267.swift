@@ -21,7 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Ads.Pixel.AdsPixelActivities {
     public struct Activities: Sendable {
@@ -39,13 +39,13 @@ extension Meta.Graph.Path.Ads.Pixel.AdsPixelActivities.Activities {
         business: Int64,
         dateFormat: String? = nil,
         endTime: String? = nil,
-        eventType: MetaGraphContracts4.Ads.Pixel.Activities.Activities.Request.HeadQuery.EventType? = nil,
+        eventType: MetaGraphContracts5.Ads.Pixel.Activities.Activities.Request.HeadQuery.EventType? = nil,
         fields: String? = nil,
         startTime: String? = nil
     ) async throws(Meta.Graph.Failure) {
         try await self.contract.ads.pixel.activities.activities.head(
             adsPixelActivitiesId: self.adsPixelActivitiesId,
-            MetaGraphContracts4.Ads.Pixel.Activities.Activities.Request.HeadQuery(
+            MetaGraphContracts5.Ads.Pixel.Activities.Activities.Request.HeadQuery(
                 business: business,
                 dateFormat: dateFormat,
                 endTime: endTime,

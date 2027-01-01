@@ -21,70 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Rule {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Picture: Picture.Interface, Sendable {
+    public struct EvaluationSpec: EvaluationSpec.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.Picture.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adRuleEvaluationSpecId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdRuleEvaluationSpec
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Picture: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Rule.EvaluationSpec: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Picture.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Rule.EvaluationSpec.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "picture"
-        HTTP.Query.form(MetaGraphContracts2.Business.Picture.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Picture {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.Picture.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var height: Int64?
-        public var redirect: Bool?
-        public var type: MetaGraphContracts2.Business.Picture.Request.GetQuery.TypeValue?
-        public var width: Int64?
-
-        public init(height: Int64? = nil, redirect: Bool? = nil, type: MetaGraphContracts2.Business.Picture.Request.GetQuery.TypeValue? = nil, width: Int64? = nil) {
-            self.height = height
-            self.redirect = redirect
-            self.type = type
-            self.width = width
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.Picture.Request.GetQuery.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.Picture.Request.GetQuery {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case album
-        case large
-        case normal
-        case small
-        case square
+        \.adRuleEvaluationSpecId
     }
 }

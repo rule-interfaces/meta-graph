@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,76 +33,101 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business.Asset.Group {
+extension MetaGraphContracts2.Ad.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ContainedInstagramAccounts: ContainedInstagramAccounts.Interface, Sendable {
+    public struct Asyncadrequests: Asyncadrequests.Interface, Sendable {
         public protocol Interface {
-            func get(businessAssetGroupId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(
-                businessAssetGroupId: String,
-                _ request: MetaGraphContracts2.Business.Asset.Group.ContainedInstagramAccounts.Request.Create
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup
-            func delete(businessAssetGroupId: String, _ query: MetaGraphContracts2.Business.Asset.Group.ContainedInstagramAccounts.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adSetId: String, _ query: MetaGraphContracts2.Ad.Set.Asyncadrequests.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedInstagramAccounts: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Set.Asyncadrequests: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedInstagramAccounts.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Set.Asyncadrequests.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessAssetGroupId
-        "contained_instagram_accounts"
+        \.adSetId
+        "asyncadrequests"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Set.Asyncadrequests.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedInstagramAccounts.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessAssetGroupId
-        "contained_instagram_accounts"
-        HTTP.Body.form(MetaGraphContracts2.Business.Asset.Group.ContainedInstagramAccounts.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.ContainedInstagramAccounts.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.businessAssetGroupId
-        "contained_instagram_accounts"
-        HTTP.Query.form(MetaGraphContracts2.Business.Asset.Group.ContainedInstagramAccounts.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.ContainedInstagramAccounts {
+extension MetaGraphContracts2.Ad.Set.Asyncadrequests {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedInstagramAccounts.Request {
+extension MetaGraphContracts2.Ad.Set.Asyncadrequests.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var assetId: String
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var statuses: JSON.Text<[MetaGraphContracts2.Ad.Set.Asyncadrequests.Request.GetQuery.Statuses]>?
 
-        public init(assetId: String) {
-            self.assetId = assetId
+        public init(statuses: JSON.Text<[MetaGraphContracts2.Ad.Set.Asyncadrequests.Request.GetQuery.Statuses]>? = nil) {
+            self.statuses = statuses
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedInstagramAccounts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var assetId: String
+extension MetaGraphContracts2.Ad.Set.Asyncadrequests.Request.GetQuery.Statuses {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "CANCELED": .canceled
+            case "CANCELED_DEPENDENCY": .canceledDependency
+            case "ERROR": .error
+            case "ERROR_CONFLICTS": .errorConflicts
+            case "ERROR_DEPENDENCY": .errorDependency
+            case "INITIAL": .initial
+            case "IN_PROGRESS": .inProgress
+            case "PENDING_DEPENDENCY": .pendingDependency
+            case "PROCESS_BY_AD_ASYNC_ENGINE": .processByAdAsyncEngine
+            case "PROCESS_BY_EVENT_PROCESSOR": .processByEventProcessor
+            case "SUCCESS": .success
+            case "USER_CANCELED": .userCanceled
+            case "USER_CANCELED_DEPENDENCY": .userCanceledDependency
+            default: .other(rawValue)
+            }
+    }
 
-        public init(assetId: String) {
-            self.assetId = assetId
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .canceled: "CANCELED"
+        case .canceledDependency: "CANCELED_DEPENDENCY"
+        case .error: "ERROR"
+        case .errorConflicts: "ERROR_CONFLICTS"
+        case .errorDependency: "ERROR_DEPENDENCY"
+        case .initial: "INITIAL"
+        case .inProgress: "IN_PROGRESS"
+        case .pendingDependency: "PENDING_DEPENDENCY"
+        case .processByAdAsyncEngine: "PROCESS_BY_AD_ASYNC_ENGINE"
+        case .processByEventProcessor: "PROCESS_BY_EVENT_PROCESSOR"
+        case .success: "SUCCESS"
+        case .userCanceled: "USER_CANCELED"
+        case .userCanceledDependency: "USER_CANCELED_DEPENDENCY"
+        case .other(let value): value
         }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Set.Asyncadrequests.Request.GetQuery {
+    public enum Statuses: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case canceled
+        case canceledDependency
+        case error
+        case errorConflicts
+        case errorDependency
+        case initial
+        case inProgress
+        case pendingDependency
+        case processByAdAsyncEngine
+        case processByEventProcessor
+        case success
+        case userCanceled
+        case userCanceledDependency
+        case other(String)
     }
 }

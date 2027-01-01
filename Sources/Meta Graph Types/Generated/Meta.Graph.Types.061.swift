@@ -27,64 +27,53 @@ public import Meta_Graph_Types_1
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageReferenceMatch: Hashable, Sendable, JSON.Coded {
-        public var conflictStatus: String?
-        public var conflictingCountries: [String]?
-        public var countryResolutionHistory: [[String: [JSON]]]?
-        public var creationTime: String?
-        public var currentConflictResolvedCountries: [[String: JSON]]?
-        public var displayedMatchState: String?
-        public var disputeFormDataEntriesWithTranslations: [JSON]?
-        public var expirationTime: String?
+    public struct CanvasTemplate: Hashable, Sendable, JSON.Coded {
+        public var channels: [[String: [[String: String]]]]?
+        public var description: String?
+        public var document: Meta.Graph.Indirect<Meta.Graph.Canvas>?
         public var id: String?
-        public var matchState: String?
-        public var matchedReferenceCopyright: Meta.Graph.Indirect<Meta.Graph.ImageCopyright>?
-        public var matchedReferenceOwnerRhOwner: JSON?
-        public var modificationHistory: [JSON]?
-        public var referenceCopyright: Meta.Graph.Indirect<Meta.Graph.ImageCopyright>?
-        public var referenceOwnerRhOwner: JSON?
-        public var rejectionFormDataEntriesWithTranslations: [JSON]?
-        public var resolutionReason: String?
-        public var updateTime: String?
+        public var isMultiTabSupportable: Bool?
+        public var isNew: Bool?
+        public var name: String?
+        public var objectives: [[String: JSON]]?
+        public var ownerId: Meta.Graph.User?
+        public var requiredCapabilities: [String]?
+        public var snapshotPhoto: Meta.Graph.Photo?
+        public var status: String?
+        public var subVerticals: [String]?
+        public var verticals: [[String: String]]?
 
+        @inline(never)
         public init(
-            conflictStatus: String? = nil,
-            conflictingCountries: [String]? = nil,
-            countryResolutionHistory: [[String: [JSON]]]? = nil,
-            creationTime: String? = nil,
-            currentConflictResolvedCountries: [[String: JSON]]? = nil,
-            displayedMatchState: String? = nil,
-            disputeFormDataEntriesWithTranslations: [JSON]? = nil,
-            expirationTime: String? = nil,
+            channels: [[String: [[String: String]]]]? = nil,
+            description: String? = nil,
+            document: Meta.Graph.Indirect<Meta.Graph.Canvas>? = nil,
             id: String? = nil,
-            matchState: String? = nil,
-            matchedReferenceCopyright: Meta.Graph.Indirect<Meta.Graph.ImageCopyright>? = nil,
-            matchedReferenceOwnerRhOwner: JSON? = nil,
-            modificationHistory: [JSON]? = nil,
-            referenceCopyright: Meta.Graph.Indirect<Meta.Graph.ImageCopyright>? = nil,
-            referenceOwnerRhOwner: JSON? = nil,
-            rejectionFormDataEntriesWithTranslations: [JSON]? = nil,
-            resolutionReason: String? = nil,
-            updateTime: String? = nil
+            isMultiTabSupportable: Bool? = nil,
+            isNew: Bool? = nil,
+            name: String? = nil,
+            objectives: [[String: JSON]]? = nil,
+            ownerId: Meta.Graph.User? = nil,
+            requiredCapabilities: [String]? = nil,
+            snapshotPhoto: Meta.Graph.Photo? = nil,
+            status: String? = nil,
+            subVerticals: [String]? = nil,
+            verticals: [[String: String]]? = nil
         ) {
-            self.conflictStatus = conflictStatus
-            self.conflictingCountries = conflictingCountries
-            self.countryResolutionHistory = countryResolutionHistory
-            self.creationTime = creationTime
-            self.currentConflictResolvedCountries = currentConflictResolvedCountries
-            self.displayedMatchState = displayedMatchState
-            self.disputeFormDataEntriesWithTranslations = disputeFormDataEntriesWithTranslations
-            self.expirationTime = expirationTime
+            self.channels = channels
+            self.description = description
+            self.document = document
             self.id = id
-            self.matchState = matchState
-            self.matchedReferenceCopyright = matchedReferenceCopyright
-            self.matchedReferenceOwnerRhOwner = matchedReferenceOwnerRhOwner
-            self.modificationHistory = modificationHistory
-            self.referenceCopyright = referenceCopyright
-            self.referenceOwnerRhOwner = referenceOwnerRhOwner
-            self.rejectionFormDataEntriesWithTranslations = rejectionFormDataEntriesWithTranslations
-            self.resolutionReason = resolutionReason
-            self.updateTime = updateTime
+            self.isMultiTabSupportable = isMultiTabSupportable
+            self.isNew = isNew
+            self.name = name
+            self.objectives = objectives
+            self.ownerId = ownerId
+            self.requiredCapabilities = requiredCapabilities
+            self.snapshotPhoto = snapshotPhoto
+            self.status = status
+            self.subVerticals = subVerticals
+            self.verticals = verticals
         }
     }
 }

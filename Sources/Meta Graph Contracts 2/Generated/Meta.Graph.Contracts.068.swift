@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.ReportRun {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct PendingOwnedPages: PendingOwnedPages.Interface, Sendable {
+    public struct Insights: Insights.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adReportRunId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.PendingOwnedPages: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.ReportRun.Insights: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.PendingOwnedPages.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.ReportRun.Insights.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "pending_owned_pages"
+        \.adReportRunId
+        "insights"
     }
 }

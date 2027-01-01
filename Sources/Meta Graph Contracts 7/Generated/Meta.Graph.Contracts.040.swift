@@ -21,31 +21,113 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
 extension MetaGraphContracts7 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ManagementSiteLink: ManagementSiteLink.Interface, Sendable {
+    public struct HomeListing: HomeListing.Interface, Sendable {
         public protocol Interface {
-            func get(managementSiteLinkId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ManagementSiteLink
+            var channelsToIntegrityStatus: MetaGraphContracts7.HomeListing.ChannelsToIntegrityStatus { get }
+            var overrideDetails: MetaGraphContracts7.HomeListing.OverrideDetails { get }
+            var videosMetadata: MetaGraphContracts7.HomeListing.VideosMetadata { get }
+            func get(homeListingId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.HomeListing
+            func update(homeListingId: String, _ request: MetaGraphContracts7.HomeListing.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.HomeListing
+            func delete(homeListingId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.ManagementSiteLink: HTTP.Interface {}
+extension MetaGraphContracts7.HomeListing: HTTP.Interface {}
 
-extension MetaGraphContracts7.ManagementSiteLink.Get: HTTP.Operation {
+extension MetaGraphContracts7.HomeListing.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.managementSiteLinkId
+        \.homeListingId
+    }
+}
+
+extension MetaGraphContracts7.HomeListing.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.homeListingId
+        HTTP.Body.form(MetaGraphContracts7.HomeListing.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts7.HomeListing.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.homeListingId
+    }
+}
+
+extension MetaGraphContracts7.HomeListing {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.HomeListing.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var address: Meta.Graph.Encoded<JSON>?
+        public var availability: String?
+        public var currency: String?
+        public var description: String?
+        public var images: Meta.Graph.Encoded<[JSON]>?
+        public var listingType: String?
+        public var name: String?
+        public var numBaths: Double?
+        public var numBeds: Double?
+        public var numUnits: Double?
+        public var price: Double?
+        public var propertyType: String?
+        public var url: String?
+        public var yearBuilt: Int64?
+
+        public init(
+            address: Meta.Graph.Encoded<JSON>? = nil,
+            availability: String? = nil,
+            currency: String? = nil,
+            description: String? = nil,
+            images: Meta.Graph.Encoded<[JSON]>? = nil,
+            listingType: String? = nil,
+            name: String? = nil,
+            numBaths: Double? = nil,
+            numBeds: Double? = nil,
+            numUnits: Double? = nil,
+            price: Double? = nil,
+            propertyType: String? = nil,
+            url: String? = nil,
+            yearBuilt: Int64? = nil
+        ) {
+            self.address = address
+            self.availability = availability
+            self.currency = currency
+            self.description = description
+            self.images = images
+            self.listingType = listingType
+            self.name = name
+            self.numBaths = numBaths
+            self.numBeds = numBeds
+            self.numUnits = numUnits
+            self.price = price
+            self.propertyType = propertyType
+            self.url = url
+            self.yearBuilt = yearBuilt
+        }
     }
 }

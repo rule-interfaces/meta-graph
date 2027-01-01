@@ -21,28 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
 
-extension Meta.Graph.Path.Catalog.Generic.CatalogGenericIngestionSessionErrors {
-    public struct Errors: Sendable {
+extension Meta.Graph.Path.Catalog.Generic {
+    public struct CatalogGenericIngestionSessionErrors: Sendable {
         package let contract: MetaGraphContracts.API
         package let catalogGenericIngestionSessionErrorsId: String
     }
 }
 
-extension Meta.Graph.Path.Catalog.Generic.CatalogGenericIngestionSessionErrors {
-    public var errors: Meta.Graph.Path.Catalog.Generic.CatalogGenericIngestionSessionErrors.Errors {
+extension Meta.Graph.Path.Catalog.Generic {
+    public func catalogGenericIngestionSessionErrors(_ catalogGenericIngestionSessionErrorsId: String) -> Meta.Graph.Path.Catalog.Generic.CatalogGenericIngestionSessionErrors {
         .init(contract: contract, catalogGenericIngestionSessionErrorsId: catalogGenericIngestionSessionErrorsId)
-    }
-}
-
-extension Meta.Graph.Path.Catalog.Generic.CatalogGenericIngestionSessionErrors.Errors {
-    public func get(errorPriority: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.catalog.generic.ingestionSessionErrors.errors.get(
-            catalogGenericIngestionSessionErrorsId: self.catalogGenericIngestionSessionErrorsId,
-            MetaGraphContracts5.Catalog.Generic.IngestionSessionErrors.Errors.Request.GetQuery(errorPriority: errorPriority)
-        )
     }
 }

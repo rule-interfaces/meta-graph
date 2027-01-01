@@ -21,57 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CRMAddressForm: Hashable, Sendable, Form.Coded {
-        public var city: String?
-        public var cnpjTaxId: String?
-        public var country: String?
-        public var id: String?
-        public var postalCode: String?
-        public var registrationLabel: String?
-        public var registrationNumber: String?
-        public var state: String?
-        public var street1: String?
-        public var street2: String?
-        public var street3: String?
-        public var street4: String?
-        public var validationStatus: String?
-        public var vatTaxId: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAssetFeedSpecBody: Hashable, Sendable, JSON.Coded {
+        public var adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]?
+        public var text: String?
+        public var urlTags: String?
 
-        public init(
-            city: String? = nil,
-            cnpjTaxId: String? = nil,
-            country: String? = nil,
-            id: String? = nil,
-            postalCode: String? = nil,
-            registrationLabel: String? = nil,
-            registrationNumber: String? = nil,
-            state: String? = nil,
-            street1: String? = nil,
-            street2: String? = nil,
-            street3: String? = nil,
-            street4: String? = nil,
-            validationStatus: String? = nil,
-            vatTaxId: String? = nil
-        ) {
-            self.city = city
-            self.cnpjTaxId = cnpjTaxId
-            self.country = country
-            self.id = id
-            self.postalCode = postalCode
-            self.registrationLabel = registrationLabel
-            self.registrationNumber = registrationNumber
-            self.state = state
-            self.street1 = street1
-            self.street2 = street2
-            self.street3 = street3
-            self.street4 = street4
-            self.validationStatus = validationStatus
-            self.vatTaxId = vatTaxId
+        public init(adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]? = nil, text: String? = nil, urlTags: String? = nil) {
+            self.adlabels = adlabels
+            self.text = text
+            self.urlTags = urlTags
         }
     }
 }

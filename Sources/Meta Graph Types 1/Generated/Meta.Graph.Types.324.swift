@@ -21,20 +21,16 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct IosAppLinkForm: Hashable, Sendable, Form.Coded {
-        public var appName: String?
-        public var appStoreId: String?
-        public var url: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAssetFeedSpecEvents: Hashable, Sendable, JSON.Coded {
+        public var id: String?
 
-        public init(appName: String? = nil, appStoreId: String? = nil, url: String? = nil) {
-            self.appName = appName
-            self.appStoreId = appStoreId
-            self.url = url
+        public init(id: String? = nil) {
+            self.id = id
         }
     }
 }

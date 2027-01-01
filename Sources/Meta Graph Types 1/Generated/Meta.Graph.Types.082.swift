@@ -26,17 +26,67 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveVideoError: Hashable, Sendable, JSON.Coded {
-        public var creationTime: String?
-        public var errorCode: Int64?
-        public var errorMessage: String?
-        public var errorType: String?
+    public struct Group: Hashable, Sendable, JSON.Coded {
+        public var archived: Bool?
+        public var cover: Meta.Graph.CoverPhoto?
+        public var createdTime: String?
+        public var description: String?
+        public var email: String?
+        public var icon: String?
+        public var id: String?
+        public var install: JSON?
+        public var link: String?
+        public var memberCount: Int64?
+        public var memberRequestCount: Int64?
+        public var name: String?
+        public var parent: JSON?
+        public var permissions: [String]?
+        public var privacy: String?
+        public var purpose: String?
+        public var subdomain: String?
+        public var updatedTime: String?
+        public var venue: Meta.Graph.Location?
 
-        public init(creationTime: String? = nil, errorCode: Int64? = nil, errorMessage: String? = nil, errorType: String? = nil) {
-            self.creationTime = creationTime
-            self.errorCode = errorCode
-            self.errorMessage = errorMessage
-            self.errorType = errorType
+        public init(
+            archived: Bool? = nil,
+            cover: Meta.Graph.CoverPhoto? = nil,
+            createdTime: String? = nil,
+            description: String? = nil,
+            email: String? = nil,
+            icon: String? = nil,
+            id: String? = nil,
+            install: JSON? = nil,
+            link: String? = nil,
+            memberCount: Int64? = nil,
+            memberRequestCount: Int64? = nil,
+            name: String? = nil,
+            parent: JSON? = nil,
+            permissions: [String]? = nil,
+            privacy: String? = nil,
+            purpose: String? = nil,
+            subdomain: String? = nil,
+            updatedTime: String? = nil,
+            venue: Meta.Graph.Location? = nil
+        ) {
+            self.archived = archived
+            self.cover = cover
+            self.createdTime = createdTime
+            self.description = description
+            self.email = email
+            self.icon = icon
+            self.id = id
+            self.install = install
+            self.link = link
+            self.memberCount = memberCount
+            self.memberRequestCount = memberRequestCount
+            self.name = name
+            self.parent = parent
+            self.permissions = permissions
+            self.privacy = privacy
+            self.purpose = purpose
+            self.subdomain = subdomain
+            self.updatedTime = updatedTime
+            self.venue = venue
         }
     }
 }

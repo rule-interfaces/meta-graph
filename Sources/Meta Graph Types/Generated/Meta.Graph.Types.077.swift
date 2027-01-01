@@ -24,63 +24,89 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PagePostExperiment: Hashable, Sendable, JSON.Coded {
-        public var autoResolveSettings: JSON?
-        public var controlVideoId: String?
-        public var creationTime: String?
-        public var creator: Meta.Graph.User?
-        public var declaredWinningTime: String?
-        public var declaredWinningVideoId: String?
-        public var description: String?
-        public var experimentVideoIds: [String]?
+    public struct ExtendedCreditApplication: Hashable, Sendable, JSON.Coded {
+        public var billingCountry: String?
+        public var city: String?
+        public var cnpj: String?
+        public var country: String?
+        public var displayCurrency: String?
+        public var dunsNumber: String?
         public var id: String?
-        public var insightSnapshots: [[String: [[String: JSON]]]]?
-        public var name: String?
-        public var optimizationGoal: String?
-        public var publishStatus: String?
-        public var publishTime: String?
-        public var scheduledExperimentTimestamp: String?
-        public var updatedTime: String?
+        public var invoiceEmailAddress: String?
+        public var isUmi: Bool?
+        public var legalEntityName: String?
+        public var originalOnlineLimit: Meta.Graph.CurrencyAmount?
+        public var phoneNumber: String?
+        public var postalCode: String?
+        public var productTypes: [String]?
+        public var proposedCreditLimit: Meta.Graph.CurrencyAmount?
+        public var registrationNumber: String?
+        public var runId: String?
+        public var state: String?
+        public var status: String?
+        public var street1: String?
+        public var street2: String?
+        public var submitter: Meta.Graph.User?
+        public var taxExemptStatus: String?
+        public var taxId: String?
+        public var terms: String?
 
         @inline(never)
         public init(
-            autoResolveSettings: JSON? = nil,
-            controlVideoId: String? = nil,
-            creationTime: String? = nil,
-            creator: Meta.Graph.User? = nil,
-            declaredWinningTime: String? = nil,
-            declaredWinningVideoId: String? = nil,
-            description: String? = nil,
-            experimentVideoIds: [String]? = nil,
+            billingCountry: String? = nil,
+            city: String? = nil,
+            cnpj: String? = nil,
+            country: String? = nil,
+            displayCurrency: String? = nil,
+            dunsNumber: String? = nil,
             id: String? = nil,
-            insightSnapshots: [[String: [[String: JSON]]]]? = nil,
-            name: String? = nil,
-            optimizationGoal: String? = nil,
-            publishStatus: String? = nil,
-            publishTime: String? = nil,
-            scheduledExperimentTimestamp: String? = nil,
-            updatedTime: String? = nil
+            invoiceEmailAddress: String? = nil,
+            isUmi: Bool? = nil,
+            legalEntityName: String? = nil,
+            originalOnlineLimit: Meta.Graph.CurrencyAmount? = nil,
+            phoneNumber: String? = nil,
+            postalCode: String? = nil,
+            productTypes: [String]? = nil,
+            proposedCreditLimit: Meta.Graph.CurrencyAmount? = nil,
+            registrationNumber: String? = nil,
+            runId: String? = nil,
+            state: String? = nil,
+            status: String? = nil,
+            street1: String? = nil,
+            street2: String? = nil,
+            submitter: Meta.Graph.User? = nil,
+            taxExemptStatus: String? = nil,
+            taxId: String? = nil,
+            terms: String? = nil
         ) {
-            self.autoResolveSettings = autoResolveSettings
-            self.controlVideoId = controlVideoId
-            self.creationTime = creationTime
-            self.creator = creator
-            self.declaredWinningTime = declaredWinningTime
-            self.declaredWinningVideoId = declaredWinningVideoId
-            self.description = description
-            self.experimentVideoIds = experimentVideoIds
+            self.billingCountry = billingCountry
+            self.city = city
+            self.cnpj = cnpj
+            self.country = country
+            self.displayCurrency = displayCurrency
+            self.dunsNumber = dunsNumber
             self.id = id
-            self.insightSnapshots = insightSnapshots
-            self.name = name
-            self.optimizationGoal = optimizationGoal
-            self.publishStatus = publishStatus
-            self.publishTime = publishTime
-            self.scheduledExperimentTimestamp = scheduledExperimentTimestamp
-            self.updatedTime = updatedTime
+            self.invoiceEmailAddress = invoiceEmailAddress
+            self.isUmi = isUmi
+            self.legalEntityName = legalEntityName
+            self.originalOnlineLimit = originalOnlineLimit
+            self.phoneNumber = phoneNumber
+            self.postalCode = postalCode
+            self.productTypes = productTypes
+            self.proposedCreditLimit = proposedCreditLimit
+            self.registrationNumber = registrationNumber
+            self.runId = runId
+            self.state = state
+            self.status = status
+            self.street1 = street1
+            self.street2 = street2
+            self.submitter = submitter
+            self.taxExemptStatus = taxExemptStatus
+            self.taxId = taxId
+            self.terms = terms
         }
     }
 }

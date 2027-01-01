@@ -21,51 +21,22 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_4
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Business {
-    public struct BusinessUser: Sendable {
+    public struct BusinessTag: Sendable {
         package let contract: MetaGraphContracts.API
-        package let businessUserId: String
+        package let businessTagId: String
     }
 }
 
 extension Meta.Graph.Path.Business {
-    public func businessUser(_ businessUserId: String) -> Meta.Graph.Path.Business.BusinessUser { .init(contract: contract, businessUserId: businessUserId) }
+    public func businessTag(_ businessTagId: String) -> Meta.Graph.Path.Business.BusinessTag { .init(contract: contract, businessTagId: businessTagId) }
 }
 
-extension Meta.Graph.Path.Business.BusinessUser {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessUser { try await self.contract.business.user.get(businessUserId: self.businessUserId) }
-
-    public func update(
-        clearPendingEmail: Bool? = nil,
-        email: String? = nil,
-        firstName: String? = nil,
-        lastName: String? = nil,
-        pendingEmail: String? = nil,
-        role: MetaGraphContracts3.Business.User.Request.Update.Role? = nil,
-        skipVerificationEmail: Bool? = nil,
-        tasks: [MetaGraphContracts3.Business.User.Request.Update.Tasks]? = nil,
-        title: String? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessUser {
-        try await self.contract.business.user.update(
-            businessUserId: self.businessUserId,
-            MetaGraphContracts3.Business.User.Request.Update(
-                clearPendingEmail: clearPendingEmail,
-                email: email,
-                firstName: firstName,
-                lastName: lastName,
-                pendingEmail: pendingEmail,
-                role: role,
-                skipVerificationEmail: skipVerificationEmail,
-                tasks: tasks,
-                title: title
-            )
-        )
-    }
-
-    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.business.user.delete(businessUserId: self.businessUserId) }
+extension Meta.Graph.Path.Business.BusinessTag {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessTag { try await self.contract.business.tag.get(businessTagId: self.businessTagId) }
 }

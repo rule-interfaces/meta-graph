@@ -21,18 +21,76 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts9.Third.Party.Partner {
+extension MetaGraphContracts9.ProductFeed.AppsAndSoftware {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Panel: Panel.Interface, Sendable {
+    public struct AppsAndSoftware: AppsAndSoftware.Interface, Sendable {
         public protocol Interface {
-            var requestNode: MetaGraphContracts9.Third.Party.Partner.Panel.RequestNode { get }
-            var scheduled: MetaGraphContracts9.Third.Party.Partner.Panel.Scheduled { get }
+            func get(productFeedAppsAndSoftwareId: String, _ query: MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.Third.Party.Partner.Panel: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware: HTTP.Interface {}
+
+extension MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.productFeedAppsAndSoftwareId
+        "apps_and_software"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var displayFormat: MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.DisplayFormat?
+        public var limit: Int64?
+        public var summary: Bool?
+
+        public init(
+            after: String? = nil,
+            before: String? = nil,
+            displayFormat: MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.DisplayFormat? = nil,
+            limit: Int64? = nil,
+            summary: Bool? = nil
+        ) {
+            self.after = after
+            self.before = before
+            self.displayFormat = displayFormat
+            self.limit = limit
+            self.summary = summary
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.DisplayFormat {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery {
+    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case carouselAd = "CAROUSEL_AD"
+        case shopsPdp = "SHOPS_PDP"
+        case singleAd = "SINGLE_AD"
+    }
+}

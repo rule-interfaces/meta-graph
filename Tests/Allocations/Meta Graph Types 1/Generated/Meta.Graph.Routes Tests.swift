@@ -44,7 +44,6 @@
                 var trail = Form.Shape.Trail()
                 Self.record("Meta.Graph.Change.Fields.shape(in:)", expected: 2) { Benchmark.consume(Meta.Graph.Change<Swift.Int64>.fields.shape(in: &trail)) }
             }
-            Self.record("Meta.Graph.Looped.init(_:)", expected: 1) { Benchmark.consume(Meta.Graph.Looped<Swift.Int64>(1)) }
             Self.record("Meta.Graph.Indirect.init(_:)", expected: 1) { Benchmark.consume(Meta.Graph.Indirect<Swift.Int64>(1)) }
             do {
                 let bytes = [Byte](utf8: "1")

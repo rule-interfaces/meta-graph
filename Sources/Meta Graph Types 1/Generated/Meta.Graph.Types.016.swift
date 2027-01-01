@@ -26,20 +26,7 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdLightAdgroup: Hashable, Sendable, JSON.Coded {
-        public var adsetId: String?
-        public var id: String?
-
-        public init(adsetId: String? = nil, id: String? = nil) {
-            self.adsetId = adsetId
-            self.id = id
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AdLightCampaignGroup: Hashable, Sendable, JSON.Coded {
+    public struct AdCampaignBudgetSchedulesPost: Hashable, Sendable, JSON.Coded {
         public var id: String?
 
         public init(id: String? = nil) {
@@ -50,13 +37,22 @@ extension Meta.Graph {
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdLightCampaign: Hashable, Sendable, JSON.Coded {
-        public var campaignId: String?
+    public struct AdCampaignGroupBudgetSchedulesPost: Hashable, Sendable, JSON.Coded {
         public var id: String?
 
-        public init(campaignId: String? = nil, id: String? = nil) {
-            self.campaignId = campaignId
+        public init(id: String? = nil) {
             self.id = id
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCampaignGroupDelete: Hashable, Sendable, JSON.Coded {
+        public var success: Bool?
+
+        public init(success: Bool? = nil) {
+            self.success = success
         }
     }
 }

@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,24 +32,64 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductCatalogs: ProductCatalogs.Interface, Sendable {
+    public struct OwnedAdAccounts: OwnedAdAccounts.Interface, Sendable {
         public protocol Interface {
-            var productCatalogs: MetaGraphContracts3.Page.ProductCatalogs.ProductCatalogs { get }
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.OwnedAdAccounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.OwnedAdAccounts.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
         }
     }
 }
 
-extension MetaGraphContracts3.Page.ProductCatalogs: HTTP.Interface {}
+extension MetaGraphContracts3.Business.OwnedAdAccounts: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.ProductCatalogs.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.OwnedAdAccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "product_catalogs"
+        \.businessId
+        "owned_ad_accounts"
+        HTTP.Query.form(MetaGraphContracts3.Business.OwnedAdAccounts.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.OwnedAdAccounts.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.businessId
+        "owned_ad_accounts"
+        HTTP.Body.form(MetaGraphContracts3.Business.OwnedAdAccounts.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.OwnedAdAccounts {
+    public enum Request {}
+}
+
+extension MetaGraphContracts3.Business.OwnedAdAccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var includeSharedAdAccounts: Bool?
+        public var searchQuery: String?
+
+        public init(includeSharedAdAccounts: Bool? = nil, searchQuery: String? = nil) {
+            self.includeSharedAdAccounts = includeSharedAdAccounts
+            self.searchQuery = searchQuery
+        }
+    }
+}
+
+extension MetaGraphContracts3.Business.OwnedAdAccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var adaccountId: String
+
+        public init(adaccountId: String) {
+            self.adaccountId = adaccountId
+        }
     }
 }

@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_10
+import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct WelcomeMessageSequences: Sendable {
@@ -42,21 +42,21 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.WelcomeMess
     public func get(appId: String? = nil, sequenceId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.welcomeMessageSequences.get(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.WelcomeMessageSequences.Request.GetQuery(appId: appId, sequenceId: sequenceId)
+            MetaGraphContracts11.Whats.App.Business.Account.WelcomeMessageSequences.Request.GetQuery(appId: appId, sequenceId: sequenceId)
         )
     }
 
-    public func create(name: String? = nil, sequenceId: String? = nil, welcomeMessageSequence: [String: String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func create(name: String? = nil, sequenceId: String? = nil, welcomeMessageSequence: Meta.Graph.Encoded<JSON>? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.welcomeMessageSequences.create(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.WelcomeMessageSequences.Request.Create(name: name, sequenceId: sequenceId, welcomeMessageSequence: welcomeMessageSequence)
+            MetaGraphContracts11.Whats.App.Business.Account.WelcomeMessageSequences.Request.Create(name: name, sequenceId: sequenceId, welcomeMessageSequence: welcomeMessageSequence)
         )
     }
 
     public func delete(sequenceId: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.welcomeMessageSequences.delete(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.WelcomeMessageSequences.Request.DeleteQuery(sequenceId: sequenceId)
+            MetaGraphContracts11.Whats.App.Business.Account.WelcomeMessageSequences.Request.DeleteQuery(sequenceId: sequenceId)
         )
     }
 }

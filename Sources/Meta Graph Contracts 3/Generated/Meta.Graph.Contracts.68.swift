@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,39 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Tabs: Tabs.Interface, Sendable {
+    public struct PendingClientAdAccounts: PendingClientAdAccounts.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.Tabs.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Tabs: HTTP.Interface {}
+extension MetaGraphContracts3.Business.PendingClientAdAccounts: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Tabs.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.PendingClientAdAccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "tabs"
-        HTTP.Query.form(MetaGraphContracts3.Page.Tabs.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts3.Page.Tabs {
-    public enum Request {}
-}
-
-extension MetaGraphContracts3.Page.Tabs.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var tab: [String]?
-
-        public init(tab: [String]? = nil) {
-            self.tab = tab
-        }
+        \.businessId
+        "pending_client_ad_accounts"
     }
 }

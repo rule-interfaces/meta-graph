@@ -21,7 +21,8 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ad.Study {
@@ -39,17 +40,17 @@ extension Meta.Graph.Path.Ad.Study.AdStudyCell {
     public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudyCell { try await self.contract.ad.study.cell.get(adStudyCellId: self.adStudyCellId) }
 
     public func update(
-        adaccounts: [Int64]? = nil,
-        ads: [String]? = nil,
-        adsets: [String]? = nil,
-        campaigns: [String]? = nil,
-        creationTemplate: MetaGraphContracts11.Ad.Study.Cell.Request.Update.CreationTemplate? = nil,
+        adaccounts: Meta.Graph.Encoded<[Int64]>? = nil,
+        ads: Meta.Graph.Encoded<[String]>? = nil,
+        adsets: Meta.Graph.Encoded<[String]>? = nil,
+        campaigns: Meta.Graph.Encoded<[String]>? = nil,
+        creationTemplate: MetaGraphContracts2.Ad.Study.Cell.Request.Update.CreationTemplate? = nil,
         description: String? = nil,
         name: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudyCell {
         try await self.contract.ad.study.cell.update(
             adStudyCellId: self.adStudyCellId,
-            MetaGraphContracts11.Ad.Study.Cell.Request.Update(
+            MetaGraphContracts2.Ad.Study.Cell.Request.Update(
                 adaccounts: adaccounts,
                 ads: ads,
                 adsets: adsets,

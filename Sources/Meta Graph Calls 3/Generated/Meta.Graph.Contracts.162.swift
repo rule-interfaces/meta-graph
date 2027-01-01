@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_10
+import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct MessageTemplatePreviews: Sendable {
@@ -42,13 +43,13 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.MessageTemp
     public func get(
         addSecurityRecommendation: Bool? = nil,
         businessName: String? = nil,
-        buttonTypes: [String]? = nil,
+        buttonTypes: JSON.Text<[String]>? = nil,
         codeExpirationMinutes: Int64? = nil,
-        languages: [String]? = nil
+        languages: JSON.Text<[String]>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.messageTemplatePreviews.get(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.MessageTemplatePreviews.Request.GetQuery(
+            MetaGraphContracts11.Whats.App.Business.Account.MessageTemplatePreviews.Request.GetQuery(
                 addSecurityRecommendation: addSecurityRecommendation,
                 businessName: businessName,
                 buttonTypes: buttonTypes,

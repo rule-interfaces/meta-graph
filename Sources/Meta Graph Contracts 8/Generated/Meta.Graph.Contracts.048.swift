@@ -21,57 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog.Data.SourcePriorities {
+extension MetaGraphContracts8.Messenger {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct DataSourcePriorities: DataSourcePriorities.Interface, Sendable {
+    public struct AdsPartialAutomatedStepList: AdsPartialAutomatedStepList.Interface, Sendable {
         public protocol Interface {
-            func get(
-                productCatalogDataSourcePrioritiesId: String,
-                _ query: MetaGraphContracts8.ProductCatalog.Data.SourcePriorities.DataSourcePriorities.Request.GetQuery
-            ) async throws(Meta.Graph.Failure) -> JSON
+            var steps: MetaGraphContracts8.Messenger.AdsPartialAutomatedStepList.Steps { get }
+            func get(messengerAdsPartialAutomatedStepListId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerAdsPartialAutomatedStepList
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Data.SourcePriorities.DataSourcePriorities: HTTP.Interface {}
+extension MetaGraphContracts8.Messenger.AdsPartialAutomatedStepList: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Data.SourcePriorities.DataSourcePriorities.Get: HTTP.Operation {
+extension MetaGraphContracts8.Messenger.AdsPartialAutomatedStepList.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogDataSourcePrioritiesId
-        "data_source_priorities"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.Data.SourcePriorities.DataSourcePriorities.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Data.SourcePriorities.DataSourcePriorities {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.Data.SourcePriorities.DataSourcePriorities.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var limit: Int64?
-
-        public init(after: String? = nil, before: String? = nil, limit: Int64? = nil) {
-            self.after = after
-            self.before = before
-            self.limit = limit
-        }
+        \.messengerAdsPartialAutomatedStepListId
     }
 }

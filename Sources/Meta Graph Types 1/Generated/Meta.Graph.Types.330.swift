@@ -21,22 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ProductSetMetadataForm: Hashable, Sendable, Form.Coded {
-        public var coverImageUrl: String?
-        public var description: String?
-        public var externalUrl: String?
-        public var integrityReviewStatus: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAssetFeedSpecTitle: Hashable, Sendable, JSON.Coded {
+        public var adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]?
+        public var text: String?
+        public var urlTags: String?
 
-        public init(coverImageUrl: String? = nil, description: String? = nil, externalUrl: String? = nil, integrityReviewStatus: String? = nil) {
-            self.coverImageUrl = coverImageUrl
-            self.description = description
-            self.externalUrl = externalUrl
-            self.integrityReviewStatus = integrityReviewStatus
+        public init(adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]? = nil, text: String? = nil, urlTags: String? = nil) {
+            self.adlabels = adlabels
+            self.text = text
+            self.urlTags = urlTags
         }
     }
 }

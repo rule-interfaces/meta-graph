@@ -22,24 +22,27 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogProducts: Sendable {
+    public struct ProductCatalogProductSets: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogProductsId: String
+        package let productCatalogProductSetsId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogProducts(_ productCatalogProductsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogProducts {
-        .init(contract: contract, productCatalogProductsId: productCatalogProductsId)
+    public func productCatalogProductSets(_ productCatalogProductSetsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogProductSets {
+        .init(contract: contract, productCatalogProductSetsId: productCatalogProductSetsId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogProducts {
-    public func products(fields: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProductsPost {
-        try await self.contract.productCatalog.products.products(productCatalogProductsId: self.productCatalogProductsId, MetaGraphContracts8.ProductCatalog.Products.Request.Products(fields: fields))
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogProductSets {
+    public func productSets(fields: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProductSetsPost {
+        try await self.contract.productCatalog.productSets.productSets(
+            productCatalogProductSetsId: self.productCatalogProductSetsId,
+            MetaGraphContracts9.ProductCatalog.ProductSets.Request.ProductSets(fields: fields)
+        )
     }
 }

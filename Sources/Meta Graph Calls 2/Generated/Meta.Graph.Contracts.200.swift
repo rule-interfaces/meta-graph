@@ -22,23 +22,19 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path {
-    public struct Instagram: Sendable {
+extension Meta.Graph.Path.Image {
+    public struct ImageReferenceMatch: Sendable {
         package let contract: MetaGraphContracts.API
+        package let imageReferenceMatchId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var instagram: Meta.Graph.Path.Instagram { .init(contract: contract) }
+extension Meta.Graph.Path.Image {
+    public func imageReferenceMatch(_ imageReferenceMatchId: String) -> Meta.Graph.Path.Image.ImageReferenceMatch { .init(contract: contract, imageReferenceMatchId: imageReferenceMatchId) }
 }
 
-extension Meta.Graph.Path.Instagram {
-    public struct BusinessAsset: Sendable {
-        package let contract: MetaGraphContracts.API
-    }
-}
-
-extension Meta.Graph.Path.Instagram {
-    public var businessAsset: Meta.Graph.Path.Instagram.BusinessAsset { .init(contract: contract) }
+extension Meta.Graph.Path.Image.ImageReferenceMatch {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ImageReferenceMatch { try await self.contract.image.referenceMatch.get(imageReferenceMatchId: self.imageReferenceMatchId) }
 }

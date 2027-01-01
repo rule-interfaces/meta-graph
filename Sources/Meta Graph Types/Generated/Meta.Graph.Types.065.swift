@@ -27,37 +27,37 @@ public import Meta_Graph_Types_1
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadGenDirectCRMIntegrationConfig: Hashable, Sendable, JSON.Coded {
-        public var authId: String?
-        public var creationTime: String?
+    public struct CloudGame: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var leadFilterSettings: [[String: String]]?
-        public var leadGenData: Meta.Graph.Indirect<Meta.Graph.LeadgenForm>?
-        public var matchedFields: [[String: String]]?
-        public var matchedFieldsLabels: [[String: String]]?
-        public var resources: [[String: String]]?
-        public var thirdPartyAppId: String?
+        public var name: String?
+        public var owner: Meta.Graph.Profile?
+        public var playableAdFileSize: Int64?
+        public var playableAdOrientation: String?
+        public var playableAdPackageName: String?
+        public var playableAdRejectReason: String?
+        public var playableAdStatus: String?
+        public var playableAdUploadTime: String?
 
         public init(
-            authId: String? = nil,
-            creationTime: String? = nil,
             id: String? = nil,
-            leadFilterSettings: [[String: String]]? = nil,
-            leadGenData: Meta.Graph.Indirect<Meta.Graph.LeadgenForm>? = nil,
-            matchedFields: [[String: String]]? = nil,
-            matchedFieldsLabels: [[String: String]]? = nil,
-            resources: [[String: String]]? = nil,
-            thirdPartyAppId: String? = nil
+            name: String? = nil,
+            owner: Meta.Graph.Profile? = nil,
+            playableAdFileSize: Int64? = nil,
+            playableAdOrientation: String? = nil,
+            playableAdPackageName: String? = nil,
+            playableAdRejectReason: String? = nil,
+            playableAdStatus: String? = nil,
+            playableAdUploadTime: String? = nil
         ) {
-            self.authId = authId
-            self.creationTime = creationTime
             self.id = id
-            self.leadFilterSettings = leadFilterSettings
-            self.leadGenData = leadGenData
-            self.matchedFields = matchedFields
-            self.matchedFieldsLabels = matchedFieldsLabels
-            self.resources = resources
-            self.thirdPartyAppId = thirdPartyAppId
+            self.name = name
+            self.owner = owner
+            self.playableAdFileSize = playableAdFileSize
+            self.playableAdOrientation = playableAdOrientation
+            self.playableAdPackageName = playableAdPackageName
+            self.playableAdRejectReason = playableAdRejectReason
+            self.playableAdStatus = playableAdStatus
+            self.playableAdUploadTime = playableAdUploadTime
         }
     }
 }

@@ -21,18 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AttributionSpecForm: Hashable, Sendable, Form.Coded {
-        public var eventType: String?
-        public var windowDays: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativePortraitCustomizations: Hashable, Sendable, JSON.Coded {
+        public var carouselDeliveryMode: String?
+        public var specifications: [JSON]?
 
-        public init(eventType: String? = nil, windowDays: Int64? = nil) {
-            self.eventType = eventType
-            self.windowDays = windowDays
+        public init(carouselDeliveryMode: String? = nil, specifications: [JSON]? = nil) {
+            self.carouselDeliveryMode = carouselDeliveryMode
+            self.specifications = specifications
         }
     }
 }

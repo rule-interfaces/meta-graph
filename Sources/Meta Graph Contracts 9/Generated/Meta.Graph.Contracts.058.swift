@@ -21,50 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.Shadow.Ig.Hashtag {
+extension MetaGraphContracts9.ProductCatalog.Media {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct TopMedia: TopMedia.Interface, Sendable {
+    public struct Title: Title.Interface, Sendable {
         public protocol Interface {
-            func get(shadowIgHashtagId: String, _ query: MetaGraphContracts9.Shadow.Ig.Hashtag.TopMedia.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func delete(productCatalogMediaTitleId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogMediaTitleDelete
         }
     }
 }
 
-extension MetaGraphContracts9.Shadow.Ig.Hashtag.TopMedia: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Media.Title: HTTP.Interface {}
 
-extension MetaGraphContracts9.Shadow.Ig.Hashtag.TopMedia.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.Media.Title.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .delete
         "v27.0"
-        \.shadowIgHashtagId
-        "top_media"
-        HTTP.Query.form(MetaGraphContracts9.Shadow.Ig.Hashtag.TopMedia.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts9.Shadow.Ig.Hashtag.TopMedia {
-    public enum Request {}
-}
-
-extension MetaGraphContracts9.Shadow.Ig.Hashtag.TopMedia.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var userId: String
-
-        public init(userId: String) {
-            self.userId = userId
-        }
+        \.productCatalogMediaTitleId
     }
 }

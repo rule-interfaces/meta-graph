@@ -26,19 +26,38 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IGShoppingProductAppeal: Hashable, Sendable, JSON.Coded {
-        public var eligibleForAppeal: Bool?
-        public var productAppealStatus: String?
-        public var productId: Int64?
-        public var rejectionReasons: [String]?
-        public var reviewStatus: String?
+    public struct ExtendedCreditInvoiceGroup: Hashable, Sendable, JSON.Coded {
+        public var autoEnroll: Bool?
+        public var billToAddress: Meta.Graph.CRMAddress?
+        public var customerPoNumber: String?
+        public var email: Meta.Graph.ExtendedCreditEmail?
+        public var emails: [String]?
+        public var id: String?
+        public var liableAddress: Meta.Graph.CRMAddress?
+        public var name: String?
+        public var soldToAddress: Meta.Graph.CRMAddress?
 
-        public init(eligibleForAppeal: Bool? = nil, productAppealStatus: String? = nil, productId: Int64? = nil, rejectionReasons: [String]? = nil, reviewStatus: String? = nil) {
-            self.eligibleForAppeal = eligibleForAppeal
-            self.productAppealStatus = productAppealStatus
-            self.productId = productId
-            self.rejectionReasons = rejectionReasons
-            self.reviewStatus = reviewStatus
+        @inline(never)
+        public init(
+            autoEnroll: Bool? = nil,
+            billToAddress: Meta.Graph.CRMAddress? = nil,
+            customerPoNumber: String? = nil,
+            email: Meta.Graph.ExtendedCreditEmail? = nil,
+            emails: [String]? = nil,
+            id: String? = nil,
+            liableAddress: Meta.Graph.CRMAddress? = nil,
+            name: String? = nil,
+            soldToAddress: Meta.Graph.CRMAddress? = nil
+        ) {
+            self.autoEnroll = autoEnroll
+            self.billToAddress = billToAddress
+            self.customerPoNumber = customerPoNumber
+            self.email = email
+            self.emails = emails
+            self.id = id
+            self.liableAddress = liableAddress
+            self.name = name
+            self.soldToAddress = soldToAddress
         }
     }
 }

@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CreditCard: CreditCard.Interface, Sendable {
+    public struct ConnectedClientBusinesses: ConnectedClientBusinesses.Interface, Sendable {
         public protocol Interface {
-            func get(creditCardId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CreditCard
+            func get(applicationId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.CreditCard: HTTP.Interface {}
+extension MetaGraphContracts5.Application.ConnectedClientBusinesses: HTTP.Interface {}
 
-extension MetaGraphContracts5.CreditCard.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.ConnectedClientBusinesses.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.creditCardId
+        \.applicationId
+        "connected_client_businesses"
     }
 }

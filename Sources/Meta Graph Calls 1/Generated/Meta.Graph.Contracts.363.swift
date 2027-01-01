@@ -23,7 +23,7 @@
 
 public import JSON
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.Business.Asset.BusinessAssetGroup {
     public struct AssignedUsers: Sendable {
@@ -40,20 +40,20 @@ extension Meta.Graph.Path.Business.Asset.BusinessAssetGroup.AssignedUsers {
     public func get(business: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.asset.group.assignedUsers.get(
             businessAssetGroupId: self.businessAssetGroupId,
-            MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.GetQuery(business: business)
+            MetaGraphContracts3.Business.Asset.Group.AssignedUsers.Request.GetQuery(business: business)
         )
     }
 
     public func create(
         user: Int64,
-        adaccountTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.AdaccountTasks]? = nil,
-        offlineConversionDataSetTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.OfflineConversionDataSetTasks]? = nil,
-        pageTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.PageTasks]? = nil,
-        pixelTasks: [MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create.PixelTasks]? = nil
+        adaccountTasks: Meta.Graph.Encoded<[MetaGraphContracts3.Business.Asset.Group.AssignedUsers.Request.Create.AdaccountTasks]>? = nil,
+        offlineConversionDataSetTasks: Meta.Graph.Encoded<[MetaGraphContracts3.Business.Asset.Group.AssignedUsers.Request.Create.OfflineConversionDataSetTasks]>? = nil,
+        pageTasks: Meta.Graph.Encoded<[MetaGraphContracts3.Business.Asset.Group.AssignedUsers.Request.Create.PageTasks]>? = nil,
+        pixelTasks: Meta.Graph.Encoded<[MetaGraphContracts3.Business.Asset.Group.AssignedUsers.Request.Create.PixelTasks]>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup {
         try await self.contract.business.asset.group.assignedUsers.create(
             businessAssetGroupId: self.businessAssetGroupId,
-            MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.Create(
+            MetaGraphContracts3.Business.Asset.Group.AssignedUsers.Request.Create(
                 user: user,
                 adaccountTasks: adaccountTasks,
                 offlineConversionDataSetTasks: offlineConversionDataSetTasks,
@@ -66,7 +66,7 @@ extension Meta.Graph.Path.Business.Asset.BusinessAssetGroup.AssignedUsers {
     public func delete(user: Int64) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.asset.group.assignedUsers.delete(
             businessAssetGroupId: self.businessAssetGroupId,
-            MetaGraphContracts2.Business.Asset.Group.AssignedUsers.Request.DeleteQuery(user: user)
+            MetaGraphContracts3.Business.Asset.Group.AssignedUsers.Request.DeleteQuery(user: user)
         )
     }
 }

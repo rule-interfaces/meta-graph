@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,24 +32,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductItem {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductSets: ProductSets.Interface, Sendable {
+    public struct CheckMarketplacePartnerDealsStatus: CheckMarketplacePartnerDealsStatus.Interface, Sendable {
         public protocol Interface {
-            var productSets: MetaGraphContracts9.ProductItem.ProductSets.ProductSets { get }
-            func get(productItemId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(productCatalogId: String, _ query: MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerDealsStatus.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductItem.ProductSets: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerDealsStatus: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductItem.ProductSets.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerDealsStatus.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productItemId
-        "product_sets"
+        \.productCatalogId
+        "check_marketplace_partner_deals_status"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerDealsStatus.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerDealsStatus {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerDealsStatus.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var sessionId: String
+
+        public init(sessionId: String) {
+            self.sessionId = sessionId
+        }
     }
 }

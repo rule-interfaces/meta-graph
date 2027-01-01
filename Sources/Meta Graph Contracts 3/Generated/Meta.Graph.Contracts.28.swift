@@ -31,91 +31,183 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CustomUserSettings: CustomUserSettings.Interface, Sendable {
+    public struct BusinessUsers: BusinessUsers.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.CustomUserSettings.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.CustomUserSettings.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func delete(pageId: String, _ query: MetaGraphContracts3.Page.CustomUserSettings.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.BusinessUsers.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessUser
         }
     }
 }
 
-extension MetaGraphContracts3.Page.CustomUserSettings: HTTP.Interface {}
+extension MetaGraphContracts3.Business.BusinessUsers: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.CustomUserSettings.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.BusinessUsers.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "custom_user_settings"
-        HTTP.Query.form(MetaGraphContracts3.Page.CustomUserSettings.Request.GetQuery.self)
+        \.businessId
+        "business_users"
     }
 }
 
-extension MetaGraphContracts3.Page.CustomUserSettings.Create: HTTP.Operation {
+extension MetaGraphContracts3.Business.BusinessUsers.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "custom_user_settings"
-        HTTP.Body.form(MetaGraphContracts3.Page.CustomUserSettings.Request.Create.self)
+        \.businessId
+        "business_users"
+        HTTP.Body.form(MetaGraphContracts3.Business.BusinessUsers.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts3.Page.CustomUserSettings.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.pageId
-        "custom_user_settings"
-        HTTP.Query.form(MetaGraphContracts3.Page.CustomUserSettings.Request.DeleteQuery.self).minimum(1, "params") { $0.params.count }
-    }
-}
-
-extension MetaGraphContracts3.Page.CustomUserSettings {
+extension MetaGraphContracts3.Business.BusinessUsers {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.CustomUserSettings.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var psid: String
-
-        public init(psid: String) {
-            self.psid = psid
-        }
-    }
-}
-
-extension MetaGraphContracts3.Page.CustomUserSettings.Request {
+extension MetaGraphContracts3.Business.BusinessUsers.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var psid: String
-        public var persistentMenu: [[String: String]]?
+        public var email: String
+        public var invitedUserType: Meta.Graph.Encoded<[MetaGraphContracts3.Business.BusinessUsers.Request.Create.InvitedUserType]>?
+        public var role: MetaGraphContracts3.Business.BusinessUsers.Request.Create.Role?
+        public var tasks: Meta.Graph.Encoded<[MetaGraphContracts3.Business.BusinessUsers.Request.Create.Tasks]>?
 
-        public init(psid: String, persistentMenu: [[String: String]]? = nil) {
-            self.psid = psid
-            self.persistentMenu = persistentMenu
+        public init(
+            email: String,
+            invitedUserType: Meta.Graph.Encoded<[MetaGraphContracts3.Business.BusinessUsers.Request.Create.InvitedUserType]>? = nil,
+            role: MetaGraphContracts3.Business.BusinessUsers.Request.Create.Role? = nil,
+            tasks: Meta.Graph.Encoded<[MetaGraphContracts3.Business.BusinessUsers.Request.Create.Tasks]>? = nil
+        ) {
+            self.email = email
+            self.invitedUserType = invitedUserType
+            self.role = role
+            self.tasks = tasks
         }
     }
 }
 
-extension MetaGraphContracts3.Page.CustomUserSettings.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var params: [String]
-        public var psid: String
+extension MetaGraphContracts3.Business.BusinessUsers.Request.Create.InvitedUserType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "FB": .fb
+            case "MWA": .mwa
+            default: .other(rawValue)
+            }
+    }
 
-        public init(params: [String], psid: String) {
-            self.params = params
-            self.psid = psid
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .fb: "FB"
+        case .mwa: "MWA"
+        case .other(let value): value
         }
+    }
+}
+
+extension MetaGraphContracts3.Business.BusinessUsers.Request.Create.Role {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts3.Business.BusinessUsers.Request.Create.Tasks {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ADMIN": .admin
+            case "ADS_RIGHTS_REVIEWER": .adsRightsReviewer
+            case "DEFAULT": .`default`
+            case "DEVELOPER": .developer
+            case "EMPLOYEE": .employee
+            case "FINANCE_ANALYST": .financeAnalyst
+            case "FINANCE_EDIT": .financeEdit
+            case "FINANCE_EDITOR": .financeEditor
+            case "FINANCE_VIEW": .financeView
+            case "MANAGE": .manage
+            case "PARTNER_CENTER_ADMIN": .partnerCenterAdmin
+            case "PARTNER_CENTER_ANALYST": .partnerCenterAnalyst
+            case "PARTNER_CENTER_EDUCATION": .partnerCenterEducation
+            case "PARTNER_CENTER_MARKETING": .partnerCenterMarketing
+            case "PARTNER_CENTER_OPERATIONS": .partnerCenterOperations
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .admin: "ADMIN"
+        case .adsRightsReviewer: "ADS_RIGHTS_REVIEWER"
+        case .`default`: "DEFAULT"
+        case .developer: "DEVELOPER"
+        case .employee: "EMPLOYEE"
+        case .financeAnalyst: "FINANCE_ANALYST"
+        case .financeEdit: "FINANCE_EDIT"
+        case .financeEditor: "FINANCE_EDITOR"
+        case .financeView: "FINANCE_VIEW"
+        case .manage: "MANAGE"
+        case .partnerCenterAdmin: "PARTNER_CENTER_ADMIN"
+        case .partnerCenterAnalyst: "PARTNER_CENTER_ANALYST"
+        case .partnerCenterEducation: "PARTNER_CENTER_EDUCATION"
+        case .partnerCenterMarketing: "PARTNER_CENTER_MARKETING"
+        case .partnerCenterOperations: "PARTNER_CENTER_OPERATIONS"
+        case .other(let value): value
+        }
+    }
+}
+
+extension MetaGraphContracts3.Business.BusinessUsers.Request.Create {
+    public enum InvitedUserType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case fb
+        case mwa
+        case other(String)
+    }
+}
+
+extension MetaGraphContracts3.Business.BusinessUsers.Request.Create {
+    public enum Role: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case admin = "ADMIN"
+        case adsRightsReviewer = "ADS_RIGHTS_REVIEWER"
+        case `default` = "DEFAULT"
+        case developer = "DEVELOPER"
+        case employee = "EMPLOYEE"
+        case financeAnalyst = "FINANCE_ANALYST"
+        case financeEdit = "FINANCE_EDIT"
+        case financeEditor = "FINANCE_EDITOR"
+        case financeView = "FINANCE_VIEW"
+        case manage = "MANAGE"
+        case partnerCenterAdmin = "PARTNER_CENTER_ADMIN"
+        case partnerCenterAnalyst = "PARTNER_CENTER_ANALYST"
+        case partnerCenterEducation = "PARTNER_CENTER_EDUCATION"
+        case partnerCenterMarketing = "PARTNER_CENTER_MARKETING"
+        case partnerCenterOperations = "PARTNER_CENTER_OPERATIONS"
+    }
+}
+
+extension MetaGraphContracts3.Business.BusinessUsers.Request.Create {
+    public enum Tasks: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case admin
+        case adsRightsReviewer
+        case `default`
+        case developer
+        case employee
+        case financeAnalyst
+        case financeEdit
+        case financeEditor
+        case financeView
+        case manage
+        case partnerCenterAdmin
+        case partnerCenterAnalyst
+        case partnerCenterEducation
+        case partnerCenterMarketing
+        case partnerCenterOperations
+        case other(String)
     }
 }

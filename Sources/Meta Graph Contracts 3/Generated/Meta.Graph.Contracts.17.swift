@@ -32,99 +32,108 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Blocked: Blocked.Interface, Sendable {
+    public struct AdStudies: AdStudies.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.Blocked.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.Blocked.Request.Create) async throws(Meta.Graph.Failure) -> JSON
-            func delete(pageId: String, _ query: MetaGraphContracts3.Page.Blocked.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.AdStudies.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudy
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Blocked: HTTP.Interface {}
+extension MetaGraphContracts3.Business.AdStudies: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Blocked.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.AdStudies.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "blocked"
-        HTTP.Query.form(MetaGraphContracts3.Page.Blocked.Request.GetQuery.self)
+        \.businessId
+        "ad_studies"
     }
 }
 
-extension MetaGraphContracts3.Page.Blocked.Create: HTTP.Operation {
+extension MetaGraphContracts3.Business.AdStudies.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "blocked"
-        HTTP.Body.form(MetaGraphContracts3.Page.Blocked.Request.Create.self)
+        \.businessId
+        "ad_studies"
+        HTTP.Body.form(MetaGraphContracts3.Business.AdStudies.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts3.Page.Blocked.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.pageId
-        "blocked"
-        HTTP.Query.form(MetaGraphContracts3.Page.Blocked.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts3.Page.Blocked {
+extension MetaGraphContracts3.Business.AdStudies {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Blocked.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var uid: Int64?
-        public var user: Int64?
-
-        public init(uid: Int64? = nil, user: Int64? = nil) {
-            self.uid = uid
-            self.user = user
-        }
-    }
-}
-
-extension MetaGraphContracts3.Page.Blocked.Request {
+extension MetaGraphContracts3.Business.AdStudies.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var asid: [String]?
-        public var psid: [Int64]?
-        public var uid: [String]?
-        public var user: [String]?
+        public var cells: Meta.Graph.Encoded<[JSON]>
+        public var endTime: Int64
+        public var name: String
+        public var startTime: Int64
+        public var clientBusiness: String?
+        public var confidenceLevel: Double?
+        public var cooldownStartTime: Int64?
+        public var creativeTestConfig: Meta.Graph.Encoded<JSON>?
+        public var description: String?
+        public var executionOptions: Meta.Graph.Encoded<[String]>?
+        public var objectives: Meta.Graph.Encoded<[JSON]>?
+        public var observationEndTime: Int64?
+        public var type: MetaGraphContracts3.Business.AdStudies.Request.Create.TypeValue?
+        public var viewers: Meta.Graph.Encoded<[Int64]>?
 
-        public init(asid: [String]? = nil, psid: [Int64]? = nil, uid: [String]? = nil, user: [String]? = nil) {
-            self.asid = asid
-            self.psid = psid
-            self.uid = uid
-            self.user = user
+        public init(
+            cells: Meta.Graph.Encoded<[JSON]>,
+            endTime: Int64,
+            name: String,
+            startTime: Int64,
+            clientBusiness: String? = nil,
+            confidenceLevel: Double? = nil,
+            cooldownStartTime: Int64? = nil,
+            creativeTestConfig: Meta.Graph.Encoded<JSON>? = nil,
+            description: String? = nil,
+            executionOptions: Meta.Graph.Encoded<[String]>? = nil,
+            objectives: Meta.Graph.Encoded<[JSON]>? = nil,
+            observationEndTime: Int64? = nil,
+            type: MetaGraphContracts3.Business.AdStudies.Request.Create.TypeValue? = nil,
+            viewers: Meta.Graph.Encoded<[Int64]>? = nil
+        ) {
+            self.cells = cells
+            self.endTime = endTime
+            self.name = name
+            self.startTime = startTime
+            self.clientBusiness = clientBusiness
+            self.confidenceLevel = confidenceLevel
+            self.cooldownStartTime = cooldownStartTime
+            self.creativeTestConfig = creativeTestConfig
+            self.description = description
+            self.executionOptions = executionOptions
+            self.objectives = objectives
+            self.observationEndTime = observationEndTime
+            self.type = type
+            self.viewers = viewers
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Blocked.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var asid: String?
-        public var psid: Int64?
-        public var uid: Int64?
-        public var user: Int64?
+extension MetaGraphContracts3.Business.AdStudies.Request.Create.TypeValue {
+    public var description: String { rawValue }
+}
 
-        public init(asid: String? = nil, psid: Int64? = nil, uid: Int64? = nil, user: Int64? = nil) {
-            self.asid = asid
-            self.psid = psid
-            self.uid = uid
-            self.user = user
-        }
+extension MetaGraphContracts3.Business.AdStudies.Request.Create {
+    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case backendAbTesting = "BACKEND_AB_TESTING"
+        case continuousLiftConfig = "CONTINUOUS_LIFT_CONFIG"
+        case creativeSpendEnforcement = "CREATIVE_SPEND_ENFORCEMENT"
+        case geoLift = "GEO_LIFT"
+        case lift = "LIFT"
+        case portfolioOptimizer = "PORTFOLIO_OPTIMIZER"
+        case splitTest = "SPLIT_TEST"
+        case versionControl = "VERSION_CONTROL"
     }
 }

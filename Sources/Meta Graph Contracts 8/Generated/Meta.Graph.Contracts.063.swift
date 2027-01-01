@@ -21,17 +21,61 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Professional: Professional.Interface, Sendable {
+    public struct SharedAgencies: SharedAgencies.Interface, Sendable {
         public protocol Interface {
-            var services: MetaGraphContracts8.ProductCatalog.Professional.Services { get }
+            func get(offlineConversionDataSetId: String, _ query: MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Professional: HTTP.Interface {}
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies: HTTP.Interface {}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.offlineConversionDataSetId
+        "shared_agencies"
+        HTTP.Query.form(MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies {
+    public enum Request {}
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var actionSource: MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery.ActionSource
+
+        public init(actionSource: MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery.ActionSource) {
+            self.actionSource = actionSource
+        }
+    }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery.ActionSource {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery {
+    public enum ActionSource: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case physicalStore = "PHYSICAL_STORE"
+        case website = "WEBSITE"
+    }
+}

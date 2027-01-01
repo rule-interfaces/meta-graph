@@ -26,15 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductVariant: Hashable, Sendable, JSON.Coded {
-        public var label: String?
-        public var options: [String]?
-        public var productField: String?
+    public struct WindowsPhoneAppLink: Hashable, Sendable, JSON.Coded {
+        public var appId: String?
+        public var appName: String?
+        public var url: String?
 
-        public init(label: String? = nil, options: [String]? = nil, productField: String? = nil) {
-            self.label = label
-            self.options = options
-            self.productField = productField
+        public init(appId: String? = nil, appName: String? = nil, url: String? = nil) {
+            self.appId = appId
+            self.appName = appName
+            self.url = url
         }
     }
 }

@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Live.Video {
+extension MetaGraphContracts7.Group {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Error: MetaGraphContracts7.Live.Video.Error.Interface, Sendable {
+    public struct OptedInMembers: OptedInMembers.Interface, Sendable {
         public protocol Interface {
-            func get(liveVideoErrorId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.LiveVideoError
+            func get(groupId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Live.Video.Error: HTTP.Interface {}
+extension MetaGraphContracts7.Group.OptedInMembers: HTTP.Interface {}
 
-extension MetaGraphContracts7.Live.Video.Error.Get: HTTP.Operation {
+extension MetaGraphContracts7.Group.OptedInMembers.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.liveVideoErrorId
+        \.groupId
+        "opted_in_members"
     }
 }

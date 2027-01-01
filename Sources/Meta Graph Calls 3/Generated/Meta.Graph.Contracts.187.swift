@@ -23,7 +23,8 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.AdStep {
     public struct AdrulesGoverned: Sendable {
@@ -38,6 +39,6 @@ extension Meta.Graph.Path.AdStep {
 
 extension Meta.Graph.Path.AdStep.AdrulesGoverned {
     public func get(passEvaluation: Bool? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ad.adrulesGoverned.get(adId: self.adId, MetaGraphContracts11.Ad.AdrulesGoverned.Request.GetQuery(passEvaluation: passEvaluation))
+        try await self.contract.ad.adrulesGoverned.get(adId: self.adId, MetaGraphContracts2.Ad.AdrulesGoverned.Request.GetQuery(passEvaluation: passEvaluation))
     }
 }

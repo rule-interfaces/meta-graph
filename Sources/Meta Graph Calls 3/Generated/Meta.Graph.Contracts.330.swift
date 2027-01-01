@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_5
+public import Meta_Graph_Contracts_6
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.CampaignStep {
@@ -39,34 +41,34 @@ extension Meta.Graph.Path.CampaignStep {
 
 extension Meta.Graph.Path.CampaignStep.Insights {
     public func get(
-        actionAttributionWindows: [MetaGraphContracts5.Campaign.Insights.Request.GetQuery.ActionAttributionWindows]? = nil,
-        actionBreakdowns: [MetaGraphContracts5.Campaign.Insights.Request.GetQuery.ActionBreakdowns]? = nil,
-        actionReportTime: MetaGraphContracts5.Campaign.Insights.Request.GetQuery.ActionReportTime? = nil,
-        breakdowns: [MetaGraphContracts5.Campaign.Insights.Request.GetQuery.Breakdowns]? = nil,
+        actionAttributionWindows: JSON.Text<[MetaGraphContracts6.Campaign.Insights.Request.GetQuery.ActionAttributionWindows]>? = nil,
+        actionBreakdowns: JSON.Text<[MetaGraphContracts6.Campaign.Insights.Request.GetQuery.ActionBreakdowns]>? = nil,
+        actionReportTime: MetaGraphContracts6.Campaign.Insights.Request.GetQuery.ActionReportTime? = nil,
+        breakdowns: JSON.Text<[MetaGraphContracts6.Campaign.Insights.Request.GetQuery.Breakdowns]>? = nil,
         cpasOnly: String? = nil,
-        datePreset: MetaGraphContracts5.Campaign.Insights.Request.GetQuery.DatePreset? = nil,
+        datePreset: MetaGraphContracts6.Campaign.Insights.Request.GetQuery.DatePreset? = nil,
         defaultSummary: Bool? = nil,
-        exportColumns: [String]? = nil,
+        exportColumns: JSON.Text<[String]>? = nil,
         exportFormat: String? = nil,
         exportName: String? = nil,
-        fields: [String]? = nil,
-        filtering: [[String: String]]? = nil,
+        fields: Meta.Graph.Joined<String>? = nil,
+        filtering: JSON.Text<[JSON]>? = nil,
         graphCache: Bool? = nil,
-        level: MetaGraphContracts5.Campaign.Insights.Request.GetQuery.Level? = nil,
+        level: MetaGraphContracts6.Campaign.Insights.Request.GetQuery.Level? = nil,
         limit: Int64? = nil,
         productIdLimit: Int64? = nil,
-        sort: [String]? = nil,
-        summary: [String]? = nil,
-        summaryActionBreakdowns: [MetaGraphContracts5.Campaign.Insights.Request.GetQuery.SummaryActionBreakdowns]? = nil,
+        sort: JSON.Text<[String]>? = nil,
+        summary: JSON.Text<[String]>? = nil,
+        summaryActionBreakdowns: JSON.Text<[MetaGraphContracts6.Campaign.Insights.Request.GetQuery.SummaryActionBreakdowns]>? = nil,
         timeIncrement: String? = nil,
-        timeRange: [String: String]? = nil,
-        timeRanges: [[String: String]]? = nil,
+        timeRange: JSON.Text<JSON>? = nil,
+        timeRanges: JSON.Text<[JSON]>? = nil,
         useAccountAttributionSetting: Bool? = nil,
         useUnifiedAttributionSetting: Bool? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.campaign.insights.get(
             campaignId: self.campaignId,
-            MetaGraphContracts5.Campaign.Insights.Request.GetQuery(
+            MetaGraphContracts6.Campaign.Insights.Request.GetQuery(
                 actionAttributionWindows: actionAttributionWindows,
                 actionBreakdowns: actionBreakdowns,
                 actionReportTime: actionReportTime,
@@ -96,34 +98,34 @@ extension Meta.Graph.Path.CampaignStep.Insights {
     }
 
     public func create(
-        actionAttributionWindows: [MetaGraphContracts5.Campaign.Insights.Request.Create.ActionAttributionWindows]? = nil,
-        actionBreakdowns: [MetaGraphContracts5.Campaign.Insights.Request.Create.ActionBreakdowns]? = nil,
-        actionReportTime: MetaGraphContracts5.Campaign.Insights.Request.Create.ActionReportTime? = nil,
-        breakdowns: [MetaGraphContracts5.Campaign.Insights.Request.Create.Breakdowns]? = nil,
+        actionAttributionWindows: Meta.Graph.Encoded<[MetaGraphContracts6.Campaign.Insights.Request.Create.ActionAttributionWindows]>? = nil,
+        actionBreakdowns: Meta.Graph.Encoded<[MetaGraphContracts6.Campaign.Insights.Request.Create.ActionBreakdowns]>? = nil,
+        actionReportTime: MetaGraphContracts6.Campaign.Insights.Request.Create.ActionReportTime? = nil,
+        breakdowns: Meta.Graph.Encoded<[MetaGraphContracts6.Campaign.Insights.Request.Create.Breakdowns]>? = nil,
         cpasOnly: String? = nil,
-        datePreset: MetaGraphContracts5.Campaign.Insights.Request.Create.DatePreset? = nil,
+        datePreset: MetaGraphContracts6.Campaign.Insights.Request.Create.DatePreset? = nil,
         defaultSummary: Bool? = nil,
-        exportColumns: [String]? = nil,
+        exportColumns: Meta.Graph.Encoded<[String]>? = nil,
         exportFormat: String? = nil,
         exportName: String? = nil,
-        fields: [String]? = nil,
-        filtering: [[String: String]]? = nil,
+        fields: Meta.Graph.Joined<String>? = nil,
+        filtering: Meta.Graph.Encoded<[JSON]>? = nil,
         graphCache: Bool? = nil,
-        level: MetaGraphContracts5.Campaign.Insights.Request.Create.Level? = nil,
+        level: MetaGraphContracts6.Campaign.Insights.Request.Create.Level? = nil,
         limit: Int64? = nil,
         productIdLimit: Int64? = nil,
-        sort: [String]? = nil,
-        summary: [String]? = nil,
-        summaryActionBreakdowns: [MetaGraphContracts5.Campaign.Insights.Request.Create.SummaryActionBreakdowns]? = nil,
+        sort: Meta.Graph.Encoded<[String]>? = nil,
+        summary: Meta.Graph.Encoded<[String]>? = nil,
+        summaryActionBreakdowns: Meta.Graph.Encoded<[MetaGraphContracts6.Campaign.Insights.Request.Create.SummaryActionBreakdowns]>? = nil,
         timeIncrement: String? = nil,
-        timeRange: [String: String]? = nil,
-        timeRanges: [[String: String]]? = nil,
+        timeRange: Meta.Graph.Encoded<JSON>? = nil,
+        timeRanges: Meta.Graph.Encoded<[JSON]>? = nil,
         useAccountAttributionSetting: Bool? = nil,
         useUnifiedAttributionSetting: Bool? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdReportRun {
         try await self.contract.campaign.insights.create(
             campaignId: self.campaignId,
-            MetaGraphContracts5.Campaign.Insights.Request.Create(
+            MetaGraphContracts6.Campaign.Insights.Request.Create(
                 actionAttributionWindows: actionAttributionWindows,
                 actionBreakdowns: actionBreakdowns,
                 actionReportTime: actionReportTime,

@@ -23,33 +23,71 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public struct MessengerProfile: Sendable {
+    public struct Media: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public var messengerProfile: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.MessengerProfile { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
+    public var media: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Media { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.MessengerProfile {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.forIgOnlyApi.messengerProfile.get(igUserForIgOnlyApiId: self.igUserForIgOnlyApiId) }
-
-    public func create(iceBreakers: [[String: String]]? = nil, persistentMenu: [[String: String]]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.messengerProfile.create(
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Media {
+    public func get(since: String? = nil, until: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.media.get(
             igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.MessengerProfile.Request.Create(iceBreakers: iceBreakers, persistentMenu: persistentMenu)
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media.Request.GetQuery(since: since, until: until)
         )
     }
 
-    public func delete(fields: [MetaGraphContracts6.Ig.User.ForIgOnlyApi.MessengerProfile.Request.DeleteQuery.FieldsValue]) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.messengerProfile.delete(
+    public func create(
+        altText: String? = nil,
+        audioConfiguration: String? = nil,
+        audioName: String? = nil,
+        caption: String? = nil,
+        children: Meta.Graph.Encoded<[String]>? = nil,
+        collaborators: Meta.Graph.Encoded<[String]>? = nil,
+        coverUrl: String? = nil,
+        imageUrl: String? = nil,
+        isAiGenerated: Bool? = nil,
+        isCarouselItem: Bool? = nil,
+        locationId: String? = nil,
+        mediaType: String? = nil,
+        productTags: Meta.Graph.Encoded<[JSON]>? = nil,
+        shareToFeed: Bool? = nil,
+        thumbOffset: String? = nil,
+        trialParams: Meta.Graph.Encoded<JSON>? = nil,
+        uploadType: String? = nil,
+        userTags: Meta.Graph.Encoded<[JSON]>? = nil,
+        videoUrl: String? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.media.create(
             igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.MessengerProfile.Request.DeleteQuery(fields: fields)
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.Media.Request.Create(
+                altText: altText,
+                audioConfiguration: audioConfiguration,
+                audioName: audioName,
+                caption: caption,
+                children: children,
+                collaborators: collaborators,
+                coverUrl: coverUrl,
+                imageUrl: imageUrl,
+                isAiGenerated: isAiGenerated,
+                isCarouselItem: isCarouselItem,
+                locationId: locationId,
+                mediaType: mediaType,
+                productTags: productTags,
+                shareToFeed: shareToFeed,
+                thumbOffset: thumbOffset,
+                trialParams: trialParams,
+                uploadType: uploadType,
+                userTags: userTags,
+                videoUrl: videoUrl
+            )
         )
     }
 }

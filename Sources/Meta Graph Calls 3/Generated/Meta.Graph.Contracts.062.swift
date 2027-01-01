@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_9
+public import Meta_Graph_Contracts_10
 
 extension Meta.Graph.Path.ProductSet.ProductSetDaChecks {
     public struct DaChecks: Sendable {
@@ -38,17 +39,17 @@ extension Meta.Graph.Path.ProductSet.ProductSetDaChecks {
 
 extension Meta.Graph.Path.ProductSet.ProductSetDaChecks.DaChecks {
     public func get(
-        capabilities: [MetaGraphContracts9.ProductSet.DaChecks.DaChecks.Request.GetQuery.Capabilities]? = nil,
-        categories: [MetaGraphContracts9.ProductSet.DaChecks.DaChecks.Request.GetQuery.Categories]? = nil,
-        checks: [String]? = nil,
-        connectionMethod: MetaGraphContracts9.ProductSet.DaChecks.DaChecks.Request.GetQuery.ConnectionMethod? = nil,
-        features: [MetaGraphContracts9.ProductSet.DaChecks.DaChecks.Request.GetQuery.Features]? = nil,
+        capabilities: JSON.Text<[MetaGraphContracts10.ProductSet.DaChecks.DaChecks.Request.GetQuery.Capabilities]>? = nil,
+        categories: JSON.Text<[MetaGraphContracts10.ProductSet.DaChecks.DaChecks.Request.GetQuery.Categories]>? = nil,
+        checks: JSON.Text<[String]>? = nil,
+        connectionMethod: MetaGraphContracts10.ProductSet.DaChecks.DaChecks.Request.GetQuery.ConnectionMethod? = nil,
+        features: JSON.Text<[MetaGraphContracts10.ProductSet.DaChecks.DaChecks.Request.GetQuery.Features]>? = nil,
         fields: String? = nil,
         withIssueOnly: Bool? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.productSet.daChecks.daChecks.get(
             productSetDaChecksId: self.productSetDaChecksId,
-            MetaGraphContracts9.ProductSet.DaChecks.DaChecks.Request.GetQuery(
+            MetaGraphContracts10.ProductSet.DaChecks.DaChecks.Request.GetQuery(
                 capabilities: capabilities,
                 categories: categories,
                 checks: checks,

@@ -24,47 +24,86 @@
 public import Form
 public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
+public import HTTP_Router
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import HTTP_Router_Multipart
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Ad.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AdsEligibility: AdsEligibility.Interface, Sendable {
+    public struct Thumbnails: Thumbnails.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.AdsEligibility.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adVideoId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(adVideoId: String, _ request: MetaGraphContracts3.Ad.Video.Thumbnails.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo
         }
     }
 }
 
-extension MetaGraphContracts3.Page.AdsEligibility: HTTP.Interface {}
+extension MetaGraphContracts3.Ad.Video.Thumbnails: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.AdsEligibility.Get: HTTP.Operation {
+extension MetaGraphContracts3.Ad.Video.Thumbnails.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "ads_eligibility"
-        HTTP.Query.form(MetaGraphContracts3.Page.AdsEligibility.Request.GetQuery.self)
+        \.adVideoId
+        "thumbnails"
     }
 }
 
-extension MetaGraphContracts3.Page.AdsEligibility {
+extension MetaGraphContracts3.Ad.Video.Thumbnails.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adVideoId
+        "thumbnails"
+        HTTP.Body.multipart(MetaGraphContracts3.Ad.Video.Thumbnails.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts3.Ad.Video.Thumbnails {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.AdsEligibility.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var adsAccountId: Int64?
+extension MetaGraphContracts3.Ad.Video.Thumbnails.Request {
+    public struct Create: Hashable, Sendable, HTTP.Body.Multipart.Upload {
+        public var source: HTTP.Body.Multipart.File
+        public var isPreferred: Bool?
 
-        public init(adsAccountId: Int64? = nil) {
-            self.adsAccountId = adsAccountId
+        public init(source: HTTP.Body.Multipart.File, isPreferred: Bool? = nil) {
+            self.source = source
+            self.isPreferred = isPreferred
+        }
+    }
+}
+
+extension MetaGraphContracts3.Ad.Video.Thumbnails.Request.Create {
+    public init?(values: Values, files: [String: [HTTP.Body.Multipart.File]]) {
+        guard let source = files["source"]?.first else { return nil }
+        self.init(source: source, isPreferred: values.isPreferred)
+    }
+
+    public var values: Values { .init(isPreferred: isPreferred) }
+
+    public var files: [String: [HTTP.Body.Multipart.File]] {
+        var parts: [String: [HTTP.Body.Multipart.File]] = [:]
+        parts["source"] = [source]
+        return parts
+    }
+}
+
+extension MetaGraphContracts3.Ad.Video.Thumbnails.Request.Create {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        public var isPreferred: Bool?
+
+        public init(isPreferred: Bool? = nil) {
+            self.isPreferred = isPreferred
         }
     }
 }

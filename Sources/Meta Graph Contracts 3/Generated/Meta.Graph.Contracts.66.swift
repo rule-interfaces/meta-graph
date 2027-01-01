@@ -32,54 +32,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Stories: Stories.Interface, Sendable {
+    public struct Pages: Pages.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.Stories.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func delete(businessId: String, _ query: MetaGraphContracts3.Business.Pages.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Stories: HTTP.Interface {}
+extension MetaGraphContracts3.Business.Pages: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Stories.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.Pages.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .delete
         "v27.0"
-        \.pageId
-        "stories"
-        HTTP.Query.form(MetaGraphContracts3.Page.Stories.Request.GetQuery.self)
+        \.businessId
+        "pages"
+        HTTP.Query.form(MetaGraphContracts3.Business.Pages.Request.DeleteQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.Stories {
+extension MetaGraphContracts3.Business.Pages {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Stories.Request {
+extension MetaGraphContracts3.Business.Pages.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var since: String?
-        public var status: [MetaGraphContracts3.Page.Stories.Request.GetQuery.Status]?
-        public var until: String?
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var pageId: Int64
 
-        public init(since: String? = nil, status: [MetaGraphContracts3.Page.Stories.Request.GetQuery.Status]? = nil, until: String? = nil) {
-            self.since = since
-            self.status = status
-            self.until = until
+        public init(pageId: Int64) {
+            self.pageId = pageId
         }
-    }
-}
-
-extension MetaGraphContracts3.Page.Stories.Request.GetQuery.Status {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.Stories.Request.GetQuery {
-    public enum Status: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case archived = "ARCHIVED"
-        case published = "PUBLISHED"
     }
 }

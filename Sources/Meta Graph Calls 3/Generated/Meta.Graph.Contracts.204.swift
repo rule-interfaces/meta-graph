@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct Adnetworkanalytics: Sendable {
@@ -38,20 +39,20 @@ extension Meta.Graph.Path.ApplicationStep {
 
 extension Meta.Graph.Path.ApplicationStep.Adnetworkanalytics {
     public func get(
-        metrics: [MetaGraphContracts4.Application.Adnetworkanalytics.Request.GetQuery.Metrics],
-        aggregationPeriod: MetaGraphContracts4.Application.Adnetworkanalytics.Request.GetQuery.AggregationPeriod? = nil,
-        breakdowns: [MetaGraphContracts4.Application.Adnetworkanalytics.Request.GetQuery.Breakdowns]? = nil,
-        filters: [[String: String]]? = nil,
+        metrics: JSON.Text<[MetaGraphContracts5.Application.Adnetworkanalytics.Request.GetQuery.Metrics]>,
+        aggregationPeriod: MetaGraphContracts5.Application.Adnetworkanalytics.Request.GetQuery.AggregationPeriod? = nil,
+        breakdowns: JSON.Text<[MetaGraphContracts5.Application.Adnetworkanalytics.Request.GetQuery.Breakdowns]>? = nil,
+        filters: JSON.Text<[JSON]>? = nil,
         limit: Int64? = nil,
-        orderingColumn: MetaGraphContracts4.Application.Adnetworkanalytics.Request.GetQuery.OrderingColumn? = nil,
-        orderingType: MetaGraphContracts4.Application.Adnetworkanalytics.Request.GetQuery.OrderingType? = nil,
+        orderingColumn: MetaGraphContracts5.Application.Adnetworkanalytics.Request.GetQuery.OrderingColumn? = nil,
+        orderingType: MetaGraphContracts5.Application.Adnetworkanalytics.Request.GetQuery.OrderingType? = nil,
         shouldIncludeUntil: Bool? = nil,
         since: String? = nil,
         until: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.adnetworkanalytics.get(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.Adnetworkanalytics.Request.GetQuery(
+            MetaGraphContracts5.Application.Adnetworkanalytics.Request.GetQuery(
                 metrics: metrics,
                 aggregationPeriod: aggregationPeriod,
                 breakdowns: breakdowns,
@@ -67,19 +68,19 @@ extension Meta.Graph.Path.ApplicationStep.Adnetworkanalytics {
     }
 
     public func create(
-        metrics: [MetaGraphContracts4.Application.Adnetworkanalytics.Request.Create.Metrics],
-        aggregationPeriod: MetaGraphContracts4.Application.Adnetworkanalytics.Request.Create.AggregationPeriod? = nil,
-        breakdowns: [MetaGraphContracts4.Application.Adnetworkanalytics.Request.Create.Breakdowns]? = nil,
-        filters: [[String: String]]? = nil,
+        metrics: Meta.Graph.Encoded<[MetaGraphContracts5.Application.Adnetworkanalytics.Request.Create.Metrics]>,
+        aggregationPeriod: MetaGraphContracts5.Application.Adnetworkanalytics.Request.Create.AggregationPeriod? = nil,
+        breakdowns: Meta.Graph.Encoded<[MetaGraphContracts5.Application.Adnetworkanalytics.Request.Create.Breakdowns]>? = nil,
+        filters: Meta.Graph.Encoded<[JSON]>? = nil,
         limit: Int64? = nil,
-        orderingColumn: MetaGraphContracts4.Application.Adnetworkanalytics.Request.Create.OrderingColumn? = nil,
-        orderingType: MetaGraphContracts4.Application.Adnetworkanalytics.Request.Create.OrderingType? = nil,
+        orderingColumn: MetaGraphContracts5.Application.Adnetworkanalytics.Request.Create.OrderingColumn? = nil,
+        orderingType: MetaGraphContracts5.Application.Adnetworkanalytics.Request.Create.OrderingType? = nil,
         since: String? = nil,
         until: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Application {
         try await self.contract.application.adnetworkanalytics.create(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.Adnetworkanalytics.Request.Create(
+            MetaGraphContracts5.Application.Adnetworkanalytics.Request.Create(
                 metrics: metrics,
                 aggregationPeriod: aggregationPeriod,
                 breakdowns: breakdowns,

@@ -88,14 +88,14 @@ extension MetaGraphContracts1.Ad.Account.ValueRuleSet.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
         public var name: String
-        public var rules: [[String: String]]
+        public var rules: Meta.Graph.Encoded<[JSON]>
         public var entryPoint: MetaGraphContracts1.Ad.Account.ValueRuleSet.Request.Create.EntryPoint?
         public var origin: MetaGraphContracts1.Ad.Account.ValueRuleSet.Request.Create.Origin?
         public var productType: MetaGraphContracts1.Ad.Account.ValueRuleSet.Request.Create.ProductType?
 
         public init(
             name: String,
-            rules: [[String: String]],
+            rules: Meta.Graph.Encoded<[JSON]>,
             entryPoint: MetaGraphContracts1.Ad.Account.ValueRuleSet.Request.Create.EntryPoint? = nil,
             origin: MetaGraphContracts1.Ad.Account.ValueRuleSet.Request.Create.Origin? = nil,
             productType: MetaGraphContracts1.Ad.Account.ValueRuleSet.Request.Create.ProductType? = nil

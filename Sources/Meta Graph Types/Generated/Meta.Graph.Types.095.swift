@@ -27,18 +27,47 @@ public import Meta_Graph_Types_1
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SlicedEventSourceGroup: Hashable, Sendable, JSON.Coded {
-        public var eventSourceGroup: Meta.Graph.EventSourceGroup?
-        public var filter: String?
+    public struct InstagramUser: Hashable, Sendable, JSON.Coded {
+        public var followCount: Int64?
+        public var followedByCount: Int64?
+        public var hasProfilePicture: Bool?
         public var id: String?
-        public var name: String?
+        public var igUserId: String?
+        public var isPrivate: Bool?
+        public var isPublished: Bool?
+        public var mediaCount: Int64?
+        public var miniShopStorefront: Meta.Graph.Shop?
+        public var ownerBusiness: Meta.Graph.Business?
+        public var profilePic: String?
+        public var username: String?
 
         @inline(never)
-        public init(eventSourceGroup: Meta.Graph.EventSourceGroup? = nil, filter: String? = nil, id: String? = nil, name: String? = nil) {
-            self.eventSourceGroup = eventSourceGroup
-            self.filter = filter
+        public init(
+            followCount: Int64? = nil,
+            followedByCount: Int64? = nil,
+            hasProfilePicture: Bool? = nil,
+            id: String? = nil,
+            igUserId: String? = nil,
+            isPrivate: Bool? = nil,
+            isPublished: Bool? = nil,
+            mediaCount: Int64? = nil,
+            miniShopStorefront: Meta.Graph.Shop? = nil,
+            ownerBusiness: Meta.Graph.Business? = nil,
+            profilePic: String? = nil,
+            username: String? = nil
+        ) {
+            self.followCount = followCount
+            self.followedByCount = followedByCount
+            self.hasProfilePicture = hasProfilePicture
             self.id = id
-            self.name = name
+            self.igUserId = igUserId
+            self.isPrivate = isPrivate
+            self.isPublished = isPublished
+            self.mediaCount = mediaCount
+            self.miniShopStorefront = miniShopStorefront
+            self.ownerBusiness = ownerBusiness
+            self.profilePic = profilePic
+            self.username = username
         }
     }
 }

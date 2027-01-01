@@ -26,33 +26,57 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BidSchedule: Hashable, Sendable, JSON.Coded {
-        public var adObjectId: String?
-        public var bidRecurrenceType: String?
-        public var bidTimezone: String?
-        public var bidValue: Int64?
+    public struct AdsReportBuilderExportCore: Hashable, Sendable, JSON.Coded {
+        public var asyncPercentCompletion: Int64?
+        public var asyncReportUrl: String?
+        public var asyncStatus: String?
+        public var clientCreationValue: String?
+        public var expiryTime: String?
+        public var exportDownloadTime: String?
+        public var exportFormat: String?
+        public var exportName: String?
+        public var exportType: String?
+        public var hasSeen: Bool?
         public var id: String?
-        public var status: String?
-        public var timeEnd: String?
+        public var isSharing: Bool?
+        public var linkSharingExpirationTime: String?
+        public var linkSharingUri: String?
+        public var timeCompleted: String?
         public var timeStart: String?
 
         public init(
-            adObjectId: String? = nil,
-            bidRecurrenceType: String? = nil,
-            bidTimezone: String? = nil,
-            bidValue: Int64? = nil,
+            asyncPercentCompletion: Int64? = nil,
+            asyncReportUrl: String? = nil,
+            asyncStatus: String? = nil,
+            clientCreationValue: String? = nil,
+            expiryTime: String? = nil,
+            exportDownloadTime: String? = nil,
+            exportFormat: String? = nil,
+            exportName: String? = nil,
+            exportType: String? = nil,
+            hasSeen: Bool? = nil,
             id: String? = nil,
-            status: String? = nil,
-            timeEnd: String? = nil,
+            isSharing: Bool? = nil,
+            linkSharingExpirationTime: String? = nil,
+            linkSharingUri: String? = nil,
+            timeCompleted: String? = nil,
             timeStart: String? = nil
         ) {
-            self.adObjectId = adObjectId
-            self.bidRecurrenceType = bidRecurrenceType
-            self.bidTimezone = bidTimezone
-            self.bidValue = bidValue
+            self.asyncPercentCompletion = asyncPercentCompletion
+            self.asyncReportUrl = asyncReportUrl
+            self.asyncStatus = asyncStatus
+            self.clientCreationValue = clientCreationValue
+            self.expiryTime = expiryTime
+            self.exportDownloadTime = exportDownloadTime
+            self.exportFormat = exportFormat
+            self.exportName = exportName
+            self.exportType = exportType
+            self.hasSeen = hasSeen
             self.id = id
-            self.status = status
-            self.timeEnd = timeEnd
+            self.isSharing = isSharing
+            self.linkSharingExpirationTime = linkSharingExpirationTime
+            self.linkSharingUri = linkSharingUri
+            self.timeCompleted = timeCompleted
             self.timeStart = timeStart
         }
     }

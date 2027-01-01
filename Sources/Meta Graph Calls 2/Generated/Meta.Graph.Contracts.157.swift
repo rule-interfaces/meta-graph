@@ -23,19 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgMedia {
-    public struct Collaborators: Sendable {
+    public struct Children: Sendable {
         package let contract: MetaGraphContracts.API
         package let igMediaId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgMedia {
-    public var collaborators: Meta.Graph.Path.Ig.IgMedia.Collaborators { .init(contract: contract, igMediaId: igMediaId) }
+    public var children: Meta.Graph.Path.Ig.IgMedia.Children { .init(contract: contract, igMediaId: igMediaId) }
 }
 
-extension Meta.Graph.Path.Ig.IgMedia.Collaborators {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.collaborators.get(igMediaId: self.igMediaId) }
+extension Meta.Graph.Path.Ig.IgMedia.Children {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.children.get(igMediaId: self.igMediaId) }
 }

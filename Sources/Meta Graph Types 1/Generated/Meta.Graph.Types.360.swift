@@ -21,22 +21,16 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CurrencyAmountForm: Hashable, Sendable, Form.Coded {
-        public var amount: String?
-        public var amountInHundredths: String?
-        public var currency: String?
-        public var offsettedAmount: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductCatalogImageSettingsOperation: Hashable, Sendable, JSON.Coded {
+        public var transformationType: String?
 
-        public init(amount: String? = nil, amountInHundredths: String? = nil, currency: String? = nil, offsettedAmount: String? = nil) {
-            self.amount = amount
-            self.amountInHundredths = amountInHundredths
-            self.currency = currency
-            self.offsettedAmount = offsettedAmount
+        public init(transformationType: String? = nil) {
+            self.transformationType = transformationType
         }
     }
 }

@@ -26,15 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeliveryCheckExtraInfo: Hashable, Sendable, JSON.Coded {
-        public var adgroupIds: [String]?
-        public var campaignIds: [String]?
-        public var countries: [String]?
+    public struct LeadGenPostSubmissionCheckResult: Hashable, Sendable, JSON.Coded {
+        public var apiCallResult: String?
+        public var apiErrorMessage: String?
+        public var shownThankYouPage: String?
 
-        public init(adgroupIds: [String]? = nil, campaignIds: [String]? = nil, countries: [String]? = nil) {
-            self.adgroupIds = adgroupIds
-            self.campaignIds = campaignIds
-            self.countries = countries
+        public init(apiCallResult: String? = nil, apiErrorMessage: String? = nil, shownThankYouPage: String? = nil) {
+            self.apiCallResult = apiCallResult
+            self.apiErrorMessage = apiErrorMessage
+            self.shownThankYouPage = shownThankYouPage
         }
     }
 }

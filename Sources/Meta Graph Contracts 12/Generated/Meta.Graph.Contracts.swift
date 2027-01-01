@@ -22,3 +22,7 @@
 //
 
 public enum MetaGraphContracts12 {}
+
+extension MetaGraphContracts12 {
+    public enum Ad {}
+}

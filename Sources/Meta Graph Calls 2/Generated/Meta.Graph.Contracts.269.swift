@@ -21,21 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.Offline.OfflineProductItem {
-    public struct ChannelsToIntegrityStatus: Sendable {
+extension Meta.Graph.Path.Offline {
+    public struct OfflineProductItem: Sendable {
         package let contract: MetaGraphContracts.API
         package let offlineProductItemId: String
     }
 }
 
-extension Meta.Graph.Path.Offline.OfflineProductItem {
-    public var channelsToIntegrityStatus: Meta.Graph.Path.Offline.OfflineProductItem.ChannelsToIntegrityStatus { .init(contract: contract, offlineProductItemId: offlineProductItemId) }
+extension Meta.Graph.Path.Offline {
+    public func offlineProductItem(_ offlineProductItemId: String) -> Meta.Graph.Path.Offline.OfflineProductItem { .init(contract: contract, offlineProductItemId: offlineProductItemId) }
 }
 
-extension Meta.Graph.Path.Offline.OfflineProductItem.ChannelsToIntegrityStatus {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.offline.productItem.channelsToIntegrityStatus.get(offlineProductItemId: self.offlineProductItemId) }
+extension Meta.Graph.Path.Offline.OfflineProductItem {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.OfflineProductItem { try await self.contract.offline.productItem.get(offlineProductItemId: self.offlineProductItemId) }
 }

@@ -21,37 +21,21 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CollaborativeAdsShareSettingsForm: Hashable, Sendable, Form.Coded {
-        public var additionalUtmParams: [[String: String]]?
-        public var agencyBusiness: Meta.Graph.Looped<Meta.Graph.BusinessForm>?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PlaceTag: Hashable, Sendable, JSON.Coded {
+        public var createdTime: String?
         public var id: String?
-        public var productCatalogProxyId: String?
-        public var utmCampaign: String?
-        public var utmMedium: String?
-        public var utmSource: String?
+        public var place: Meta.Graph.Indirect<Meta.Graph.Page>?
 
-        public init(
-            additionalUtmParams: [[String: String]]? = nil,
-            agencyBusiness: Meta.Graph.Looped<Meta.Graph.BusinessForm>? = nil,
-            id: String? = nil,
-            productCatalogProxyId: String? = nil,
-            utmCampaign: String? = nil,
-            utmMedium: String? = nil,
-            utmSource: String? = nil
-        ) {
-            self.additionalUtmParams = additionalUtmParams
-            self.agencyBusiness = agencyBusiness
+        public init(createdTime: String? = nil, id: String? = nil, place: Meta.Graph.Indirect<Meta.Graph.Page>? = nil) {
+            self.createdTime = createdTime
             self.id = id
-            self.productCatalogProxyId = productCatalogProxyId
-            self.utmCampaign = utmCampaign
-            self.utmMedium = utmMedium
-            self.utmSource = utmSource
+            self.place = place
         }
     }
 }

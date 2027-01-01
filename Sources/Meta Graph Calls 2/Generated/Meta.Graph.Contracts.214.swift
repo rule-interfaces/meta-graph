@@ -23,22 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Live {
-    public struct Video: Sendable {
+extension Meta.Graph.Path {
+    public struct Link: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Live {
-    public var video: Meta.Graph.Path.Live.Video { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var link: Meta.Graph.Path.Link { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Live.Video {
-    public struct AdCampaignConfig: Sendable {
+extension Meta.Graph.Path {
+    public struct Live: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Live.Video {
-    public var adCampaignConfig: Meta.Graph.Path.Live.Video.AdCampaignConfig { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var live: Meta.Graph.Path.Live { .init(contract: contract) }
 }

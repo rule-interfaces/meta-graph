@@ -26,23 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PlaceTopic: Hashable, Sendable, JSON.Coded {
-        public var count: Int64?
-        public var hasChildren: Bool?
-        public var iconUrl: String?
+    public struct MeasurementReport: Hashable, Sendable, JSON.Coded {
+        public var downloadUrls: [String]?
         public var id: String?
-        public var name: String?
-        public var pluralName: String?
-        public var topSubtopicNames: [String]?
+        public var metadata: JSON?
+        public var reportType: String?
+        public var status: String?
 
-        public init(count: Int64? = nil, hasChildren: Bool? = nil, iconUrl: String? = nil, id: String? = nil, name: String? = nil, pluralName: String? = nil, topSubtopicNames: [String]? = nil) {
-            self.count = count
-            self.hasChildren = hasChildren
-            self.iconUrl = iconUrl
+        public init(downloadUrls: [String]? = nil, id: String? = nil, metadata: JSON? = nil, reportType: String? = nil, status: String? = nil) {
+            self.downloadUrls = downloadUrls
             self.id = id
-            self.name = name
-            self.pluralName = pluralName
-            self.topSubtopicNames = topSubtopicNames
+            self.metadata = metadata
+            self.reportType = reportType
+            self.status = status
         }
     }
 }

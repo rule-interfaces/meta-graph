@@ -22,7 +22,7 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ads.AdsPixel {
@@ -38,6 +38,6 @@ extension Meta.Graph.Path.Ads.AdsPixel {
 
 extension Meta.Graph.Path.Ads.AdsPixel.Adaccounts {
     public func get(business: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ads.pixel.adaccounts.get(adsPixelId: self.adsPixelId, MetaGraphContracts4.Ads.Pixel.Adaccounts.Request.GetQuery(business: business))
+        try await self.contract.ads.pixel.adaccounts.get(adsPixelId: self.adsPixelId, MetaGraphContracts5.Ads.Pixel.Adaccounts.Request.GetQuery(business: business))
     }
 }

@@ -31,77 +31,83 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business.Asset.Group {
+extension MetaGraphContracts2.Ad.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ContainedPages: ContainedPages.Interface, Sendable {
+    public struct BudgetSchedules: BudgetSchedules.Interface, Sendable {
         public protocol Interface {
-            func get(businessAssetGroupId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(
-                businessAssetGroupId: String,
-                _ request: MetaGraphContracts2.Business.Asset.Group.ContainedPages.Request.Create
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetGroup
-            func delete(businessAssetGroupId: String, _ query: MetaGraphContracts2.Business.Asset.Group.ContainedPages.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adSetId: String, _ query: MetaGraphContracts2.Ad.Set.BudgetSchedules.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(adSetId: String, _ request: MetaGraphContracts2.Ad.Set.BudgetSchedules.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.HighDemandPeriod
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedPages: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Set.BudgetSchedules: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedPages.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Set.BudgetSchedules.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessAssetGroupId
-        "contained_pages"
+        \.adSetId
+        "budget_schedules"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Set.BudgetSchedules.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedPages.Create: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Set.BudgetSchedules.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.businessAssetGroupId
-        "contained_pages"
-        HTTP.Body.form(MetaGraphContracts2.Business.Asset.Group.ContainedPages.Request.Create.self)
+        \.adSetId
+        "budget_schedules"
+        HTTP.Body.form(MetaGraphContracts2.Ad.Set.BudgetSchedules.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedPages.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.businessAssetGroupId
-        "contained_pages"
-        HTTP.Query.form(MetaGraphContracts2.Business.Asset.Group.ContainedPages.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.Asset.Group.ContainedPages {
+extension MetaGraphContracts2.Ad.Set.BudgetSchedules {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedPages.Request {
+extension MetaGraphContracts2.Ad.Set.BudgetSchedules.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var assetId: String
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var timeStart: String?
+        public var timeStop: String?
 
-        public init(assetId: String) {
-            self.assetId = assetId
+        public init(timeStart: String? = nil, timeStop: String? = nil) {
+            self.timeStart = timeStart
+            self.timeStop = timeStop
         }
     }
 }
 
-extension MetaGraphContracts2.Business.Asset.Group.ContainedPages.Request {
+extension MetaGraphContracts2.Ad.Set.BudgetSchedules.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var assetId: String
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var budgetValue: Int64
+        public var budgetValueType: MetaGraphContracts2.Ad.Set.BudgetSchedules.Request.Create.BudgetValueType
+        public var timeEnd: Int64
+        public var timeStart: Int64
 
-        public init(assetId: String) {
-            self.assetId = assetId
+        public init(budgetValue: Int64, budgetValueType: MetaGraphContracts2.Ad.Set.BudgetSchedules.Request.Create.BudgetValueType, timeEnd: Int64, timeStart: Int64) {
+            self.budgetValue = budgetValue
+            self.budgetValueType = budgetValueType
+            self.timeEnd = timeEnd
+            self.timeStart = timeStart
         }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Set.BudgetSchedules.Request.Create.BudgetValueType {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts2.Ad.Set.BudgetSchedules.Request.Create {
+    public enum BudgetValueType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case absolute = "ABSOLUTE"
+        case multiplier = "MULTIPLIER"
     }
 }

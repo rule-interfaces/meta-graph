@@ -23,19 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Live.LiveVideo {
-    public struct CrosspostedBroadcasts: Sendable {
+    public struct CrosspostSharedPages: Sendable {
         package let contract: MetaGraphContracts.API
         package let liveVideoId: String
     }
 }
 
 extension Meta.Graph.Path.Live.LiveVideo {
-    public var crosspostedBroadcasts: Meta.Graph.Path.Live.LiveVideo.CrosspostedBroadcasts { .init(contract: contract, liveVideoId: liveVideoId) }
+    public var crosspostSharedPages: Meta.Graph.Path.Live.LiveVideo.CrosspostSharedPages { .init(contract: contract, liveVideoId: liveVideoId) }
 }
 
-extension Meta.Graph.Path.Live.LiveVideo.CrosspostedBroadcasts {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.live.video.crosspostedBroadcasts.get(liveVideoId: self.liveVideoId) }
+extension Meta.Graph.Path.Live.LiveVideo.CrosspostSharedPages {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.live.video.crosspostSharedPages.get(liveVideoId: self.liveVideoId) }
 }

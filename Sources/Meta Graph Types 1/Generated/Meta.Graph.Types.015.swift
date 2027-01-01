@@ -26,21 +26,37 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreationPackageConfig: Hashable, Sendable, JSON.Coded {
-        public var apiVersion: String?
+    public struct AdAsyncRequest: Hashable, Sendable, JSON.Coded {
+        public var asyncRequestSet: Meta.Graph.AdAsyncRequestSet?
+        public var createdTime: String?
         public var id: String?
-        public var isEligibleForDefaultOptIn: Bool?
-        public var objective: String?
-        public var packageId: String?
+        public var input: JSON?
+        public var result: JSON?
+        public var scopeObjectId: String?
         public var status: String?
+        public var type: String?
+        public var updatedTime: String?
 
-        public init(apiVersion: String? = nil, id: String? = nil, isEligibleForDefaultOptIn: Bool? = nil, objective: String? = nil, packageId: String? = nil, status: String? = nil) {
-            self.apiVersion = apiVersion
+        public init(
+            asyncRequestSet: Meta.Graph.AdAsyncRequestSet? = nil,
+            createdTime: String? = nil,
+            id: String? = nil,
+            input: JSON? = nil,
+            result: JSON? = nil,
+            scopeObjectId: String? = nil,
+            status: String? = nil,
+            type: String? = nil,
+            updatedTime: String? = nil
+        ) {
+            self.asyncRequestSet = asyncRequestSet
+            self.createdTime = createdTime
             self.id = id
-            self.isEligibleForDefaultOptIn = isEligibleForDefaultOptIn
-            self.objective = objective
-            self.packageId = packageId
+            self.input = input
+            self.result = result
+            self.scopeObjectId = scopeObjectId
             self.status = status
+            self.type = type
+            self.updatedTime = updatedTime
         }
     }
 }

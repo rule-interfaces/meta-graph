@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct DaChecks: Sendable {
@@ -37,10 +38,10 @@ extension Meta.Graph.Path.ApplicationStep {
 }
 
 extension Meta.Graph.Path.ApplicationStep.DaChecks {
-    public func get(checks: [String]? = nil, connectionMethod: MetaGraphContracts4.Application.DaChecks.Request.GetQuery.ConnectionMethod? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func get(checks: JSON.Text<[String]>? = nil, connectionMethod: MetaGraphContracts5.Application.DaChecks.Request.GetQuery.ConnectionMethod? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.daChecks.get(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.DaChecks.Request.GetQuery(checks: checks, connectionMethod: connectionMethod)
+            MetaGraphContracts5.Application.DaChecks.Request.GetQuery(checks: checks, connectionMethod: connectionMethod)
         )
     }
 }

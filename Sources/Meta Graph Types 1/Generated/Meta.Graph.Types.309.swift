@@ -21,18 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCampaignGroupBidConstraintsForm: Hashable, Sendable, Form.Coded {
-        public var cpaAverageTarget: Int64?
-        public var roasAverageFloor: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AIGeneratedProductImage: Hashable, Sendable, JSON.Coded {
+        public var flaggedForManualReview: Bool?
+        public var transformedImageUrl: String?
 
-        public init(cpaAverageTarget: Int64? = nil, roasAverageFloor: Int64? = nil) {
-            self.cpaAverageTarget = cpaAverageTarget
-            self.roasAverageFloor = roasAverageFloor
+        public init(flaggedForManualReview: Bool? = nil, transformedImageUrl: String? = nil) {
+            self.flaggedForManualReview = flaggedForManualReview
+            self.transformedImageUrl = transformedImageUrl
         }
     }
 }

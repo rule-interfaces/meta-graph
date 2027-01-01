@@ -26,52 +26,26 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OfflineConversionDataSetUpload: Hashable, Sendable, JSON.Coded {
-        public var apiCalls: Int64?
-        public var creationTime: Int64?
-        public var duplicateEntries: Int64?
-        public var eventStats: String?
-        public var eventTimeMax: Int64?
-        public var eventTimeMin: Int64?
-        public var firstUploadTime: Int64?
+    public struct Dataset: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var isExcludedForLift: Bool?
-        public var lastUploadTime: Int64?
-        public var matchRateApprox: Int64?
-        public var matchedEntries: Int64?
-        public var uploadTag: String?
-        public var validEntries: Int64?
+        public var name: String?
 
-        public init(
-            apiCalls: Int64? = nil,
-            creationTime: Int64? = nil,
-            duplicateEntries: Int64? = nil,
-            eventStats: String? = nil,
-            eventTimeMax: Int64? = nil,
-            eventTimeMin: Int64? = nil,
-            firstUploadTime: Int64? = nil,
-            id: String? = nil,
-            isExcludedForLift: Bool? = nil,
-            lastUploadTime: Int64? = nil,
-            matchRateApprox: Int64? = nil,
-            matchedEntries: Int64? = nil,
-            uploadTag: String? = nil,
-            validEntries: Int64? = nil
-        ) {
-            self.apiCalls = apiCalls
-            self.creationTime = creationTime
-            self.duplicateEntries = duplicateEntries
-            self.eventStats = eventStats
-            self.eventTimeMax = eventTimeMax
-            self.eventTimeMin = eventTimeMin
-            self.firstUploadTime = firstUploadTime
+        public init(id: String? = nil, name: String? = nil) {
             self.id = id
-            self.isExcludedForLift = isExcludedForLift
-            self.lastUploadTime = lastUploadTime
-            self.matchRateApprox = matchRateApprox
-            self.matchedEntries = matchedEntries
-            self.uploadTag = uploadTag
-            self.validEntries = validEntries
+            self.name = name
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ThreadsUser: Hashable, Sendable, JSON.Coded {
+        public var threadsUserId: String?
+        public var threadsUserProfilePic: String?
+
+        public init(threadsUserId: String? = nil, threadsUserProfilePic: String? = nil) {
+            self.threadsUserId = threadsUserId
+            self.threadsUserProfilePic = threadsUserProfilePic
         }
     }
 }

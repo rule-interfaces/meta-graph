@@ -22,23 +22,19 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Lead.Gen {
-    public struct LeadGenDirectCrmIntegrationConfig: Sendable {
+    public struct LeadGenDataDraft: Sendable {
         package let contract: MetaGraphContracts.API
-        package let leadGenDirectCrmIntegrationConfigId: String
+        package let leadGenDataDraftId: String
     }
 }
 
 extension Meta.Graph.Path.Lead.Gen {
-    public func leadGenDirectCrmIntegrationConfig(_ leadGenDirectCrmIntegrationConfigId: String) -> Meta.Graph.Path.Lead.Gen.LeadGenDirectCrmIntegrationConfig {
-        .init(contract: contract, leadGenDirectCrmIntegrationConfigId: leadGenDirectCrmIntegrationConfigId)
-    }
+    public func leadGenDataDraft(_ leadGenDataDraftId: String) -> Meta.Graph.Path.Lead.Gen.LeadGenDataDraft { .init(contract: contract, leadGenDataDraftId: leadGenDataDraftId) }
 }
 
-extension Meta.Graph.Path.Lead.Gen.LeadGenDirectCrmIntegrationConfig {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.LeadGenDirectCRMIntegrationConfig {
-        try await self.contract.lead.gen.directCrmIntegrationConfig.get(leadGenDirectCrmIntegrationConfigId: self.leadGenDirectCrmIntegrationConfigId)
-    }
+extension Meta.Graph.Path.Lead.Gen.LeadGenDataDraft {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.LeadGenDataDraft { try await self.contract.lead.gen.dataDraft.get(leadGenDataDraftId: self.leadGenDataDraftId) }
 }

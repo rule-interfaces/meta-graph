@@ -22,7 +22,7 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path {
     public struct CanvasStep: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.CanvasStep {
 
     public func update(
         backgroundColor: String? = nil,
-        bodyElementIds: [String]? = nil,
+        bodyElementIds: Meta.Graph.Encoded<[String]>? = nil,
         enableSwipeToOpen: Bool? = nil,
         heroAssetFacebookPostId: String? = nil,
         heroAssetInstagramMediaId: String? = nil,
@@ -51,7 +51,7 @@ extension Meta.Graph.Path.CanvasStep {
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Canvas {
         try await self.contract.canvas.update(
             canvasId: self.canvasId,
-            MetaGraphContracts5.Canvas.Request.Update(
+            MetaGraphContracts6.Canvas.Request.Update(
                 backgroundColor: backgroundColor,
                 bodyElementIds: bodyElementIds,
                 enableSwipeToOpen: enableSwipeToOpen,

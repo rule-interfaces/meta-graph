@@ -23,21 +23,25 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct Tags: Sendable {
+    public struct SubscribedApps: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var tags: Meta.Graph.Path.Ig.IgUser.Tags { .init(contract: contract, igUserId: igUserId) }
+    public var subscribedApps: Meta.Graph.Path.Ig.IgUser.SubscribedApps { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.Tags {
-    public func get(mediaType: String? = nil, postedAfter: String? = nil, postedBefore: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.tags.get(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.Tags.Request.GetQuery(mediaType: mediaType, postedAfter: postedAfter, postedBefore: postedBefore))
+extension Meta.Graph.Path.Ig.IgUser.SubscribedApps {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.subscribedApps.get(igUserId: self.igUserId) }
+
+    public func create(subscribedFields: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.SubscribedApps.Request.Create.SubscribedFields]>) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUser {
+        try await self.contract.ig.user.subscribedApps.create(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.SubscribedApps.Request.Create(subscribedFields: subscribedFields))
     }
+
+    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.subscribedApps.delete(igUserId: self.igUserId) }
 }

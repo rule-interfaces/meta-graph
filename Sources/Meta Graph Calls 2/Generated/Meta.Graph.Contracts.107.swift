@@ -24,11 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Extended.Credit {
-    public struct InvoiceGroup: Sendable {
+    public struct AllocationConfig: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Extended.Credit {
-    public var invoiceGroup: Meta.Graph.Path.Extended.Credit.InvoiceGroup { .init(contract: contract) }
+    public var allocationConfig: Meta.Graph.Path.Extended.Credit.AllocationConfig { .init(contract: contract) }
+}
+
+extension Meta.Graph.Path.Extended.Credit {
+    public struct Application: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path.Extended.Credit {
+    public var application: Meta.Graph.Path.Extended.Credit.Application { .init(contract: contract) }
 }

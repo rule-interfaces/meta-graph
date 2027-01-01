@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.ContentBlockList {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct FacebookContent: FacebookContent.Interface, Sendable {
+    public struct AppCapiSettings: AppCapiSettings.Interface, Sendable {
         public protocol Interface {
-            func get(contentBlockListId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(applicationId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.ContentBlockList.FacebookContent: HTTP.Interface {}
+extension MetaGraphContracts5.Application.AppCapiSettings: HTTP.Interface {}
 
-extension MetaGraphContracts5.ContentBlockList.FacebookContent.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.AppCapiSettings.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.contentBlockListId
-        "facebook_content"
+        \.applicationId
+        "app_capi_settings"
     }
 }

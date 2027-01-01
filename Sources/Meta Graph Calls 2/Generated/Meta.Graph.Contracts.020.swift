@@ -22,23 +22,20 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_4
 
-extension Meta.Graph.Path {
-    public struct Cpas: Sendable {
+extension Meta.Graph.Path.Business {
+    public struct BusinessVideo: Sendable {
         package let contract: MetaGraphContracts.API
+        package let businessVideoId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var cpas: Meta.Graph.Path.Cpas { .init(contract: contract) }
+extension Meta.Graph.Path.Business {
+    public func businessVideo(_ businessVideoId: String) -> Meta.Graph.Path.Business.BusinessVideo { .init(contract: contract, businessVideoId: businessVideoId) }
 }
 
-extension Meta.Graph.Path.Cpas {
-    public struct AdCreationTemplate: Sendable {
-        package let contract: MetaGraphContracts.API
-    }
-}
-
-extension Meta.Graph.Path.Cpas {
-    public var adCreationTemplate: Meta.Graph.Path.Cpas.AdCreationTemplate { .init(contract: contract) }
+extension Meta.Graph.Path.Business.BusinessVideo {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessVideo { try await self.contract.business.video.get(businessVideoId: self.businessVideoId) }
 }

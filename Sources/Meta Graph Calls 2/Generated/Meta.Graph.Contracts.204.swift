@@ -23,42 +23,37 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
+public import Meta_Graph_Contracts_8
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Instagram.InstagramBusinessAsset {
-    public struct AssignedUsers: Sendable {
+    public struct Agencies: Sendable {
         package let contract: MetaGraphContracts.API
         package let instagramBusinessAssetId: String
     }
 }
 
 extension Meta.Graph.Path.Instagram.InstagramBusinessAsset {
-    public var assignedUsers: Meta.Graph.Path.Instagram.InstagramBusinessAsset.AssignedUsers { .init(contract: contract, instagramBusinessAssetId: instagramBusinessAssetId) }
+    public var agencies: Meta.Graph.Path.Instagram.InstagramBusinessAsset.Agencies { .init(contract: contract, instagramBusinessAssetId: instagramBusinessAssetId) }
 }
 
-extension Meta.Graph.Path.Instagram.InstagramBusinessAsset.AssignedUsers {
-    public func get(business: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.instagram.businessAsset.assignedUsers.get(
-            instagramBusinessAssetId: self.instagramBusinessAssetId,
-            MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.GetQuery(business: business)
-        )
-    }
+extension Meta.Graph.Path.Instagram.InstagramBusinessAsset.Agencies {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.instagram.businessAsset.agencies.get(instagramBusinessAssetId: self.instagramBusinessAssetId) }
 
     public func create(
-        user: Int64,
-        tasks: [MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.Create.Tasks]? = nil
+        business: String,
+        permittedTasks: Meta.Graph.Encoded<[MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request.Create.PermittedTasks]>
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.InstagramBusinessAsset {
-        try await self.contract.instagram.businessAsset.assignedUsers.create(
+        try await self.contract.instagram.businessAsset.agencies.create(
             instagramBusinessAssetId: self.instagramBusinessAssetId,
-            MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.Create(user: user, tasks: tasks)
+            MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request.Create(business: business, permittedTasks: permittedTasks)
         )
     }
 
-    public func delete(user: Int64) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.instagram.businessAsset.assignedUsers.delete(
+    public func delete(business: String) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.instagram.businessAsset.agencies.delete(
             instagramBusinessAssetId: self.instagramBusinessAssetId,
-            MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.DeleteQuery(user: user)
+            MetaGraphContracts8.Instagram.BusinessAsset.Agencies.Request.DeleteQuery(business: business)
         )
     }
 }

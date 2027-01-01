@@ -21,8 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad {
     public struct AdCreative: Sendable {
@@ -37,34 +39,34 @@ extension Meta.Graph.Path.Ad {
 
 extension Meta.Graph.Path.Ad.AdCreative {
     public func get(thumbnailHeight: Int64? = nil, thumbnailWidth: Int64? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdCreative {
-        try await self.contract.ad.creative.get(adCreativeId: self.adCreativeId, MetaGraphContracts11.Ad.Creative.Request.GetQuery(thumbnailHeight: thumbnailHeight, thumbnailWidth: thumbnailWidth))
+        try await self.contract.ad.creative.get(adCreativeId: self.adCreativeId, MetaGraphContracts2.Ad.Creative.Request.GetQuery(thumbnailHeight: thumbnailHeight, thumbnailWidth: thumbnailWidth))
     }
 
     public func update(
         accountId: String? = nil,
-        adlabels: [[String: String]]? = nil,
+        adlabels: Meta.Graph.Encoded<[JSON]>? = nil,
         name: String? = nil,
-        status: MetaGraphContracts11.Ad.Creative.Request.Update.Status? = nil
+        status: MetaGraphContracts2.Ad.Creative.Request.Update.Status? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdCreative {
         try await self.contract.ad.creative.update(
             adCreativeId: self.adCreativeId,
-            MetaGraphContracts11.Ad.Creative.Request.Update(accountId: accountId, adlabels: adlabels, name: name, status: status)
+            MetaGraphContracts2.Ad.Creative.Request.Update(accountId: accountId, adlabels: adlabels, name: name, status: status)
         )
     }
 
     public func delete(
         accountId: String? = nil,
-        adlabels: [[String: String]]? = nil,
+        adlabels: JSON.Text<[JSON]>? = nil,
         name: String? = nil,
-        status: MetaGraphContracts11.Ad.Creative.Request.DeleteQuery.Status? = nil
+        status: MetaGraphContracts2.Ad.Creative.Request.DeleteQuery.Status? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.creative.delete(
             adCreativeId: self.adCreativeId,
-            MetaGraphContracts11.Ad.Creative.Request.DeleteQuery(accountId: accountId, adlabels: adlabels, name: name, status: status)
+            MetaGraphContracts2.Ad.Creative.Request.DeleteQuery(accountId: accountId, adlabels: adlabels, name: name, status: status)
         )
     }
 
-    public func adlabels(adlabels: [[String: String]]) async throws(Meta.Graph.Failure) -> Meta.Graph.AdCreative {
-        try await self.contract.ad.creative.adlabels(adCreativeId: self.adCreativeId, MetaGraphContracts11.Ad.Creative.Request.Adlabels(adlabels: adlabels))
+    public func adlabels(adlabels: Meta.Graph.Encoded<[JSON]>) async throws(Meta.Graph.Failure) -> Meta.Graph.AdCreative {
+        try await self.contract.ad.creative.adlabels(adCreativeId: self.adCreativeId, MetaGraphContracts2.Ad.Creative.Request.Adlabels(adlabels: adlabels))
     }
 }

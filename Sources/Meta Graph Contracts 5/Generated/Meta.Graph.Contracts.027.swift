@@ -21,31 +21,121 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Ads.Pixel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CalibratorExistingRule: CalibratorExistingRule.Interface, Sendable {
+    public struct Agencies: Agencies.Interface, Sendable {
         public protocol Interface {
-            func get(calibratorExistingRuleId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CalibratorExistingRule
+            func get(adsPixelId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(adsPixelId: String, _ request: MetaGraphContracts5.Ads.Pixel.Agencies.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel
+            func delete(adsPixelId: String, _ query: MetaGraphContracts5.Ads.Pixel.Agencies.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.CalibratorExistingRule: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Pixel.Agencies: HTTP.Interface {}
 
-extension MetaGraphContracts5.CalibratorExistingRule.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Pixel.Agencies.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.calibratorExistingRuleId
+        \.adsPixelId
+        "agencies"
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.Agencies.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adsPixelId
+        "agencies"
+        HTTP.Body.form(MetaGraphContracts5.Ads.Pixel.Agencies.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.Agencies.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.adsPixelId
+        "agencies"
+        HTTP.Query.form(MetaGraphContracts5.Ads.Pixel.Agencies.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.Agencies {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Ads.Pixel.Agencies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var business: String
+        public var permittedTasks: Meta.Graph.Encoded<[MetaGraphContracts5.Ads.Pixel.Agencies.Request.Create.PermittedTasks]>
+
+        public init(business: String, permittedTasks: Meta.Graph.Encoded<[MetaGraphContracts5.Ads.Pixel.Agencies.Request.Create.PermittedTasks]>) {
+            self.business = business
+            self.permittedTasks = permittedTasks
+        }
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.Agencies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var business: String
+
+        public init(business: String) {
+            self.business = business
+        }
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.Agencies.Request.Create.PermittedTasks {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ADVERTISE": .advertise
+            case "ANALYZE": .analyze
+            case "EDIT": .edit
+            case "UPLOAD": .upload
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .advertise: "ADVERTISE"
+        case .analyze: "ANALYZE"
+        case .edit: "EDIT"
+        case .upload: "UPLOAD"
+        case .other(let value): value
+        }
+    }
+}
+
+extension MetaGraphContracts5.Ads.Pixel.Agencies.Request.Create {
+    public enum PermittedTasks: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case advertise
+        case analyze
+        case edit
+        case upload
+        case other(String)
     }
 }

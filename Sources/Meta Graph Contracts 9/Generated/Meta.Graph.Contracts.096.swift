@@ -29,73 +29,48 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductFeed.Rule.PreviewSamples {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Url: Url.Interface, Sendable {
+    public struct RulePreviewSamples: RulePreviewSamples.Interface, Sendable {
         public protocol Interface {
-            func get(urlId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.URL
-            func update(urlId: String, _ request: MetaGraphContracts9.Url.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.URL
+            func get(productFeedRulePreviewSamplesId: String, _ query: MetaGraphContracts9.ProductFeed.Rule.PreviewSamples.RulePreviewSamples.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.Url: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Rule.PreviewSamples.RulePreviewSamples: HTTP.Interface {}
 
-extension MetaGraphContracts9.Url.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Rule.PreviewSamples.RulePreviewSamples.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.urlId
+        \.productFeedRulePreviewSamplesId
+        "rule_preview_samples"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.Rule.PreviewSamples.RulePreviewSamples.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.Url.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.urlId
-        HTTP.Body.form(MetaGraphContracts9.Url.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts9.Url {
+extension MetaGraphContracts9.ProductFeed.Rule.PreviewSamples.RulePreviewSamples {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.Url.Request {
+extension MetaGraphContracts9.ProductFeed.Rule.PreviewSamples.RulePreviewSamples.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var blacklist: Bool?
-        public var denylist: Bool?
-        public var hmac: String?
-        public var locale: [String]?
-        public var scopes: [MetaGraphContracts9.Url.Request.Update.Scopes]?
-        public var ts: String?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var attribute: String?
+        public var fields: String?
+        public var params: String?
+        public var ruleType: String?
 
-        public init(blacklist: Bool? = nil, denylist: Bool? = nil, hmac: String? = nil, locale: [String]? = nil, scopes: [MetaGraphContracts9.Url.Request.Update.Scopes]? = nil, ts: String? = nil) {
-            self.blacklist = blacklist
-            self.denylist = denylist
-            self.hmac = hmac
-            self.locale = locale
-            self.scopes = scopes
-            self.ts = ts
+        public init(attribute: String? = nil, fields: String? = nil, params: String? = nil, ruleType: String? = nil) {
+            self.attribute = attribute
+            self.fields = fields
+            self.params = params
+            self.ruleType = ruleType
         }
-    }
-}
-
-extension MetaGraphContracts9.Url.Request.Update.Scopes {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts9.Url.Request.Update {
-    public enum Scopes: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case newsTab = "NEWS_TAB"
-        case newsTabDevEnv = "NEWS_TAB_DEV_ENV"
     }
 }

@@ -26,31 +26,21 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MediaFingerprint: Hashable, Sendable, JSON.Coded {
-        public var durationInSec: Double?
-        public var fingerprintContentType: String?
-        public var fingerprintType: String?
+    public struct IGUpcomingEvent: Hashable, Sendable, JSON.Coded {
+        public var endTime: String?
         public var id: String?
-        public var metadata: JSON?
+        public var notificationSubtypes: [String]?
+        public var notificationTargetTime: String?
+        public var startTime: String?
         public var title: String?
-        public var universalContentId: String?
 
-        public init(
-            durationInSec: Double? = nil,
-            fingerprintContentType: String? = nil,
-            fingerprintType: String? = nil,
-            id: String? = nil,
-            metadata: JSON? = nil,
-            title: String? = nil,
-            universalContentId: String? = nil
-        ) {
-            self.durationInSec = durationInSec
-            self.fingerprintContentType = fingerprintContentType
-            self.fingerprintType = fingerprintType
+        public init(endTime: String? = nil, id: String? = nil, notificationSubtypes: [String]? = nil, notificationTargetTime: String? = nil, startTime: String? = nil, title: String? = nil) {
+            self.endTime = endTime
             self.id = id
-            self.metadata = metadata
+            self.notificationSubtypes = notificationSubtypes
+            self.notificationTargetTime = notificationTargetTime
+            self.startTime = startTime
             self.title = title
-            self.universalContentId = universalContentId
         }
     }
 }

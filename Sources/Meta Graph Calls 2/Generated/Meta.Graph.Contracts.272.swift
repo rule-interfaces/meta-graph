@@ -22,23 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path {
-    public struct Offsite: Sendable {
+extension Meta.Graph.Path.Offline {
+    public struct OfflineTermsOfService: Sendable {
         package let contract: MetaGraphContracts.API
+        package let offlineTermsOfServiceId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var offsite: Meta.Graph.Path.Offsite { .init(contract: contract) }
-}
-
-extension Meta.Graph.Path.Offsite {
-    public struct Pixel: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Offline {
+    public func offlineTermsOfService(_ offlineTermsOfServiceId: String) -> Meta.Graph.Path.Offline.OfflineTermsOfService {
+        .init(contract: contract, offlineTermsOfServiceId: offlineTermsOfServiceId)
     }
 }
 
-extension Meta.Graph.Path.Offsite {
-    public var pixel: Meta.Graph.Path.Offsite.Pixel { .init(contract: contract) }
+extension Meta.Graph.Path.Offline.OfflineTermsOfService {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.OfflineTermsOfService {
+        try await self.contract.offline.termsOfService.get(offlineTermsOfServiceId: self.offlineTermsOfServiceId)
+    }
 }

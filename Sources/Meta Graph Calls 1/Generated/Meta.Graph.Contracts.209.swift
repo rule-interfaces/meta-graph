@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad.AdSet {
     public struct Copies: Sendable {
@@ -38,14 +39,14 @@ extension Meta.Graph.Path.Ad.AdSet {
 
 extension Meta.Graph.Path.Ad.AdSet.Copies {
     public func get(
-        datePreset: MetaGraphContracts11.Ad.Set.Copies.Request.GetQuery.DatePreset? = nil,
-        effectiveStatus: [MetaGraphContracts11.Ad.Set.Copies.Request.GetQuery.EffectiveStatus]? = nil,
+        datePreset: MetaGraphContracts2.Ad.Set.Copies.Request.GetQuery.DatePreset? = nil,
+        effectiveStatus: JSON.Text<[MetaGraphContracts2.Ad.Set.Copies.Request.GetQuery.EffectiveStatus]>? = nil,
         isCompleted: Bool? = nil,
-        timeRange: [String: String]? = nil
+        timeRange: JSON.Text<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.set.copies.get(
             adSetId: self.adSetId,
-            MetaGraphContracts11.Ad.Set.Copies.Request.GetQuery(datePreset: datePreset, effectiveStatus: effectiveStatus, isCompleted: isCompleted, timeRange: timeRange)
+            MetaGraphContracts2.Ad.Set.Copies.Request.GetQuery(datePreset: datePreset, effectiveStatus: effectiveStatus, isCompleted: isCompleted, timeRange: timeRange)
         )
     }
 
@@ -54,13 +55,13 @@ extension Meta.Graph.Path.Ad.AdSet.Copies {
         createDcoAdset: Bool? = nil,
         deepCopy: Bool? = nil,
         endTime: String? = nil,
-        renameOptions: [String: String]? = nil,
+        renameOptions: Meta.Graph.Encoded<JSON>? = nil,
         startTime: String? = nil,
-        statusOption: MetaGraphContracts11.Ad.Set.Copies.Request.Create.StatusOption? = nil
+        statusOption: MetaGraphContracts2.Ad.Set.Copies.Request.Create.StatusOption? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdSet {
         try await self.contract.ad.set.copies.create(
             adSetId: self.adSetId,
-            MetaGraphContracts11.Ad.Set.Copies.Request.Create(
+            MetaGraphContracts2.Ad.Set.Copies.Request.Create(
                 campaignId: campaignId,
                 createDcoAdset: createDcoAdset,
                 deepCopy: deepCopy,

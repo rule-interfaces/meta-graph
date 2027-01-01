@@ -21,50 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.Category.Benchmark {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ContentPublishingLimit: ContentPublishingLimit.Interface, Sendable {
+    public struct Countries: Countries.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String, _ query: MetaGraphContracts6.Ig.User.ContentPublishingLimit.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var insights: MetaGraphContracts6.Category.Benchmark.Countries.Insights { get }
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ContentPublishingLimit: HTTP.Interface {}
-
-extension MetaGraphContracts6.Ig.User.ContentPublishingLimit.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.igUserId
-        "content_publishing_limit"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.ContentPublishingLimit.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.ContentPublishingLimit {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.User.ContentPublishingLimit.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var since: String?
-
-        public init(since: String? = nil) {
-            self.since = since
-        }
-    }
-}
+extension MetaGraphContracts6.Category.Benchmark.Countries: HTTP.Interface {}

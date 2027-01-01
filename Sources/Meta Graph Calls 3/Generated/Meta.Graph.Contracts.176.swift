@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_10
+public import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business {
     public struct WhatsAppBusinessPreVerifiedPhoneNumber: Sendable {
@@ -47,17 +47,17 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessPreVerifiedPhoneNum
         try await self.contract.whats.app.business.preVerifiedPhoneNumber.delete(whatsAppBusinessPreVerifiedPhoneNumberId: self.whatsAppBusinessPreVerifiedPhoneNumberId)
     }
 
-    public func requestCode(codeMethod: MetaGraphContracts10.Whats.App.Business.PreVerifiedPhoneNumber.Request.RequestCode.CodeMethod, language: String) async throws(Meta.Graph.Failure) -> JSON {
+    public func requestCode(codeMethod: MetaGraphContracts11.Whats.App.Business.PreVerifiedPhoneNumber.Request.RequestCode.CodeMethod, language: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.preVerifiedPhoneNumber.requestCode(
             whatsAppBusinessPreVerifiedPhoneNumberId: self.whatsAppBusinessPreVerifiedPhoneNumberId,
-            MetaGraphContracts10.Whats.App.Business.PreVerifiedPhoneNumber.Request.RequestCode(codeMethod: codeMethod, language: language)
+            MetaGraphContracts11.Whats.App.Business.PreVerifiedPhoneNumber.Request.RequestCode(codeMethod: codeMethod, language: language)
         )
     }
 
     public func verifyCode(code: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.preVerifiedPhoneNumber.verifyCode(
             whatsAppBusinessPreVerifiedPhoneNumberId: self.whatsAppBusinessPreVerifiedPhoneNumberId,
-            MetaGraphContracts10.Whats.App.Business.PreVerifiedPhoneNumber.Request.VerifyCode(code: code)
+            MetaGraphContracts11.Whats.App.Business.PreVerifiedPhoneNumber.Request.VerifyCode(code: code)
         )
     }
 }

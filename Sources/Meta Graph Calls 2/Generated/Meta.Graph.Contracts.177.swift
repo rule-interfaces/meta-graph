@@ -21,94 +21,34 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
+public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct CreatorMarketplaceCreators: Sendable {
+    public struct Conversations: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var creatorMarketplaceCreators: Meta.Graph.Path.Ig.IgUser.CreatorMarketplaceCreators { .init(contract: contract, igUserId: igUserId) }
+    public var conversations: Meta.Graph.Path.Ig.IgUser.Conversations { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.CreatorMarketplaceCreators {
+extension Meta.Graph.Path.Ig.IgUser.Conversations {
     public func get(
-        creatorAgeBucket: [[String: String]]? = nil,
-        creatorCountries: [MetaGraphContracts6.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.CreatorCountries]? = nil,
-        creatorFollowerGrowth: [String: String]? = nil,
-        creatorGender: [MetaGraphContracts6.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.CreatorGender]? = nil,
-        creatorInterests: [[String: String]]? = nil,
-        creatorLanguage: [MetaGraphContracts6.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.CreatorLanguage]? = nil,
-        creatorLatestPostActivity: [String: String]? = nil,
-        creatorMaxEngagedAccounts: Int64? = nil,
-        creatorMaxFollowers: Int64? = nil,
-        creatorMinEngagedAccounts: Int64? = nil,
-        creatorMinFollowers: Int64? = nil,
-        creatorStates: [String]? = nil,
-        customAudienceId: String? = nil,
-        excludeMessagedCreators: Bool? = nil,
-        featuredInPaidAds: Bool? = nil,
-        hasPortfolio: Bool? = nil,
-        hasPublicContactEmail: Bool? = nil,
-        isPaidPartnershipMessagesEnabled: Bool? = nil,
-        majorAudienceAgeBucket: [[String: String]]? = nil,
-        majorAudienceCountries: [MetaGraphContracts6.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.MajorAudienceCountries]? = nil,
-        majorAudienceDeviceType: [[String: String]]? = nil,
-        majorAudienceGender: [MetaGraphContracts6.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.MajorAudienceGender]? = nil,
-        majorAudienceStates: [String]? = nil,
-        pageName: String? = nil,
-        platform: MetaGraphContracts6.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.Platform? = nil,
-        query: String? = nil,
-        recommendationType: MetaGraphContracts6.Ig.User.CreatorMarketplaceCreators.Request.GetQuery.RecommendationType? = nil,
-        reelsInteractionRate: [String: String]? = nil,
-        showOnboardedCreatorsOnly: Bool? = nil,
-        similarToCreators: [String]? = nil,
-        username: String? = nil,
-        usernames: [String]? = nil,
-        verifiedAccount: Bool? = nil
+        folder: String? = nil,
+        platform: MetaGraphContracts7.Ig.User.Conversations.Request.GetQuery.Platform? = nil,
+        tags: JSON.Text<[String]>? = nil,
+        updatedAfterMs: Int64? = nil,
+        updatedBeforeMs: Int64? = nil,
+        userId: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.creatorMarketplaceCreators.get(
+        try await self.contract.ig.user.conversations.get(
             igUserId: self.igUserId,
-            MetaGraphContracts6.Ig.User.CreatorMarketplaceCreators.Request.GetQuery(
-                creatorAgeBucket: creatorAgeBucket,
-                creatorCountries: creatorCountries,
-                creatorFollowerGrowth: creatorFollowerGrowth,
-                creatorGender: creatorGender,
-                creatorInterests: creatorInterests,
-                creatorLanguage: creatorLanguage,
-                creatorLatestPostActivity: creatorLatestPostActivity,
-                creatorMaxEngagedAccounts: creatorMaxEngagedAccounts,
-                creatorMaxFollowers: creatorMaxFollowers,
-                creatorMinEngagedAccounts: creatorMinEngagedAccounts,
-                creatorMinFollowers: creatorMinFollowers,
-                creatorStates: creatorStates,
-                customAudienceId: customAudienceId,
-                excludeMessagedCreators: excludeMessagedCreators,
-                featuredInPaidAds: featuredInPaidAds,
-                hasPortfolio: hasPortfolio,
-                hasPublicContactEmail: hasPublicContactEmail,
-                isPaidPartnershipMessagesEnabled: isPaidPartnershipMessagesEnabled,
-                majorAudienceAgeBucket: majorAudienceAgeBucket,
-                majorAudienceCountries: majorAudienceCountries,
-                majorAudienceDeviceType: majorAudienceDeviceType,
-                majorAudienceGender: majorAudienceGender,
-                majorAudienceStates: majorAudienceStates,
-                pageName: pageName,
-                platform: platform,
-                query: query,
-                recommendationType: recommendationType,
-                reelsInteractionRate: reelsInteractionRate,
-                showOnboardedCreatorsOnly: showOnboardedCreatorsOnly,
-                similarToCreators: similarToCreators,
-                username: username,
-                usernames: usernames,
-                verifiedAccount: verifiedAccount
-            )
+            MetaGraphContracts7.Ig.User.Conversations.Request.GetQuery(folder: folder, platform: platform, tags: tags, updatedAfterMs: updatedAfterMs, updatedBeforeMs: updatedBeforeMs, userId: userId)
         )
     }
 }

@@ -21,24 +21,23 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+public import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path {
-    public struct LocalServiceBusiness: Sendable {
+extension Meta.Graph.Path.Live.LiveVideo {
+    public struct Reactions: Sendable {
         package let contract: MetaGraphContracts.API
+        package let liveVideoId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var localServiceBusiness: Meta.Graph.Path.LocalServiceBusiness { .init(contract: contract) }
+extension Meta.Graph.Path.Live.LiveVideo {
+    public var reactions: Meta.Graph.Path.Live.LiveVideo.Reactions { .init(contract: contract, liveVideoId: liveVideoId) }
 }
 
-extension Meta.Graph.Path {
-    public struct MailingAddress: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Live.LiveVideo.Reactions {
+    public func get(type: MetaGraphContracts8.Live.Video.Reactions.Request.GetQuery.TypeValue? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.live.video.reactions.get(liveVideoId: self.liveVideoId, MetaGraphContracts8.Live.Video.Reactions.Request.GetQuery(type: type))
     }
-}
-
-extension Meta.Graph.Path {
-    public var mailingAddress: Meta.Graph.Path.MailingAddress { .init(contract: contract) }
 }

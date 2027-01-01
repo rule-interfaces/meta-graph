@@ -21,16 +21,29 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCampaignBidConstraintForm: Hashable, Sendable, Form.Coded {
-        public var roasAverageFloor: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeProductSuggestionSettings: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
 
-        public init(roasAverageFloor: Int64? = nil) {
-            self.roasAverageFloor = roasAverageFloor
+        public init(enabled: Bool? = nil) {
+            self.enabled = enabled
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeRecommenderSettings: Hashable, Sendable, JSON.Coded {
+        public var preferredEvents: [String]?
+        public var productSalesChannel: String?
+
+        public init(preferredEvents: [String]? = nil, productSalesChannel: String? = nil) {
+            self.preferredEvents = preferredEvents
+            self.productSalesChannel = productSalesChannel
         }
     }
 }

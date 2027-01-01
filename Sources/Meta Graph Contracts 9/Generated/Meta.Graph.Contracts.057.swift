@@ -29,42 +29,121 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.Shadow.Ig.Hashtag {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct RecentMedia: RecentMedia.Interface, Sendable {
+    public struct LocalizedItemsBatch: LocalizedItemsBatch.Interface, Sendable {
         public protocol Interface {
-            func get(shadowIgHashtagId: String, _ query: MetaGraphContracts9.Shadow.Ig.Hashtag.RecentMedia.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func localizedItemsBatch(
+                productCatalogLocalizedItemsBatchId: String,
+                _ request: MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch.Request.LocalizedItemsBatch
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogLocalizedItemsBatchPost
         }
     }
 }
 
-extension MetaGraphContracts9.Shadow.Ig.Hashtag.RecentMedia: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch: HTTP.Interface {}
 
-extension MetaGraphContracts9.Shadow.Ig.Hashtag.RecentMedia.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch.LocalizedItemsBatch: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .post
         "v27.0"
-        \.shadowIgHashtagId
-        "recent_media"
-        HTTP.Query.form(MetaGraphContracts9.Shadow.Ig.Hashtag.RecentMedia.Request.GetQuery.self)
+        \.productCatalogLocalizedItemsBatchId
+        "localized_items_batch"
+        HTTP.Body.form(MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch.Request.LocalizedItemsBatch.self)
     }
 }
 
-extension MetaGraphContracts9.Shadow.Ig.Hashtag.RecentMedia {
+extension MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.Shadow.Ig.Hashtag.RecentMedia.Request {
+extension MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var userId: String
+    public struct LocalizedItemsBatch: Hashable, Sendable, Form.Coded {
+        public var allowUpsert: Bool?
+        public var itemSubType: MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch.Request.LocalizedItemsBatch.ItemSubType?
+        public var itemType: String?
+        public var requests: String?
+        public var version: Int64?
 
-        public init(userId: String) {
-            self.userId = userId
+        public init(
+            allowUpsert: Bool? = nil,
+            itemSubType: MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch.Request.LocalizedItemsBatch.ItemSubType? = nil,
+            itemType: String? = nil,
+            requests: String? = nil,
+            version: Int64? = nil
+        ) {
+            self.allowUpsert = allowUpsert
+            self.itemSubType = itemSubType
+            self.itemType = itemType
+            self.requests = requests
+            self.version = version
         }
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch.Request.LocalizedItemsBatch.ItemSubType {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductCatalog.LocalizedItemsBatch.Request.LocalizedItemsBatch {
+    public enum ItemSubType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case appliances = "APPLIANCES"
+        case babyFeeding = "BABY_FEEDING"
+        case babyTransport = "BABY_TRANSPORT"
+        case beauty = "BEAUTY"
+        case bedding = "BEDDING"
+        case cameras = "CAMERAS"
+        case camerasAndPhotos = "CAMERAS_AND_PHOTOS"
+        case cellPhonesAndSmartWatches = "CELL_PHONES_AND_SMART_WATCHES"
+        case cleaningSupplies = "CLEANING_SUPPLIES"
+        case clothing = "CLOTHING"
+        case clothingAccessories = "CLOTHING_ACCESSORIES"
+        case cloOffer = "CLO_OFFER"
+        case computersAndTablets = "COMPUTERS_AND_TABLETS"
+        case computersLaptopsAndTablets = "COMPUTERS_LAPTOPS_AND_TABLETS"
+        case computerComponents = "COMPUTER_COMPONENTS"
+        case diaperingAndPottyTraining = "DIAPERING_AND_POTTY_TRAINING"
+        case electronicsAccessories = "ELECTRONICS_ACCESSORIES"
+        case electronicAccessoriesAndCables = "ELECTRONIC_ACCESSORIES_AND_CABLES"
+        case empty = "EMPTY"
+        case furniture = "FURNITURE"
+        case health = "HEALTH"
+        case home = "HOME"
+        case homeGoods = "HOME_GOODS"
+        case householdAndCleaningSupplies = "HOUSEHOLD_AND_CLEANING_SUPPLIES"
+        case jewelry = "JEWELRY"
+        case largeAppliances = "LARGE_APPLIANCES"
+        case localServiceBusinessItem = "LOCAL_SERVICE_BUSINESS_ITEM"
+        case localServiceBusinessRestaurant = "LOCAL_SERVICE_BUSINESS_RESTAURANT"
+        case nursery = "NURSERY"
+        case printersAndScanners = "PRINTERS_AND_SCANNERS"
+        case printersScannersAndFaxMachines = "PRINTERS_SCANNERS_AND_FAX_MACHINES"
+        case productDiscount = "PRODUCT_DISCOUNT"
+        case projectors = "PROJECTORS"
+        case shoes = "SHOES"
+        case shoesAndFootwear = "SHOES_AND_FOOTWEAR"
+        case software = "SOFTWARE"
+        case televisionsAndMonitors = "TELEVISIONS_AND_MONITORS"
+        case testChildSubVertical = "TEST_CHILD_SUB_VERTICAL"
+        case testGrandChildSubVertical = "TEST_GRAND_CHILD_SUB_VERTICAL"
+        case testSubVertical = "TEST_SUB_VERTICAL"
+        case testSubVerticalAlias = "TEST_SUB_VERTICAL_ALIAS"
+        case testSubVerticalDataObject = "TEST_SUB_VERTICAL_DATA_OBJECT"
+        case thirdPartyElectronics = "THIRD_PARTY_ELECTRONICS"
+        case thirdPartyToysAndGames = "THIRD_PARTY_TOYS_AND_GAMES"
+        case toys = "TOYS"
+        case toysAndGames = "TOYS_AND_GAMES"
+        case tvsAndMonitors = "TVS_AND_MONITORS"
+        case vehicleManufacturer = "VEHICLE_MANUFACTURER"
+        case videoGamesAndConsoles = "VIDEO_GAMES_AND_CONSOLES"
+        case videoGameConsolesAndVideoGames = "VIDEO_GAME_CONSOLES_AND_VIDEO_GAMES"
+        case videoProjectors = "VIDEO_PROJECTORS"
+        case watches = "WATCHES"
     }
 }

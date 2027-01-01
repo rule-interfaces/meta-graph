@@ -32,42 +32,59 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductSet {
+extension MetaGraphContracts9.ProductCatalog.Diagnostics {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Destinations: Destinations.Interface, Sendable {
+    public struct Diagnostics: Diagnostics.Interface, Sendable {
         public protocol Interface {
-            var destinations: MetaGraphContracts9.ProductSet.Destinations.Destinations { get }
-            func get(productSetId: String, _ query: MetaGraphContracts9.ProductSet.Destinations.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(productCatalogDiagnosticsId: String, _ query: MetaGraphContracts9.ProductCatalog.Diagnostics.Diagnostics.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductSet.Destinations: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.Diagnostics.Diagnostics: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductSet.Destinations.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.Diagnostics.Diagnostics.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productSetId
-        "destinations"
-        HTTP.Query.form(MetaGraphContracts9.ProductSet.Destinations.Request.GetQuery.self)
+        \.productCatalogDiagnosticsId
+        "diagnostics"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.Diagnostics.Diagnostics.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.ProductSet.Destinations {
+extension MetaGraphContracts9.ProductCatalog.Diagnostics.Diagnostics {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductSet.Destinations.Request {
+extension MetaGraphContracts9.ProductCatalog.Diagnostics.Diagnostics.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var bulkPagination: Bool?
-        public var filter: [String: String]?
+        public var affectedChannels: String?
+        public var affectedEntities: String?
+        public var affectedFeatures: String?
+        public var fields: String?
+        public var severities: String?
+        public var summary: String?
+        public var types: String?
 
-        public init(bulkPagination: Bool? = nil, filter: [String: String]? = nil) {
-            self.bulkPagination = bulkPagination
-            self.filter = filter
+        public init(
+            affectedChannels: String? = nil,
+            affectedEntities: String? = nil,
+            affectedFeatures: String? = nil,
+            fields: String? = nil,
+            severities: String? = nil,
+            summary: String? = nil,
+            types: String? = nil
+        ) {
+            self.affectedChannels = affectedChannels
+            self.affectedEntities = affectedEntities
+            self.affectedFeatures = affectedFeatures
+            self.fields = fields
+            self.severities = severities
+            self.summary = summary
+            self.types = types
         }
     }
 }

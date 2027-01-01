@@ -25,14 +25,14 @@ public import HTTP
 public import HTTP_Router_Interface
 public import Interface
 
-extension MetaGraphContracts5.Category {
+extension MetaGraphContracts5 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Benchmark: Benchmark.Interface, Sendable {
+    public struct Analytics: Analytics.Interface, Sendable {
         public protocol Interface {
-            var countries: MetaGraphContracts5.Category.Benchmark.Countries { get }
-            var subcategories: MetaGraphContracts5.Category.Benchmark.Subcategories { get }
+            var segment: MetaGraphContracts5.Analytics.Segment { get }
+            var userConfig: MetaGraphContracts5.Analytics.UserConfig { get }
         }
     }
 }
 
-extension MetaGraphContracts5.Category.Benchmark: HTTP.Interface {}
+extension MetaGraphContracts5.Analytics: HTTP.Interface {}

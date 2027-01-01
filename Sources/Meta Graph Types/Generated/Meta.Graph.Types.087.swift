@@ -24,87 +24,46 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PaymentSubscription: Hashable, Sendable, JSON.Coded {
-        public var amount: String?
-        public var appParamData: String?
-        public var application: Meta.Graph.Application?
-        public var billingPeriod: String?
-        public var canceledReason: String?
-        public var createdTime: String?
+    public struct HotelRoom: Hashable, Sendable, JSON.Coded {
+        public var applinks: Meta.Graph.CatalogItemAppLinks?
+        public var basePrice: String?
         public var currency: String?
+        public var description: String?
         public var id: String?
-        public var lastPayment: Meta.Graph.Indirect<Meta.Graph.PaymentEnginePayment>?
-        public var nextBillTime: String?
-        public var nextPeriodAmount: String?
-        public var nextPeriodCurrency: String?
-        public var nextPeriodProduct: String?
-        public var paymentStatus: String?
-        public var pendingCancel: Bool?
-        public var periodStartTime: String?
-        public var product: String?
-        public var status: String?
-        public var test: Int64?
-        public var trialAmount: String?
-        public var trialCurrency: String?
-        public var trialExpiryTime: String?
-        public var updatedTime: String?
-        public var user: Meta.Graph.User?
+        public var images: [String]?
+        public var marginLevel: String?
+        public var name: String?
+        public var roomId: String?
+        public var salePrice: String?
+        public var url: String?
 
-        @inline(never)
         public init(
-            amount: String? = nil,
-            appParamData: String? = nil,
-            application: Meta.Graph.Application? = nil,
-            billingPeriod: String? = nil,
-            canceledReason: String? = nil,
-            createdTime: String? = nil,
+            applinks: Meta.Graph.CatalogItemAppLinks? = nil,
+            basePrice: String? = nil,
             currency: String? = nil,
+            description: String? = nil,
             id: String? = nil,
-            lastPayment: Meta.Graph.Indirect<Meta.Graph.PaymentEnginePayment>? = nil,
-            nextBillTime: String? = nil,
-            nextPeriodAmount: String? = nil,
-            nextPeriodCurrency: String? = nil,
-            nextPeriodProduct: String? = nil,
-            paymentStatus: String? = nil,
-            pendingCancel: Bool? = nil,
-            periodStartTime: String? = nil,
-            product: String? = nil,
-            status: String? = nil,
-            test: Int64? = nil,
-            trialAmount: String? = nil,
-            trialCurrency: String? = nil,
-            trialExpiryTime: String? = nil,
-            updatedTime: String? = nil,
-            user: Meta.Graph.User? = nil
+            images: [String]? = nil,
+            marginLevel: String? = nil,
+            name: String? = nil,
+            roomId: String? = nil,
+            salePrice: String? = nil,
+            url: String? = nil
         ) {
-            self.amount = amount
-            self.appParamData = appParamData
-            self.application = application
-            self.billingPeriod = billingPeriod
-            self.canceledReason = canceledReason
-            self.createdTime = createdTime
+            self.applinks = applinks
+            self.basePrice = basePrice
             self.currency = currency
+            self.description = description
             self.id = id
-            self.lastPayment = lastPayment
-            self.nextBillTime = nextBillTime
-            self.nextPeriodAmount = nextPeriodAmount
-            self.nextPeriodCurrency = nextPeriodCurrency
-            self.nextPeriodProduct = nextPeriodProduct
-            self.paymentStatus = paymentStatus
-            self.pendingCancel = pendingCancel
-            self.periodStartTime = periodStartTime
-            self.product = product
-            self.status = status
-            self.test = test
-            self.trialAmount = trialAmount
-            self.trialCurrency = trialCurrency
-            self.trialExpiryTime = trialExpiryTime
-            self.updatedTime = updatedTime
-            self.user = user
+            self.images = images
+            self.marginLevel = marginLevel
+            self.name = name
+            self.roomId = roomId
+            self.salePrice = salePrice
+            self.url = url
         }
     }
 }

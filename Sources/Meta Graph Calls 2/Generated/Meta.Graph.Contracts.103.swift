@@ -22,23 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Event {
-    public struct EventSourceGroup: Sendable {
+    public struct EventRegistrationSetting: Sendable {
         package let contract: MetaGraphContracts.API
-        package let eventSourceGroupId: String
+        package let eventRegistrationSettingId: String
     }
 }
 
 extension Meta.Graph.Path.Event {
-    public func eventSourceGroup(_ eventSourceGroupId: String) -> Meta.Graph.Path.Event.EventSourceGroup { .init(contract: contract, eventSourceGroupId: eventSourceGroupId) }
+    public func eventRegistrationSetting(_ eventRegistrationSettingId: String) -> Meta.Graph.Path.Event.EventRegistrationSetting {
+        .init(contract: contract, eventRegistrationSettingId: eventRegistrationSettingId)
+    }
 }
 
-extension Meta.Graph.Path.Event.EventSourceGroup {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup { try await self.contract.event.sourceGroup.get(eventSourceGroupId: self.eventSourceGroupId) }
-
-    public func update(eventSources: [String], name: String) async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup {
-        try await self.contract.event.sourceGroup.update(eventSourceGroupId: self.eventSourceGroupId, MetaGraphContracts5.Event.SourceGroup.Request.Update(eventSources: eventSources, name: name))
+extension Meta.Graph.Path.Event.EventRegistrationSetting {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.EventRegistrationSetting {
+        try await self.contract.event.registrationSetting.get(eventRegistrationSettingId: self.eventRegistrationSettingId)
     }
 }

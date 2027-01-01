@@ -26,15 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdRuleSchedule: Hashable, Sendable, JSON.Coded {
-        public var days: [Int64]?
-        public var endMinute: Int64?
-        public var startMinute: Int64?
+    public struct ProductItemCommerceInsights: Hashable, Sendable, JSON.Coded {
+        public var messageSends: Int64?
+        public var organicImpressions: Int64?
+        public var paidImpressions: Int64?
 
-        public init(days: [Int64]? = nil, endMinute: Int64? = nil, startMinute: Int64? = nil) {
-            self.days = days
-            self.endMinute = endMinute
-            self.startMinute = startMinute
+        public init(messageSends: Int64? = nil, organicImpressions: Int64? = nil, paidImpressions: Int64? = nil) {
+            self.messageSends = messageSends
+            self.organicImpressions = organicImpressions
+            self.paidImpressions = paidImpressions
         }
     }
 }

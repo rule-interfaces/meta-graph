@@ -23,23 +23,19 @@
 
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_4
 
 extension Meta.Graph.Path.Business {
-    public struct BusinessObjectTransferOwnershipAgreement: Sendable {
+    public struct BusinessImage: Sendable {
         package let contract: MetaGraphContracts.API
-        package let businessObjectTransferOwnershipAgreementId: String
+        package let businessImageId: String
     }
 }
 
 extension Meta.Graph.Path.Business {
-    public func businessObjectTransferOwnershipAgreement(_ businessObjectTransferOwnershipAgreementId: String) -> Meta.Graph.Path.Business.BusinessObjectTransferOwnershipAgreement {
-        .init(contract: contract, businessObjectTransferOwnershipAgreementId: businessObjectTransferOwnershipAgreementId)
-    }
+    public func businessImage(_ businessImageId: String) -> Meta.Graph.Path.Business.BusinessImage { .init(contract: contract, businessImageId: businessImageId) }
 }
 
-extension Meta.Graph.Path.Business.BusinessObjectTransferOwnershipAgreement {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessObjectTransferOwnershipAgreement {
-        try await self.contract.business.objectTransferOwnershipAgreement.get(businessObjectTransferOwnershipAgreementId: self.businessObjectTransferOwnershipAgreementId)
-    }
+extension Meta.Graph.Path.Business.BusinessImage {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessImage { try await self.contract.business.image.get(businessImageId: self.businessImageId) }
 }

@@ -23,24 +23,24 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
+public import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public struct SharedAgencies: Sendable {
+    public struct SharedAccounts: Sendable {
         package let contract: MetaGraphContracts.API
         package let offlineConversionDataSetId: String
     }
 }
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public var sharedAgencies: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.SharedAgencies { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
+    public var sharedAccounts: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.SharedAccounts { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.SharedAgencies {
-    public func get(actionSource: MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery.ActionSource) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.offline.conversion.data.set.sharedAgencies.get(
+extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.SharedAccounts {
+    public func get(actionSource: MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery.ActionSource, business: String) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.offline.conversion.data.set.sharedAccounts.get(
             offlineConversionDataSetId: self.offlineConversionDataSetId,
-            MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery(actionSource: actionSource)
+            MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery(actionSource: actionSource, business: business)
         )
     }
 }

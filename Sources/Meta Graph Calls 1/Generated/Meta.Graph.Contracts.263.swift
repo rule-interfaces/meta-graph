@@ -21,8 +21,9 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Ads.Pixel.AdsPixelDaChecks {
     public struct DaChecks: Sendable {
@@ -37,18 +38,18 @@ extension Meta.Graph.Path.Ads.Pixel.AdsPixelDaChecks {
 
 extension Meta.Graph.Path.Ads.Pixel.AdsPixelDaChecks.DaChecks {
     public func get(
-        actionSource: [MetaGraphContracts4.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery.ActionSource]? = nil,
-        capabilities: [MetaGraphContracts4.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery.Capabilities]? = nil,
-        categories: [MetaGraphContracts4.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery.Categories]? = nil,
-        checks: [String]? = nil,
-        connectionMethod: MetaGraphContracts4.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery.ConnectionMethod? = nil,
-        features: [MetaGraphContracts4.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery.Features]? = nil,
+        actionSource: JSON.Text<[MetaGraphContracts5.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery.ActionSource]>? = nil,
+        capabilities: JSON.Text<[MetaGraphContracts5.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery.Capabilities]>? = nil,
+        categories: JSON.Text<[MetaGraphContracts5.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery.Categories]>? = nil,
+        checks: JSON.Text<[String]>? = nil,
+        connectionMethod: MetaGraphContracts5.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery.ConnectionMethod? = nil,
+        features: JSON.Text<[MetaGraphContracts5.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery.Features]>? = nil,
         fields: String? = nil,
         withIssueOnly: Bool? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ads.pixel.daChecks.daChecks.get(
             adsPixelDaChecksId: self.adsPixelDaChecksId,
-            MetaGraphContracts4.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery(
+            MetaGraphContracts5.Ads.Pixel.DaChecks.DaChecks.Request.GetQuery(
                 actionSource: actionSource,
                 capabilities: capabilities,
                 categories: categories,

@@ -21,31 +21,146 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Partner {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CenterExportFile: CenterExportFile.Interface, Sendable {
+    public struct SubscribedApps: SubscribedApps.Interface, Sendable {
         public protocol Interface {
-            func get(partnerCenterExportFileId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PartnerCenterExportFile
+            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(igUserId: String, _ request: MetaGraphContracts7.Ig.User.SubscribedApps.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUser
+            func delete(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Partner.CenterExportFile: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.SubscribedApps: HTTP.Interface {}
 
-extension MetaGraphContracts7.Partner.CenterExportFile.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.SubscribedApps.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.partnerCenterExportFileId
+        \.igUserId
+        "subscribed_apps"
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.SubscribedApps.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igUserId
+        "subscribed_apps"
+        HTTP.Body.form(MetaGraphContracts7.Ig.User.SubscribedApps.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.SubscribedApps.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.igUserId
+        "subscribed_apps"
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.SubscribedApps {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.SubscribedApps.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var subscribedFields: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.SubscribedApps.Request.Create.SubscribedFields]>
+
+        public init(subscribedFields: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.SubscribedApps.Request.Create.SubscribedFields]>) {
+            self.subscribedFields = subscribedFields
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.SubscribedApps.Request.Create.SubscribedFields {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "comment_poll_response": .commentPollResponse
+            case "comments": .comments
+            case "follow": .follow
+            case "live_comments": .liveComments
+            case "mentions": .mentions
+            case "message_edit": .messageEdit
+            case "message_reactions": .messageReactions
+            case "messages": .messages
+            case "messaging_optins": .messagingOptins
+            case "messaging_postbacks": .messagingPostbacks
+            case "messaging_referral": .messagingReferral
+            case "messaging_seen": .messagingSeen
+            case "onboarding_welcome_message_series": .onboardingWelcomeMessageSeries
+            case "share_to_story": .shareToStory
+            case "standby": .standby
+            case "story_insights": .storyInsights
+            case "story_poll_response": .storyPollResponse
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .commentPollResponse: "comment_poll_response"
+        case .comments: "comments"
+        case .follow: "follow"
+        case .liveComments: "live_comments"
+        case .mentions: "mentions"
+        case .messageEdit: "message_edit"
+        case .messageReactions: "message_reactions"
+        case .messages: "messages"
+        case .messagingOptins: "messaging_optins"
+        case .messagingPostbacks: "messaging_postbacks"
+        case .messagingReferral: "messaging_referral"
+        case .messagingSeen: "messaging_seen"
+        case .onboardingWelcomeMessageSeries: "onboarding_welcome_message_series"
+        case .shareToStory: "share_to_story"
+        case .standby: "standby"
+        case .storyInsights: "story_insights"
+        case .storyPollResponse: "story_poll_response"
+        case .other(let value): value
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.SubscribedApps.Request.Create {
+    public enum SubscribedFields: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case commentPollResponse
+        case comments
+        case follow
+        case liveComments
+        case mentions
+        case messageEdit
+        case messageReactions
+        case messages
+        case messagingOptins
+        case messagingPostbacks
+        case messagingReferral
+        case messagingSeen
+        case onboardingWelcomeMessageSeries
+        case shareToStory
+        case standby
+        case storyInsights
+        case storyPollResponse
+        case other(String)
     }
 }

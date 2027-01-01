@@ -32,50 +32,50 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set {
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SharedAgencies: SharedAgencies.Interface, Sendable {
+    public struct Comments: Comments.Interface, Sendable {
         public protocol Interface {
-            func get(offlineConversionDataSetId: String, _ query: MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(igMediaForIgOnlyApiId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(igMediaForIgOnlyApiId: String, _ request: MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Comments.Request.Create) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Comments: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Comments.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineConversionDataSetId
-        "shared_agencies"
-        HTTP.Query.form(MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery.self)
+        \.igMediaForIgOnlyApiId
+        "comments"
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies {
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Comments.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igMediaForIgOnlyApiId
+        "comments"
+        HTTP.Body.form(MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Comments.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Comments {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies.Request {
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Comments.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var actionSource: MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery.ActionSource
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var message: String?
 
-        public init(actionSource: MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery.ActionSource) {
-            self.actionSource = actionSource
+        public init(message: String? = nil) {
+            self.message = message
         }
-    }
-}
-
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery.ActionSource {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAgencies.Request.GetQuery {
-    public enum ActionSource: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case physicalStore = "PHYSICAL_STORE"
-        case website = "WEBSITE"
     }
 }

@@ -26,19 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MeasurementReport: Hashable, Sendable, JSON.Coded {
-        public var downloadUrls: [String]?
-        public var id: String?
-        public var metadata: JSON?
-        public var reportType: String?
-        public var status: String?
+    public struct IGMediaBoostEligibilityInfo: Hashable, Sendable, JSON.Coded {
+        public var boostIneligibleReason: String?
+        public var eligibleToBoost: Bool?
 
-        public init(downloadUrls: [String]? = nil, id: String? = nil, metadata: JSON? = nil, reportType: String? = nil, status: String? = nil) {
-            self.downloadUrls = downloadUrls
-            self.id = id
-            self.metadata = metadata
-            self.reportType = reportType
-            self.status = status
+        public init(boostIneligibleReason: String? = nil, eligibleToBoost: Bool? = nil) {
+            self.boostIneligibleReason = boostIneligibleReason
+            self.eligibleToBoost = eligibleToBoost
         }
     }
 }

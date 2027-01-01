@@ -23,38 +23,24 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public struct Conversations: Sendable {
+    public struct ContentPublishingLimit: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public var conversations: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Conversations { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
+    public var contentPublishingLimit: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.ContentPublishingLimit { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Conversations {
-    public func get(
-        folder: String? = nil,
-        platform: MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Request.GetQuery.Platform? = nil,
-        tags: [String]? = nil,
-        updatedAfterMs: Int64? = nil,
-        updatedBeforeMs: Int64? = nil,
-        userId: String? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.forIgOnlyApi.conversations.get(
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.ContentPublishingLimit {
+    public func get(since: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.contentPublishingLimit.get(
             igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
-            MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Request.GetQuery(
-                folder: folder,
-                platform: platform,
-                tags: tags,
-                updatedAfterMs: updatedAfterMs,
-                updatedBeforeMs: updatedBeforeMs,
-                userId: userId
-            )
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.ContentPublishingLimit.Request.GetQuery(since: since)
         )
     }
 }

@@ -26,37 +26,44 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CopyrightOwnershipTransfer: Hashable, Sendable, JSON.Coded {
-        public var assets: [JSON]?
-        public var hasOwnershipBeenUpdated: Bool?
+    public struct BusinessTag: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var numAssets: Int64?
-        public var receivingRightsHolderOwner: JSON?
-        public var sendingRightsHolderOwner: JSON?
-        public var status: String?
-        public var transferTerritories: [String]?
-        public var transferTime: String?
+        public var name: String?
+
+        public init(id: String? = nil, name: String? = nil) {
+            self.id = id
+            self.name = name
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CPASAdCreationTemplate: Hashable, Sendable, JSON.Coded {
+        public var description: String?
+        public var id: String?
+        public var isUnusedTemplate: Bool?
+        public var name: String?
+        public var optimizationGoal: String?
+        public var targetingType: String?
+        public var templateType: String?
 
         public init(
-            assets: [JSON]? = nil,
-            hasOwnershipBeenUpdated: Bool? = nil,
+            description: String? = nil,
             id: String? = nil,
-            numAssets: Int64? = nil,
-            receivingRightsHolderOwner: JSON? = nil,
-            sendingRightsHolderOwner: JSON? = nil,
-            status: String? = nil,
-            transferTerritories: [String]? = nil,
-            transferTime: String? = nil
+            isUnusedTemplate: Bool? = nil,
+            name: String? = nil,
+            optimizationGoal: String? = nil,
+            targetingType: String? = nil,
+            templateType: String? = nil
         ) {
-            self.assets = assets
-            self.hasOwnershipBeenUpdated = hasOwnershipBeenUpdated
+            self.description = description
             self.id = id
-            self.numAssets = numAssets
-            self.receivingRightsHolderOwner = receivingRightsHolderOwner
-            self.sendingRightsHolderOwner = sendingRightsHolderOwner
-            self.status = status
-            self.transferTerritories = transferTerritories
-            self.transferTime = transferTime
+            self.isUnusedTemplate = isUnusedTemplate
+            self.name = name
+            self.optimizationGoal = optimizationGoal
+            self.targetingType = targetingType
+            self.templateType = templateType
         }
     }
 }

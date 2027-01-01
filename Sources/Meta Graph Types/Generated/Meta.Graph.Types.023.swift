@@ -24,20 +24,13 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdvAInstance: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var instanceType: String?
-        public var name: String?
+    public struct AdMonetizationProperty: Hashable, Sendable, JSON.Coded {
         public var ownerBusiness: Meta.Graph.Business?
 
-        public init(id: String? = nil, instanceType: String? = nil, name: String? = nil, ownerBusiness: Meta.Graph.Business? = nil) {
-            self.id = id
-            self.instanceType = instanceType
-            self.name = name
+        public init(ownerBusiness: Meta.Graph.Business? = nil) {
             self.ownerBusiness = ownerBusiness
         }
     }

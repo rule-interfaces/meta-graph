@@ -21,38 +21,71 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ManagedPartnerBusinessForm: Hashable, Sendable, Form.Coded {
-        public var adAccount: Meta.Graph.Looped<Meta.Graph.AdAccountForm>?
-        public var catalogSegment: Meta.Graph.ProductCatalogForm?
-        public var extendedCredit: Meta.Graph.ManagedPartnerExtendedCreditForm?
-        public var page: Meta.Graph.Looped<Meta.Graph.PageForm>?
-        public var sellerBusinessInfo: [String: String]?
-        public var sellerBusinessStatus: String?
-        public var template: [[String: String]]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VideoCopyright: Hashable, Sendable, JSON.Coded {
+        public var contentCategory: String?
+        public var contentProtectProtectionDisabledReason: String?
+        public var copyrightContentId: String?
+        public var creator: Meta.Graph.User?
+        public var disableProtectionByContentProtectStatus: Bool?
+        public var excludedOwnershipSegments: [Meta.Graph.VideoCopyrightSegment]?
+        public var id: String?
+        public var inConflict: Bool?
+        public var monitoringStatus: String?
+        public var monitoringType: String?
+        public var ownershipCountries: Meta.Graph.VideoCopyrightGeoGate?
+        public var referenceFile: Meta.Graph.CopyrightReferenceContainer?
+        public var referenceFileDisabled: Bool?
+        public var referenceFileDisabledByOps: Bool?
+        public var referenceOwnerId: String?
+        public var ruleIds: [Meta.Graph.VideoCopyrightRule]?
+        public var tags: [String]?
+        public var whitelistedIds: [String]?
 
         @inline(never)
         public init(
-            adAccount: Meta.Graph.Looped<Meta.Graph.AdAccountForm>? = nil,
-            catalogSegment: Meta.Graph.ProductCatalogForm? = nil,
-            extendedCredit: Meta.Graph.ManagedPartnerExtendedCreditForm? = nil,
-            page: Meta.Graph.Looped<Meta.Graph.PageForm>? = nil,
-            sellerBusinessInfo: [String: String]? = nil,
-            sellerBusinessStatus: String? = nil,
-            template: [[String: String]]? = nil
+            contentCategory: String? = nil,
+            contentProtectProtectionDisabledReason: String? = nil,
+            copyrightContentId: String? = nil,
+            creator: Meta.Graph.User? = nil,
+            disableProtectionByContentProtectStatus: Bool? = nil,
+            excludedOwnershipSegments: [Meta.Graph.VideoCopyrightSegment]? = nil,
+            id: String? = nil,
+            inConflict: Bool? = nil,
+            monitoringStatus: String? = nil,
+            monitoringType: String? = nil,
+            ownershipCountries: Meta.Graph.VideoCopyrightGeoGate? = nil,
+            referenceFile: Meta.Graph.CopyrightReferenceContainer? = nil,
+            referenceFileDisabled: Bool? = nil,
+            referenceFileDisabledByOps: Bool? = nil,
+            referenceOwnerId: String? = nil,
+            ruleIds: [Meta.Graph.VideoCopyrightRule]? = nil,
+            tags: [String]? = nil,
+            whitelistedIds: [String]? = nil
         ) {
-            self.adAccount = adAccount
-            self.catalogSegment = catalogSegment
-            self.extendedCredit = extendedCredit
-            self.page = page
-            self.sellerBusinessInfo = sellerBusinessInfo
-            self.sellerBusinessStatus = sellerBusinessStatus
-            self.template = template
+            self.contentCategory = contentCategory
+            self.contentProtectProtectionDisabledReason = contentProtectProtectionDisabledReason
+            self.copyrightContentId = copyrightContentId
+            self.creator = creator
+            self.disableProtectionByContentProtectStatus = disableProtectionByContentProtectStatus
+            self.excludedOwnershipSegments = excludedOwnershipSegments
+            self.id = id
+            self.inConflict = inConflict
+            self.monitoringStatus = monitoringStatus
+            self.monitoringType = monitoringType
+            self.ownershipCountries = ownershipCountries
+            self.referenceFile = referenceFile
+            self.referenceFileDisabled = referenceFileDisabled
+            self.referenceFileDisabledByOps = referenceFileDisabledByOps
+            self.referenceOwnerId = referenceOwnerId
+            self.ruleIds = ruleIds
+            self.tags = tags
+            self.whitelistedIds = whitelistedIds
         }
     }
 }

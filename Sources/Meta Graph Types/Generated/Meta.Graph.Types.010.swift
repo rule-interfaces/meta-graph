@@ -21,158 +21,121 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomConversion: Hashable, Sendable, JSON.Coded {
-        public var accountId: String?
-        public var aggregationRule: String?
-        public var business: Meta.Graph.Business?
+    public struct AdsPixel: Hashable, Sendable, JSON.Coded {
+        public var automaticMatchingFields: [String]?
+        public var canProxy: Bool?
+        public var code: String?
+        public var config: String?
         public var creationTime: String?
-        public var customEventType: Meta.Graph.CustomConversion.CustomEventType?
-        public var dataSources: [Meta.Graph.ExternalEventSource]?
-        public var defaultConversionValue: Int64?
+        public var creator: Meta.Graph.User?
+        public var dataUseSetting: String?
         public var description: String?
-        public var eventSourceType: String?
-        public var firstFiredTime: String?
+        public var duplicateEntries: Int64?
+        public var enableAutoAssignToAccounts: Bool?
+        public var enableAutomaticMatching: Bool?
+        public var eventStats: String?
+        public var eventTimeMax: Int64?
+        public var eventTimeMin: Int64?
+        public var firstPartyCookieStatus: String?
+        @Named("has_1p_pixel_event")
+        public var has1PPixelEvent: Bool?
         public var id: String?
-        public var isArchived: Bool?
+        public var isConsolidatedContainer: Bool?
+        public var isCreatedByBusiness: Bool?
+        public var isCrm: Bool?
+        public var isMtaUse: Bool?
+        public var isRestrictedUse: Bool?
         public var isUnavailable: Bool?
         public var lastFiredTime: String?
+        public var lastUploadApp: String?
+        public var lastUploadAppChangedTime: Int64?
+        public var matchRateApprox: Int64?
+        public var matchedEntries: Int64?
         public var name: String?
-        public var offlineConversionDataSet: Meta.Graph.Indirect<Meta.Graph.OfflineConversionDataSet>?
-        public var pixel: Meta.Graph.AdsPixel?
-        public var retentionDays: Int64?
-        public var rule: String?
+        public var ownerAdAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
+        public var ownerBusiness: Meta.Graph.Business?
+        public var usage: Meta.Graph.OfflineConversionDataSetUsage?
+        public var userAccessExpireTime: String?
+        public var validEntries: Int64?
 
         @inline(never)
         public init(
-            accountId: String? = nil,
-            aggregationRule: String? = nil,
-            business: Meta.Graph.Business? = nil,
+            automaticMatchingFields: [String]? = nil,
+            canProxy: Bool? = nil,
+            code: String? = nil,
+            config: String? = nil,
             creationTime: String? = nil,
-            customEventType: Meta.Graph.CustomConversion.CustomEventType? = nil,
-            dataSources: [Meta.Graph.ExternalEventSource]? = nil,
-            defaultConversionValue: Int64? = nil,
+            creator: Meta.Graph.User? = nil,
+            dataUseSetting: String? = nil,
             description: String? = nil,
-            eventSourceType: String? = nil,
-            firstFiredTime: String? = nil,
+            duplicateEntries: Int64? = nil,
+            enableAutoAssignToAccounts: Bool? = nil,
+            enableAutomaticMatching: Bool? = nil,
+            eventStats: String? = nil,
+            eventTimeMax: Int64? = nil,
+            eventTimeMin: Int64? = nil,
+            firstPartyCookieStatus: String? = nil,
+            has1PPixelEvent: Bool? = nil,
             id: String? = nil,
-            isArchived: Bool? = nil,
+            isConsolidatedContainer: Bool? = nil,
+            isCreatedByBusiness: Bool? = nil,
+            isCrm: Bool? = nil,
+            isMtaUse: Bool? = nil,
+            isRestrictedUse: Bool? = nil,
             isUnavailable: Bool? = nil,
             lastFiredTime: String? = nil,
+            lastUploadApp: String? = nil,
+            lastUploadAppChangedTime: Int64? = nil,
+            matchRateApprox: Int64? = nil,
+            matchedEntries: Int64? = nil,
             name: String? = nil,
-            offlineConversionDataSet: Meta.Graph.Indirect<Meta.Graph.OfflineConversionDataSet>? = nil,
-            pixel: Meta.Graph.AdsPixel? = nil,
-            retentionDays: Int64? = nil,
-            rule: String? = nil
+            ownerAdAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil,
+            ownerBusiness: Meta.Graph.Business? = nil,
+            usage: Meta.Graph.OfflineConversionDataSetUsage? = nil,
+            userAccessExpireTime: String? = nil,
+            validEntries: Int64? = nil
         ) {
-            self.accountId = accountId
-            self.aggregationRule = aggregationRule
-            self.business = business
+            self.automaticMatchingFields = automaticMatchingFields
+            self.canProxy = canProxy
+            self.code = code
+            self.config = config
             self.creationTime = creationTime
-            self.customEventType = customEventType
-            self.dataSources = dataSources
-            self.defaultConversionValue = defaultConversionValue
+            self.creator = creator
+            self.dataUseSetting = dataUseSetting
             self.description = description
-            self.eventSourceType = eventSourceType
-            self.firstFiredTime = firstFiredTime
+            self.duplicateEntries = duplicateEntries
+            self.enableAutoAssignToAccounts = enableAutoAssignToAccounts
+            self.enableAutomaticMatching = enableAutomaticMatching
+            self.eventStats = eventStats
+            self.eventTimeMax = eventTimeMax
+            self.eventTimeMin = eventTimeMin
+            self.firstPartyCookieStatus = firstPartyCookieStatus
+            self.has1PPixelEvent = has1PPixelEvent
             self.id = id
-            self.isArchived = isArchived
+            self.isConsolidatedContainer = isConsolidatedContainer
+            self.isCreatedByBusiness = isCreatedByBusiness
+            self.isCrm = isCrm
+            self.isMtaUse = isMtaUse
+            self.isRestrictedUse = isRestrictedUse
             self.isUnavailable = isUnavailable
             self.lastFiredTime = lastFiredTime
+            self.lastUploadApp = lastUploadApp
+            self.lastUploadAppChangedTime = lastUploadAppChangedTime
+            self.matchRateApprox = matchRateApprox
+            self.matchedEntries = matchedEntries
             self.name = name
-            self.offlineConversionDataSet = offlineConversionDataSet
-            self.pixel = pixel
-            self.retentionDays = retentionDays
-            self.rule = rule
+            self.ownerAdAccount = ownerAdAccount
+            self.ownerBusiness = ownerBusiness
+            self.usage = usage
+            self.userAccessExpireTime = userAccessExpireTime
+            self.validEntries = validEntries
         }
-    }
-}
-
-extension Meta.Graph.CustomConversion.CustomEventType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "ADD_PAYMENT_INFO": .addPaymentInfo
-            case "ADD_TO_CART": .addToCart
-            case "ADD_TO_WISHLIST": .addToWishlist
-            case "COMPLETE_REGISTRATION": .completeRegistration
-            case "CONTACT": .contact
-            case "CONTENT_VIEW": .contentView
-            case "CUSTOMIZE_PRODUCT": .customizeProduct
-            case "DONATE": .donate
-            case "FACEBOOK_SELECTED": .facebookSelected
-            case "FIND_LOCATION": .findLocation
-            case "INITIATED_CHECKOUT": .initiatedCheckout
-            case "LEAD": .lead
-            case "LISTING_INTERACTION": .listingInteraction
-            case "OTHER": .other
-            case "PURCHASE": .purchase
-            case "SCHEDULE": .schedule
-            case "SEARCH": .search
-            case "START_TRIAL": .startTrial
-            case "SUBMIT_APPLICATION": .submitApplication
-            case "SUBSCRIBE": .subscribe
-            default: .otherValue(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .addPaymentInfo: "ADD_PAYMENT_INFO"
-        case .addToCart: "ADD_TO_CART"
-        case .addToWishlist: "ADD_TO_WISHLIST"
-        case .completeRegistration: "COMPLETE_REGISTRATION"
-        case .contact: "CONTACT"
-        case .contentView: "CONTENT_VIEW"
-        case .customizeProduct: "CUSTOMIZE_PRODUCT"
-        case .donate: "DONATE"
-        case .facebookSelected: "FACEBOOK_SELECTED"
-        case .findLocation: "FIND_LOCATION"
-        case .initiatedCheckout: "INITIATED_CHECKOUT"
-        case .lead: "LEAD"
-        case .listingInteraction: "LISTING_INTERACTION"
-        case .other: "OTHER"
-        case .purchase: "PURCHASE"
-        case .schedule: "SCHEDULE"
-        case .search: "SEARCH"
-        case .startTrial: "START_TRIAL"
-        case .submitApplication: "SUBMIT_APPLICATION"
-        case .subscribe: "SUBSCRIBE"
-        case .otherValue(let value): value
-        }
-    }
-}
-
-extension Meta.Graph.CustomConversion {
-    public enum CustomEventType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case addPaymentInfo
-        case addToCart
-        case addToWishlist
-        case completeRegistration
-        case contact
-        case contentView
-        case customizeProduct
-        case donate
-        case facebookSelected
-        case findLocation
-        case initiatedCheckout
-        case lead
-        case listingInteraction
-        case other
-        case purchase
-        case schedule
-        case search
-        case startTrial
-        case submitApplication
-        case subscribe
-        case otherValue(String)
     }
 }

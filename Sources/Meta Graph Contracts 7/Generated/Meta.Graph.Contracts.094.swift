@@ -21,30 +21,54 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Partner {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct IntegrationLinked: IntegrationLinked.Interface, Sendable {
+    public struct Tags: Tags.Interface, Sendable {
         public protocol Interface {
-            func get(partnerIntegrationLinkedId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PartnerIntegrationLinked
+            func get(igUserId: String, _ query: MetaGraphContracts7.Ig.User.Tags.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Partner.IntegrationLinked: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.Tags: HTTP.Interface {}
 
-extension MetaGraphContracts7.Partner.IntegrationLinked.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.Tags.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.partnerIntegrationLinkedId
+        \.igUserId
+        "tags"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.Tags.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.Tags {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.Tags.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var mediaType: String?
+        public var postedAfter: String?
+        public var postedBefore: String?
+
+        public init(mediaType: String? = nil, postedAfter: String? = nil, postedBefore: String? = nil) {
+            self.mediaType = mediaType
+            self.postedAfter = postedAfter
+            self.postedBefore = postedBefore
+        }
     }
 }

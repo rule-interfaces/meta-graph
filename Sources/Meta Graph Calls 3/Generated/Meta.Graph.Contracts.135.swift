@@ -21,9 +21,9 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_10
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Video {
     public struct VideoCopyright: Sendable {
@@ -42,19 +42,19 @@ extension Meta.Graph.Path.Video.VideoCopyright {
     public func update(
         appendExcludedOwnershipSegments: Bool? = nil,
         attributionId: String? = nil,
-        contentCategory: MetaGraphContracts10.Video.Copyright.Request.Update.ContentCategory? = nil,
-        excludedOwnershipCountries: [String]? = nil,
-        excludedOwnershipSegments: [[String: String]]? = nil,
+        contentCategory: MetaGraphContracts11.Video.Copyright.Request.Update.ContentCategory? = nil,
+        excludedOwnershipCountries: Meta.Graph.Encoded<[String]>? = nil,
+        excludedOwnershipSegments: Meta.Graph.Encoded<[JSON]>? = nil,
         isReferenceDisabled: Bool? = nil,
-        monitoringType: MetaGraphContracts10.Video.Copyright.Request.Update.MonitoringType? = nil,
-        ownershipCountries: [String]? = nil,
+        monitoringType: MetaGraphContracts11.Video.Copyright.Request.Update.MonitoringType? = nil,
+        ownershipCountries: Meta.Graph.Encoded<[String]>? = nil,
         ruleId: String? = nil,
-        whitelistedIds: [String]? = nil,
-        whitelistedIgUserIds: [String]? = nil
+        whitelistedIds: Meta.Graph.Encoded<[String]>? = nil,
+        whitelistedIgUserIds: Meta.Graph.Encoded<[String]>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.VideoCopyright {
         try await self.contract.video.copyright.update(
             videoCopyrightId: self.videoCopyrightId,
-            MetaGraphContracts10.Video.Copyright.Request.Update(
+            MetaGraphContracts11.Video.Copyright.Request.Update(
                 appendExcludedOwnershipSegments: appendExcludedOwnershipSegments,
                 attributionId: attributionId,
                 contentCategory: contentCategory,

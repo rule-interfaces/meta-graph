@@ -21,78 +21,44 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ProductCatalogForm: Hashable, Sendable, Form.Coded {
-        public var adAccountToCollaborativeAdsShareSettings: Meta.Graph.CollaborativeAdsShareSettingsForm?
-        public var agencyCollaborativeAdsShareSettings: Meta.Graph.CollaborativeAdsShareSettingsForm?
-        public var business: Meta.Graph.Looped<Meta.Graph.BusinessForm>?
-        public var catalogStore: Meta.Graph.StoreCatalogSettingsForm?
-        public var commerceMerchantSettings: Meta.Graph.CommerceMerchantSettingsForm?
-        public var creatorUser: Meta.Graph.UserForm?
-        public var daDisplaySettings: Meta.Graph.ProductCatalogImageSettingsForm?
-        public var defaultImageUrl: String?
-        public var fallbackImageUrl: [String]?
-        public var feedCount: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VideoCopyrightMatch: Hashable, Sendable, JSON.Coded {
+        public var createdDate: String?
         public var id: String?
-        public var isCatalogSegment: Bool?
-        public var isLocalCatalog: Bool?
-        public var name: String?
-        public var ownerBusiness: Meta.Graph.Looped<Meta.Graph.BusinessForm>?
-        public var productCount: Int64?
-        public var showAssignPermissions: Bool?
-        public var storeCatalogSettings: Meta.Graph.StoreCatalogSettingsForm?
-        public var userAccessExpireTime: String?
-        public var vertical: String?
+        public var lastModifiedUser: Meta.Graph.User?
+        public var matchData: [JSON]?
+        public var matchStatus: String?
+        public var notes: String?
+        public var permalink: String?
+        public var policyEvalModifyReasons: [JSON]?
+        public var ugcContentFormat: String?
 
         @inline(never)
         public init(
-            adAccountToCollaborativeAdsShareSettings: Meta.Graph.CollaborativeAdsShareSettingsForm? = nil,
-            agencyCollaborativeAdsShareSettings: Meta.Graph.CollaborativeAdsShareSettingsForm? = nil,
-            business: Meta.Graph.Looped<Meta.Graph.BusinessForm>? = nil,
-            catalogStore: Meta.Graph.StoreCatalogSettingsForm? = nil,
-            commerceMerchantSettings: Meta.Graph.CommerceMerchantSettingsForm? = nil,
-            creatorUser: Meta.Graph.UserForm? = nil,
-            daDisplaySettings: Meta.Graph.ProductCatalogImageSettingsForm? = nil,
-            defaultImageUrl: String? = nil,
-            fallbackImageUrl: [String]? = nil,
-            feedCount: Int64? = nil,
+            createdDate: String? = nil,
             id: String? = nil,
-            isCatalogSegment: Bool? = nil,
-            isLocalCatalog: Bool? = nil,
-            name: String? = nil,
-            ownerBusiness: Meta.Graph.Looped<Meta.Graph.BusinessForm>? = nil,
-            productCount: Int64? = nil,
-            showAssignPermissions: Bool? = nil,
-            storeCatalogSettings: Meta.Graph.StoreCatalogSettingsForm? = nil,
-            userAccessExpireTime: String? = nil,
-            vertical: String? = nil
+            lastModifiedUser: Meta.Graph.User? = nil,
+            matchData: [JSON]? = nil,
+            matchStatus: String? = nil,
+            notes: String? = nil,
+            permalink: String? = nil,
+            policyEvalModifyReasons: [JSON]? = nil,
+            ugcContentFormat: String? = nil
         ) {
-            self.adAccountToCollaborativeAdsShareSettings = adAccountToCollaborativeAdsShareSettings
-            self.agencyCollaborativeAdsShareSettings = agencyCollaborativeAdsShareSettings
-            self.business = business
-            self.catalogStore = catalogStore
-            self.commerceMerchantSettings = commerceMerchantSettings
-            self.creatorUser = creatorUser
-            self.daDisplaySettings = daDisplaySettings
-            self.defaultImageUrl = defaultImageUrl
-            self.fallbackImageUrl = fallbackImageUrl
-            self.feedCount = feedCount
+            self.createdDate = createdDate
             self.id = id
-            self.isCatalogSegment = isCatalogSegment
-            self.isLocalCatalog = isLocalCatalog
-            self.name = name
-            self.ownerBusiness = ownerBusiness
-            self.productCount = productCount
-            self.showAssignPermissions = showAssignPermissions
-            self.storeCatalogSettings = storeCatalogSettings
-            self.userAccessExpireTime = userAccessExpireTime
-            self.vertical = vertical
+            self.lastModifiedUser = lastModifiedUser
+            self.matchData = matchData
+            self.matchStatus = matchStatus
+            self.notes = notes
+            self.permalink = permalink
+            self.policyEvalModifyReasons = policyEvalModifyReasons
+            self.ugcContentFormat = ugcContentFormat
         }
     }
 }

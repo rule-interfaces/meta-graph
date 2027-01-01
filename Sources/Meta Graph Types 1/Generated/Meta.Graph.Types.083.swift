@@ -26,34 +26,37 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveVideoInputStream: Hashable, Sendable, JSON.Coded {
-        public var dashIngestUrl: String?
-        public var dashPreviewUrl: String?
+    public struct Hours: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var isMaster: Bool?
-        public var secureStreamUrl: String?
-        public var streamHealth: JSON?
-        public var streamId: String?
-        public var streamUrl: String?
+        public var permanentStatus: String?
 
-        public init(
-            dashIngestUrl: String? = nil,
-            dashPreviewUrl: String? = nil,
-            id: String? = nil,
-            isMaster: Bool? = nil,
-            secureStreamUrl: String? = nil,
-            streamHealth: JSON? = nil,
-            streamId: String? = nil,
-            streamUrl: String? = nil
-        ) {
-            self.dashIngestUrl = dashIngestUrl
-            self.dashPreviewUrl = dashPreviewUrl
+        public init(id: String? = nil, permanentStatus: String? = nil) {
             self.id = id
-            self.isMaster = isMaster
-            self.secureStreamUrl = secureStreamUrl
-            self.streamHealth = streamHealth
-            self.streamId = streamId
-            self.streamUrl = streamUrl
+            self.permanentStatus = permanentStatus
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct IGBoostMediaAd: Hashable, Sendable, JSON.Coded {
+        public var adId: String?
+        public var adStatus: String?
+
+        public init(adId: String? = nil, adStatus: String? = nil) {
+            self.adId = adId
+            self.adStatus = adStatus
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct BrandedContentShadowIGUserID: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+
+        public init(id: String? = nil) {
+            self.id = id
         }
     }
 }

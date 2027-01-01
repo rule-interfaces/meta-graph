@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_10
+public import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct PaymentConfiguration: Sendable {
@@ -42,7 +42,7 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.PaymentConf
     public func get(configurationName: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.paymentConfiguration.get(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.PaymentConfiguration.Request.GetQuery(configurationName: configurationName)
+            MetaGraphContracts11.Whats.App.Business.Account.PaymentConfiguration.Request.GetQuery(configurationName: configurationName)
         )
     }
 
@@ -51,13 +51,13 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.PaymentConf
         dataEndpointUrl: String? = nil,
         merchantCategoryCode: String? = nil,
         merchantVpa: String? = nil,
-        providerName: MetaGraphContracts10.Whats.App.Business.Account.PaymentConfiguration.Request.Create.ProviderName? = nil,
+        providerName: MetaGraphContracts11.Whats.App.Business.Account.PaymentConfiguration.Request.Create.ProviderName? = nil,
         purposeCode: String? = nil,
         redirectUrl: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
         try await self.contract.whats.app.business.account.paymentConfiguration.create(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.PaymentConfiguration.Request.Create(
+            MetaGraphContracts11.Whats.App.Business.Account.PaymentConfiguration.Request.Create(
                 configurationName: configurationName,
                 dataEndpointUrl: dataEndpointUrl,
                 merchantCategoryCode: merchantCategoryCode,
@@ -72,7 +72,7 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.PaymentConf
     public func delete(configurationName: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.paymentConfiguration.delete(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.PaymentConfiguration.Request.DeleteQuery(configurationName: configurationName)
+            MetaGraphContracts11.Whats.App.Business.Account.PaymentConfiguration.Request.DeleteQuery(configurationName: configurationName)
         )
     }
 }

@@ -26,13 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdAssetFeedSpecAssetLabel: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var name: String?
+    public struct AdAssetFeedSpecImage: Hashable, Sendable, JSON.Coded {
+        public var adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]?
+        public var hash: String?
+        public var imageCrops: Meta.Graph.AdsImageCrops?
+        public var url: String?
+        public var urlTags: String?
 
-        public init(id: String? = nil, name: String? = nil) {
-            self.id = id
-            self.name = name
+        public init(adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]? = nil, hash: String? = nil, imageCrops: Meta.Graph.AdsImageCrops? = nil, url: String? = nil, urlTags: String? = nil) {
+            self.adlabels = adlabels
+            self.hash = hash
+            self.imageCrops = imageCrops
+            self.url = url
+            self.urlTags = urlTags
         }
     }
 }

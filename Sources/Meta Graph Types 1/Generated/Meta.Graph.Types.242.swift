@@ -26,17 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CurrencyAmount: Hashable, Sendable, JSON.Coded {
-        public var amount: String?
-        public var amountInHundredths: String?
-        public var currency: String?
-        public var offsettedAmount: String?
+    public struct CustomAudienceSharingStatus: Hashable, Sendable, JSON.Coded {
+        public var sharingRelationshipId: Int64?
+        public var status: String?
 
-        public init(amount: String? = nil, amountInHundredths: String? = nil, currency: String? = nil, offsettedAmount: String? = nil) {
-            self.amount = amount
-            self.amountInHundredths = amountInHundredths
-            self.currency = currency
-            self.offsettedAmount = offsettedAmount
+        public init(sharingRelationshipId: Int64? = nil, status: String? = nil) {
+            self.sharingRelationshipId = sharingRelationshipId
+            self.status = status
         }
     }
 }

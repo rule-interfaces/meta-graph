@@ -26,46 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RegionalRegulationIdentities: Hashable, Sendable, JSON.Coded {
-        public var australiaFinservBeneficiary: String?
-        public var australiaFinservPayer: String?
-        public var indiaFinservBeneficiary: String?
-        public var indiaFinservPayer: String?
-        public var singaporeUniversalBeneficiary: String?
-        public var singaporeUniversalPayer: String?
-        public var taiwanFinservBeneficiary: String?
-        public var taiwanFinservPayer: String?
-        public var taiwanUniversalBeneficiary: String?
-        public var taiwanUniversalPayer: String?
-        public var universalBeneficiary: String?
-        public var universalPayer: String?
+    public struct AdCampaignGroupBidConstraints: Hashable, Sendable, JSON.Coded {
+        public var cpaAverageTarget: Int64?
+        public var roasAverageFloor: Int64?
 
-        public init(
-            australiaFinservBeneficiary: String? = nil,
-            australiaFinservPayer: String? = nil,
-            indiaFinservBeneficiary: String? = nil,
-            indiaFinservPayer: String? = nil,
-            singaporeUniversalBeneficiary: String? = nil,
-            singaporeUniversalPayer: String? = nil,
-            taiwanFinservBeneficiary: String? = nil,
-            taiwanFinservPayer: String? = nil,
-            taiwanUniversalBeneficiary: String? = nil,
-            taiwanUniversalPayer: String? = nil,
-            universalBeneficiary: String? = nil,
-            universalPayer: String? = nil
-        ) {
-            self.australiaFinservBeneficiary = australiaFinservBeneficiary
-            self.australiaFinservPayer = australiaFinservPayer
-            self.indiaFinservBeneficiary = indiaFinservBeneficiary
-            self.indiaFinservPayer = indiaFinservPayer
-            self.singaporeUniversalBeneficiary = singaporeUniversalBeneficiary
-            self.singaporeUniversalPayer = singaporeUniversalPayer
-            self.taiwanFinservBeneficiary = taiwanFinservBeneficiary
-            self.taiwanFinservPayer = taiwanFinservPayer
-            self.taiwanUniversalBeneficiary = taiwanUniversalBeneficiary
-            self.taiwanUniversalPayer = taiwanUniversalPayer
-            self.universalBeneficiary = universalBeneficiary
-            self.universalPayer = universalPayer
+        public init(cpaAverageTarget: Int64? = nil, roasAverageFloor: Int64? = nil) {
+            self.cpaAverageTarget = cpaAverageTarget
+            self.roasAverageFloor = roasAverageFloor
         }
     }
 }

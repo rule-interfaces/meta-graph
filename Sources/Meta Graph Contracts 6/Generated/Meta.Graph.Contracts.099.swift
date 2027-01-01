@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,43 +33,91 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi {
+extension MetaGraphContracts6.Custom.Audience {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Tags: Tags.Interface, Sendable {
+    public struct Adaccounts: Adaccounts.Interface, Sendable {
         public protocol Interface {
-            func get(igUserForIgOnlyApiId: String, _ query: MetaGraphContracts6.Ig.User.ForIgOnlyApi.Tags.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(customAudienceId: String, _ query: MetaGraphContracts6.Custom.Audience.Adaccounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(customAudienceId: String, _ request: MetaGraphContracts6.Custom.Audience.Adaccounts.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomAudience
+            func delete(customAudienceId: String, _ query: MetaGraphContracts6.Custom.Audience.Adaccounts.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Tags: HTTP.Interface {}
+extension MetaGraphContracts6.Custom.Audience.Adaccounts: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Tags.Get: HTTP.Operation {
+extension MetaGraphContracts6.Custom.Audience.Adaccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserForIgOnlyApiId
-        "tags"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Tags.Request.GetQuery.self)
+        \.customAudienceId
+        "adaccounts"
+        HTTP.Query.form(MetaGraphContracts6.Custom.Audience.Adaccounts.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Tags {
+extension MetaGraphContracts6.Custom.Audience.Adaccounts.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.customAudienceId
+        "adaccounts"
+        HTTP.Body.form(MetaGraphContracts6.Custom.Audience.Adaccounts.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts6.Custom.Audience.Adaccounts.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.customAudienceId
+        "adaccounts"
+        HTTP.Query.form(MetaGraphContracts6.Custom.Audience.Adaccounts.Request.DeleteQuery.self).minimum(1, "adaccounts") { $0.adaccounts.value.count }
+    }
+}
+
+extension MetaGraphContracts6.Custom.Audience.Adaccounts {
     public enum Request {}
 }
 
-extension MetaGraphContracts6.Ig.User.ForIgOnlyApi.Tags.Request {
+extension MetaGraphContracts6.Custom.Audience.Adaccounts.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var mediaType: String?
-        public var postedAfter: String?
-        public var postedBefore: String?
+        public var permissions: String?
 
-        public init(mediaType: String? = nil, postedAfter: String? = nil, postedBefore: String? = nil) {
-            self.mediaType = mediaType
-            self.postedAfter = postedAfter
-            self.postedBefore = postedBefore
+        public init(permissions: String? = nil) {
+            self.permissions = permissions
+        }
+    }
+}
+
+extension MetaGraphContracts6.Custom.Audience.Adaccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var adaccounts: Meta.Graph.Encoded<[String]>?
+        public var permissions: String?
+        public var relationshipType: Meta.Graph.Encoded<[String]>?
+        public var replace: Bool?
+
+        public init(adaccounts: Meta.Graph.Encoded<[String]>? = nil, permissions: String? = nil, relationshipType: Meta.Graph.Encoded<[String]>? = nil, replace: Bool? = nil) {
+            self.adaccounts = adaccounts
+            self.permissions = permissions
+            self.relationshipType = relationshipType
+            self.replace = replace
+        }
+    }
+}
+
+extension MetaGraphContracts6.Custom.Audience.Adaccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var adaccounts: JSON.Text<[String]>
+
+        public init(adaccounts: JSON.Text<[String]>) {
+            self.adaccounts = adaccounts
         }
     }
 }

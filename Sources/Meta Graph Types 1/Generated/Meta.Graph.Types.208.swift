@@ -26,34 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReachFrequencySpec: Hashable, Sendable, JSON.Coded {
-        public var countries: [String]?
-        public var defaultCreationData: JSON?
-        public var globalIoMaxCampaignDuration: Int64?
-        public var maxCampaignDuration: JSON?
-        public var maxDaysToFinish: JSON?
-        public var maxPauseWithoutPredictionRerun: JSON?
-        public var minCampaignDuration: JSON?
-        public var minReachLimits: JSON?
+    public struct AdCampaignFrequencyControlSpecs: Hashable, Sendable, JSON.Coded {
+        public var event: String?
+        public var intervalDays: Int64?
+        public var maxFrequency: Int64?
+        public var type: String?
 
-        public init(
-            countries: [String]? = nil,
-            defaultCreationData: JSON? = nil,
-            globalIoMaxCampaignDuration: Int64? = nil,
-            maxCampaignDuration: JSON? = nil,
-            maxDaysToFinish: JSON? = nil,
-            maxPauseWithoutPredictionRerun: JSON? = nil,
-            minCampaignDuration: JSON? = nil,
-            minReachLimits: JSON? = nil
-        ) {
-            self.countries = countries
-            self.defaultCreationData = defaultCreationData
-            self.globalIoMaxCampaignDuration = globalIoMaxCampaignDuration
-            self.maxCampaignDuration = maxCampaignDuration
-            self.maxDaysToFinish = maxDaysToFinish
-            self.maxPauseWithoutPredictionRerun = maxPauseWithoutPredictionRerun
-            self.minCampaignDuration = minCampaignDuration
-            self.minReachLimits = minReachLimits
+        public init(event: String? = nil, intervalDays: Int64? = nil, maxFrequency: Int64? = nil, type: String? = nil) {
+            self.event = event
+            self.intervalDays = intervalDays
+            self.maxFrequency = maxFrequency
+            self.type = type
         }
     }
 }

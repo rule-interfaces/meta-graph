@@ -22,22 +22,19 @@
 //
 
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Place {
-    public struct PlaceTopic: Sendable {
+    public struct PlaceTag: Sendable {
         package let contract: MetaGraphContracts.API
-        package let placeTopicId: String
+        package let placeTagId: String
     }
 }
 
 extension Meta.Graph.Path.Place {
-    public func placeTopic(_ placeTopicId: String) -> Meta.Graph.Path.Place.PlaceTopic { .init(contract: contract, placeTopicId: placeTopicId) }
+    public func placeTag(_ placeTagId: String) -> Meta.Graph.Path.Place.PlaceTag { .init(contract: contract, placeTagId: placeTagId) }
 }
 
-extension Meta.Graph.Path.Place.PlaceTopic {
-    public func get(iconSize: MetaGraphContracts7.Place.Topic.Request.GetQuery.IconSize? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.PlaceTopic {
-        try await self.contract.place.topic.get(placeTopicId: self.placeTopicId, MetaGraphContracts7.Place.Topic.Request.GetQuery(iconSize: iconSize))
-    }
+extension Meta.Graph.Path.Place.PlaceTag {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PlaceTag { try await self.contract.place.tag.get(placeTagId: self.placeTagId) }
 }

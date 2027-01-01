@@ -21,16 +21,26 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeProductSuggestionSettingsForm: Hashable, Sendable, Form.Coded {
-        public var enabled: Bool?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ShadowIGScheduledMedia: Hashable, Sendable, JSON.Coded {
+        public var caption: String?
+        public var id: String?
+        public var mediaType: String?
+        public var mediaUrl: String?
+        public var publishTimestamp: Int64?
+        public var thumbnailUrl: String?
 
-        public init(enabled: Bool? = nil) {
-            self.enabled = enabled
+        public init(caption: String? = nil, id: String? = nil, mediaType: String? = nil, mediaUrl: String? = nil, publishTimestamp: Int64? = nil, thumbnailUrl: String? = nil) {
+            self.caption = caption
+            self.id = id
+            self.mediaType = mediaType
+            self.mediaUrl = mediaUrl
+            self.publishTimestamp = publishTimestamp
+            self.thumbnailUrl = thumbnailUrl
         }
     }
 }

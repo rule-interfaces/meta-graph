@@ -28,25 +28,24 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.Hotel {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Room: Room.Interface, Sendable {
+    public struct CtxPartnerAppWelcomeMessageFlow: CtxPartnerAppWelcomeMessageFlow.Interface, Sendable {
         public protocol Interface {
-            var pricingVariables: MetaGraphContracts6.Hotel.Room.PricingVariables { get }
-            func get(hotelRoomId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.HotelRoom
+            func get(ctxPartnerAppWelcomeMessageFlowId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CTXPartnerAppWelcomeMessageFlow
         }
     }
 }
 
-extension MetaGraphContracts6.Hotel.Room: HTTP.Interface {}
+extension MetaGraphContracts6.CtxPartnerAppWelcomeMessageFlow: HTTP.Interface {}
 
-extension MetaGraphContracts6.Hotel.Room.Get: HTTP.Operation {
+extension MetaGraphContracts6.CtxPartnerAppWelcomeMessageFlow.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.hotelRoomId
+        \.ctxPartnerAppWelcomeMessageFlowId
     }
 }

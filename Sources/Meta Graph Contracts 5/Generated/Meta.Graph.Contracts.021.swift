@@ -23,30 +23,15 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Cpas {
+extension MetaGraphContracts5.Ads.Insights {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct LsbImageBank: LsbImageBank.Interface, Sendable {
+    public struct Report: Report.Interface, Sendable {
         public protocol Interface {
-            var backupImages: MetaGraphContracts5.Cpas.LsbImageBank.BackupImages { get }
-            func get(cpasLsbImageBankId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CPASLsbImageBank
+            var run: MetaGraphContracts5.Ads.Insights.Report.Run { get }
         }
     }
 }
 
-extension MetaGraphContracts5.Cpas.LsbImageBank: HTTP.Interface {}
-
-extension MetaGraphContracts5.Cpas.LsbImageBank.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.cpasLsbImageBankId
-    }
-}
+extension MetaGraphContracts5.Ads.Insights.Report: HTTP.Interface {}

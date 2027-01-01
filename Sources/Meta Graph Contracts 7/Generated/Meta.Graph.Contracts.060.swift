@@ -31,40 +31,54 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set {
+extension MetaGraphContracts7.Ig.Media {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Customconversions: Customconversions.Interface, Sendable {
+    public struct ProductTags: ProductTags.Interface, Sendable {
         public protocol Interface {
-            func get(offlineConversionDataSetId: String, _ query: MetaGraphContracts7.Offline.Conversion.Data.Set.Customconversions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(igMediaId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(igMediaId: String, _ request: MetaGraphContracts7.Ig.Media.ProductTags.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGMediaProductTags
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Customconversions: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.Media.ProductTags: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Customconversions.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.Media.ProductTags.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineConversionDataSetId
-        "customconversions"
-        HTTP.Query.form(MetaGraphContracts7.Offline.Conversion.Data.Set.Customconversions.Request.GetQuery.self)
+        \.igMediaId
+        "product_tags"
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Customconversions {
+extension MetaGraphContracts7.Ig.Media.ProductTags.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igMediaId
+        "product_tags"
+        HTTP.Body.form(MetaGraphContracts7.Ig.Media.ProductTags.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.Media.ProductTags {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Customconversions.Request {
+extension MetaGraphContracts7.Ig.Media.ProductTags.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var adAccount: String?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var updatedTags: Meta.Graph.Encoded<[JSON]>
+        public var childIndex: Int64?
 
-        public init(adAccount: String? = nil) {
-            self.adAccount = adAccount
+        public init(updatedTags: Meta.Graph.Encoded<[JSON]>, childIndex: Int64? = nil) {
+            self.updatedTags = updatedTags
+            self.childIndex = childIndex
         }
     }
 }

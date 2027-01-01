@@ -21,35 +21,25 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.Messenger {
-    public struct MessengerBusinessTemplate: Sendable {
+extension Meta.Graph.Path.Messenger.MessengerAdsPartialAutomatedStepList {
+    public struct Steps: Sendable {
         package let contract: MetaGraphContracts.API
-        package let messengerBusinessTemplateId: String
+        package let messengerAdsPartialAutomatedStepListId: String
     }
 }
 
-extension Meta.Graph.Path.Messenger {
-    public func messengerBusinessTemplate(_ messengerBusinessTemplateId: String) -> Meta.Graph.Path.Messenger.MessengerBusinessTemplate {
-        .init(contract: contract, messengerBusinessTemplateId: messengerBusinessTemplateId)
+extension Meta.Graph.Path.Messenger.MessengerAdsPartialAutomatedStepList {
+    public var steps: Meta.Graph.Path.Messenger.MessengerAdsPartialAutomatedStepList.Steps {
+        .init(contract: contract, messengerAdsPartialAutomatedStepListId: messengerAdsPartialAutomatedStepListId)
     }
 }
 
-extension Meta.Graph.Path.Messenger.MessengerBusinessTemplate {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerBusinessTemplate {
-        try await self.contract.messenger.businessTemplate.get(messengerBusinessTemplateId: self.messengerBusinessTemplateId)
-    }
-
-    public func update(
-        components: [[String: String]]? = nil,
-        parameterFormat: MetaGraphContracts7.Messenger.BusinessTemplate.Request.Update.ParameterFormat? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerBusinessTemplate {
-        try await self.contract.messenger.businessTemplate.update(
-            messengerBusinessTemplateId: self.messengerBusinessTemplateId,
-            MetaGraphContracts7.Messenger.BusinessTemplate.Request.Update(components: components, parameterFormat: parameterFormat)
-        )
+extension Meta.Graph.Path.Messenger.MessengerAdsPartialAutomatedStepList.Steps {
+    public func get() async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.messenger.adsPartialAutomatedStepList.steps.get(messengerAdsPartialAutomatedStepListId: self.messengerAdsPartialAutomatedStepListId)
     }
 }

@@ -26,11 +26,34 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeContextualMultiAds: Hashable, Sendable, JSON.Coded {
-        public var enrollStatus: String?
+    public struct WearableDevicePublicKey: Hashable, Sendable, JSON.Coded {
+        public var base64EncodedPublicKey: String?
+        public var creationTimeOnDevice: String?
+        public var deviceUuid: String?
+        public var id: String?
+        public var keyType: String?
+        public var ownerId: String?
+        public var productUseCase: String?
+        public var version: String?
 
-        public init(enrollStatus: String? = nil) {
-            self.enrollStatus = enrollStatus
+        public init(
+            base64EncodedPublicKey: String? = nil,
+            creationTimeOnDevice: String? = nil,
+            deviceUuid: String? = nil,
+            id: String? = nil,
+            keyType: String? = nil,
+            ownerId: String? = nil,
+            productUseCase: String? = nil,
+            version: String? = nil
+        ) {
+            self.base64EncodedPublicKey = base64EncodedPublicKey
+            self.creationTimeOnDevice = creationTimeOnDevice
+            self.deviceUuid = deviceUuid
+            self.id = id
+            self.keyType = keyType
+            self.ownerId = ownerId
+            self.productUseCase = productUseCase
+            self.version = version
         }
     }
 }

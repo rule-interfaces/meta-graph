@@ -22,9 +22,9 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_3
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension Meta.Graph.Path.Ad.AdVideo {
     public struct Likes: Sendable {
@@ -49,7 +49,7 @@ extension Meta.Graph.Path.Ad.AdVideo.Likes {
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo {
         try await self.contract.ad.video.likes.create(
             adVideoId: self.adVideoId,
-            MetaGraphContracts11.Ad.Video.Likes.Request.Create(attributionIdV2: attributionIdV2, feedbackSource: feedbackSource, nectarModule: nectarModule, notify: notify, tracking: tracking)
+            MetaGraphContracts3.Ad.Video.Likes.Request.Create(attributionIdV2: attributionIdV2, feedbackSource: feedbackSource, nectarModule: nectarModule, notify: notify, tracking: tracking)
         )
     }
 }

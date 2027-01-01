@@ -26,13 +26,37 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventTicketSetting: Hashable, Sendable, JSON.Coded {
+    public struct CTXPartnerAppWelcomeMessageFlow: Hashable, Sendable, JSON.Coded {
+        public var compatiblePlatforms: [String]?
+        public var eligiblePlatforms: [String]?
         public var id: String?
-        public var ticketDeliveryType: String?
+        public var isIgOnlyFlow: Bool?
+        public var isUsedInAd: Bool?
+        public var lastUpdateTime: String?
+        public var name: String?
+        public var welcomeMessageFlow: String?
+        public var welcomeMessageSequence: String?
 
-        public init(id: String? = nil, ticketDeliveryType: String? = nil) {
+        public init(
+            compatiblePlatforms: [String]? = nil,
+            eligiblePlatforms: [String]? = nil,
+            id: String? = nil,
+            isIgOnlyFlow: Bool? = nil,
+            isUsedInAd: Bool? = nil,
+            lastUpdateTime: String? = nil,
+            name: String? = nil,
+            welcomeMessageFlow: String? = nil,
+            welcomeMessageSequence: String? = nil
+        ) {
+            self.compatiblePlatforms = compatiblePlatforms
+            self.eligiblePlatforms = eligiblePlatforms
             self.id = id
-            self.ticketDeliveryType = ticketDeliveryType
+            self.isIgOnlyFlow = isIgOnlyFlow
+            self.isUsedInAd = isUsedInAd
+            self.lastUpdateTime = lastUpdateTime
+            self.name = name
+            self.welcomeMessageFlow = welcomeMessageFlow
+            self.welcomeMessageSequence = welcomeMessageSequence
         }
     }
 }

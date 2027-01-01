@@ -30,7 +30,3 @@ extension MetaGraphContracts2 {
 extension MetaGraphContracts2.Ad {
     public enum Account {}
 }
-
-extension MetaGraphContracts2 {
-    public enum Business {}
-}

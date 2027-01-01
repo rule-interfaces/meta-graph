@@ -26,22 +26,60 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCampaignGroupBudgetSchedulesPost: Hashable, Sendable, JSON.Coded {
+    public struct AdAccountAgencyFeeConfig: Hashable, Sendable, JSON.Coded {
+        public var canAddAgencyFeeToInvoice: Bool?
+        public var defaultAgencyFeePct: Double?
         public var id: String?
+        public var isAgencyFeeDisabled: Bool?
+        public var status: Meta.Graph.AdAccountAgencyFeeConfig.Status?
 
-        public init(id: String? = nil) {
+        public init(
+            canAddAgencyFeeToInvoice: Bool? = nil,
+            defaultAgencyFeePct: Double? = nil,
+            id: String? = nil,
+            isAgencyFeeDisabled: Bool? = nil,
+            status: Meta.Graph.AdAccountAgencyFeeConfig.Status? = nil
+        ) {
+            self.canAddAgencyFeeToInvoice = canAddAgencyFeeToInvoice
+            self.defaultAgencyFeePct = defaultAgencyFeePct
             self.id = id
+            self.isAgencyFeeDisabled = isAgencyFeeDisabled
+            self.status = status
         }
     }
 }
 
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCampaignGroupDelete: Hashable, Sendable, JSON.Coded {
-        public var success: Bool?
+extension Meta.Graph.AdAccountAgencyFeeConfig.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ACTIVE": .active
+            case "ARCHIVED": .archived
+            case "DRAFT": .draft
+            case "UNKNOWN": .unknown
+            default: .other(rawValue)
+            }
+    }
 
-        public init(success: Bool? = nil) {
-            self.success = success
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .active: "ACTIVE"
+        case .archived: "ARCHIVED"
+        case .draft: "DRAFT"
+        case .unknown: "UNKNOWN"
+        case .other(let value): value
         }
+    }
+}
+
+extension Meta.Graph.AdAccountAgencyFeeConfig {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case archived
+        case draft
+        case unknown
+        case other(String)
     }
 }

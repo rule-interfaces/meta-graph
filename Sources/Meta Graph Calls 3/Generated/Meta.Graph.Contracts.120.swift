@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_9
+public import Meta_Graph_Contracts_10
 
 extension Meta.Graph.Path.User.UserExportForCam {
     public struct RecentMedia: Sendable {
@@ -37,7 +38,7 @@ extension Meta.Graph.Path.User.UserExportForCam {
 }
 
 extension Meta.Graph.Path.User.UserExportForCam.RecentMedia {
-    public func get(platform: [MetaGraphContracts9.User.ExportForCam.RecentMedia.Request.GetQuery.Platform]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.user.exportForCam.recentMedia.get(userExportForCamId: self.userExportForCamId, MetaGraphContracts9.User.ExportForCam.RecentMedia.Request.GetQuery(platform: platform))
+    public func get(platform: JSON.Text<[MetaGraphContracts10.User.ExportForCam.RecentMedia.Request.GetQuery.Platform]>? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.user.exportForCam.recentMedia.get(userExportForCamId: self.userExportForCamId, MetaGraphContracts10.User.ExportForCam.RecentMedia.Request.GetQuery(platform: platform))
     }
 }

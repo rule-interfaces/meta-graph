@@ -24,20 +24,20 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OfflineTermsOfService: Hashable, Sendable, JSON.Coded {
-        public var acceptTime: Int64?
+    public struct DynamicVideoMetadata: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var signedByUser: Meta.Graph.User?
+        public var tags: [String]?
+        public var url: String?
+        public var video: Meta.Graph.Indirect<Meta.Graph.AdVideo>?
 
-        @inline(never)
-        public init(acceptTime: Int64? = nil, id: String? = nil, signedByUser: Meta.Graph.User? = nil) {
-            self.acceptTime = acceptTime
+        public init(id: String? = nil, tags: [String]? = nil, url: String? = nil, video: Meta.Graph.Indirect<Meta.Graph.AdVideo>? = nil) {
             self.id = id
-            self.signedByUser = signedByUser
+            self.tags = tags
+            self.url = url
+            self.video = video
         }
     }
 }

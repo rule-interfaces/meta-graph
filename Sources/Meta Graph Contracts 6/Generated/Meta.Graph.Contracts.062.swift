@@ -21,76 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.Catalog.SubscribedApps {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AuthorizedAdaccounts: AuthorizedAdaccounts.Interface, Sendable {
+    public struct SubscribedApps: SubscribedApps.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String, _ query: MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(igUserId: String, _ request: MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUser
+            func delete(catalogSubscribedAppsId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.AuthorizedAdaccounts: HTTP.Interface {}
+extension MetaGraphContracts6.Catalog.SubscribedApps.SubscribedApps: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Get: HTTP.Operation {
+extension MetaGraphContracts6.Catalog.SubscribedApps.SubscribedApps.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .delete
         "v27.0"
-        \.igUserId
-        "authorized_adaccounts"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igUserId
-        "authorized_adaccounts"
-        HTTP.Body.form(MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.AuthorizedAdaccounts {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var business: String
-
-        public init(business: String) {
-            self.business = business
-        }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var accountId: String
-        public var business: String
-
-        public init(accountId: String, business: String) {
-            self.accountId = accountId
-            self.business = business
-        }
+        \.catalogSubscribedAppsId
+        "subscribed_apps"
     }
 }

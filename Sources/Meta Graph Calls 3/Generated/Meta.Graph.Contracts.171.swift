@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_10
+import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct SubscribedApps: Sendable {
@@ -42,7 +42,7 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.SubscribedA
     public func create(overrideCallbackUri: String? = nil, verifyToken: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
         try await self.contract.whats.app.business.account.subscribedApps.create(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.SubscribedApps.Request.Create(overrideCallbackUri: overrideCallbackUri, verifyToken: verifyToken)
+            MetaGraphContracts11.Whats.App.Business.Account.SubscribedApps.Request.Create(overrideCallbackUri: overrideCallbackUri, verifyToken: verifyToken)
         )
     }
 

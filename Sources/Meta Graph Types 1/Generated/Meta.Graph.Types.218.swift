@@ -26,13 +26,67 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomAudienceSharingStatus: Hashable, Sendable, JSON.Coded {
-        public var sharingRelationshipId: Int64?
-        public var status: String?
+    public struct TargetingGeoLocation: Hashable, Sendable, JSON.Coded {
+        public var cities: [Meta.Graph.TargetingGeoLocationCity]?
+        public var countries: [String]?
+        public var countryGroups: [String]?
+        public var customLocations: [Meta.Graph.TargetingGeoLocationCustomLocation]?
+        public var electoralDistricts: [Meta.Graph.TargetingGeoLocationElectoralDistrict]?
+        public var geoMarkets: [Meta.Graph.TargetingGeoLocationMarket]?
+        public var largeGeoAreas: [Meta.Graph.TargetingGeoLocationGeoEntities]?
+        public var locationClusterIds: [Meta.Graph.TargetingGeoLocationLocationCluster]?
+        public var locationTypes: [String]?
+        public var mediumGeoAreas: [Meta.Graph.TargetingGeoLocationGeoEntities]?
+        public var metroAreas: [Meta.Graph.TargetingGeoLocationGeoEntities]?
+        public var neighborhoods: [Meta.Graph.TargetingGeoLocationGeoEntities]?
+        public var places: [Meta.Graph.TargetingGeoLocationPlace]?
+        public var politicalDistricts: [Meta.Graph.TargetingGeoLocationPoliticalDistrict]?
+        public var regions: [Meta.Graph.TargetingGeoLocationRegion]?
+        public var smallGeoAreas: [Meta.Graph.TargetingGeoLocationGeoEntities]?
+        public var subcities: [Meta.Graph.TargetingGeoLocationGeoEntities]?
+        public var subneighborhoods: [Meta.Graph.TargetingGeoLocationGeoEntities]?
+        public var zips: [Meta.Graph.TargetingGeoLocationZip]?
 
-        public init(sharingRelationshipId: Int64? = nil, status: String? = nil) {
-            self.sharingRelationshipId = sharingRelationshipId
-            self.status = status
+        public init(
+            cities: [Meta.Graph.TargetingGeoLocationCity]? = nil,
+            countries: [String]? = nil,
+            countryGroups: [String]? = nil,
+            customLocations: [Meta.Graph.TargetingGeoLocationCustomLocation]? = nil,
+            electoralDistricts: [Meta.Graph.TargetingGeoLocationElectoralDistrict]? = nil,
+            geoMarkets: [Meta.Graph.TargetingGeoLocationMarket]? = nil,
+            largeGeoAreas: [Meta.Graph.TargetingGeoLocationGeoEntities]? = nil,
+            locationClusterIds: [Meta.Graph.TargetingGeoLocationLocationCluster]? = nil,
+            locationTypes: [String]? = nil,
+            mediumGeoAreas: [Meta.Graph.TargetingGeoLocationGeoEntities]? = nil,
+            metroAreas: [Meta.Graph.TargetingGeoLocationGeoEntities]? = nil,
+            neighborhoods: [Meta.Graph.TargetingGeoLocationGeoEntities]? = nil,
+            places: [Meta.Graph.TargetingGeoLocationPlace]? = nil,
+            politicalDistricts: [Meta.Graph.TargetingGeoLocationPoliticalDistrict]? = nil,
+            regions: [Meta.Graph.TargetingGeoLocationRegion]? = nil,
+            smallGeoAreas: [Meta.Graph.TargetingGeoLocationGeoEntities]? = nil,
+            subcities: [Meta.Graph.TargetingGeoLocationGeoEntities]? = nil,
+            subneighborhoods: [Meta.Graph.TargetingGeoLocationGeoEntities]? = nil,
+            zips: [Meta.Graph.TargetingGeoLocationZip]? = nil
+        ) {
+            self.cities = cities
+            self.countries = countries
+            self.countryGroups = countryGroups
+            self.customLocations = customLocations
+            self.electoralDistricts = electoralDistricts
+            self.geoMarkets = geoMarkets
+            self.largeGeoAreas = largeGeoAreas
+            self.locationClusterIds = locationClusterIds
+            self.locationTypes = locationTypes
+            self.mediumGeoAreas = mediumGeoAreas
+            self.metroAreas = metroAreas
+            self.neighborhoods = neighborhoods
+            self.places = places
+            self.politicalDistricts = politicalDistricts
+            self.regions = regions
+            self.smallGeoAreas = smallGeoAreas
+            self.subcities = subcities
+            self.subneighborhoods = subneighborhoods
+            self.zips = zips
         }
     }
 }

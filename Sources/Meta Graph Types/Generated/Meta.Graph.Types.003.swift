@@ -21,45 +21,34 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeObjectStorySpecForm: Hashable, Sendable, Form.Coded {
-        public var instagramUserId: String?
-        public var linkData: Meta.Graph.AdCreativeLinkDataForm?
-        public var pageId: String?
-        public var photoData: Meta.Graph.AdCreativePhotoDataForm?
-        public var productData: [Meta.Graph.AdCreativeProductDataForm]?
-        public var templateData: Meta.Graph.AdCreativeLinkDataForm?
-        public var textData: Meta.Graph.AdCreativeTextDataForm?
-        public var videoData: Meta.Graph.AdCreativeVideoDataForm?
-        public var whatsAppBusinessPhoneNumber: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdPlacePageSet: Hashable, Sendable, JSON.Coded {
+        public var accountId: String?
+        public var id: String?
+        public var locationTypes: [String]?
+        public var name: String?
+        public var pagesCount: Int64?
+        public var parentPage: Meta.Graph.Indirect<Meta.Graph.Page>?
 
-        @inline(never)
         public init(
-            instagramUserId: String? = nil,
-            linkData: Meta.Graph.AdCreativeLinkDataForm? = nil,
-            pageId: String? = nil,
-            photoData: Meta.Graph.AdCreativePhotoDataForm? = nil,
-            productData: [Meta.Graph.AdCreativeProductDataForm]? = nil,
-            templateData: Meta.Graph.AdCreativeLinkDataForm? = nil,
-            textData: Meta.Graph.AdCreativeTextDataForm? = nil,
-            videoData: Meta.Graph.AdCreativeVideoDataForm? = nil,
-            whatsAppBusinessPhoneNumber: String? = nil
+            accountId: String? = nil,
+            id: String? = nil,
+            locationTypes: [String]? = nil,
+            name: String? = nil,
+            pagesCount: Int64? = nil,
+            parentPage: Meta.Graph.Indirect<Meta.Graph.Page>? = nil
         ) {
-            self.instagramUserId = instagramUserId
-            self.linkData = linkData
-            self.pageId = pageId
-            self.photoData = photoData
-            self.productData = productData
-            self.templateData = templateData
-            self.textData = textData
-            self.videoData = videoData
-            self.whatsAppBusinessPhoneNumber = whatsAppBusinessPhoneNumber
+            self.accountId = accountId
+            self.id = id
+            self.locationTypes = locationTypes
+            self.name = name
+            self.pagesCount = pagesCount
+            self.parentPage = parentPage
         }
     }
 }

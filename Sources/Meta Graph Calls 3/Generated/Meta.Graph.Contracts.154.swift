@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_10
+public import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct AssignedUsers: Sendable {
@@ -40,24 +40,24 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.AssignedUse
     public func get(business: String) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.assignedUsers.get(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.AssignedUsers.Request.GetQuery(business: business)
+            MetaGraphContracts11.Whats.App.Business.Account.AssignedUsers.Request.GetQuery(business: business)
         )
     }
 
     public func create(
-        tasks: [MetaGraphContracts10.Whats.App.Business.Account.AssignedUsers.Request.Create.Tasks],
+        tasks: Meta.Graph.Encoded<[MetaGraphContracts11.Whats.App.Business.Account.AssignedUsers.Request.Create.Tasks]>,
         user: Int64
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.WhatsAppBusinessAccount {
         try await self.contract.whats.app.business.account.assignedUsers.create(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.AssignedUsers.Request.Create(tasks: tasks, user: user)
+            MetaGraphContracts11.Whats.App.Business.Account.AssignedUsers.Request.Create(tasks: tasks, user: user)
         )
     }
 
     public func delete(user: Int64) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.assignedUsers.delete(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.AssignedUsers.Request.DeleteQuery(user: user)
+            MetaGraphContracts11.Whats.App.Business.Account.AssignedUsers.Request.DeleteQuery(user: user)
         )
     }
 }

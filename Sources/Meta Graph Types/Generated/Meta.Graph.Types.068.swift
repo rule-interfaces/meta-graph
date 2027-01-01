@@ -24,38 +24,18 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LifeEvent: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        public var endTime: String?
-        public var from: Meta.Graph.Indirect<Meta.Graph.Page>?
+    public struct ContentBlockList: Hashable, Sendable, JSON.Coded {
+        public var business: Meta.Graph.Business?
         public var id: String?
-        public var isHidden: Bool?
-        public var startTime: String?
-        public var title: String?
-        public var updatedTime: String?
+        public var name: String?
 
-        public init(
-            description: String? = nil,
-            endTime: String? = nil,
-            from: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
-            id: String? = nil,
-            isHidden: Bool? = nil,
-            startTime: String? = nil,
-            title: String? = nil,
-            updatedTime: String? = nil
-        ) {
-            self.description = description
-            self.endTime = endTime
-            self.from = from
+        public init(business: Meta.Graph.Business? = nil, id: String? = nil, name: String? = nil) {
+            self.business = business
             self.id = id
-            self.isHidden = isHidden
-            self.startTime = startTime
-            self.title = title
-            self.updatedTime = updatedTime
+            self.name = name
         }
     }
 }

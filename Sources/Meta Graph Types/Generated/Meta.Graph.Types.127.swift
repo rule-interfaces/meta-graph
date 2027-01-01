@@ -21,40 +21,77 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct MailingAddressForm: Hashable, Sendable, Form.Coded {
-        public var city: String?
-        public var cityPage: Meta.Graph.Looped<Meta.Graph.PageForm>?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PaymentEnginePayment: Hashable, Sendable, JSON.Coded {
+        public var actions: [JSON]?
+        public var application: Meta.Graph.Application?
         public var country: String?
+        public var createdTime: String?
+        public var disputes: [JSON]?
+        public var fraudStatus: String?
+        public var fulfillmentStatus: String?
         public var id: String?
-        public var postalCode: String?
-        public var region: String?
-        public var street1: String?
-        public var street2: String?
+        public var isFromAd: Bool?
+        public var isFromPagePost: Bool?
+        public var items: [JSON]?
+        public var payoutForeignExchangeRate: Double?
+        public var phoneSupportEligible: Bool?
+        public var platform: String?
+        public var refundableAmount: Meta.Graph.CurrencyAmount?
+        public var requestId: String?
+        public var tax: String?
+        public var taxCountry: String?
+        public var test: Int64?
+        public var user: Meta.Graph.User?
 
+        @inline(never)
         public init(
-            city: String? = nil,
-            cityPage: Meta.Graph.Looped<Meta.Graph.PageForm>? = nil,
+            actions: [JSON]? = nil,
+            application: Meta.Graph.Application? = nil,
             country: String? = nil,
+            createdTime: String? = nil,
+            disputes: [JSON]? = nil,
+            fraudStatus: String? = nil,
+            fulfillmentStatus: String? = nil,
             id: String? = nil,
-            postalCode: String? = nil,
-            region: String? = nil,
-            street1: String? = nil,
-            street2: String? = nil
+            isFromAd: Bool? = nil,
+            isFromPagePost: Bool? = nil,
+            items: [JSON]? = nil,
+            payoutForeignExchangeRate: Double? = nil,
+            phoneSupportEligible: Bool? = nil,
+            platform: String? = nil,
+            refundableAmount: Meta.Graph.CurrencyAmount? = nil,
+            requestId: String? = nil,
+            tax: String? = nil,
+            taxCountry: String? = nil,
+            test: Int64? = nil,
+            user: Meta.Graph.User? = nil
         ) {
-            self.city = city
-            self.cityPage = cityPage
+            self.actions = actions
+            self.application = application
             self.country = country
+            self.createdTime = createdTime
+            self.disputes = disputes
+            self.fraudStatus = fraudStatus
+            self.fulfillmentStatus = fulfillmentStatus
             self.id = id
-            self.postalCode = postalCode
-            self.region = region
-            self.street1 = street1
-            self.street2 = street2
+            self.isFromAd = isFromAd
+            self.isFromPagePost = isFromPagePost
+            self.items = items
+            self.payoutForeignExchangeRate = payoutForeignExchangeRate
+            self.phoneSupportEligible = phoneSupportEligible
+            self.platform = platform
+            self.refundableAmount = refundableAmount
+            self.requestId = requestId
+            self.tax = tax
+            self.taxCountry = taxCountry
+            self.test = test
+            self.user = user
         }
     }
 }

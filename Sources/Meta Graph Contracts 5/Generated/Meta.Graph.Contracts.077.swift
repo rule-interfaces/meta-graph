@@ -21,129 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CommerceMerchantSettings: CommerceMerchantSettings.Interface, Sendable {
+    public struct Agencies: Agencies.Interface, Sendable {
         public protocol Interface {
-            var orderManagementApps: MetaGraphContracts5.CommerceMerchantSettings.OrderManagementApps { get }
-            var productCatalogs: MetaGraphContracts5.CommerceMerchantSettings.ProductCatalogs { get }
-            var setupStatus: MetaGraphContracts5.CommerceMerchantSettings.SetupStatus { get }
-            var shops: MetaGraphContracts5.CommerceMerchantSettings.Shops { get }
-            func get(commerceMerchantSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CommerceMerchantSettings
-            func update(
-                commerceMerchantSettingsId: String,
-                _ request: MetaGraphContracts5.CommerceMerchantSettings.Request.Update
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.CommerceMerchantSettings
-            func shippingProfiles(commerceMerchantSettingsId: String, _ request: MetaGraphContracts5.CommerceMerchantSettings.Request.ShippingProfiles) async throws(Meta.Graph.Failure) -> JSON
+            func get(applicationId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.CommerceMerchantSettings: HTTP.Interface {}
+extension MetaGraphContracts5.Application.Agencies: HTTP.Interface {}
 
-extension MetaGraphContracts5.CommerceMerchantSettings.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.Agencies.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.commerceMerchantSettingsId
-    }
-}
-
-extension MetaGraphContracts5.CommerceMerchantSettings.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.commerceMerchantSettingsId
-        HTTP.Body.form(MetaGraphContracts5.CommerceMerchantSettings.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts5.CommerceMerchantSettings.ShippingProfiles: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.commerceMerchantSettingsId
-        "shipping_profiles"
-        HTTP.Body.form(MetaGraphContracts5.CommerceMerchantSettings.Request.ShippingProfiles.self)
-    }
-}
-
-extension MetaGraphContracts5.CommerceMerchantSettings {
-    public enum Request {}
-}
-
-extension MetaGraphContracts5.CommerceMerchantSettings.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var checkoutConfig: [String: String]?
-        public var koreaFtcListing: String?
-        public var merchantStatus: MetaGraphContracts5.CommerceMerchantSettings.Request.Update.MerchantStatus?
-        public var privacyPolicyLocalized: [String: String]?
-
-        public init(
-            checkoutConfig: [String: String]? = nil,
-            koreaFtcListing: String? = nil,
-            merchantStatus: MetaGraphContracts5.CommerceMerchantSettings.Request.Update.MerchantStatus? = nil,
-            privacyPolicyLocalized: [String: String]? = nil
-        ) {
-            self.checkoutConfig = checkoutConfig
-            self.koreaFtcListing = koreaFtcListing
-            self.merchantStatus = merchantStatus
-            self.privacyPolicyLocalized = privacyPolicyLocalized
-        }
-    }
-}
-
-extension MetaGraphContracts5.CommerceMerchantSettings.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ShippingProfiles: Hashable, Sendable, Form.Coded {
-        public var name: String
-        public var shippingDestinations: [[String: String]]
-        public var handlingTime: [String: String]?
-        public var isDefault: Bool?
-        public var isDefaultShippingProfile: Bool?
-        public var referenceId: String?
-
-        public init(
-            name: String,
-            shippingDestinations: [[String: String]],
-            handlingTime: [String: String]? = nil,
-            isDefault: Bool? = nil,
-            isDefaultShippingProfile: Bool? = nil,
-            referenceId: String? = nil
-        ) {
-            self.name = name
-            self.shippingDestinations = shippingDestinations
-            self.handlingTime = handlingTime
-            self.isDefault = isDefault
-            self.isDefaultShippingProfile = isDefaultShippingProfile
-            self.referenceId = referenceId
-        }
-    }
-}
-
-extension MetaGraphContracts5.CommerceMerchantSettings.Request.Update.MerchantStatus {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts5.CommerceMerchantSettings.Request.Update {
-    public enum MerchantStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case enabled = "ENABLED"
-        case externallyDisabled = "EXTERNALLY_DISABLED"
+        \.applicationId
+        "agencies"
     }
 }

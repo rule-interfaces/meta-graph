@@ -21,36 +21,34 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Page.PagePost {
-    public struct Likes: Sendable {
+    public struct Insights: Sendable {
         package let contract: MetaGraphContracts.API
         package let pagePostId: String
     }
 }
 
 extension Meta.Graph.Path.Page.PagePost {
-    public var likes: Meta.Graph.Path.Page.PagePost.Likes { .init(contract: contract, pagePostId: pagePostId) }
+    public var insights: Meta.Graph.Path.Page.PagePost.Insights { .init(contract: contract, pagePostId: pagePostId) }
 }
 
-extension Meta.Graph.Path.Page.PagePost.Likes {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.likes.get(pagePostId: self.pagePostId) }
-
-    public func create(attributionIdV2: String? = nil, feedbackSource: String? = nil, nectarModule: String? = nil, tracking: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.PagePost {
-        try await self.contract.page.post.likes.create(
+extension Meta.Graph.Path.Page.PagePost.Insights {
+    public func get(
+        datePreset: MetaGraphContracts5.Page.Post.Insights.Request.GetQuery.DatePreset? = nil,
+        metric: JSON.Text<[JSON]>? = nil,
+        period: MetaGraphContracts5.Page.Post.Insights.Request.GetQuery.Period? = nil,
+        since: String? = nil,
+        until: String? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.page.post.insights.get(
             pagePostId: self.pagePostId,
-            MetaGraphContracts3.Page.Post.Likes.Request.Create(attributionIdV2: attributionIdV2, feedbackSource: feedbackSource, nectarModule: nectarModule, tracking: tracking)
-        )
-    }
-
-    public func delete(attributionIdV2: String? = nil, nectarModule: String? = nil, tracking: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.page.post.likes.delete(
-            pagePostId: self.pagePostId,
-            MetaGraphContracts3.Page.Post.Likes.Request.DeleteQuery(attributionIdV2: attributionIdV2, nectarModule: nectarModule, tracking: tracking)
+            MetaGraphContracts5.Page.Post.Insights.Request.GetQuery(datePreset: datePreset, metric: metric, period: period, since: since, until: until)
         )
     }
 }

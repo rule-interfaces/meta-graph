@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page.Post {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Attachments: Attachments.Interface, Sendable {
+    public struct ThirdPartyMeasurementReportDataset: ThirdPartyMeasurementReportDataset.Interface, Sendable {
         public protocol Interface {
-            func get(pagePostId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Post.Attachments: HTTP.Interface {}
+extension MetaGraphContracts3.Business.ThirdPartyMeasurementReportDataset: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Post.Attachments.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.ThirdPartyMeasurementReportDataset.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pagePostId
-        "attachments"
+        \.businessId
+        "third_party_measurement_report_dataset"
     }
 }

@@ -24,8 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct AdsDataset: Sendable {
@@ -39,17 +38,17 @@ extension Meta.Graph.Path.BusinessStep {
 }
 
 extension Meta.Graph.Path.BusinessStep.AdsDataset {
-    public func get(idFilter: String? = nil, nameFilter: String? = nil, sortBy: MetaGraphContracts2.Business.AdsDataset.Request.GetQuery.SortBy? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func get(idFilter: String? = nil, nameFilter: String? = nil, sortBy: MetaGraphContracts3.Business.AdsDataset.Request.GetQuery.SortBy? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.adsDataset.get(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.AdsDataset.Request.GetQuery(idFilter: idFilter, nameFilter: nameFilter, sortBy: sortBy)
+            MetaGraphContracts3.Business.AdsDataset.Request.GetQuery(idFilter: idFilter, nameFilter: nameFilter, sortBy: sortBy)
         )
     }
 
     public func create(name: String, adAccountId: String? = nil, appId: String? = nil, isCrm: Bool? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
         try await self.contract.business.adsDataset.create(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.AdsDataset.Request.Create(name: name, adAccountId: adAccountId, appId: appId, isCrm: isCrm)
+            MetaGraphContracts3.Business.AdsDataset.Request.Create(name: name, adAccountId: adAccountId, appId: appId, isCrm: isCrm)
         )
     }
 }

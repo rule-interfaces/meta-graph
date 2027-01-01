@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,50 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct FantasyGames: FantasyGames.Interface, Sendable {
+    public struct ClientApps: ClientApps.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.ClientApps.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
         }
     }
 }
 
-extension MetaGraphContracts3.Page.FantasyGames: HTTP.Interface {}
+extension MetaGraphContracts3.Business.ClientApps: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.FantasyGames.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.ClientApps.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "fantasy_games"
+        \.businessId
+        "client_apps"
+    }
+}
+
+extension MetaGraphContracts3.Business.ClientApps.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.businessId
+        "client_apps"
+        HTTP.Body.form(MetaGraphContracts3.Business.ClientApps.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.ClientApps {
+    public enum Request {}
+}
+
+extension MetaGraphContracts3.Business.ClientApps.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var appId: Meta.Graph.Encoded<JSON>
+
+        public init(appId: Meta.Graph.Encoded<JSON>) {
+            self.appId = appId
+        }
     }
 }

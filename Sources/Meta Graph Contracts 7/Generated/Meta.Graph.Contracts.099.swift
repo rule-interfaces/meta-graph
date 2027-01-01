@@ -21,18 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Payment: Payment.Interface, Sendable {
+    public struct ContentPublishingLimit: ContentPublishingLimit.Interface, Sendable {
         public protocol Interface {
-            var enginePayment: MetaGraphContracts7.Payment.EnginePayment { get }
-            var subscription: MetaGraphContracts7.Payment.Subscription { get }
+            func get(igUserForIgOnlyApiId: String, _ query: MetaGraphContracts7.Ig.User.ForIgOnlyApi.ContentPublishingLimit.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Payment: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.ContentPublishingLimit: HTTP.Interface {}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.ContentPublishingLimit.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.igUserForIgOnlyApiId
+        "content_publishing_limit"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.ForIgOnlyApi.ContentPublishingLimit.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.ContentPublishingLimit {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.ContentPublishingLimit.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var since: String?
+
+        public init(since: String? = nil) {
+            self.since = since
+        }
+    }
+}

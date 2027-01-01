@@ -26,19 +26,31 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeBrandedContentAdsPartners: Hashable, Sendable, JSON.Coded {
-        public var fbPageId: String?
-        public var hasCreateAdsAccess: Bool?
-        public var identityType: String?
-        public var igAssetId: String?
-        public var igUserId: String?
+    public struct VoipInfo: Hashable, Sendable, JSON.Coded {
+        public var hasMobileApp: Bool?
+        public var hasPermission: Bool?
+        public var isCallable: Bool?
+        public var isCallableWebrtc: Bool?
+        public var isPushable: Bool?
+        public var reasonCode: Int64?
+        public var reasonDescription: String?
 
-        public init(fbPageId: String? = nil, hasCreateAdsAccess: Bool? = nil, identityType: String? = nil, igAssetId: String? = nil, igUserId: String? = nil) {
-            self.fbPageId = fbPageId
-            self.hasCreateAdsAccess = hasCreateAdsAccess
-            self.identityType = identityType
-            self.igAssetId = igAssetId
-            self.igUserId = igUserId
+        public init(
+            hasMobileApp: Bool? = nil,
+            hasPermission: Bool? = nil,
+            isCallable: Bool? = nil,
+            isCallableWebrtc: Bool? = nil,
+            isPushable: Bool? = nil,
+            reasonCode: Int64? = nil,
+            reasonDescription: String? = nil
+        ) {
+            self.hasMobileApp = hasMobileApp
+            self.hasPermission = hasPermission
+            self.isCallable = isCallable
+            self.isCallableWebrtc = isCallableWebrtc
+            self.isPushable = isPushable
+            self.reasonCode = reasonCode
+            self.reasonDescription = reasonDescription
         }
     }
 }

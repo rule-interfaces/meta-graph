@@ -31,138 +31,72 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts3.Business {
+extension MetaGraphContracts3.Ad.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct User: User.Interface, Sendable {
+    public struct Polls: Polls.Interface, Sendable {
         public protocol Interface {
-            var assignedAdAccounts: MetaGraphContracts3.Business.User.AssignedAdAccounts { get }
-            var assignedBusinessAssetGroups: MetaGraphContracts3.Business.User.AssignedBusinessAssetGroups { get }
-            var assignedPages: MetaGraphContracts3.Business.User.AssignedPages { get }
-            var assignedProductCatalogs: MetaGraphContracts3.Business.User.AssignedProductCatalogs { get }
-            var assignedWhatsappBusinessAccounts: MetaGraphContracts3.Business.User.AssignedWhatsappBusinessAccounts { get }
-            func get(businessUserId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessUser
-            func update(businessUserId: String, _ request: MetaGraphContracts3.Business.User.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessUser
-            func delete(businessUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adVideoId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(adVideoId: String, _ request: MetaGraphContracts3.Ad.Video.Polls.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.VideoPoll
         }
     }
 }
 
-extension MetaGraphContracts3.Business.User: HTTP.Interface {}
+extension MetaGraphContracts3.Ad.Video.Polls: HTTP.Interface {}
 
-extension MetaGraphContracts3.Business.User.Get: HTTP.Operation {
+extension MetaGraphContracts3.Ad.Video.Polls.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessUserId
+        \.adVideoId
+        "polls"
     }
 }
 
-extension MetaGraphContracts3.Business.User.Update: HTTP.Operation {
+extension MetaGraphContracts3.Ad.Video.Polls.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.businessUserId
-        HTTP.Body.form(MetaGraphContracts3.Business.User.Request.Update.self)
+        \.adVideoId
+        "polls"
+        HTTP.Body.form(MetaGraphContracts3.Ad.Video.Polls.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts3.Business.User.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.businessUserId
-    }
-}
-
-extension MetaGraphContracts3.Business.User {
+extension MetaGraphContracts3.Ad.Video.Polls {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Business.User.Request {
+extension MetaGraphContracts3.Ad.Video.Polls.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var clearPendingEmail: Bool?
-        public var email: String?
-        public var firstName: String?
-        public var lastName: String?
-        public var pendingEmail: String?
-        public var role: MetaGraphContracts3.Business.User.Request.Update.Role?
-        public var skipVerificationEmail: Bool?
-        public var tasks: [MetaGraphContracts3.Business.User.Request.Update.Tasks]?
-        public var title: String?
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var options: Meta.Graph.Encoded<[String]>
+        public var question: String
+        public var closeAfterVoting: Bool?
+        public var correctOption: Int64?
+        public var defaultOpen: Bool?
+        public var showGradient: Bool?
+        public var showResults: Bool?
 
         public init(
-            clearPendingEmail: Bool? = nil,
-            email: String? = nil,
-            firstName: String? = nil,
-            lastName: String? = nil,
-            pendingEmail: String? = nil,
-            role: MetaGraphContracts3.Business.User.Request.Update.Role? = nil,
-            skipVerificationEmail: Bool? = nil,
-            tasks: [MetaGraphContracts3.Business.User.Request.Update.Tasks]? = nil,
-            title: String? = nil
+            options: Meta.Graph.Encoded<[String]>,
+            question: String,
+            closeAfterVoting: Bool? = nil,
+            correctOption: Int64? = nil,
+            defaultOpen: Bool? = nil,
+            showGradient: Bool? = nil,
+            showResults: Bool? = nil
         ) {
-            self.clearPendingEmail = clearPendingEmail
-            self.email = email
-            self.firstName = firstName
-            self.lastName = lastName
-            self.pendingEmail = pendingEmail
-            self.role = role
-            self.skipVerificationEmail = skipVerificationEmail
-            self.tasks = tasks
-            self.title = title
+            self.options = options
+            self.question = question
+            self.closeAfterVoting = closeAfterVoting
+            self.correctOption = correctOption
+            self.defaultOpen = defaultOpen
+            self.showGradient = showGradient
+            self.showResults = showResults
         }
-    }
-}
-
-extension MetaGraphContracts3.Business.User.Request.Update.Role {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Business.User.Request.Update.Tasks {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Business.User.Request.Update {
-    public enum Role: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case admin = "ADMIN"
-        case adsRightsReviewer = "ADS_RIGHTS_REVIEWER"
-        case `default` = "DEFAULT"
-        case developer = "DEVELOPER"
-        case employee = "EMPLOYEE"
-        case financeAnalyst = "FINANCE_ANALYST"
-        case financeEdit = "FINANCE_EDIT"
-        case financeEditor = "FINANCE_EDITOR"
-        case financeView = "FINANCE_VIEW"
-        case manage = "MANAGE"
-        case partnerCenterAdmin = "PARTNER_CENTER_ADMIN"
-        case partnerCenterAnalyst = "PARTNER_CENTER_ANALYST"
-        case partnerCenterEducation = "PARTNER_CENTER_EDUCATION"
-        case partnerCenterMarketing = "PARTNER_CENTER_MARKETING"
-        case partnerCenterOperations = "PARTNER_CENTER_OPERATIONS"
-    }
-}
-
-extension MetaGraphContracts3.Business.User.Request.Update {
-    public enum Tasks: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case admin = "ADMIN"
-        case adsRightsReviewer = "ADS_RIGHTS_REVIEWER"
-        case `default` = "DEFAULT"
-        case developer = "DEVELOPER"
-        case employee = "EMPLOYEE"
-        case financeAnalyst = "FINANCE_ANALYST"
-        case financeEdit = "FINANCE_EDIT"
-        case financeEditor = "FINANCE_EDITOR"
-        case financeView = "FINANCE_VIEW"
-        case manage = "MANAGE"
-        case partnerCenterAdmin = "PARTNER_CENTER_ADMIN"
-        case partnerCenterAnalyst = "PARTNER_CENTER_ANALYST"
-        case partnerCenterEducation = "PARTNER_CENTER_EDUCATION"
-        case partnerCenterMarketing = "PARTNER_CENTER_MARKETING"
-        case partnerCenterOperations = "PARTNER_CENTER_OPERATIONS"
     }
 }

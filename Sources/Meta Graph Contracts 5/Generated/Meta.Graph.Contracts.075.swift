@@ -21,7 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +33,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.CommerceMerchantSettings {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SetupStatus: SetupStatus.Interface, Sendable {
+    public struct AemConversionConfigs: AemConversionConfigs.Interface, Sendable {
         public protocol Interface {
-            func get(commerceMerchantSettingsId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(applicationId: String, _ query: MetaGraphContracts5.Application.AemConversionConfigs.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.CommerceMerchantSettings.SetupStatus: HTTP.Interface {}
+extension MetaGraphContracts5.Application.AemConversionConfigs: HTTP.Interface {}
 
-extension MetaGraphContracts5.CommerceMerchantSettings.SetupStatus.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.AemConversionConfigs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.commerceMerchantSettingsId
-        "setup_status"
+        \.applicationId
+        "aem_conversion_configs"
+        HTTP.Query.form(MetaGraphContracts5.Application.AemConversionConfigs.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Application.AemConversionConfigs {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Application.AemConversionConfigs.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var advertiserIds: JSON.Text<[String]>?
+
+        public init(advertiserIds: JSON.Text<[String]>? = nil) {
+            self.advertiserIds = advertiserIds
+        }
     }
 }

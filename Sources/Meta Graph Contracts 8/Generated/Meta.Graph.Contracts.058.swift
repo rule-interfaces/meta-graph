@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog.Media {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Title: Title.Interface, Sendable {
+    public struct Agencies: Agencies.Interface, Sendable {
         public protocol Interface {
-            func delete(productCatalogMediaTitleId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogMediaTitleDelete
+            func get(offlineConversionDataSetId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Media.Title: HTTP.Interface {}
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Agencies: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Media.Title.Delete: HTTP.Operation {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.Agencies.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
+        .get
         "v27.0"
-        \.productCatalogMediaTitleId
+        \.offlineConversionDataSetId
+        "agencies"
     }
 }

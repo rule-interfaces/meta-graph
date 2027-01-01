@@ -21,21 +21,22 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_4
 
-extension Meta.Graph.Path.Business {
-    public struct BusinessVideo: Sendable {
+extension Meta.Graph.Path.Business.BusinessUser {
+    public struct AssignedWhatsappBusinessAccounts: Sendable {
         package let contract: MetaGraphContracts.API
-        package let businessVideoId: String
+        package let businessUserId: String
     }
 }
 
-extension Meta.Graph.Path.Business {
-    public func businessVideo(_ businessVideoId: String) -> Meta.Graph.Path.Business.BusinessVideo { .init(contract: contract, businessVideoId: businessVideoId) }
+extension Meta.Graph.Path.Business.BusinessUser {
+    public var assignedWhatsappBusinessAccounts: Meta.Graph.Path.Business.BusinessUser.AssignedWhatsappBusinessAccounts { .init(contract: contract, businessUserId: businessUserId) }
 }
 
-extension Meta.Graph.Path.Business.BusinessVideo {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessVideo { try await self.contract.business.video.get(businessVideoId: self.businessVideoId) }
+extension Meta.Graph.Path.Business.BusinessUser.AssignedWhatsappBusinessAccounts {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.business.user.assignedWhatsappBusinessAccounts.get(businessUserId: self.businessUserId) }
 }

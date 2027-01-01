@@ -24,63 +24,212 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PartnerIntegrationLinked: Hashable, Sendable, JSON.Coded {
-        public var adsPixel: Meta.Graph.AdsPixel?
+    public struct Post: Hashable, Sendable, JSON.Coded {
+        public var actions: [JSON]?
+        public var adminCreator: JSON?
+        public var allowedAdvertisingObjectives: [String]?
         public var application: Meta.Graph.Application?
-        public var completedIntegrationTypes: [String]?
-        public var externalBusinessConnectionId: String?
-        public var externalId: String?
-        public var hasOauthToken: Bool?
+        public var backdatedTime: String?
+        public var callToAction: JSON?
+        public var canReplyPrivately: Bool?
+        public var caption: String?
+        public var childAttachments: [JSON]?
+        public var commentsMirroringDomain: String?
+        public var coordinates: JSON?
+        public var createdTime: String?
+        public var description: String?
+        public var event: Meta.Graph.Event?
+        public var expandedHeight: Int64?
+        public var expandedWidth: Int64?
+        public var feedTargeting: JSON?
+        public var from: JSON?
+        public var fullPicture: String?
+        public var height: Int64?
+        public var icon: String?
         public var id: String?
-        public var mbeAppId: String?
-        public var mbeAssetId: String?
-        public var mbeExternalBusinessId: String?
+        public var instagramEligibility: String?
+        public var isAppShare: Bool?
+        public var isEligibleForDarkPost: Bool?
+        public var isEligibleForPromotion: Bool?
+        public var isExpired: Bool?
+        public var isFbLiveVideos: Bool?
+        public var isHidden: Bool?
+        public var isInlineCreated: Bool?
+        public var isInstagramEligible: Bool?
+        public var isLiveClip: Bool?
+        public var isPopular: Bool?
+        public var isPublished: Bool?
+        public var isSpherical: Bool?
+        public var link: String?
+        public var message: String?
+        public var messageTags: [JSON]?
+        public var multiShareEndCard: Bool?
+        public var multiShareOptimized: Bool?
         public var name: String?
-        public var offlineConversionDataSet: Meta.Graph.Indirect<Meta.Graph.OfflineConversionDataSet>?
-        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
-        public var partner: String?
-        public var productCatalog: Meta.Graph.ProductCatalog?
-        public var setupStatus: String?
+        public var objectId: String?
+        public var parentId: String?
+        public var permalinkUrl: String?
+        public var picture: String?
+        public var place: Meta.Graph.Place?
+        public var privacy: Meta.Graph.Privacy?
+        public var promotableId: String?
+        public var promotionStatus: String?
+        public var properties: [JSON]?
+        public var scheduledPublishTime: Double?
+        public var shares: JSON?
+        public var source: String?
+        public var statusType: String?
+        public var story: String?
+        public var storyTags: [JSON]?
+        public var subscribed: Bool?
+        public var target: Meta.Graph.Profile?
+        public var targeting: JSON?
+        public var timelineVisibility: String?
+        public var type: String?
+        public var updatedTime: String?
+        public var via: JSON?
+        public var videoBuyingEligibility: [String]?
+        public var wasFbLiveVideos: Bool?
+        public var width: Int64?
 
         @inline(never)
         public init(
-            adsPixel: Meta.Graph.AdsPixel? = nil,
+            actions: [JSON]? = nil,
+            adminCreator: JSON? = nil,
+            allowedAdvertisingObjectives: [String]? = nil,
             application: Meta.Graph.Application? = nil,
-            completedIntegrationTypes: [String]? = nil,
-            externalBusinessConnectionId: String? = nil,
-            externalId: String? = nil,
-            hasOauthToken: Bool? = nil,
+            backdatedTime: String? = nil,
+            callToAction: JSON? = nil,
+            canReplyPrivately: Bool? = nil,
+            caption: String? = nil,
+            childAttachments: [JSON]? = nil,
+            commentsMirroringDomain: String? = nil,
+            coordinates: JSON? = nil,
+            createdTime: String? = nil,
+            description: String? = nil,
+            event: Meta.Graph.Event? = nil,
+            expandedHeight: Int64? = nil,
+            expandedWidth: Int64? = nil,
+            feedTargeting: JSON? = nil,
+            from: JSON? = nil,
+            fullPicture: String? = nil,
+            height: Int64? = nil,
+            icon: String? = nil,
             id: String? = nil,
-            mbeAppId: String? = nil,
-            mbeAssetId: String? = nil,
-            mbeExternalBusinessId: String? = nil,
+            instagramEligibility: String? = nil,
+            isAppShare: Bool? = nil,
+            isEligibleForDarkPost: Bool? = nil,
+            isEligibleForPromotion: Bool? = nil,
+            isExpired: Bool? = nil,
+            isFbLiveVideos: Bool? = nil,
+            isHidden: Bool? = nil,
+            isInlineCreated: Bool? = nil,
+            isInstagramEligible: Bool? = nil,
+            isLiveClip: Bool? = nil,
+            isPopular: Bool? = nil,
+            isPublished: Bool? = nil,
+            isSpherical: Bool? = nil,
+            link: String? = nil,
+            message: String? = nil,
+            messageTags: [JSON]? = nil,
+            multiShareEndCard: Bool? = nil,
+            multiShareOptimized: Bool? = nil,
             name: String? = nil,
-            offlineConversionDataSet: Meta.Graph.Indirect<Meta.Graph.OfflineConversionDataSet>? = nil,
-            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
-            partner: String? = nil,
-            productCatalog: Meta.Graph.ProductCatalog? = nil,
-            setupStatus: String? = nil
+            objectId: String? = nil,
+            parentId: String? = nil,
+            permalinkUrl: String? = nil,
+            picture: String? = nil,
+            place: Meta.Graph.Place? = nil,
+            privacy: Meta.Graph.Privacy? = nil,
+            promotableId: String? = nil,
+            promotionStatus: String? = nil,
+            properties: [JSON]? = nil,
+            scheduledPublishTime: Double? = nil,
+            shares: JSON? = nil,
+            source: String? = nil,
+            statusType: String? = nil,
+            story: String? = nil,
+            storyTags: [JSON]? = nil,
+            subscribed: Bool? = nil,
+            target: Meta.Graph.Profile? = nil,
+            targeting: JSON? = nil,
+            timelineVisibility: String? = nil,
+            type: String? = nil,
+            updatedTime: String? = nil,
+            via: JSON? = nil,
+            videoBuyingEligibility: [String]? = nil,
+            wasFbLiveVideos: Bool? = nil,
+            width: Int64? = nil
         ) {
-            self.adsPixel = adsPixel
+            self.actions = actions
+            self.adminCreator = adminCreator
+            self.allowedAdvertisingObjectives = allowedAdvertisingObjectives
             self.application = application
-            self.completedIntegrationTypes = completedIntegrationTypes
-            self.externalBusinessConnectionId = externalBusinessConnectionId
-            self.externalId = externalId
-            self.hasOauthToken = hasOauthToken
+            self.backdatedTime = backdatedTime
+            self.callToAction = callToAction
+            self.canReplyPrivately = canReplyPrivately
+            self.caption = caption
+            self.childAttachments = childAttachments
+            self.commentsMirroringDomain = commentsMirroringDomain
+            self.coordinates = coordinates
+            self.createdTime = createdTime
+            self.description = description
+            self.event = event
+            self.expandedHeight = expandedHeight
+            self.expandedWidth = expandedWidth
+            self.feedTargeting = feedTargeting
+            self.from = from
+            self.fullPicture = fullPicture
+            self.height = height
+            self.icon = icon
             self.id = id
-            self.mbeAppId = mbeAppId
-            self.mbeAssetId = mbeAssetId
-            self.mbeExternalBusinessId = mbeExternalBusinessId
+            self.instagramEligibility = instagramEligibility
+            self.isAppShare = isAppShare
+            self.isEligibleForDarkPost = isEligibleForDarkPost
+            self.isEligibleForPromotion = isEligibleForPromotion
+            self.isExpired = isExpired
+            self.isFbLiveVideos = isFbLiveVideos
+            self.isHidden = isHidden
+            self.isInlineCreated = isInlineCreated
+            self.isInstagramEligible = isInstagramEligible
+            self.isLiveClip = isLiveClip
+            self.isPopular = isPopular
+            self.isPublished = isPublished
+            self.isSpherical = isSpherical
+            self.link = link
+            self.message = message
+            self.messageTags = messageTags
+            self.multiShareEndCard = multiShareEndCard
+            self.multiShareOptimized = multiShareOptimized
             self.name = name
-            self.offlineConversionDataSet = offlineConversionDataSet
-            self.page = page
-            self.partner = partner
-            self.productCatalog = productCatalog
-            self.setupStatus = setupStatus
+            self.objectId = objectId
+            self.parentId = parentId
+            self.permalinkUrl = permalinkUrl
+            self.picture = picture
+            self.place = place
+            self.privacy = privacy
+            self.promotableId = promotableId
+            self.promotionStatus = promotionStatus
+            self.properties = properties
+            self.scheduledPublishTime = scheduledPublishTime
+            self.shares = shares
+            self.source = source
+            self.statusType = statusType
+            self.story = story
+            self.storyTags = storyTags
+            self.subscribed = subscribed
+            self.target = target
+            self.targeting = targeting
+            self.timelineVisibility = timelineVisibility
+            self.type = type
+            self.updatedTime = updatedTime
+            self.via = via
+            self.videoBuyingEligibility = videoBuyingEligibility
+            self.wasFbLiveVideos = wasFbLiveVideos
+            self.width = width
         }
     }
 }

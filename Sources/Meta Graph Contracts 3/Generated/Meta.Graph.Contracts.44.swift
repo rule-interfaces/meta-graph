@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MessagingFeatureReview: MessagingFeatureReview.Interface, Sendable {
+    public struct CpasMerchantConfig: CpasMerchantConfig.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.MessagingFeatureReview: HTTP.Interface {}
+extension MetaGraphContracts3.Business.CpasMerchantConfig: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.MessagingFeatureReview.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.CpasMerchantConfig.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "messaging_feature_review"
+        \.businessId
+        "cpas_merchant_config"
     }
 }

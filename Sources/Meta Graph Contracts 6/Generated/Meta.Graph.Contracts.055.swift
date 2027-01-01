@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,50 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.Media.ForIgOnlyApi {
+extension MetaGraphContracts6.Catalog.Generic.Feeds {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Comments: Comments.Interface, Sendable {
+    public struct Uploads: Uploads.Interface, Sendable {
         public protocol Interface {
-            func get(igMediaForIgOnlyApiId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(igMediaForIgOnlyApiId: String, _ request: MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments.Request.Create) async throws(Meta.Graph.Failure) -> JSON
+            func get(catalogGenericFeedsId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments: HTTP.Interface {}
+extension MetaGraphContracts6.Catalog.Generic.Feeds.Uploads: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments.Get: HTTP.Operation {
+extension MetaGraphContracts6.Catalog.Generic.Feeds.Uploads.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igMediaForIgOnlyApiId
-        "comments"
-    }
-}
-
-extension MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igMediaForIgOnlyApiId
-        "comments"
-        HTTP.Body.form(MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var message: String?
-
-        public init(message: String? = nil) {
-            self.message = message
-        }
+        \.catalogGenericFeedsId
+        "uploads"
     }
 }

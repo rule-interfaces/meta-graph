@@ -22,8 +22,7 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_4
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path {
     public struct AlbumStep: Sendable {

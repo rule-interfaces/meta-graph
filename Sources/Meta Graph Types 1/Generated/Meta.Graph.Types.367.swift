@@ -21,18 +21,80 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct EventTicketSettingForm: Hashable, Sendable, Form.Coded {
-        public var id: String?
-        public var ticketDeliveryType: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAssetCustomizationRuleCustomizationSpec: Hashable, Sendable, JSON.Coded {
+        public var ageMax: Int64?
+        public var ageMin: Int64?
+        public var audienceNetworkPositions: [String]?
+        public var devicePlatforms: [Meta.Graph.AdAssetCustomizationRuleCustomizationSpec.DevicePlatforms]?
+        public var facebookPositions: [String]?
+        public var geoLocations: Meta.Graph.TargetingGeoLocation?
+        public var instagramPositions: [String]?
+        public var locales: [Int64]?
+        public var messengerPositions: [String]?
+        public var publisherPlatforms: [String]?
+        public var threadsPositions: [String]?
 
-        public init(id: String? = nil, ticketDeliveryType: String? = nil) {
-            self.id = id
-            self.ticketDeliveryType = ticketDeliveryType
+        public init(
+            ageMax: Int64? = nil,
+            ageMin: Int64? = nil,
+            audienceNetworkPositions: [String]? = nil,
+            devicePlatforms: [Meta.Graph.AdAssetCustomizationRuleCustomizationSpec.DevicePlatforms]? = nil,
+            facebookPositions: [String]? = nil,
+            geoLocations: Meta.Graph.TargetingGeoLocation? = nil,
+            instagramPositions: [String]? = nil,
+            locales: [Int64]? = nil,
+            messengerPositions: [String]? = nil,
+            publisherPlatforms: [String]? = nil,
+            threadsPositions: [String]? = nil
+        ) {
+            self.ageMax = ageMax
+            self.ageMin = ageMin
+            self.audienceNetworkPositions = audienceNetworkPositions
+            self.devicePlatforms = devicePlatforms
+            self.facebookPositions = facebookPositions
+            self.geoLocations = geoLocations
+            self.instagramPositions = instagramPositions
+            self.locales = locales
+            self.messengerPositions = messengerPositions
+            self.publisherPlatforms = publisherPlatforms
+            self.threadsPositions = threadsPositions
         }
+    }
+}
+
+extension Meta.Graph.AdAssetCustomizationRuleCustomizationSpec.DevicePlatforms {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "connected_tv": .connectedTv
+            case "desktop": .desktop
+            case "mobile": .mobile
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .connectedTv: "connected_tv"
+        case .desktop: "desktop"
+        case .mobile: "mobile"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.AdAssetCustomizationRuleCustomizationSpec {
+    public enum DevicePlatforms: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case connectedTv
+        case desktop
+        case mobile
+        case other(String)
     }
 }

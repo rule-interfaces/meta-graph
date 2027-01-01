@@ -21,36 +21,36 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogAgenciesPost: Hashable, Sendable, JSON.Coded {
-        @Named("__firstOneOf")
-        public var firstOneOf: JSON?
-        @Named("__secondOneOf")
-        public var secondOneOf: JSON?
+    public struct MediaFingerprint: Hashable, Sendable, JSON.Coded {
+        public var durationInSec: Double?
+        public var fingerprintContentType: String?
+        public var fingerprintType: String?
+        public var id: String?
+        public var metadata: JSON?
+        public var title: String?
+        public var universalContentId: String?
 
-        public init(firstOneOf: JSON? = nil, secondOneOf: JSON? = nil) {
-            self.firstOneOf = firstOneOf
-            self.secondOneOf = secondOneOf
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogAssignedUsersPost: Hashable, Sendable, JSON.Coded {
-        @Named("__firstOneOf")
-        public var firstOneOf: JSON?
-        @Named("__secondOneOf")
-        public var secondOneOf: JSON?
-
-        public init(firstOneOf: JSON? = nil, secondOneOf: JSON? = nil) {
-            self.firstOneOf = firstOneOf
-            self.secondOneOf = secondOneOf
+        public init(
+            durationInSec: Double? = nil,
+            fingerprintContentType: String? = nil,
+            fingerprintType: String? = nil,
+            id: String? = nil,
+            metadata: JSON? = nil,
+            title: String? = nil,
+            universalContentId: String? = nil
+        ) {
+            self.durationInSec = durationInSec
+            self.fingerprintContentType = fingerprintContentType
+            self.fingerprintType = fingerprintType
+            self.id = id
+            self.metadata = metadata
+            self.title = title
+            self.universalContentId = universalContentId
         }
     }
 }

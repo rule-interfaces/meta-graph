@@ -25,9 +25,9 @@ public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Multipart
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_3
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension Meta.Graph.Path.Ad.AdVideo {
     public struct Thumbnails: Sendable {
@@ -44,6 +44,6 @@ extension Meta.Graph.Path.Ad.AdVideo.Thumbnails {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ad.video.thumbnails.get(adVideoId: self.adVideoId) }
 
     public func create(source: HTTP.Body.Multipart.File, isPreferred: Bool? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo {
-        try await self.contract.ad.video.thumbnails.create(adVideoId: self.adVideoId, MetaGraphContracts11.Ad.Video.Thumbnails.Request.Create(source: source, isPreferred: isPreferred))
+        try await self.contract.ad.video.thumbnails.create(adVideoId: self.adVideoId, MetaGraphContracts3.Ad.Video.Thumbnails.Request.Create(source: source, isPreferred: isPreferred))
     }
 }

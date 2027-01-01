@@ -23,8 +23,8 @@
 
 public import Form
 public import JSON
-public import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.Ad {
     public struct AdVideo: Sendable {
@@ -39,23 +39,23 @@ extension Meta.Graph.Path.Ad {
 
 extension Meta.Graph.Path.Ad.AdVideo {
     public func get(fields: Meta.Graph.Joined<String>? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo {
-        try await self.contract.ad.video.get(adVideoId: self.adVideoId, MetaGraphContracts11.Ad.Video.Request.GetQuery(fields: fields))
+        try await self.contract.ad.video.get(adVideoId: self.adVideoId, MetaGraphContracts3.Ad.Video.Request.GetQuery(fields: fields))
     }
 
     public func update(
-        adBreaks: [[String: String]]? = nil,
+        adBreaks: Meta.Graph.Encoded<[JSON]>? = nil,
         allowBmCrossposting: Bool? = nil,
-        allowCrosspostingForPages: [[String: String]]? = nil,
+        allowCrosspostingForPages: Meta.Graph.Encoded<[JSON]>? = nil,
         backdatedTime: String? = nil,
-        backdatedTimeGranularity: MetaGraphContracts11.Ad.Video.Request.Update.BackdatedTimeGranularity? = nil,
-        callToAction: [String: String]? = nil,
-        contentCategory: MetaGraphContracts11.Ad.Video.Request.Update.ContentCategory? = nil,
-        contentTags: [String]? = nil,
-        customLabels: [String]? = nil,
+        backdatedTimeGranularity: MetaGraphContracts3.Ad.Video.Request.Update.BackdatedTimeGranularity? = nil,
+        callToAction: Meta.Graph.Encoded<JSON>? = nil,
+        contentCategory: MetaGraphContracts3.Ad.Video.Request.Update.ContentCategory? = nil,
+        contentTags: Meta.Graph.Encoded<[String]>? = nil,
+        customLabels: Meta.Graph.Encoded<[String]>? = nil,
         description: String? = nil,
         directShareStatus: Int64? = nil,
         embeddable: Bool? = nil,
-        expiration: [String: String]? = nil,
+        expiration: Meta.Graph.Encoded<JSON>? = nil,
         expireNow: Bool? = nil,
         incrementPlayCount: Bool? = nil,
         name: String? = nil,
@@ -68,13 +68,13 @@ extension Meta.Graph.Path.Ad.AdVideo {
         socialActions: Bool? = nil,
         sponsorId: String? = nil,
         sponsorRelationship: Int64? = nil,
-        tags: [String]? = nil,
+        tags: Meta.Graph.Encoded<[String]>? = nil,
         target: String? = nil,
         universalVideoId: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo {
         try await self.contract.ad.video.update(
             adVideoId: self.adVideoId,
-            MetaGraphContracts11.Ad.Video.Request.Update(
+            MetaGraphContracts3.Ad.Video.Request.Update(
                 adBreaks: adBreaks,
                 allowBmCrossposting: allowBmCrossposting,
                 allowCrosspostingForPages: allowCrosspostingForPages,

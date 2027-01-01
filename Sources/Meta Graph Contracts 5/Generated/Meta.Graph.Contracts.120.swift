@@ -26,26 +26,36 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts5.Event {
+extension MetaGraphContracts5.Page.Post {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ExternalTicketInfo: ExternalTicketInfo.Interface, Sendable {
+    public struct Experiment: Experiment.Interface, Sendable {
         public protocol Interface {
-            func get(eventExternalTicketInfoId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.EventExternalTicketInfo
+            var videoInsights: MetaGraphContracts5.Page.Post.Experiment.VideoInsights { get }
+            func get(pagePostExperimentId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PagePostExperiment
+            func delete(pagePostExperimentId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Event.ExternalTicketInfo: HTTP.Interface {}
+extension MetaGraphContracts5.Page.Post.Experiment: HTTP.Interface {}
 
-extension MetaGraphContracts5.Event.ExternalTicketInfo.Get: HTTP.Operation {
+extension MetaGraphContracts5.Page.Post.Experiment.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.eventExternalTicketInfoId
+        \.pagePostExperimentId
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Experiment.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.pagePostExperimentId
     }
 }

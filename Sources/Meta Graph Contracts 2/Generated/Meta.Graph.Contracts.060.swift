@@ -21,133 +21,32 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Light {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OwnedProductCatalogs: OwnedProductCatalogs.Interface, Sendable {
+    public struct Campaign: Campaign.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(businessId: String, _ request: MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalog
+            var group: MetaGraphContracts2.Ad.Light.Campaign.Group { get }
+            func get(adLightCampaignId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdLightCampaign
         }
     }
 }
 
-extension MetaGraphContracts2.Business.OwnedProductCatalogs: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Light.Campaign: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.OwnedProductCatalogs.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Light.Campaign.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "owned_product_catalogs"
-    }
-}
-
-extension MetaGraphContracts2.Business.OwnedProductCatalogs.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessId
-        "owned_product_catalogs"
-        HTTP.Body.form(MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.OwnedProductCatalogs {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.OwnedProductCatalogs.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var name: String
-        public var additionalVerticalOption: MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create.AdditionalVerticalOption?
-        public var businessMetadata: [String: String]?
-        public var catalogSegmentFilter: [String: String]?
-        public var catalogSegmentProductSetId: String?
-        public var daDisplaySettings: [String: String]?
-        public var destinationCatalogSettings: [String: String]?
-        public var flightCatalogSettings: [String: String]?
-        public var parentCatalogId: String?
-        public var partnerIntegration: [String: String]?
-        public var storeCatalogSettings: [String: String]?
-        public var vertical: MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create.Vertical?
-
-        public init(
-            name: String,
-            additionalVerticalOption: MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create.AdditionalVerticalOption? = nil,
-            businessMetadata: [String: String]? = nil,
-            catalogSegmentFilter: [String: String]? = nil,
-            catalogSegmentProductSetId: String? = nil,
-            daDisplaySettings: [String: String]? = nil,
-            destinationCatalogSettings: [String: String]? = nil,
-            flightCatalogSettings: [String: String]? = nil,
-            parentCatalogId: String? = nil,
-            partnerIntegration: [String: String]? = nil,
-            storeCatalogSettings: [String: String]? = nil,
-            vertical: MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create.Vertical? = nil
-        ) {
-            self.name = name
-            self.additionalVerticalOption = additionalVerticalOption
-            self.businessMetadata = businessMetadata
-            self.catalogSegmentFilter = catalogSegmentFilter
-            self.catalogSegmentProductSetId = catalogSegmentProductSetId
-            self.daDisplaySettings = daDisplaySettings
-            self.destinationCatalogSettings = destinationCatalogSettings
-            self.flightCatalogSettings = flightCatalogSettings
-            self.parentCatalogId = parentCatalogId
-            self.partnerIntegration = partnerIntegration
-            self.storeCatalogSettings = storeCatalogSettings
-            self.vertical = vertical
-        }
-    }
-}
-
-extension MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create.AdditionalVerticalOption {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create.Vertical {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create {
-    public enum AdditionalVerticalOption: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case localDaCatalog = "LOCAL_DA_CATALOG"
-        case localProducts = "LOCAL_PRODUCTS"
-    }
-}
-
-extension MetaGraphContracts2.Business.OwnedProductCatalogs.Request.Create {
-    public enum Vertical: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case adoptablePets = "adoptable_pets"
-        case appsAndSoftware = "apps_and_software"
-        case articlesAndPublications = "articles_and_publications"
-        case commerce
-        case destinations
-        case flights
-        case generic
-        case homeListings = "home_listings"
-        case hotels
-        case localServiceBusinesses = "local_service_businesses"
-        case mediaTitles = "media_titles"
-        case offerItems = "offer_items"
-        case offlineCommerce = "offline_commerce"
-        case services
-        case transactableItems = "transactable_items"
-        case vehicles
+        \.adLightCampaignId
     }
 }

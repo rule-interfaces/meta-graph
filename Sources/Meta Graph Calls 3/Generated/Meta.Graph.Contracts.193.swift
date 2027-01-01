@@ -21,8 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
+public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path {
@@ -38,16 +40,16 @@ extension Meta.Graph.Path {
 
 extension Meta.Graph.Path.AdgroupStep {
     public func get(
-        amCallTags: [String: String]? = nil,
-        datePreset: MetaGraphContracts4.Adgroup.Request.GetQuery.DatePreset? = nil,
+        amCallTags: JSON.Text<[String: String]>? = nil,
+        datePreset: MetaGraphContracts5.Adgroup.Request.GetQuery.DatePreset? = nil,
         fields: String? = nil,
         fromAdtable: Bool? = nil,
         reviewFeedbackBreakdown: Bool? = nil,
-        timeRange: [String: String]? = nil
+        timeRange: JSON.Text<[String: String]>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdgroupGet {
         try await self.contract.adgroup.get(
             adgroupId: self.adgroupId,
-            MetaGraphContracts4.Adgroup.Request.GetQuery(
+            MetaGraphContracts5.Adgroup.Request.GetQuery(
                 amCallTags: amCallTags,
                 datePreset: datePreset,
                 fields: fields,

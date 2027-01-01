@@ -22,19 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Copyright {
-    public struct CopyrightMediaMisuse: Sendable {
+    public struct OwnershipTransfer: Sendable {
         package let contract: MetaGraphContracts.API
-        package let copyrightMediaMisuseId: String
     }
 }
 
 extension Meta.Graph.Path.Copyright {
-    public func copyrightMediaMisuse(_ copyrightMediaMisuseId: String) -> Meta.Graph.Path.Copyright.CopyrightMediaMisuse { .init(contract: contract, copyrightMediaMisuseId: copyrightMediaMisuseId) }
-}
-
-extension Meta.Graph.Path.Copyright.CopyrightMediaMisuse {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CopyrightMediaMisuse { try await self.contract.copyright.mediaMisuse.get(copyrightMediaMisuseId: self.copyrightMediaMisuseId) }
+    public var ownershipTransfer: Meta.Graph.Path.Copyright.OwnershipTransfer { .init(contract: contract) }
 }

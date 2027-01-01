@@ -21,64 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts6.Ig.Media {
+extension MetaGraphContracts6.Canvas {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Comments: Comments.Interface, Sendable {
+    public struct Preview: Preview.Interface, Sendable {
         public protocol Interface {
-            func get(igMediaId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(igMediaId: String, _ request: MetaGraphContracts6.Ig.Media.Comments.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.IGComment
+            func get(canvasId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.Media.Comments: HTTP.Interface {}
+extension MetaGraphContracts6.Canvas.Preview: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.Media.Comments.Get: HTTP.Operation {
+extension MetaGraphContracts6.Canvas.Preview.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igMediaId
-        "comments"
-    }
-}
-
-extension MetaGraphContracts6.Ig.Media.Comments.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igMediaId
-        "comments"
-        HTTP.Body.form(MetaGraphContracts6.Ig.Media.Comments.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.Media.Comments {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.Media.Comments.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var adId: String?
-        public var message: String?
-
-        public init(adId: String? = nil, message: String? = nil) {
-            self.adId = adId
-            self.message = message
-        }
+        \.canvasId
+        "preview"
     }
 }

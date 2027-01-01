@@ -23,31 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public struct Users: Sendable {
+    public struct SharedAccountInfo: Sendable {
         package let contract: MetaGraphContracts.API
         package let customAudienceId: String
     }
 }
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public var users: Meta.Graph.Path.Custom.CustomAudience.Users { .init(contract: contract, customAudienceId: customAudienceId) }
+    public var sharedAccountInfo: Meta.Graph.Path.Custom.CustomAudience.SharedAccountInfo { .init(contract: contract, customAudienceId: customAudienceId) }
 }
 
-extension Meta.Graph.Path.Custom.CustomAudience.Users {
-    public func create(namespace: String? = nil, payload: [String: String]? = nil, session: [String: String]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomAudience {
-        try await self.contract.custom.audience.users.create(
-            customAudienceId: self.customAudienceId,
-            MetaGraphContracts5.Custom.Audience.Users.Request.Create(namespace: namespace, payload: payload, session: session)
-        )
-    }
-
-    public func delete(namespace: String? = nil, payload: [String: String]? = nil, session: [String: String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.custom.audience.users.delete(
-            customAudienceId: self.customAudienceId,
-            MetaGraphContracts5.Custom.Audience.Users.Request.DeleteQuery(namespace: namespace, payload: payload, session: session)
-        )
-    }
+extension Meta.Graph.Path.Custom.CustomAudience.SharedAccountInfo {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.custom.audience.sharedAccountInfo.get(customAudienceId: self.customAudienceId) }
 }

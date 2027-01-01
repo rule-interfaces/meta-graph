@@ -21,24 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PageRestaurantSpecialtiesForm: Hashable, Sendable, Form.Coded {
-        public var breakfast: Int64?
-        public var coffee: Int64?
-        public var dinner: Int64?
-        public var drinks: Int64?
-        public var lunch: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TargetingProductAudienceSubSpec: Hashable, Sendable, JSON.Coded {
+        public var minRetentionSeconds: String?
+        public var retentionSeconds: String?
+        public var rule: String?
 
-        public init(breakfast: Int64? = nil, coffee: Int64? = nil, dinner: Int64? = nil, drinks: Int64? = nil, lunch: Int64? = nil) {
-            self.breakfast = breakfast
-            self.coffee = coffee
-            self.dinner = dinner
-            self.drinks = drinks
-            self.lunch = lunch
+        public init(minRetentionSeconds: String? = nil, retentionSeconds: String? = nil, rule: String? = nil) {
+            self.minRetentionSeconds = minRetentionSeconds
+            self.retentionSeconds = retentionSeconds
+            self.rule = rule
         }
     }
 }

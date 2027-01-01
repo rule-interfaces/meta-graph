@@ -21,48 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCampaignLearningStageInfoForm: Hashable, Sendable, Form.Coded {
-        public var attributionWindows: [String]?
-        public var conversions: Int64?
-        public var currentBudgetPrediction: [String: String]?
-        public var dynamicLpConversionsThreshold: Int64?
-        public var dynamicLpDaysThreshold: Int64?
-        public var dynamicLpStatus: String?
-        public var isOneToOneCboBudget: Bool?
-        public var lastSigEditTs: Int64?
-        public var recommendedBudgetPrediction: [String: String]?
-        public var sigeditRemoval: Bool?
-        public var status: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdgroupReviewFeedback: Hashable, Sendable, JSON.Coded {
+        public var global: [String: String]?
+        public var placementSpecific: Meta.Graph.AdgroupPlacementSpecificReviewFeedback?
 
-        public init(
-            attributionWindows: [String]? = nil,
-            conversions: Int64? = nil,
-            currentBudgetPrediction: [String: String]? = nil,
-            dynamicLpConversionsThreshold: Int64? = nil,
-            dynamicLpDaysThreshold: Int64? = nil,
-            dynamicLpStatus: String? = nil,
-            isOneToOneCboBudget: Bool? = nil,
-            lastSigEditTs: Int64? = nil,
-            recommendedBudgetPrediction: [String: String]? = nil,
-            sigeditRemoval: Bool? = nil,
-            status: String? = nil
-        ) {
-            self.attributionWindows = attributionWindows
-            self.conversions = conversions
-            self.currentBudgetPrediction = currentBudgetPrediction
-            self.dynamicLpConversionsThreshold = dynamicLpConversionsThreshold
-            self.dynamicLpDaysThreshold = dynamicLpDaysThreshold
-            self.dynamicLpStatus = dynamicLpStatus
-            self.isOneToOneCboBudget = isOneToOneCboBudget
-            self.lastSigEditTs = lastSigEditTs
-            self.recommendedBudgetPrediction = recommendedBudgetPrediction
-            self.sigeditRemoval = sigeditRemoval
-            self.status = status
+        public init(global: [String: String]? = nil, placementSpecific: Meta.Graph.AdgroupPlacementSpecificReviewFeedback? = nil) {
+            self.global = global
+            self.placementSpecific = placementSpecific
         }
     }
 }

@@ -29,55 +29,133 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Place {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Topic: Topic.Interface, Sendable {
+    public struct WelcomeMessageFlows: WelcomeMessageFlows.Interface, Sendable {
         public protocol Interface {
-            func get(placeTopicId: String, _ query: MetaGraphContracts7.Place.Topic.Request.GetQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.PlaceTopic
+            func get(igUserForIgOnlyApiId: String, _ query: MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(igUserForIgOnlyApiId: String, _ request: MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create) async throws(Meta.Graph.Failure) -> JSON
+            func delete(igUserForIgOnlyApiId: String, _ query: MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Place.Topic: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows: HTTP.Interface {}
 
-extension MetaGraphContracts7.Place.Topic.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.placeTopicId
-        HTTP.Query.form(MetaGraphContracts7.Place.Topic.Request.GetQuery.self)
+        \.igUserForIgOnlyApiId
+        "welcome_message_flows"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts7.Place.Topic {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igUserForIgOnlyApiId
+        "welcome_message_flows"
+        HTTP.Body.form(MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.igUserForIgOnlyApiId
+        "welcome_message_flows"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.DeleteQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Place.Topic.Request {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var iconSize: MetaGraphContracts7.Place.Topic.Request.GetQuery.IconSize?
+        public var appId: String?
+        public var flowId: String?
 
-        public init(iconSize: MetaGraphContracts7.Place.Topic.Request.GetQuery.IconSize? = nil) {
-            self.iconSize = iconSize
+        public init(appId: String? = nil, flowId: String? = nil) {
+            self.appId = appId
+            self.flowId = flowId
         }
     }
 }
 
-extension MetaGraphContracts7.Place.Topic.Request.GetQuery.IconSize {
-    public var description: String { rawValue }
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var eligiblePlatforms: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create.EligiblePlatforms]>?
+        public var flowId: String?
+        public var name: String?
+        public var welcomeMessageFlow: Meta.Graph.Encoded<[JSON]>?
+
+        public init(
+            eligiblePlatforms: Meta.Graph.Encoded<[MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create.EligiblePlatforms]>? = nil,
+            flowId: String? = nil,
+            name: String? = nil,
+            welcomeMessageFlow: Meta.Graph.Encoded<[JSON]>? = nil
+        ) {
+            self.eligiblePlatforms = eligiblePlatforms
+            self.flowId = flowId
+            self.name = name
+            self.welcomeMessageFlow = welcomeMessageFlow
+        }
+    }
 }
 
-extension MetaGraphContracts7.Place.Topic.Request.GetQuery {
-    public enum IconSize: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case _24 = "24"
-        case _36 = "36"
-        case _48 = "48"
-        case _72 = "72"
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var flowId: String?
+
+        public init(flowId: String? = nil) {
+            self.flowId = flowId
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create.EligiblePlatforms {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "INSTAGRAM": .instagram
+            case "MESSENGER": .messenger
+            case "WHATSAPP": .whatsapp
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .instagram: "INSTAGRAM"
+        case .messenger: "MESSENGER"
+        case .whatsapp: "WHATSAPP"
+        case .other(let value): value
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Request.Create {
+    public enum EligiblePlatforms: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case instagram
+        case messenger
+        case whatsapp
+        case other(String)
     }
 }

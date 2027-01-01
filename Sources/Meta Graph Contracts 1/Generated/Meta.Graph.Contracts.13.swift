@@ -72,22 +72,22 @@ extension MetaGraphContracts1.Ad.Account.AdrulesLibrary {
 extension MetaGraphContracts1.Ad.Account.AdrulesLibrary.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var evaluationSpec: [String: String]
-        public var executionSpec: [String: String]
+        public var evaluationSpec: Meta.Graph.Encoded<JSON>
+        public var executionSpec: Meta.Graph.Encoded<JSON>
         public var name: String
         public var accountId: String?
         public var recommendedRuleKey: String?
-        public var scheduleSpec: [String: String]?
+        public var scheduleSpec: Meta.Graph.Encoded<JSON>?
         public var status: MetaGraphContracts1.Ad.Account.AdrulesLibrary.Request.Create.Status?
         public var uiCreationSource: MetaGraphContracts1.Ad.Account.AdrulesLibrary.Request.Create.UiCreationSource?
 
         public init(
-            evaluationSpec: [String: String],
-            executionSpec: [String: String],
+            evaluationSpec: Meta.Graph.Encoded<JSON>,
+            executionSpec: Meta.Graph.Encoded<JSON>,
             name: String,
             accountId: String? = nil,
             recommendedRuleKey: String? = nil,
-            scheduleSpec: [String: String]? = nil,
+            scheduleSpec: Meta.Graph.Encoded<JSON>? = nil,
             status: MetaGraphContracts1.Ad.Account.AdrulesLibrary.Request.Create.Status? = nil,
             uiCreationSource: MetaGraphContracts1.Ad.Account.AdrulesLibrary.Request.Create.UiCreationSource? = nil
         ) {

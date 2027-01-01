@@ -23,16 +23,29 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Hotel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Media: Media.Interface, Sendable {
+    public struct Room: Room.Interface, Sendable {
         public protocol Interface {
-            var copyright: MetaGraphContracts7.Media.Copyright { get }
-            var fingerprint: MetaGraphContracts7.Media.Fingerprint { get }
+            var pricingVariables: MetaGraphContracts7.Hotel.Room.PricingVariables { get }
+            func get(hotelRoomId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.HotelRoom
         }
     }
 }
 
-extension MetaGraphContracts7.Media: HTTP.Interface {}
+extension MetaGraphContracts7.Hotel.Room: HTTP.Interface {}
+
+extension MetaGraphContracts7.Hotel.Room.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.hotelRoomId
+    }
+}

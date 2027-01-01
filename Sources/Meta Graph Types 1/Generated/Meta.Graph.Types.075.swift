@@ -26,21 +26,32 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IGUpcomingEvent: Hashable, Sendable, JSON.Coded {
-        public var endTime: String?
-        public var id: String?
-        public var notificationSubtypes: [String]?
-        public var notificationTargetTime: String?
-        public var startTime: String?
-        public var title: String?
+    public struct DynamicPriceConfigByDate: Hashable, Sendable, JSON.Coded {
+        public var checkinDate: String?
+        public var prices: String?
+        public var pricesPretty: [JSON]?
 
-        public init(endTime: String? = nil, id: String? = nil, notificationSubtypes: [String]? = nil, notificationTargetTime: String? = nil, startTime: String? = nil, title: String? = nil) {
-            self.endTime = endTime
+        public init(checkinDate: String? = nil, prices: String? = nil, pricesPretty: [JSON]? = nil) {
+            self.checkinDate = checkinDate
+            self.prices = prices
+            self.pricesPretty = pricesPretty
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EventExternalTicketInfo: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var maxSalesPrice: Meta.Graph.CurrencyAmount?
+        public var minSalesPrice: Meta.Graph.CurrencyAmount?
+        public var salesStatus: String?
+
+        public init(id: String? = nil, maxSalesPrice: Meta.Graph.CurrencyAmount? = nil, minSalesPrice: Meta.Graph.CurrencyAmount? = nil, salesStatus: String? = nil) {
             self.id = id
-            self.notificationSubtypes = notificationSubtypes
-            self.notificationTargetTime = notificationTargetTime
-            self.startTime = startTime
-            self.title = title
+            self.maxSalesPrice = maxSalesPrice
+            self.minSalesPrice = minSalesPrice
+            self.salesStatus = salesStatus
         }
     }
 }

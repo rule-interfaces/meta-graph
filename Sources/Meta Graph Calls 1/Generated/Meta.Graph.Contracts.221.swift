@@ -25,9 +25,9 @@ public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Multipart
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_3
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension Meta.Graph.Path.Ad.AdVideo {
     public struct Captions: Sendable {
@@ -43,10 +43,14 @@ extension Meta.Graph.Path.Ad.AdVideo {
 extension Meta.Graph.Path.Ad.AdVideo.Captions {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ad.video.captions.get(adVideoId: self.adVideoId) }
 
-    public func create(captionsFile: HTTP.Body.Multipart.File? = nil, defaultLocale: String? = nil, localesToDelete: [String]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo {
+    public func create(
+        captionsFile: HTTP.Body.Multipart.File? = nil,
+        defaultLocale: String? = nil,
+        localesToDelete: Meta.Graph.Encoded<[String]>? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo {
         try await self.contract.ad.video.captions.create(
             adVideoId: self.adVideoId,
-            MetaGraphContracts11.Ad.Video.Captions.Request.Create(captionsFile: captionsFile, defaultLocale: defaultLocale, localesToDelete: localesToDelete)
+            MetaGraphContracts3.Ad.Video.Captions.Request.Create(captionsFile: captionsFile, defaultLocale: defaultLocale, localesToDelete: localesToDelete)
         )
     }
 }

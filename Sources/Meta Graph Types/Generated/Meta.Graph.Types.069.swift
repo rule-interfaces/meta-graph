@@ -24,36 +24,65 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MediaCopyrightUpdateRecord: Hashable, Sendable, JSON.Coded {
-        public var actionTypes: [String]?
-        public var actor: Meta.Graph.User?
-        public var actorType: String?
+    public struct CopyrightMediaMisuse: Hashable, Sendable, JSON.Coded {
+        public var audioSegments: [JSON]?
         public var creationTime: String?
+        public var disabledAudioSegments: [JSON]?
+        public var disabledVideoSegments: [JSON]?
+        public var entireFileIssue: Bool?
+        public var entireFileIssueReasons: [String]?
+        public var expirationTime: String?
         public var id: String?
-        public var ownershipCountries: [JSON]?
-        public var whitelistedAccounts: [JSON]?
+        public var mediaAssetId: String?
+        public var reasons: [String]?
+        public var requestedAudioSegments: [JSON]?
+        public var requestedVideoSegments: [JSON]?
+        public var resolutionType: String?
+        public var status: String?
+        public var updateTime: String?
+        public var videoCopyright: Meta.Graph.VideoCopyright?
+        public var videoSegments: [JSON]?
 
         @inline(never)
         public init(
-            actionTypes: [String]? = nil,
-            actor: Meta.Graph.User? = nil,
-            actorType: String? = nil,
+            audioSegments: [JSON]? = nil,
             creationTime: String? = nil,
+            disabledAudioSegments: [JSON]? = nil,
+            disabledVideoSegments: [JSON]? = nil,
+            entireFileIssue: Bool? = nil,
+            entireFileIssueReasons: [String]? = nil,
+            expirationTime: String? = nil,
             id: String? = nil,
-            ownershipCountries: [JSON]? = nil,
-            whitelistedAccounts: [JSON]? = nil
+            mediaAssetId: String? = nil,
+            reasons: [String]? = nil,
+            requestedAudioSegments: [JSON]? = nil,
+            requestedVideoSegments: [JSON]? = nil,
+            resolutionType: String? = nil,
+            status: String? = nil,
+            updateTime: String? = nil,
+            videoCopyright: Meta.Graph.VideoCopyright? = nil,
+            videoSegments: [JSON]? = nil
         ) {
-            self.actionTypes = actionTypes
-            self.actor = actor
-            self.actorType = actorType
+            self.audioSegments = audioSegments
             self.creationTime = creationTime
+            self.disabledAudioSegments = disabledAudioSegments
+            self.disabledVideoSegments = disabledVideoSegments
+            self.entireFileIssue = entireFileIssue
+            self.entireFileIssueReasons = entireFileIssueReasons
+            self.expirationTime = expirationTime
             self.id = id
-            self.ownershipCountries = ownershipCountries
-            self.whitelistedAccounts = whitelistedAccounts
+            self.mediaAssetId = mediaAssetId
+            self.reasons = reasons
+            self.requestedAudioSegments = requestedAudioSegments
+            self.requestedVideoSegments = requestedVideoSegments
+            self.resolutionType = resolutionType
+            self.status = status
+            self.updateTime = updateTime
+            self.videoCopyright = videoCopyright
+            self.videoSegments = videoSegments
         }
     }
 }

@@ -21,17 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Ad.Account.Light {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Ads: Ads.Interface, Sendable {
+    public struct AdrulesGoverned: AdrulesGoverned.Interface, Sendable {
         public protocol Interface {
-            var lightads: MetaGraphContracts2.Ad.Account.Light.Ads.Lightads { get }
+            func get(adId: String, _ query: MetaGraphContracts2.Ad.AdrulesGoverned.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Ad.Account.Light.Ads: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.AdrulesGoverned: HTTP.Interface {}
+
+extension MetaGraphContracts2.Ad.AdrulesGoverned.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.adId
+        "adrules_governed"
+        HTTP.Query.form(MetaGraphContracts2.Ad.AdrulesGoverned.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts2.Ad.AdrulesGoverned {
+    public enum Request {}
+}
+
+extension MetaGraphContracts2.Ad.AdrulesGoverned.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var passEvaluation: Bool?
+
+        public init(passEvaluation: Bool? = nil) {
+            self.passEvaluation = passEvaluation
+        }
+    }
+}

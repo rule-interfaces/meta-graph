@@ -21,24 +21,41 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AudiencePermissionForActions: Hashable, Sendable, JSON.Coded {
-        public var canEdit: Bool?
-        public var canSeeInsight: Bool?
-        public var canShare: Bool?
-        public var subtypeSupportsLookalike: Bool?
-        public var supportsRecipientLookalike: Bool?
+    public struct TargetingDynamicRule: Hashable, Sendable, JSON.Coded {
+        @Named("action.type")
+        public var actionType: String?
+        public var adGroupId: String?
+        public var campaignGroupId: String?
+        public var campaignId: String?
+        public var impressionCount: String?
+        public var pageId: String?
+        public var post: String?
+        public var retentionSeconds: String?
 
-        public init(canEdit: Bool? = nil, canSeeInsight: Bool? = nil, canShare: Bool? = nil, subtypeSupportsLookalike: Bool? = nil, supportsRecipientLookalike: Bool? = nil) {
-            self.canEdit = canEdit
-            self.canSeeInsight = canSeeInsight
-            self.canShare = canShare
-            self.subtypeSupportsLookalike = subtypeSupportsLookalike
-            self.supportsRecipientLookalike = supportsRecipientLookalike
+        public init(
+            actionType: String? = nil,
+            adGroupId: String? = nil,
+            campaignGroupId: String? = nil,
+            campaignId: String? = nil,
+            impressionCount: String? = nil,
+            pageId: String? = nil,
+            post: String? = nil,
+            retentionSeconds: String? = nil
+        ) {
+            self.actionType = actionType
+            self.adGroupId = adGroupId
+            self.campaignGroupId = campaignGroupId
+            self.campaignId = campaignId
+            self.impressionCount = impressionCount
+            self.pageId = pageId
+            self.post = post
+            self.retentionSeconds = retentionSeconds
         }
     }
 }

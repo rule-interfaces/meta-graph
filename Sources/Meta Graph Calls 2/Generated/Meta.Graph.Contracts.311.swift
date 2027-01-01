@@ -24,21 +24,33 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Page.PagePost {
-    public struct Reactions: Sendable {
+    public struct Likes: Sendable {
         package let contract: MetaGraphContracts.API
         package let pagePostId: String
     }
 }
 
 extension Meta.Graph.Path.Page.PagePost {
-    public var reactions: Meta.Graph.Path.Page.PagePost.Reactions { .init(contract: contract, pagePostId: pagePostId) }
+    public var likes: Meta.Graph.Path.Page.PagePost.Likes { .init(contract: contract, pagePostId: pagePostId) }
 }
 
-extension Meta.Graph.Path.Page.PagePost.Reactions {
-    public func get(type: MetaGraphContracts3.Page.Post.Reactions.Request.GetQuery.TypeValue? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.page.post.reactions.get(pagePostId: self.pagePostId, MetaGraphContracts3.Page.Post.Reactions.Request.GetQuery(type: type))
+extension Meta.Graph.Path.Page.PagePost.Likes {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.likes.get(pagePostId: self.pagePostId) }
+
+    public func create(attributionIdV2: String? = nil, feedbackSource: String? = nil, nectarModule: String? = nil, tracking: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.PagePost {
+        try await self.contract.page.post.likes.create(
+            pagePostId: self.pagePostId,
+            MetaGraphContracts5.Page.Post.Likes.Request.Create(attributionIdV2: attributionIdV2, feedbackSource: feedbackSource, nectarModule: nectarModule, tracking: tracking)
+        )
+    }
+
+    public func delete(attributionIdV2: String? = nil, nectarModule: String? = nil, tracking: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.page.post.likes.delete(
+            pagePostId: self.pagePostId,
+            MetaGraphContracts5.Page.Post.Likes.Request.DeleteQuery(attributionIdV2: attributionIdV2, nectarModule: nectarModule, tracking: tracking)
+        )
     }
 }

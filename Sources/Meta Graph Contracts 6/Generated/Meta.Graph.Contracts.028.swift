@@ -21,87 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6 {
+extension MetaGraphContracts6.Cpas {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct HighDemandPeriod: HighDemandPeriod.Interface, Sendable {
+    public struct AdvertiserPartnershipRecommendation: AdvertiserPartnershipRecommendation.Interface, Sendable {
         public protocol Interface {
-            func get(highDemandPeriodId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.HighDemandPeriod
-            func update(highDemandPeriodId: String, _ request: MetaGraphContracts6.HighDemandPeriod.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.HighDemandPeriod
-            func delete(highDemandPeriodId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(cpasAdvertiserPartnershipRecommendationId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CPASAdvertiserPartnershipRecommendation
         }
     }
 }
 
-extension MetaGraphContracts6.HighDemandPeriod: HTTP.Interface {}
+extension MetaGraphContracts6.Cpas.AdvertiserPartnershipRecommendation: HTTP.Interface {}
 
-extension MetaGraphContracts6.HighDemandPeriod.Get: HTTP.Operation {
+extension MetaGraphContracts6.Cpas.AdvertiserPartnershipRecommendation.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.highDemandPeriodId
-    }
-}
-
-extension MetaGraphContracts6.HighDemandPeriod.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.highDemandPeriodId
-        HTTP.Body.form(MetaGraphContracts6.HighDemandPeriod.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts6.HighDemandPeriod.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.highDemandPeriodId
-    }
-}
-
-extension MetaGraphContracts6.HighDemandPeriod {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.HighDemandPeriod.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var budgetValue: Int64?
-        public var budgetValueType: MetaGraphContracts6.HighDemandPeriod.Request.Update.BudgetValueType?
-        public var timeEnd: Int64?
-        public var timeStart: Int64?
-
-        public init(budgetValue: Int64? = nil, budgetValueType: MetaGraphContracts6.HighDemandPeriod.Request.Update.BudgetValueType? = nil, timeEnd: Int64? = nil, timeStart: Int64? = nil) {
-            self.budgetValue = budgetValue
-            self.budgetValueType = budgetValueType
-            self.timeEnd = timeEnd
-            self.timeStart = timeStart
-        }
-    }
-}
-
-extension MetaGraphContracts6.HighDemandPeriod.Request.Update.BudgetValueType {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts6.HighDemandPeriod.Request.Update {
-    public enum BudgetValueType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case absolute = "ABSOLUTE"
-        case multiplier = "MULTIPLIER"
+        \.cpasAdvertiserPartnershipRecommendationId
     }
 }

@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,57 +33,42 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.Stories {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Insights: Insights.Interface, Sendable {
+    public struct Hotels: Hotels.Interface, Sendable {
         public protocol Interface {
-            func get(storiesId: String, _ query: MetaGraphContracts9.Stories.Insights.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var hotels: MetaGraphContracts9.ProductFeed.Hotels.Hotels { get }
+            func get(productFeedId: String, _ query: MetaGraphContracts9.ProductFeed.Hotels.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.Stories.Insights: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Hotels: HTTP.Interface {}
 
-extension MetaGraphContracts9.Stories.Insights.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Hotels.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.storiesId
-        "insights"
-        HTTP.Query.form(MetaGraphContracts9.Stories.Insights.Request.GetQuery.self)
+        \.productFeedId
+        "hotels"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.Hotels.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.Stories.Insights {
+extension MetaGraphContracts9.ProductFeed.Hotels {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.Stories.Insights.Request {
+extension MetaGraphContracts9.ProductFeed.Hotels.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var metric: [MetaGraphContracts9.Stories.Insights.Request.GetQuery.Metric]?
+        public var bulkPagination: Bool?
+        public var filter: JSON.Text<JSON>?
 
-        public init(metric: [MetaGraphContracts9.Stories.Insights.Request.GetQuery.Metric]? = nil) {
-            self.metric = metric
+        public init(bulkPagination: Bool? = nil, filter: JSON.Text<JSON>? = nil) {
+            self.bulkPagination = bulkPagination
+            self.filter = filter
         }
-    }
-}
-
-extension MetaGraphContracts9.Stories.Insights.Request.GetQuery.Metric {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts9.Stories.Insights.Request.GetQuery {
-    public enum Metric: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case pagesFbStoryReplies = "PAGES_FB_STORY_REPLIES"
-        case pagesFbStoryShares = "PAGES_FB_STORY_SHARES"
-        case pagesFbStoryStickerInteractions = "PAGES_FB_STORY_STICKER_INTERACTIONS"
-        case pagesFbStoryThreadLightweightReactions = "PAGES_FB_STORY_THREAD_LIGHTWEIGHT_REACTIONS"
-        case pageStoryImpressionsByStoryId = "PAGE_STORY_IMPRESSIONS_BY_STORY_ID"
-        case pageStoryImpressionsByStoryIdUnique = "PAGE_STORY_IMPRESSIONS_BY_STORY_ID_UNIQUE"
-        case storyInteraction = "STORY_INTERACTION"
-        case storyMediaView = "STORY_MEDIA_VIEW"
-        case storyTotalMediaViewUnique = "STORY_TOTAL_MEDIA_VIEW_UNIQUE"
     }
 }

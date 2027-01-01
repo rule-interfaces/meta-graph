@@ -31,7 +31,7 @@ let package = Package(
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3986", "Macros"]),
-        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros", "IETF_RFC_3986"]),
+        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros", "IETF_RFC_3986", "JSON"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
@@ -91,8 +91,9 @@ let package = Package(
                 .target(name: "Meta Graph Contracts 9"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
                 .product(name: "Product Macro", package: "product"),
+                .target(name: "Meta Graph Calls 4"),
+                .target(name: "Meta Graph Contracts 13"),
             ]
         ),
         .target(
@@ -119,7 +120,8 @@ let package = Package(
                 .target(name: "Meta Graph Contracts 9"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
+                .target(name: "Meta Graph Contracts 13"),
             ]
         ),
         .target(
@@ -140,7 +142,8 @@ let package = Package(
                 .target(name: "Meta Graph Contracts 7"),
                 .target(name: "Meta Graph Contracts 8"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
+                .target(name: "Meta Graph Contracts 9"),
             ]
         ),
         .target(
@@ -161,7 +164,11 @@ let package = Package(
                 .target(name: "Meta Graph Contracts 8"),
                 .target(name: "Meta Graph Contracts 9"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
+                .target(name: "Meta Graph Contracts 13"),
+                .target(name: "Meta Graph Contracts 3"),
+                .target(name: "Meta Graph Contracts 6"),
+                .product(name: "Form", package: "form"),
             ]
         ),
         .target(
@@ -181,7 +188,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
             ]
         ),
         .target(
@@ -198,7 +205,10 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Coder Macros", package: "coder"),
+                .product(name: "Form JSON", package: "form"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Multipart", package: "http-router"),
             ]
         ),
         .target(
@@ -220,7 +230,7 @@ let package = Package(
                 .target(name: "Meta Graph Contracts 2"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
             ]
         ),
         .target(
@@ -243,7 +253,8 @@ let package = Package(
                 .target(name: "Meta Graph Contracts 4"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .target(name: "Meta Graph Contracts 1"),
+                .target(name: "Meta Graph Contracts 5"),
             ]
         ),
         .target(
@@ -260,7 +271,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
             ]
         ),
         .target(
@@ -279,7 +290,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
             ]
         ),
         .target(
@@ -298,7 +309,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
             ]
         ),
         .target(
@@ -318,7 +329,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
             ]
         ),
         .target(
@@ -337,7 +348,8 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Coder Macros", package: "coder"),
+                .product(name: "Form JSON", package: "form"),
             ]
         ),
         .target(
@@ -356,7 +368,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
             ]
         ),
         .target(
@@ -376,7 +388,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
             ]
         ),
         .target(
@@ -396,7 +408,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .target(name: "Meta Graph Types"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
+                .product(name: "Form JSON", package: "form"),
             ]
         ),
         .target(
@@ -414,7 +426,6 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
                 .target(name: "Meta Graph Types 1"),
-                .target(name: "Meta Graph Types 2"),
                 .product(name: "Product Macro", package: "product"),
             ]
         ),
@@ -430,13 +441,43 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Meta Graph Types 2",
+            name: "Meta Graph Contracts 13",
             dependencies: [
-                .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
+                .product(name: "Form JSON", package: "form"),
                 .product(name: "Form Macros", package: "form"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Router Form", package: "http-router"),
+                .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "HTTP Router JSON", package: "http-router"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json"),
+                .target(name: "Meta Graph Contracts 12"),
+                .target(name: "Meta Graph Contracts 2"),
+                .target(name: "Meta Graph Contracts 3"),
+                .target(name: "Meta Graph Types"),
+            ]
+        ),
+        .target(
+            name: "Meta Graph Calls 4",
+            dependencies: [
+                .product(name: "Form", package: "form"),
+                .product(name: "Form JSON", package: "form"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Multipart", package: "http-router"),
+                .product(name: "JSON", package: "json"),
+                .target(name: "Meta Graph Calls 1"),
+                .target(name: "Meta Graph Calls 3"),
+                .target(name: "Meta Graph Contracts 10"),
+                .target(name: "Meta Graph Contracts 11"),
+                .target(name: "Meta Graph Contracts 12"),
+                .target(name: "Meta Graph Contracts 4"),
+                .target(name: "Meta Graph Contracts 6"),
+                .target(name: "Meta Graph Contracts 7"),
+                .target(name: "Meta Graph Contracts 8"),
+                .target(name: "Meta Graph Contracts 9"),
                 .target(name: "Meta Graph Types 1"),
             ]
         ),

@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -31,7 +32,6 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts1.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -63,14 +63,14 @@ extension MetaGraphContracts1.Ad.Account.DeliveryEstimate.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var optimizationGoal: MetaGraphContracts1.Ad.Account.DeliveryEstimate.Request.GetQuery.OptimizationGoal
-        public var targetingSpec: Meta.Graph.TargetingForm
-        public var promotedObject: [String: String]?
+        public var targetingSpec: JSON.Text<Meta.Graph.Targeting>
+        public var promotedObject: JSON.Text<JSON>?
 
         @inline(never)
         public init(
             optimizationGoal: MetaGraphContracts1.Ad.Account.DeliveryEstimate.Request.GetQuery.OptimizationGoal,
-            targetingSpec: Meta.Graph.TargetingForm,
-            promotedObject: [String: String]? = nil
+            targetingSpec: JSON.Text<Meta.Graph.Targeting>,
+            promotedObject: JSON.Text<JSON>? = nil
         ) {
             self.optimizationGoal = optimizationGoal
             self.targetingSpec = targetingSpec

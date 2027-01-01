@@ -26,24 +26,30 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FAMEKumo: Hashable, Sendable, JSON.Coded {
+    public struct CatalogContentVersionConfig: Hashable, Sendable, JSON.Coded {
         public var id: String?
+        public var name: String?
+        public var version: String?
 
-        public init(id: String? = nil) {
+        public init(id: String? = nil, name: String? = nil, version: String? = nil) {
             self.id = id
+            self.name = name
+            self.version = version
         }
     }
 }
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FantasyGame: Hashable, Sendable, JSON.Coded {
+    public struct CatalogWebsiteOnboardingSettings: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var name: String?
+        public var qualityBand: String?
+        public var status: String?
 
-        public init(id: String? = nil, name: String? = nil) {
+        public init(id: String? = nil, qualityBand: String? = nil, status: String? = nil) {
             self.id = id
-            self.name = name
+            self.qualityBand = qualityBand
+            self.status = status
         }
     }
 }

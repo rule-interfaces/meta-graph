@@ -22,23 +22,19 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path {
-    public struct Catalog: Sendable {
+extension Meta.Graph.Path.Canvas {
+    public struct CanvasTemplate: Sendable {
         package let contract: MetaGraphContracts.API
+        package let canvasTemplateId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var catalog: Meta.Graph.Path.Catalog { .init(contract: contract) }
+extension Meta.Graph.Path.Canvas {
+    public func canvasTemplate(_ canvasTemplateId: String) -> Meta.Graph.Path.Canvas.CanvasTemplate { .init(contract: contract, canvasTemplateId: canvasTemplateId) }
 }
 
-extension Meta.Graph.Path.Catalog {
-    public struct ContentVersionConfig: Sendable {
-        package let contract: MetaGraphContracts.API
-    }
-}
-
-extension Meta.Graph.Path.Catalog {
-    public var contentVersionConfig: Meta.Graph.Path.Catalog.ContentVersionConfig { .init(contract: contract) }
+extension Meta.Graph.Path.Canvas.CanvasTemplate {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CanvasTemplate { try await self.contract.canvas.template.get(canvasTemplateId: self.canvasTemplateId) }
 }

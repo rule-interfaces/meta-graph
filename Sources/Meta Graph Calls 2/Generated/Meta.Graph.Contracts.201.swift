@@ -23,12 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
+extension Meta.Graph.Path {
+    public struct Instagram: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path {
+    public var instagram: Meta.Graph.Path.Instagram { .init(contract: contract) }
+}
+
 extension Meta.Graph.Path.Instagram {
-    public struct User: Sendable {
+    public struct BusinessAsset: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Instagram {
-    public var user: Meta.Graph.Path.Instagram.User { .init(contract: contract) }
+    public var businessAsset: Meta.Graph.Path.Instagram.BusinessAsset { .init(contract: contract) }
 }

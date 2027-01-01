@@ -24,23 +24,59 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BusinessVideo: Hashable, Sendable, JSON.Coded {
+    public struct BusinessUser: Hashable, Sendable, JSON.Coded {
         public var business: Meta.Graph.Business?
+        public var businessRoleRequest: Meta.Graph.BusinessRoleRequest?
+        public var email: String?
+        public var financePermission: String?
+        public var firstName: String?
         public var id: String?
-        public var mediaLibraryUrl: String?
+        public var ipPermission: String?
+        public var lastName: String?
+        public var markedForRemoval: Bool?
         public var name: String?
-        public var video: Meta.Graph.Indirect<Meta.Graph.AdVideo>?
+        public var pendingEmail: String?
+        public var role: String?
+        public var tasks: [String]?
+        public var title: String?
+        public var twoFacStatus: String?
 
-        public init(business: Meta.Graph.Business? = nil, id: String? = nil, mediaLibraryUrl: String? = nil, name: String? = nil, video: Meta.Graph.Indirect<Meta.Graph.AdVideo>? = nil) {
+        @inline(never)
+        public init(
+            business: Meta.Graph.Business? = nil,
+            businessRoleRequest: Meta.Graph.BusinessRoleRequest? = nil,
+            email: String? = nil,
+            financePermission: String? = nil,
+            firstName: String? = nil,
+            id: String? = nil,
+            ipPermission: String? = nil,
+            lastName: String? = nil,
+            markedForRemoval: Bool? = nil,
+            name: String? = nil,
+            pendingEmail: String? = nil,
+            role: String? = nil,
+            tasks: [String]? = nil,
+            title: String? = nil,
+            twoFacStatus: String? = nil
+        ) {
             self.business = business
+            self.businessRoleRequest = businessRoleRequest
+            self.email = email
+            self.financePermission = financePermission
+            self.firstName = firstName
             self.id = id
-            self.mediaLibraryUrl = mediaLibraryUrl
+            self.ipPermission = ipPermission
+            self.lastName = lastName
+            self.markedForRemoval = markedForRemoval
             self.name = name
-            self.video = video
+            self.pendingEmail = pendingEmail
+            self.role = role
+            self.tasks = tasks
+            self.title = title
+            self.twoFacStatus = twoFacStatus
         }
     }
 }

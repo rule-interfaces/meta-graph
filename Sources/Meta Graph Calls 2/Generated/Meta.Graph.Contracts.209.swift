@@ -23,12 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
+extension Meta.Graph.Path.Lead {
+    public struct Gen: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path.Lead {
+    public var gen: Meta.Graph.Path.Lead.Gen { .init(contract: contract) }
+}
+
 extension Meta.Graph.Path.Lead.Gen {
-    public struct DirectCrmIntegrationConfig: Sendable {
+    public struct DataDraft: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Lead.Gen {
-    public var directCrmIntegrationConfig: Meta.Graph.Path.Lead.Gen.DirectCrmIntegrationConfig { .init(contract: contract) }
+    public var dataDraft: Meta.Graph.Path.Lead.Gen.DataDraft { .init(contract: contract) }
 }

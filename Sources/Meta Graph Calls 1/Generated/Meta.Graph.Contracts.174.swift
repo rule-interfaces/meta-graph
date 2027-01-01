@@ -22,9 +22,9 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct VideoAds: Sendable {
@@ -39,21 +39,21 @@ extension Meta.Graph.Path.Ad.AdAccount {
 
 extension Meta.Graph.Path.Ad.AdAccount.VideoAds {
     public func get(since: String? = nil, until: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ad.account.videoAds.get(adAccountId: self.adAccountId, MetaGraphContracts1.Ad.Account.VideoAds.Request.GetQuery(since: since, until: until))
+        try await self.contract.ad.account.videoAds.get(adAccountId: self.adAccountId, MetaGraphContracts2.Ad.Account.VideoAds.Request.GetQuery(since: since, until: until))
     }
 
     public func create(
-        uploadPhase: MetaGraphContracts1.Ad.Account.VideoAds.Request.Create.UploadPhase,
+        uploadPhase: MetaGraphContracts2.Ad.Account.VideoAds.Request.Create.UploadPhase,
         description: String? = nil,
         isAiGenerated: Bool? = nil,
         privacy: String? = nil,
         title: String? = nil,
         videoId: String? = nil,
-        videoState: MetaGraphContracts1.Ad.Account.VideoAds.Request.Create.VideoState? = nil
+        videoState: MetaGraphContracts2.Ad.Account.VideoAds.Request.Create.VideoState? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo {
         try await self.contract.ad.account.videoAds.create(
             adAccountId: self.adAccountId,
-            MetaGraphContracts1.Ad.Account.VideoAds.Request.Create(
+            MetaGraphContracts2.Ad.Account.VideoAds.Request.Create(
                 uploadPhase: uploadPhase,
                 description: description,
                 isAiGenerated: isAiGenerated,

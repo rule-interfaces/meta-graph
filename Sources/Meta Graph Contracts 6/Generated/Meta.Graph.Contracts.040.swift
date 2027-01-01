@@ -28,24 +28,23 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
 extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Hours: Hours.Interface, Sendable {
+    public struct CallAdsPhoneData: CallAdsPhoneData.Interface, Sendable {
         public protocol Interface {
-            func get(hoursId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Hours
+            func get(callAdsPhoneDataId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CallAdsPhoneData
         }
     }
 }
 
-extension MetaGraphContracts6.Hours: HTTP.Interface {}
+extension MetaGraphContracts6.CallAdsPhoneData: HTTP.Interface {}
 
-extension MetaGraphContracts6.Hours.Get: HTTP.Operation {
+extension MetaGraphContracts6.CallAdsPhoneData.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.hoursId
+        \.callAdsPhoneDataId
     }
 }

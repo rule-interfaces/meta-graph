@@ -21,31 +21,60 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Cpas {
+extension MetaGraphContracts5.Ads.Insights.Report.Run.Insights {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BusinessSetupConfig: BusinessSetupConfig.Interface, Sendable {
+    public struct Insights: Insights.Interface, Sendable {
         public protocol Interface {
-            var adAccounts: MetaGraphContracts5.Cpas.BusinessSetupConfig.AdAccounts { get }
-            func get(cpasBusinessSetupConfigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CPASBusinessSetupConfig
+            func get(adsInsightsReportRunInsightsId: String, _ query: MetaGraphContracts5.Ads.Insights.Report.Run.Insights.Insights.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Cpas.BusinessSetupConfig: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Insights.Report.Run.Insights.Insights: HTTP.Interface {}
 
-extension MetaGraphContracts5.Cpas.BusinessSetupConfig.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Insights.Report.Run.Insights.Insights.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.cpasBusinessSetupConfigId
+        \.adsInsightsReportRunInsightsId
+        "insights"
+        HTTP.Query.form(MetaGraphContracts5.Ads.Insights.Report.Run.Insights.Insights.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Ads.Insights.Report.Run.Insights.Insights {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Ads.Insights.Report.Run.Insights.Insights.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var defaultSummary: String?
+        public var fields: String?
+        public var limit: String?
+        public var summary: String?
+
+        public init(after: String? = nil, before: String? = nil, defaultSummary: String? = nil, fields: String? = nil, limit: String? = nil, summary: String? = nil) {
+            self.after = after
+            self.before = before
+            self.defaultSummary = defaultSummary
+            self.fields = fields
+            self.limit = limit
+            self.summary = summary
+        }
     }
 }

@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -66,7 +67,7 @@ extension MetaGraphContracts1.Ad.Account.Activities.Request {
         public var businessId: String?
         public var category: MetaGraphContracts1.Ad.Account.Activities.Request.GetQuery.Category?
         public var dataSource: MetaGraphContracts1.Ad.Account.Activities.Request.GetQuery.DataSource?
-        public var extraOids: [String]?
+        public var extraOids: JSON.Text<[String]>?
         public var limit: Int64?
         public var oid: String?
         public var since: String?
@@ -79,7 +80,7 @@ extension MetaGraphContracts1.Ad.Account.Activities.Request {
             businessId: String? = nil,
             category: MetaGraphContracts1.Ad.Account.Activities.Request.GetQuery.Category? = nil,
             dataSource: MetaGraphContracts1.Ad.Account.Activities.Request.GetQuery.DataSource? = nil,
-            extraOids: [String]? = nil,
+            extraOids: JSON.Text<[String]>? = nil,
             limit: Int64? = nil,
             oid: String? = nil,
             since: String? = nil,

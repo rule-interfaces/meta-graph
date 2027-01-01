@@ -22,23 +22,19 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_7
 
-extension Meta.Graph.Path {
-    public struct FundraiserPersonToCharity: Sendable {
+extension Meta.Graph.Path.Franchise {
+    public struct FranchiseProgram: Sendable {
         package let contract: MetaGraphContracts.API
+        package let franchiseProgramId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var fundraiserPersonToCharity: Meta.Graph.Path.FundraiserPersonToCharity { .init(contract: contract) }
+extension Meta.Graph.Path.Franchise {
+    public func franchiseProgram(_ franchiseProgramId: String) -> Meta.Graph.Path.Franchise.FranchiseProgram { .init(contract: contract, franchiseProgramId: franchiseProgramId) }
 }
 
-extension Meta.Graph.Path {
-    public struct GeoGatingPolicy: Sendable {
-        package let contract: MetaGraphContracts.API
-    }
-}
-
-extension Meta.Graph.Path {
-    public var geoGatingPolicy: Meta.Graph.Path.GeoGatingPolicy { .init(contract: contract) }
+extension Meta.Graph.Path.Franchise.FranchiseProgram {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.FranchiseProgram { try await self.contract.franchise.program.get(franchiseProgramId: self.franchiseProgramId) }
 }

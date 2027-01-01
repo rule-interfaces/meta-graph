@@ -21,45 +21,22 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PageRestaurantServicesForm: Hashable, Sendable, Form.Coded {
-        public var catering: Bool?
-        public var delivery: Bool?
-        public var groups: Bool?
-        public var kids: Bool?
-        public var outdoor: Bool?
-        public var pickup: Bool?
-        public var reserve: Bool?
-        public var takeout: Bool?
-        public var waiter: Bool?
-        public var walkins: Bool?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TargetingGeoLocationPoliticalDistrict: Hashable, Sendable, JSON.Coded {
+        public var country: String?
+        public var key: String?
+        public var name: String?
+        public var politicalDistrict: String?
 
-        public init(
-            catering: Bool? = nil,
-            delivery: Bool? = nil,
-            groups: Bool? = nil,
-            kids: Bool? = nil,
-            outdoor: Bool? = nil,
-            pickup: Bool? = nil,
-            reserve: Bool? = nil,
-            takeout: Bool? = nil,
-            waiter: Bool? = nil,
-            walkins: Bool? = nil
-        ) {
-            self.catering = catering
-            self.delivery = delivery
-            self.groups = groups
-            self.kids = kids
-            self.outdoor = outdoor
-            self.pickup = pickup
-            self.reserve = reserve
-            self.takeout = takeout
-            self.waiter = waiter
-            self.walkins = walkins
+        public init(country: String? = nil, key: String? = nil, name: String? = nil, politicalDistrict: String? = nil) {
+            self.country = country
+            self.key = key
+            self.name = name
+            self.politicalDistrict = politicalDistrict
         }
     }
 }

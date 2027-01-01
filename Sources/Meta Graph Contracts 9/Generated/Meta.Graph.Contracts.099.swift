@@ -21,69 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Coder_Macros
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.User {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AccessTokens: AccessTokens.Interface, Sendable {
+    public struct Schedule: Schedule.Interface, Sendable {
         public protocol Interface {
-            func create(userId: String, _ request: MetaGraphContracts9.User.AccessTokens.Request.Create) async throws(Meta.Graph.Failure) -> JSON
-            func delete(userId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(productFeedScheduleId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedSchedule
         }
     }
 }
 
-extension MetaGraphContracts9.User.AccessTokens: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Schedule: HTTP.Interface {}
 
-extension MetaGraphContracts9.User.AccessTokens.Create: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Schedule.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .get
         "v27.0"
-        \.userId
-        "access_tokens"
-        HTTP.Body.form(MetaGraphContracts9.User.AccessTokens.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts9.User.AccessTokens.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.userId
-        "access_tokens"
-    }
-}
-
-extension MetaGraphContracts9.User.AccessTokens {
-    public enum Request {}
-}
-
-extension MetaGraphContracts9.User.AccessTokens.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var businessApp: String
-        public var pageId: String?
-        public var scope: [String]?
-        @Named("set_token_expires_in_60_days")
-        public var setTokenExpiresIn60Days: Bool?
-
-        public init(businessApp: String, pageId: String? = nil, scope: [String]? = nil, setTokenExpiresIn60Days: Bool? = nil) {
-            self.businessApp = businessApp
-            self.pageId = pageId
-            self.scope = scope
-            self.setTokenExpiresIn60Days = setTokenExpiresIn60Days
-        }
+        \.productFeedScheduleId
     }
 }

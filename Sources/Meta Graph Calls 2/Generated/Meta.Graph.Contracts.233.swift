@@ -22,23 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Media.Copyright {
-    public struct MediaCopyrightUpdateRecord: Sendable {
+    public struct MediaCopyrightAttribution: Sendable {
         package let contract: MetaGraphContracts.API
-        package let mediaCopyrightUpdateRecordId: String
+        package let mediaCopyrightAttributionId: String
     }
 }
 
 extension Meta.Graph.Path.Media.Copyright {
-    public func mediaCopyrightUpdateRecord(_ mediaCopyrightUpdateRecordId: String) -> Meta.Graph.Path.Media.Copyright.MediaCopyrightUpdateRecord {
-        .init(contract: contract, mediaCopyrightUpdateRecordId: mediaCopyrightUpdateRecordId)
+    public func mediaCopyrightAttribution(_ mediaCopyrightAttributionId: String) -> Meta.Graph.Path.Media.Copyright.MediaCopyrightAttribution {
+        .init(contract: contract, mediaCopyrightAttributionId: mediaCopyrightAttributionId)
     }
 }
 
-extension Meta.Graph.Path.Media.Copyright.MediaCopyrightUpdateRecord {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.MediaCopyrightUpdateRecord {
-        try await self.contract.media.copyright.updateRecord.get(mediaCopyrightUpdateRecordId: self.mediaCopyrightUpdateRecordId)
+extension Meta.Graph.Path.Media.Copyright.MediaCopyrightAttribution {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.MediaCopyrightAttribution {
+        try await self.contract.media.copyright.attribution.get(mediaCopyrightAttributionId: self.mediaCopyrightAttributionId)
     }
 }

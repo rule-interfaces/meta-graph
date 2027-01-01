@@ -21,38 +21,178 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessengerAdsPartialAutomatedStepList: Hashable, Sendable, JSON.Coded {
-        public var fbleadForm: Meta.Graph.Indirect<Meta.Graph.LeadgenForm>?
-        public var firstStepId: String?
+    public struct Destination: Hashable, Sendable, JSON.Coded {
+        public var address: String?
+        public var applinks: Meta.Graph.CatalogItemAppLinks?
+        public var currency: String?
+        @Named("custom_label_0")
+        public var customLabel0: String?
+        @Named("custom_label_1")
+        public var customLabel1: String?
+        @Named("custom_label_2")
+        public var customLabel2: String?
+        @Named("custom_label_3")
+        public var customLabel3: String?
+        @Named("custom_label_4")
+        public var customLabel4: String?
+        @Named("custom_number_0")
+        public var customNumber0: Int64?
+        @Named("custom_number_1")
+        public var customNumber1: Int64?
+        @Named("custom_number_2")
+        public var customNumber2: Int64?
+        @Named("custom_number_3")
+        public var customNumber3: Int64?
+        @Named("custom_number_4")
+        public var customNumber4: Int64?
+        public var description: String?
+        public var destinationId: String?
         public var id: String?
-        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
-        public var privacyUrl: String?
-        public var reminderText: String?
-        public var stopQuestionMessage: String?
+        public var imageFetchStatus: Meta.Graph.Destination.ImageFetchStatus?
+        public var images: [String]?
+        public var name: String?
+        public var price: String?
+        public var priceChange: String?
+        public var sanitizedImages: [String]?
+        public var tags: [String]?
+        public var types: [String]?
+        public var unitPrice: JSON?
+        public var url: String?
+        public var visibility: Meta.Graph.Destination.Visibility?
 
         public init(
-            fbleadForm: Meta.Graph.Indirect<Meta.Graph.LeadgenForm>? = nil,
-            firstStepId: String? = nil,
+            address: String? = nil,
+            applinks: Meta.Graph.CatalogItemAppLinks? = nil,
+            currency: String? = nil,
+            customLabel0: String? = nil,
+            customLabel1: String? = nil,
+            customLabel2: String? = nil,
+            customLabel3: String? = nil,
+            customLabel4: String? = nil,
+            customNumber0: Int64? = nil,
+            customNumber1: Int64? = nil,
+            customNumber2: Int64? = nil,
+            customNumber3: Int64? = nil,
+            customNumber4: Int64? = nil,
+            description: String? = nil,
+            destinationId: String? = nil,
             id: String? = nil,
-            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
-            privacyUrl: String? = nil,
-            reminderText: String? = nil,
-            stopQuestionMessage: String? = nil
+            imageFetchStatus: Meta.Graph.Destination.ImageFetchStatus? = nil,
+            images: [String]? = nil,
+            name: String? = nil,
+            price: String? = nil,
+            priceChange: String? = nil,
+            sanitizedImages: [String]? = nil,
+            tags: [String]? = nil,
+            types: [String]? = nil,
+            unitPrice: JSON? = nil,
+            url: String? = nil,
+            visibility: Meta.Graph.Destination.Visibility? = nil
         ) {
-            self.fbleadForm = fbleadForm
-            self.firstStepId = firstStepId
+            self.address = address
+            self.applinks = applinks
+            self.currency = currency
+            self.customLabel0 = customLabel0
+            self.customLabel1 = customLabel1
+            self.customLabel2 = customLabel2
+            self.customLabel3 = customLabel3
+            self.customLabel4 = customLabel4
+            self.customNumber0 = customNumber0
+            self.customNumber1 = customNumber1
+            self.customNumber2 = customNumber2
+            self.customNumber3 = customNumber3
+            self.customNumber4 = customNumber4
+            self.description = description
+            self.destinationId = destinationId
             self.id = id
-            self.page = page
-            self.privacyUrl = privacyUrl
-            self.reminderText = reminderText
-            self.stopQuestionMessage = stopQuestionMessage
+            self.imageFetchStatus = imageFetchStatus
+            self.images = images
+            self.name = name
+            self.price = price
+            self.priceChange = priceChange
+            self.sanitizedImages = sanitizedImages
+            self.tags = tags
+            self.types = types
+            self.unitPrice = unitPrice
+            self.url = url
+            self.visibility = visibility
         }
+    }
+}
+
+extension Meta.Graph.Destination.ImageFetchStatus {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "DIRECT_UPLOAD": .directUpload
+            case "FETCHED": .fetched
+            case "FETCH_FAILED": .fetchFailed
+            case "NO_STATUS": .noStatus
+            case "OUTDATED": .outdated
+            case "PARTIAL_FETCH": .partialFetch
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .directUpload: "DIRECT_UPLOAD"
+        case .fetched: "FETCHED"
+        case .fetchFailed: "FETCH_FAILED"
+        case .noStatus: "NO_STATUS"
+        case .outdated: "OUTDATED"
+        case .partialFetch: "PARTIAL_FETCH"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.Destination.Visibility {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "PUBLISHED": .published
+            case "STAGING": .staging
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .published: "PUBLISHED"
+        case .staging: "STAGING"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.Destination {
+    public enum ImageFetchStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case directUpload
+        case fetched
+        case fetchFailed
+        case noStatus
+        case outdated
+        case partialFetch
+        case other(String)
+    }
+}
+
+extension Meta.Graph.Destination {
+    public enum Visibility: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case published
+        case staging
+        case other(String)
     }
 }

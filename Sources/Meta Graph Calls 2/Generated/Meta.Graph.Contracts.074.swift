@@ -23,12 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
+extension Meta.Graph.Path {
+    public struct Custom: Sendable {
+        package let contract: MetaGraphContracts.API
+    }
+}
+
+extension Meta.Graph.Path {
+    public var custom: Meta.Graph.Path.Custom { .init(contract: contract) }
+}
+
 extension Meta.Graph.Path.Custom {
-    public struct Conversion: Sendable {
+    public struct Audience: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Custom {
-    public var conversion: Meta.Graph.Path.Custom.Conversion { .init(contract: contract) }
+    public var audience: Meta.Graph.Path.Custom.Audience { .init(contract: contract) }
 }

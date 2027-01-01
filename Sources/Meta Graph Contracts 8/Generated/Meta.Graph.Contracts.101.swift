@@ -21,63 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductFeed.Upload {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Errors: Errors.Interface, Sendable {
+    public struct PersonalAdsPersona: PersonalAdsPersona.Interface, Sendable {
         public protocol Interface {
-            var errors: MetaGraphContracts8.ProductFeed.Upload.Errors.Errors { get }
-            func get(productFeedUploadId: String, _ query: MetaGraphContracts8.ProductFeed.Upload.Errors.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(personalAdsPersonaId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PersonalAdsPersona
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Upload.Errors: HTTP.Interface {}
+extension MetaGraphContracts8.PersonalAdsPersona: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Upload.Errors.Get: HTTP.Operation {
+extension MetaGraphContracts8.PersonalAdsPersona.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedUploadId
-        "errors"
-        HTTP.Query.form(MetaGraphContracts8.ProductFeed.Upload.Errors.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Upload.Errors {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductFeed.Upload.Errors.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var errorPriority: MetaGraphContracts8.ProductFeed.Upload.Errors.Request.GetQuery.ErrorPriority?
-
-        public init(errorPriority: MetaGraphContracts8.ProductFeed.Upload.Errors.Request.GetQuery.ErrorPriority? = nil) {
-            self.errorPriority = errorPriority
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Upload.Errors.Request.GetQuery.ErrorPriority {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductFeed.Upload.Errors.Request.GetQuery {
-    public enum ErrorPriority: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case high = "HIGH"
-        case low = "LOW"
-        case medium = "MEDIUM"
+        \.personalAdsPersonaId
     }
 }

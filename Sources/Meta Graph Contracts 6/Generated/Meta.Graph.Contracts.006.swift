@@ -23,29 +23,16 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Flight {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VideosMetadata: VideosMetadata.Interface, Sendable {
+    public struct Assigned: Assigned.Interface, Sendable {
         public protocol Interface {
-            func get(flightId: String) async throws(Meta.Graph.Failure) -> JSON
+            var adAccounts: MetaGraphContracts6.Assigned.AdAccounts { get }
+            var productCatalogs: MetaGraphContracts6.Assigned.ProductCatalogs { get }
         }
     }
 }
 
-extension MetaGraphContracts6.Flight.VideosMetadata: HTTP.Interface {}
-
-extension MetaGraphContracts6.Flight.VideosMetadata.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.flightId
-        "videos_metadata"
-    }
-}
+extension MetaGraphContracts6.Assigned: HTTP.Interface {}

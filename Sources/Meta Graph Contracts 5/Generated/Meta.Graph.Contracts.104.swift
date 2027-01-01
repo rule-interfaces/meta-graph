@@ -21,31 +21,54 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Dynamic.Item.Display {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Bundle: Bundle.Interface, Sendable {
+    public struct ThreatPrivacyGroupsMember: ThreatPrivacyGroupsMember.Interface, Sendable {
         public protocol Interface {
-            var folder: MetaGraphContracts5.Dynamic.Item.Display.Bundle.Folder { get }
-            func get(dynamicItemDisplayBundleId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.DynamicItemDisplayBundle
+            func get(applicationId: String, _ query: MetaGraphContracts5.Application.ThreatPrivacyGroupsMember.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Dynamic.Item.Display.Bundle: HTTP.Interface {}
+extension MetaGraphContracts5.Application.ThreatPrivacyGroupsMember: HTTP.Interface {}
 
-extension MetaGraphContracts5.Dynamic.Item.Display.Bundle.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.ThreatPrivacyGroupsMember.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.dynamicItemDisplayBundleId
+        \.applicationId
+        "threat_privacy_groups_member"
+        HTTP.Query.form(MetaGraphContracts5.Application.ThreatPrivacyGroupsMember.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Application.ThreatPrivacyGroupsMember {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Application.ThreatPrivacyGroupsMember.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var description: String?
+        public var groupId: Int64?
+        public var name: String?
+
+        public init(description: String? = nil, groupId: Int64? = nil, name: String? = nil) {
+            self.description = description
+            self.groupId = groupId
+            self.name = name
+        }
     }
 }

@@ -21,69 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EventTicketTier: Hashable, Sendable, JSON.Coded {
-        public var currency: String?
-        public var description: String?
-        public var endSalesTime: String?
-        public var endShowTime: String?
-        public var feeSettings: String?
+    public struct CalibratorExistingRule: Hashable, Sendable, JSON.Coded {
+        @Named("7d_volume")
+        public var _7DVolume: Int64?
+        public var creationSource: String?
+        public var creationTime: String?
+        public var creator: String?
+        public var eventType: String?
         public var id: String?
-        public var maximumQuantity: Int64?
-        public var metadata: String?
-        public var minimumQuantity: Int64?
-        public var name: String?
-        public var price: Int64?
-        public var priority: Int64?
-        public var retailerId: String?
-        public var seatingMapImageUrl: String?
-        public var startSalesTime: String?
-        public var startShowTime: String?
+        public var rule: String?
+        public var ruleType: String?
+        public var sampleUrls: [String]?
         public var status: String?
-        public var totalQuantity: Int64?
+        public var transforms: [String]?
 
         public init(
-            currency: String? = nil,
-            description: String? = nil,
-            endSalesTime: String? = nil,
-            endShowTime: String? = nil,
-            feeSettings: String? = nil,
+            _7DVolume: Int64? = nil,
+            creationSource: String? = nil,
+            creationTime: String? = nil,
+            creator: String? = nil,
+            eventType: String? = nil,
             id: String? = nil,
-            maximumQuantity: Int64? = nil,
-            metadata: String? = nil,
-            minimumQuantity: Int64? = nil,
-            name: String? = nil,
-            price: Int64? = nil,
-            priority: Int64? = nil,
-            retailerId: String? = nil,
-            seatingMapImageUrl: String? = nil,
-            startSalesTime: String? = nil,
-            startShowTime: String? = nil,
+            rule: String? = nil,
+            ruleType: String? = nil,
+            sampleUrls: [String]? = nil,
             status: String? = nil,
-            totalQuantity: Int64? = nil
+            transforms: [String]? = nil
         ) {
-            self.currency = currency
-            self.description = description
-            self.endSalesTime = endSalesTime
-            self.endShowTime = endShowTime
-            self.feeSettings = feeSettings
+            self._7DVolume = _7DVolume
+            self.creationSource = creationSource
+            self.creationTime = creationTime
+            self.creator = creator
+            self.eventType = eventType
             self.id = id
-            self.maximumQuantity = maximumQuantity
-            self.metadata = metadata
-            self.minimumQuantity = minimumQuantity
-            self.name = name
-            self.price = price
-            self.priority = priority
-            self.retailerId = retailerId
-            self.seatingMapImageUrl = seatingMapImageUrl
-            self.startSalesTime = startSalesTime
-            self.startShowTime = startShowTime
+            self.rule = rule
+            self.ruleType = ruleType
+            self.sampleUrls = sampleUrls
             self.status = status
-            self.totalQuantity = totalQuantity
+            self.transforms = transforms
         }
     }
 }

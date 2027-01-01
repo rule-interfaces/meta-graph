@@ -21,31 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct InsightsAsyncExportRun: InsightsAsyncExportRun.Interface, Sendable {
+    public struct SelfCertifiedWhatsappBusinessSubmissions: SelfCertifiedWhatsappBusinessSubmissions.Interface, Sendable {
         public protocol Interface {
-            func get(pageInsightsAsyncExportRunId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PageInsightsAsyncExportRun
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.SelfCertifiedWhatsappBusinessSubmissions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.InsightsAsyncExportRun: HTTP.Interface {}
+extension MetaGraphContracts3.Business.SelfCertifiedWhatsappBusinessSubmissions: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.InsightsAsyncExportRun.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.SelfCertifiedWhatsappBusinessSubmissions.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageInsightsAsyncExportRunId
+        \.businessId
+        "self_certified_whatsapp_business_submissions"
+        HTTP.Query.form(MetaGraphContracts3.Business.SelfCertifiedWhatsappBusinessSubmissions.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.SelfCertifiedWhatsappBusinessSubmissions {
+    public enum Request {}
+}
+
+extension MetaGraphContracts3.Business.SelfCertifiedWhatsappBusinessSubmissions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var endBusinessId: String?
+
+        public init(endBusinessId: String? = nil) {
+            self.endBusinessId = endBusinessId
+        }
     }
 }

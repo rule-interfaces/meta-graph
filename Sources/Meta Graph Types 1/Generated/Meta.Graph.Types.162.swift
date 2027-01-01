@@ -26,15 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeAdDisclaimer: Hashable, Sendable, JSON.Coded {
-        public var text: String?
-        public var title: String?
-        public var url: String?
+    public struct VideoTextQuestion: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var questionTargetId: String?
+        public var questionText: String?
+        public var status: String?
 
-        public init(text: String? = nil, title: String? = nil, url: String? = nil) {
-            self.text = text
-            self.title = title
-            self.url = url
+        public init(id: String? = nil, questionTargetId: String? = nil, questionText: String? = nil, status: String? = nil) {
+            self.id = id
+            self.questionTargetId = questionTargetId
+            self.questionText = questionText
+            self.status = status
         }
     }
 }

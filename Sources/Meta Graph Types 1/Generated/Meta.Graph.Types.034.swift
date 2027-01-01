@@ -26,61 +26,33 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AnalyticsSegment: Hashable, Sendable, JSON.Coded {
-        public var customAudienceIneligiblityReasons: [String]?
-        public var description: String?
-        public var estimatedCustomAudienceSize: Int64?
-        public var eventInfoRules: [JSON]?
-        public var eventRules: [JSON]?
-        public var filterSet: String?
-        public var hasDemographicRules: Bool?
-        public var id: String?
-        public var isAllUser: Bool?
-        public var isEligibleForPushCampaign: Bool?
-        public var isInternal: Bool?
-        public var name: String?
-        public var percentileRules: [JSON]?
-        public var timeLastSeen: Int64?
-        public var timeLastUpdated: Int64?
-        public var userPropertyRules: [JSON]?
-        public var webParamRules: [JSON]?
+    public struct AdsInsightsAccountPost: Hashable, Sendable, JSON.Coded {
+        public var reportRunId: String?
 
-        public init(
-            customAudienceIneligiblityReasons: [String]? = nil,
-            description: String? = nil,
-            estimatedCustomAudienceSize: Int64? = nil,
-            eventInfoRules: [JSON]? = nil,
-            eventRules: [JSON]? = nil,
-            filterSet: String? = nil,
-            hasDemographicRules: Bool? = nil,
-            id: String? = nil,
-            isAllUser: Bool? = nil,
-            isEligibleForPushCampaign: Bool? = nil,
-            isInternal: Bool? = nil,
-            name: String? = nil,
-            percentileRules: [JSON]? = nil,
-            timeLastSeen: Int64? = nil,
-            timeLastUpdated: Int64? = nil,
-            userPropertyRules: [JSON]? = nil,
-            webParamRules: [JSON]? = nil
-        ) {
-            self.customAudienceIneligiblityReasons = customAudienceIneligiblityReasons
-            self.description = description
-            self.estimatedCustomAudienceSize = estimatedCustomAudienceSize
-            self.eventInfoRules = eventInfoRules
-            self.eventRules = eventRules
-            self.filterSet = filterSet
-            self.hasDemographicRules = hasDemographicRules
-            self.id = id
-            self.isAllUser = isAllUser
-            self.isEligibleForPushCampaign = isEligibleForPushCampaign
-            self.isInternal = isInternal
-            self.name = name
-            self.percentileRules = percentileRules
-            self.timeLastSeen = timeLastSeen
-            self.timeLastUpdated = timeLastUpdated
-            self.userPropertyRules = userPropertyRules
-            self.webParamRules = webParamRules
+        public init(reportRunId: String? = nil) {
+            self.reportRunId = reportRunId
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdsInsightsAdgroupPost: Hashable, Sendable, JSON.Coded {
+        public var reportRunId: String?
+
+        public init(reportRunId: String? = nil) {
+            self.reportRunId = reportRunId
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdsInsightsCampaignGroupPost: Hashable, Sendable, JSON.Coded {
+        public var reportRunId: String?
+
+        public init(reportRunId: String? = nil) {
+            self.reportRunId = reportRunId
         }
     }
 }

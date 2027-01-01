@@ -21,62 +21,30 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct DataSources: DataSources.Interface, Sendable {
+    public struct JobOpening: JobOpening.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.DataSources.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(jobOpeningId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.JobOpening
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.DataSources: HTTP.Interface {}
+extension MetaGraphContracts8.JobOpening: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.DataSources.Get: HTTP.Operation {
+extension MetaGraphContracts8.JobOpening.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "data_sources"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.DataSources.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.DataSources {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.DataSources.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var ingestionSourceType: MetaGraphContracts8.ProductCatalog.DataSources.Request.GetQuery.IngestionSourceType?
-
-        public init(ingestionSourceType: MetaGraphContracts8.ProductCatalog.DataSources.Request.GetQuery.IngestionSourceType? = nil) {
-            self.ingestionSourceType = ingestionSourceType
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.DataSources.Request.GetQuery.IngestionSourceType {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductCatalog.DataSources.Request.GetQuery {
-    public enum IngestionSourceType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case all = "ALL"
-        case primary = "PRIMARY"
-        case supplementary = "SUPPLEMENTARY"
+        \.jobOpeningId
     }
 }

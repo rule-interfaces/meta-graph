@@ -26,15 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DynamicPriceConfigByDate: Hashable, Sendable, JSON.Coded {
-        public var checkinDate: String?
-        public var prices: String?
-        public var pricesPretty: [JSON]?
+    public struct CPASParentCatalogSettings: Hashable, Sendable, JSON.Coded {
+        public var attributionWindows: [String]?
+        public var defaultCurrency: String?
+        public var disableUseAsParentCatalog: Bool?
+        public var id: String?
 
-        public init(checkinDate: String? = nil, prices: String? = nil, pricesPretty: [JSON]? = nil) {
-            self.checkinDate = checkinDate
-            self.prices = prices
-            self.pricesPretty = pricesPretty
+        public init(attributionWindows: [String]? = nil, defaultCurrency: String? = nil, disableUseAsParentCatalog: Bool? = nil, id: String? = nil) {
+            self.attributionWindows = attributionWindows
+            self.defaultCurrency = defaultCurrency
+            self.disableUseAsParentCatalog = disableUseAsParentCatalog
+            self.id = id
         }
     }
 }

@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct SystemUsers: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.BusinessStep {
 extension Meta.Graph.Path.BusinessStep.SystemUsers {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.business.systemUsers.get(businessId: self.businessId) }
 
-    public func create(name: String, role: MetaGraphContracts2.Business.SystemUsers.Request.Create.Role? = nil, systemUserId: Int64? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.SystemUser {
-        try await self.contract.business.systemUsers.create(businessId: self.businessId, MetaGraphContracts2.Business.SystemUsers.Request.Create(name: name, role: role, systemUserId: systemUserId))
+    public func create(name: String, role: MetaGraphContracts3.Business.SystemUsers.Request.Create.Role? = nil, systemUserId: Int64? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.SystemUser {
+        try await self.contract.business.systemUsers.create(businessId: self.businessId, MetaGraphContracts3.Business.SystemUsers.Request.Create(name: name, role: role, systemUserId: systemUserId))
     }
 }

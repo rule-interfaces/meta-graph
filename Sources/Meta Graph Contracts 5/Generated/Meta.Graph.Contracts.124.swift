@@ -26,26 +26,37 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Event.Ticket {
+extension MetaGraphContracts5.Page {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Setting: Setting.Interface, Sendable {
+    public struct UserMessageThreadLabel: UserMessageThreadLabel.Interface, Sendable {
         public protocol Interface {
-            func get(eventTicketSettingId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.EventTicketSetting
+            var label: MetaGraphContracts5.Page.UserMessageThreadLabel.Label { get }
+            func get(pageUserMessageThreadLabelId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PageUserMessageThreadLabel
+            func delete(pageUserMessageThreadLabelId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Event.Ticket.Setting: HTTP.Interface {}
+extension MetaGraphContracts5.Page.UserMessageThreadLabel: HTTP.Interface {}
 
-extension MetaGraphContracts5.Event.Ticket.Setting.Get: HTTP.Operation {
+extension MetaGraphContracts5.Page.UserMessageThreadLabel.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.eventTicketSettingId
+        \.pageUserMessageThreadLabelId
+    }
+}
+
+extension MetaGraphContracts5.Page.UserMessageThreadLabel.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.pageUserMessageThreadLabelId
     }
 }

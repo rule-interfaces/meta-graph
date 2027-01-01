@@ -24,19 +24,21 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_5
 
-extension Meta.Graph.Path.Page.Post.PagePostExperiment {
-    public struct VideoInsights: Sendable {
+extension Meta.Graph.Path.Page.Post {
+    public struct PagePostExperiment: Sendable {
         package let contract: MetaGraphContracts.API
         package let pagePostExperimentId: String
     }
 }
 
-extension Meta.Graph.Path.Page.Post.PagePostExperiment {
-    public var videoInsights: Meta.Graph.Path.Page.Post.PagePostExperiment.VideoInsights { .init(contract: contract, pagePostExperimentId: pagePostExperimentId) }
+extension Meta.Graph.Path.Page.Post {
+    public func pagePostExperiment(_ pagePostExperimentId: String) -> Meta.Graph.Path.Page.Post.PagePostExperiment { .init(contract: contract, pagePostExperimentId: pagePostExperimentId) }
 }
 
-extension Meta.Graph.Path.Page.Post.PagePostExperiment.VideoInsights {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.experiment.videoInsights.get(pagePostExperimentId: self.pagePostExperimentId) }
+extension Meta.Graph.Path.Page.Post.PagePostExperiment {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PagePostExperiment { try await self.contract.page.post.experiment.get(pagePostExperimentId: self.pagePostExperimentId) }
+
+    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.experiment.delete(pagePostExperimentId: self.pagePostExperimentId) }
 }

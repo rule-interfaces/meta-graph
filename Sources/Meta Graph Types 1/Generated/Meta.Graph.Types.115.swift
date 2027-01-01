@@ -26,13 +26,31 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogItemsBatchPost: Hashable, Sendable, JSON.Coded {
-        public var handles: [String]?
-        public var validationStatus: [JSON]?
+    public struct ProductCatalogCategory: Hashable, Sendable, JSON.Coded {
+        public var criteriaValue: String?
+        public var description: String?
+        public var destinationUri: String?
+        public var imageUrl: String?
+        public var name: String?
+        public var numItems: Int64?
+        public var tokens: [[String: String]]?
 
-        public init(handles: [String]? = nil, validationStatus: [JSON]? = nil) {
-            self.handles = handles
-            self.validationStatus = validationStatus
+        public init(
+            criteriaValue: String? = nil,
+            description: String? = nil,
+            destinationUri: String? = nil,
+            imageUrl: String? = nil,
+            name: String? = nil,
+            numItems: Int64? = nil,
+            tokens: [[String: String]]? = nil
+        ) {
+            self.criteriaValue = criteriaValue
+            self.description = description
+            self.destinationUri = destinationUri
+            self.imageUrl = imageUrl
+            self.name = name
+            self.numItems = numItems
+            self.tokens = tokens
         }
     }
 }

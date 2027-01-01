@@ -26,13 +26,28 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FundingSourceDetailsCouponTiering: Hashable, Sendable, JSON.Coded {
-        public var couponTieringNew: JSON?
-        public var couponTieringReactivation: JSON?
+    public struct AdAssetFeedSpecVideo: Hashable, Sendable, JSON.Coded {
+        public var adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]?
+        public var captionIds: [String]?
+        public var thumbnailHash: String?
+        public var thumbnailUrl: String?
+        public var urlTags: String?
+        public var videoId: String?
 
-        public init(couponTieringNew: JSON? = nil, couponTieringReactivation: JSON? = nil) {
-            self.couponTieringNew = couponTieringNew
-            self.couponTieringReactivation = couponTieringReactivation
+        public init(
+            adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]? = nil,
+            captionIds: [String]? = nil,
+            thumbnailHash: String? = nil,
+            thumbnailUrl: String? = nil,
+            urlTags: String? = nil,
+            videoId: String? = nil
+        ) {
+            self.adlabels = adlabels
+            self.captionIds = captionIds
+            self.thumbnailHash = thumbnailHash
+            self.thumbnailUrl = thumbnailUrl
+            self.urlTags = urlTags
+            self.videoId = videoId
         }
     }
 }

@@ -21,22 +21,28 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCampaignFrequencyControlSpecsForm: Hashable, Sendable, Form.Coded {
-        public var event: String?
-        public var intervalDays: Int64?
-        public var maxFrequency: Int64?
-        public var type: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeTemplateURLSpec: Hashable, Sendable, JSON.Coded {
+        public var android: JSON?
+        public var config: JSON?
+        public var ios: JSON?
+        public var ipad: JSON?
+        public var iphone: JSON?
+        public var web: JSON?
+        public var windowsPhone: JSON?
 
-        public init(event: String? = nil, intervalDays: Int64? = nil, maxFrequency: Int64? = nil, type: String? = nil) {
-            self.event = event
-            self.intervalDays = intervalDays
-            self.maxFrequency = maxFrequency
-            self.type = type
+        public init(android: JSON? = nil, config: JSON? = nil, ios: JSON? = nil, ipad: JSON? = nil, iphone: JSON? = nil, web: JSON? = nil, windowsPhone: JSON? = nil) {
+            self.android = android
+            self.config = config
+            self.ios = ios
+            self.ipad = ipad
+            self.iphone = iphone
+            self.web = web
+            self.windowsPhone = windowsPhone
         }
     }
 }

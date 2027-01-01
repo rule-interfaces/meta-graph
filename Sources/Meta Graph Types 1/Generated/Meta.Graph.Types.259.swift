@@ -26,37 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HasLeadAccess: Hashable, Sendable, JSON.Coded {
-        public var appHasLeadsPermission: Bool?
-        public var canAccessLead: Bool?
-        public var enabledLeadAccessManager: Bool?
-        public var failureReason: String?
-        public var failureResolution: String?
-        public var isPageAdmin: Bool?
-        public var pageId: String?
-        public var userHasLeadsPermission: Bool?
-        public var userId: String?
+    public struct TargetingGeoLocationZip: Hashable, Sendable, JSON.Coded {
+        public var country: String?
+        public var key: String?
+        public var name: String?
+        public var primaryCityId: Int64?
+        public var regionId: Int64?
 
-        public init(
-            appHasLeadsPermission: Bool? = nil,
-            canAccessLead: Bool? = nil,
-            enabledLeadAccessManager: Bool? = nil,
-            failureReason: String? = nil,
-            failureResolution: String? = nil,
-            isPageAdmin: Bool? = nil,
-            pageId: String? = nil,
-            userHasLeadsPermission: Bool? = nil,
-            userId: String? = nil
-        ) {
-            self.appHasLeadsPermission = appHasLeadsPermission
-            self.canAccessLead = canAccessLead
-            self.enabledLeadAccessManager = enabledLeadAccessManager
-            self.failureReason = failureReason
-            self.failureResolution = failureResolution
-            self.isPageAdmin = isPageAdmin
-            self.pageId = pageId
-            self.userHasLeadsPermission = userHasLeadsPermission
-            self.userId = userId
+        public init(country: String? = nil, key: String? = nil, name: String? = nil, primaryCityId: Int64? = nil, regionId: Int64? = nil) {
+            self.country = country
+            self.key = key
+            self.name = name
+            self.primaryCityId = primaryCityId
+            self.regionId = regionId
         }
     }
 }

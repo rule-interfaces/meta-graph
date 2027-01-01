@@ -33,7 +33,6 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts1.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -155,7 +154,7 @@ extension MetaGraphContracts1.Ad.Account.Advideos.Request {
         public var frontZRotation: Double?
         public var funFactPromptId: String?
         public var funFactToasteeId: Int64?
-        public var guide: [[Int64]]?
+        public var guide: Meta.Graph.Encoded<[[Int64]]>?
         public var guideEnabled: Bool?
         public var initialHeading: Int64?
         public var initialPitch: Int64?
@@ -228,7 +227,7 @@ extension MetaGraphContracts1.Ad.Account.Advideos.Request {
             frontZRotation: Double? = nil,
             funFactPromptId: String? = nil,
             funFactToasteeId: Int64? = nil,
-            guide: [[Int64]]? = nil,
+            guide: Meta.Graph.Encoded<[[Int64]]>? = nil,
             guideEnabled: Bool? = nil,
             initialHeading: Int64? = nil,
             initialPitch: Int64? = nil,
@@ -753,7 +752,9 @@ extension MetaGraphContracts1.Ad.Account.Advideos.Request.Create {
         return parts
     }
 
-    public static var contentTypes: [String: String] { ["edit_description_spec": "application/json", "selected_audio_spec": "application/json", "slideshow_spec": "application/json"] }
+    public static var contentTypes: [String: String] {
+        ["edit_description_spec": "application/json", "guide": "application/json", "selected_audio_spec": "application/json", "slideshow_spec": "application/json"]
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.Advideos.Request.Create {
@@ -786,7 +787,7 @@ extension MetaGraphContracts1.Ad.Account.Advideos.Request.Create {
         public var frontZRotation: Double?
         public var funFactPromptId: String?
         public var funFactToasteeId: Int64?
-        public var guide: [[Int64]]?
+        public var guide: Meta.Graph.Encoded<[[Int64]]>?
         public var guideEnabled: Bool?
         public var initialHeading: Int64?
         public var initialPitch: Int64?
@@ -856,7 +857,7 @@ extension MetaGraphContracts1.Ad.Account.Advideos.Request.Create {
             frontZRotation: Double? = nil,
             funFactPromptId: String? = nil,
             funFactToasteeId: Int64? = nil,
-            guide: [[Int64]]? = nil,
+            guide: Meta.Graph.Encoded<[[Int64]]>? = nil,
             guideEnabled: Bool? = nil,
             initialHeading: Int64? = nil,
             initialPitch: Int64? = nil,

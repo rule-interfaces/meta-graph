@@ -21,74 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts7.Live.Video {
+extension MetaGraphContracts7.Group {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Polls: Polls.Interface, Sendable {
+    public struct Groups: Groups.Interface, Sendable {
         public protocol Interface {
-            func get(liveVideoId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(liveVideoId: String, _ request: MetaGraphContracts7.Live.Video.Polls.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.VideoPoll
+            func get(groupId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Live.Video.Polls: HTTP.Interface {}
+extension MetaGraphContracts7.Group.Groups: HTTP.Interface {}
 
-extension MetaGraphContracts7.Live.Video.Polls.Get: HTTP.Operation {
+extension MetaGraphContracts7.Group.Groups.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.liveVideoId
-        "polls"
-    }
-}
-
-extension MetaGraphContracts7.Live.Video.Polls.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.liveVideoId
-        "polls"
-        HTTP.Body.form(MetaGraphContracts7.Live.Video.Polls.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts7.Live.Video.Polls {
-    public enum Request {}
-}
-
-extension MetaGraphContracts7.Live.Video.Polls.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var options: [String]
-        public var question: String
-        public var closeAfterVoting: Bool?
-        public var correctOption: Int64?
-        public var defaultOpen: Bool?
-        public var showGradient: Bool?
-        public var showResults: Bool?
-
-        public init(options: [String], question: String, closeAfterVoting: Bool? = nil, correctOption: Int64? = nil, defaultOpen: Bool? = nil, showGradient: Bool? = nil, showResults: Bool? = nil) {
-            self.options = options
-            self.question = question
-            self.closeAfterVoting = closeAfterVoting
-            self.correctOption = correctOption
-            self.defaultOpen = defaultOpen
-            self.showGradient = showGradient
-            self.showResults = showResults
-        }
+        \.groupId
+        "groups"
     }
 }

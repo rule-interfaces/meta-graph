@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_10
+public import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct GroupAnalytics: Sendable {
@@ -39,14 +40,14 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.GroupAnalytics {
     public func get(
         end: String,
-        groupIds: [String],
+        groupIds: JSON.Text<[String]>,
         start: String,
         granularity: String? = nil,
-        metricTypes: [MetaGraphContracts10.Whats.App.Business.Account.GroupAnalytics.Request.GetQuery.MetricTypes]? = nil
+        metricTypes: JSON.Text<[MetaGraphContracts11.Whats.App.Business.Account.GroupAnalytics.Request.GetQuery.MetricTypes]>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.groupAnalytics.get(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.GroupAnalytics.Request.GetQuery(end: end, groupIds: groupIds, start: start, granularity: granularity, metricTypes: metricTypes)
+            MetaGraphContracts11.Whats.App.Business.Account.GroupAnalytics.Request.GetQuery(end: end, groupIds: groupIds, start: start, granularity: granularity, metricTypes: metricTypes)
         )
     }
 }

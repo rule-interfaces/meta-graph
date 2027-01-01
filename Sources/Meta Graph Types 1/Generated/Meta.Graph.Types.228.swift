@@ -26,44 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdRuleExecutionOptions: Hashable, Sendable, JSON.Coded {
-        public var field: String?
-        public var `operator`: Meta.Graph.AdRuleExecutionOptions.Operator?
-        public var value: JSON?
+    public struct BusinessPartnerPremiumOptions: Hashable, Sendable, JSON.Coded {
+        public var enableBasketInsight: Bool?
+        public var enableExtendedAudienceRetargeting: Bool?
+        public var retailerCustomAudienceConfig: JSON?
 
-        public init(field: String? = nil, operator: Meta.Graph.AdRuleExecutionOptions.Operator? = nil, value: JSON? = nil) {
-            self.field = field
-            self.`operator` = `operator`
-            self.value = value
+        public init(enableBasketInsight: Bool? = nil, enableExtendedAudienceRetargeting: Bool? = nil, retailerCustomAudienceConfig: JSON? = nil) {
+            self.enableBasketInsight = enableBasketInsight
+            self.enableExtendedAudienceRetargeting = enableExtendedAudienceRetargeting
+            self.retailerCustomAudienceConfig = retailerCustomAudienceConfig
         }
-    }
-}
-
-extension Meta.Graph.AdRuleExecutionOptions.Operator {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "EQUAL": .equal
-            case "IN": .`in`
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .equal: "EQUAL"
-        case .`in`: "IN"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Meta.Graph.AdRuleExecutionOptions {
-    public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case equal
-        case `in`
-        case other(String)
     }
 }

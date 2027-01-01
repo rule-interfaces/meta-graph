@@ -21,31 +21,66 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9.ProductItem {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Offer: Offer.Interface, Sendable {
+    public struct CreatorAssetCreatives: CreatorAssetCreatives.Interface, Sendable {
         public protocol Interface {
-            func get(productItemOfferId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductItemOffer
+            func get(productCatalogId: String, _ query: MetaGraphContracts9.ProductCatalog.CreatorAssetCreatives.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductItem.Offer: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.CreatorAssetCreatives: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductItem.Offer.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.CreatorAssetCreatives.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productItemOfferId
+        \.productCatalogId
+        "creator_asset_creatives"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.CreatorAssetCreatives.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.CreatorAssetCreatives {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductCatalog.CreatorAssetCreatives.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var moderationStatus: MetaGraphContracts9.ProductCatalog.CreatorAssetCreatives.Request.GetQuery.ModerationStatus?
+
+        public init(moderationStatus: MetaGraphContracts9.ProductCatalog.CreatorAssetCreatives.Request.GetQuery.ModerationStatus? = nil) {
+            self.moderationStatus = moderationStatus
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.CreatorAssetCreatives.Request.GetQuery.ModerationStatus {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductCatalog.CreatorAssetCreatives.Request.GetQuery {
+    public enum ModerationStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case archived = "ARCHIVED"
+        case eligible = "ELIGIBLE"
+        case expired = "EXPIRED"
+        case ineligible = "INELIGIBLE"
+        case inReview = "IN_REVIEW"
+        case paused = "PAUSED"
+        case unknown = "UNKNOWN"
     }
 }

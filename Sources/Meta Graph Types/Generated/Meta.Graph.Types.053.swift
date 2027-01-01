@@ -24,90 +24,23 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExtendedCreditApplication: Hashable, Sendable, JSON.Coded {
-        public var billingCountry: String?
-        public var city: String?
-        public var cnpj: String?
-        public var country: String?
-        public var displayCurrency: String?
-        public var dunsNumber: String?
+    public struct BusinessOwnedObjectOnBehalfOfRequest: Hashable, Sendable, JSON.Coded {
+        public var businessOwnedObject: String?
         public var id: String?
-        public var invoiceEmailAddress: String?
-        public var isUmi: Bool?
-        public var legalEntityName: String?
-        public var originalOnlineLimit: Meta.Graph.CurrencyAmount?
-        public var phoneNumber: String?
-        public var postalCode: String?
-        public var productTypes: [String]?
-        public var proposedCreditLimit: Meta.Graph.CurrencyAmount?
-        public var registrationNumber: String?
-        public var runId: String?
-        public var state: String?
+        public var receivingBusiness: Meta.Graph.Business?
+        public var requestingBusiness: Meta.Graph.Business?
         public var status: String?
-        public var street1: String?
-        public var street2: String?
-        public var submitter: Meta.Graph.User?
-        public var taxExemptStatus: String?
-        public var taxId: String?
-        public var terms: String?
 
         @inline(never)
-        public init(
-            billingCountry: String? = nil,
-            city: String? = nil,
-            cnpj: String? = nil,
-            country: String? = nil,
-            displayCurrency: String? = nil,
-            dunsNumber: String? = nil,
-            id: String? = nil,
-            invoiceEmailAddress: String? = nil,
-            isUmi: Bool? = nil,
-            legalEntityName: String? = nil,
-            originalOnlineLimit: Meta.Graph.CurrencyAmount? = nil,
-            phoneNumber: String? = nil,
-            postalCode: String? = nil,
-            productTypes: [String]? = nil,
-            proposedCreditLimit: Meta.Graph.CurrencyAmount? = nil,
-            registrationNumber: String? = nil,
-            runId: String? = nil,
-            state: String? = nil,
-            status: String? = nil,
-            street1: String? = nil,
-            street2: String? = nil,
-            submitter: Meta.Graph.User? = nil,
-            taxExemptStatus: String? = nil,
-            taxId: String? = nil,
-            terms: String? = nil
-        ) {
-            self.billingCountry = billingCountry
-            self.city = city
-            self.cnpj = cnpj
-            self.country = country
-            self.displayCurrency = displayCurrency
-            self.dunsNumber = dunsNumber
+        public init(businessOwnedObject: String? = nil, id: String? = nil, receivingBusiness: Meta.Graph.Business? = nil, requestingBusiness: Meta.Graph.Business? = nil, status: String? = nil) {
+            self.businessOwnedObject = businessOwnedObject
             self.id = id
-            self.invoiceEmailAddress = invoiceEmailAddress
-            self.isUmi = isUmi
-            self.legalEntityName = legalEntityName
-            self.originalOnlineLimit = originalOnlineLimit
-            self.phoneNumber = phoneNumber
-            self.postalCode = postalCode
-            self.productTypes = productTypes
-            self.proposedCreditLimit = proposedCreditLimit
-            self.registrationNumber = registrationNumber
-            self.runId = runId
-            self.state = state
+            self.receivingBusiness = receivingBusiness
+            self.requestingBusiness = requestingBusiness
             self.status = status
-            self.street1 = street1
-            self.street2 = street2
-            self.submitter = submitter
-            self.taxExemptStatus = taxExemptStatus
-            self.taxId = taxId
-            self.terms = terms
         }
     }
 }

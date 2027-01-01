@@ -26,31 +26,24 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CPASAdCreationTemplate: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        public var id: String?
-        public var isUnusedTemplate: Bool?
-        public var name: String?
-        public var optimizationGoal: String?
-        public var targetingType: String?
-        public var templateType: String?
+    public struct Permission: Hashable, Sendable, JSON.Coded {
+        public var permission: String?
+        public var status: String?
 
-        public init(
-            description: String? = nil,
-            id: String? = nil,
-            isUnusedTemplate: Bool? = nil,
-            name: String? = nil,
-            optimizationGoal: String? = nil,
-            targetingType: String? = nil,
-            templateType: String? = nil
-        ) {
-            self.description = description
-            self.id = id
-            self.isUnusedTemplate = isUnusedTemplate
-            self.name = name
-            self.optimizationGoal = optimizationGoal
-            self.targetingType = targetingType
-            self.templateType = templateType
+        public init(permission: String? = nil, status: String? = nil) {
+            self.permission = permission
+            self.status = status
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ArticlesAndPublicationsItemDelete: Hashable, Sendable, JSON.Coded {
+        public var success: Bool?
+
+        public init(success: Bool? = nil) {
+            self.success = success
         }
     }
 }

@@ -23,8 +23,8 @@
 
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Agencies: Sendable {
@@ -40,7 +40,10 @@ extension Meta.Graph.Path.Ad.AdAccount {
 extension Meta.Graph.Path.Ad.AdAccount.Agencies {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ad.account.agencies.get(adAccountId: self.adAccountId) }
 
-    public func create(business: String, permittedTasks: [MetaGraphContracts1.Ad.Account.Agencies.Request.Create.PermittedTasks]? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
+    public func create(
+        business: String,
+        permittedTasks: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Agencies.Request.Create.PermittedTasks]>? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
         try await self.contract.ad.account.agencies.create(adAccountId: self.adAccountId, MetaGraphContracts1.Ad.Account.Agencies.Request.Create(business: business, permittedTasks: permittedTasks))
     }
 

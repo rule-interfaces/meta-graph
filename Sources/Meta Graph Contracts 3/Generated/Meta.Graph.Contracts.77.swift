@@ -32,110 +32,62 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct WelcomeMessageFlows: WelcomeMessageFlows.Interface, Sendable {
+    public struct ReceivedAudienceSharingRequests: ReceivedAudienceSharingRequests.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.WelcomeMessageFlows.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.WelcomeMessageFlows.Request.Create) async throws(Meta.Graph.Failure) -> JSON
-            func delete(pageId: String, _ query: MetaGraphContracts3.Page.WelcomeMessageFlows.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.ReceivedAudienceSharingRequests.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.WelcomeMessageFlows: HTTP.Interface {}
+extension MetaGraphContracts3.Business.ReceivedAudienceSharingRequests: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.WelcomeMessageFlows.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.ReceivedAudienceSharingRequests.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "welcome_message_flows"
-        HTTP.Query.form(MetaGraphContracts3.Page.WelcomeMessageFlows.Request.GetQuery.self)
+        \.businessId
+        "received_audience_sharing_requests"
+        HTTP.Query.form(MetaGraphContracts3.Business.ReceivedAudienceSharingRequests.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.WelcomeMessageFlows.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.pageId
-        "welcome_message_flows"
-        HTTP.Body.form(MetaGraphContracts3.Page.WelcomeMessageFlows.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts3.Page.WelcomeMessageFlows.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.pageId
-        "welcome_message_flows"
-        HTTP.Query.form(MetaGraphContracts3.Page.WelcomeMessageFlows.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts3.Page.WelcomeMessageFlows {
+extension MetaGraphContracts3.Business.ReceivedAudienceSharingRequests {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.WelcomeMessageFlows.Request {
+extension MetaGraphContracts3.Business.ReceivedAudienceSharingRequests.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var appId: String?
-        public var flowId: String?
+        public var initiatorId: String?
+        public var requestStatus: MetaGraphContracts3.Business.ReceivedAudienceSharingRequests.Request.GetQuery.RequestStatus?
 
-        public init(appId: String? = nil, flowId: String? = nil) {
-            self.appId = appId
-            self.flowId = flowId
+        public init(initiatorId: String? = nil, requestStatus: MetaGraphContracts3.Business.ReceivedAudienceSharingRequests.Request.GetQuery.RequestStatus? = nil) {
+            self.initiatorId = initiatorId
+            self.requestStatus = requestStatus
         }
     }
 }
 
-extension MetaGraphContracts3.Page.WelcomeMessageFlows.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var eligiblePlatforms: [MetaGraphContracts3.Page.WelcomeMessageFlows.Request.Create.EligiblePlatforms]?
-        public var flowId: String?
-        public var name: String?
-        public var welcomeMessageFlow: [[String: String]]?
-
-        public init(
-            eligiblePlatforms: [MetaGraphContracts3.Page.WelcomeMessageFlows.Request.Create.EligiblePlatforms]? = nil,
-            flowId: String? = nil,
-            name: String? = nil,
-            welcomeMessageFlow: [[String: String]]? = nil
-        ) {
-            self.eligiblePlatforms = eligiblePlatforms
-            self.flowId = flowId
-            self.name = name
-            self.welcomeMessageFlow = welcomeMessageFlow
-        }
-    }
-}
-
-extension MetaGraphContracts3.Page.WelcomeMessageFlows.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var flowId: String
-
-        public init(flowId: String) {
-            self.flowId = flowId
-        }
-    }
-}
-
-extension MetaGraphContracts3.Page.WelcomeMessageFlows.Request.Create.EligiblePlatforms {
+extension MetaGraphContracts3.Business.ReceivedAudienceSharingRequests.Request.GetQuery.RequestStatus {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts3.Page.WelcomeMessageFlows.Request.Create {
-    public enum EligiblePlatforms: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case instagram = "INSTAGRAM"
-        case messenger = "MESSENGER"
-        case whatsapp = "WHATSAPP"
+extension MetaGraphContracts3.Business.ReceivedAudienceSharingRequests.Request.GetQuery {
+    public enum RequestStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case approve = "APPROVE"
+        case canceled = "CANCELED"
+        case decline = "DECLINE"
+        case expired = "EXPIRED"
+        case inProgress = "IN_PROGRESS"
+        case mmaDirectAssetsApproved = "MMA_DIRECT_ASSETS_APPROVED"
+        case mmaDirectAssetsDeclined = "MMA_DIRECT_ASSETS_DECLINED"
+        case mmaDirectAssetsExpired = "MMA_DIRECT_ASSETS_EXPIRED"
+        case mmaDirectAssetsPending = "MMA_DIRECT_ASSETS_PENDING"
+        case pending = "PENDING"
+        case pendingEmailVerification = "PENDING_EMAIL_VERIFICATION"
+        case pendingIntegrityReview = "PENDING_INTEGRITY_REVIEW"
     }
 }

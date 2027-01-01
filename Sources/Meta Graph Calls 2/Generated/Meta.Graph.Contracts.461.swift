@@ -22,16 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_9
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path.ProductFeed.Upload {
-    public struct ProductFeedUploadErrors: Sendable {
+extension Meta.Graph.Path.ProductFeed.Upload.Error {
+    public struct ProductFeedUploadErrorSample: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productFeedUploadErrorsId: String
+        package let productFeedUploadErrorSampleId: String
     }
 }
 
-extension Meta.Graph.Path.ProductFeed.Upload {
-    public func productFeedUploadErrors(_ productFeedUploadErrorsId: String) -> Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadErrors {
-        .init(contract: contract, productFeedUploadErrorsId: productFeedUploadErrorsId)
+extension Meta.Graph.Path.ProductFeed.Upload.Error {
+    public func productFeedUploadErrorSample(_ productFeedUploadErrorSampleId: String) -> Meta.Graph.Path.ProductFeed.Upload.Error.ProductFeedUploadErrorSample {
+        .init(contract: contract, productFeedUploadErrorSampleId: productFeedUploadErrorSampleId)
+    }
+}
+
+extension Meta.Graph.Path.ProductFeed.Upload.Error.ProductFeedUploadErrorSample {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedUploadErrorSample {
+        try await self.contract.productFeed.upload.error.sample.get(productFeedUploadErrorSampleId: self.productFeedUploadErrorSampleId)
     }
 }

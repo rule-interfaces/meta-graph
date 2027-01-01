@@ -26,15 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExternalEventSource: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var name: String?
-        public var sourceType: String?
+    public struct TargetingProductAudienceSpec: Hashable, Sendable, JSON.Coded {
+        public var exclusions: [Meta.Graph.TargetingProductAudienceSubSpec]?
+        public var inclusions: [Meta.Graph.TargetingProductAudienceSubSpec]?
+        public var productSetId: String?
 
-        public init(id: String? = nil, name: String? = nil, sourceType: String? = nil) {
-            self.id = id
-            self.name = name
-            self.sourceType = sourceType
+        public init(exclusions: [Meta.Graph.TargetingProductAudienceSubSpec]? = nil, inclusions: [Meta.Graph.TargetingProductAudienceSubSpec]? = nil, productSetId: String? = nil) {
+            self.exclusions = exclusions
+            self.inclusions = inclusions
+            self.productSetId = productSetId
         }
     }
 }

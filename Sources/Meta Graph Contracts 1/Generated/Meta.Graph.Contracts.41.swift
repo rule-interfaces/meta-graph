@@ -23,6 +23,7 @@
 
 import Coder_Macros
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -76,11 +77,11 @@ extension MetaGraphContracts1.Ad.Account.Customaudiences.Request {
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var businessId: String?
         public var fetchPrimaryAudience: Bool?
-        public var fields: [String]?
-        public var filtering: [[String: String]]?
+        public var fields: Meta.Graph.Joined<String>?
+        public var filtering: JSON.Text<[JSON]>?
         public var pixelId: String?
 
-        public init(businessId: String? = nil, fetchPrimaryAudience: Bool? = nil, fields: [String]? = nil, filtering: [[String: String]]? = nil, pixelId: String? = nil) {
+        public init(businessId: String? = nil, fetchPrimaryAudience: Bool? = nil, fields: Meta.Graph.Joined<String>? = nil, filtering: JSON.Text<[JSON]>? = nil, pixelId: String? = nil) {
             self.businessId = businessId
             self.fetchPrimaryAudience = fetchPrimaryAudience
             self.fields = fields
@@ -93,29 +94,29 @@ extension MetaGraphContracts1.Ad.Account.Customaudiences.Request {
 extension MetaGraphContracts1.Ad.Account.Customaudiences.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var allowedDomains: [String]?
+        public var allowedDomains: Meta.Graph.Encoded<[String]>?
         public var associatedAudienceId: Int64?
-        public var audienceLabels: [MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.AudienceLabels]?
+        public var audienceLabels: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.AudienceLabels]>?
         public var claimObjective: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.ClaimObjective?
         public var contentType: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.ContentType?
         public var countries: String?
-        public var creationParams: [String: String]?
+        public var creationParams: Meta.Graph.Encoded<JSON>?
         public var customerFileSource: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.CustomerFileSource?
         public var datasetId: String?
         public var description: String?
         public var enableFetchOrCreate: Bool?
         public var eventSourceGroup: String?
-        public var eventSources: [[String: String]]?
-        public var exclusions: [[String: String]]?
+        public var eventSources: Meta.Graph.Encoded<[JSON]>?
+        public var exclusions: Meta.Graph.Encoded<[JSON]>?
         public var facebookPageId: String?
         @Named("inclusionOperator")
         public var inclusionOperator: String?
-        public var inclusions: [[String: String]]?
+        public var inclusions: Meta.Graph.Encoded<[JSON]>?
         public var isSnapshot: Bool?
         public var isValueBased: Bool?
-        public var listOfAccounts: [Int64]?
+        public var listOfAccounts: Meta.Graph.Encoded<[Int64]>?
         public var lookalikeSpec: String?
-        public var marketingMessageChannels: [String: String]?
+        public var marketingMessageChannels: Meta.Graph.Encoded<JSON>?
         public var name: String?
         public var optOutLink: String?
         public var originAudienceId: String?
@@ -129,37 +130,37 @@ extension MetaGraphContracts1.Ad.Account.Customaudiences.Request {
         public var revSharePolicyId: Int64?
         public var rule: String?
         public var ruleAggregation: String?
-        public var subscriptionInfo: [MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.SubscriptionInfo]?
+        public var subscriptionInfo: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.SubscriptionInfo]>?
         public var subtype: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.Subtype?
         public var usageRestriction: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.UsageRestriction?
-        public var useForProducts: [MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.UseForProducts]?
+        public var useForProducts: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.UseForProducts]>?
         public var useInCampaigns: Bool?
-        public var videoGroupIds: [String]?
+        public var videoGroupIds: Meta.Graph.Encoded<[String]>?
         public var whatsAppBusinessPhoneNumberId: String?
 
         public init(
-            allowedDomains: [String]? = nil,
+            allowedDomains: Meta.Graph.Encoded<[String]>? = nil,
             associatedAudienceId: Int64? = nil,
-            audienceLabels: [MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.AudienceLabels]? = nil,
+            audienceLabels: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.AudienceLabels]>? = nil,
             claimObjective: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.ClaimObjective? = nil,
             contentType: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.ContentType? = nil,
             countries: String? = nil,
-            creationParams: [String: String]? = nil,
+            creationParams: Meta.Graph.Encoded<JSON>? = nil,
             customerFileSource: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.CustomerFileSource? = nil,
             datasetId: String? = nil,
             description: String? = nil,
             enableFetchOrCreate: Bool? = nil,
             eventSourceGroup: String? = nil,
-            eventSources: [[String: String]]? = nil,
-            exclusions: [[String: String]]? = nil,
+            eventSources: Meta.Graph.Encoded<[JSON]>? = nil,
+            exclusions: Meta.Graph.Encoded<[JSON]>? = nil,
             facebookPageId: String? = nil,
             inclusionOperator: String? = nil,
-            inclusions: [[String: String]]? = nil,
+            inclusions: Meta.Graph.Encoded<[JSON]>? = nil,
             isSnapshot: Bool? = nil,
             isValueBased: Bool? = nil,
-            listOfAccounts: [Int64]? = nil,
+            listOfAccounts: Meta.Graph.Encoded<[Int64]>? = nil,
             lookalikeSpec: String? = nil,
-            marketingMessageChannels: [String: String]? = nil,
+            marketingMessageChannels: Meta.Graph.Encoded<JSON>? = nil,
             name: String? = nil,
             optOutLink: String? = nil,
             originAudienceId: String? = nil,
@@ -173,12 +174,12 @@ extension MetaGraphContracts1.Ad.Account.Customaudiences.Request {
             revSharePolicyId: Int64? = nil,
             rule: String? = nil,
             ruleAggregation: String? = nil,
-            subscriptionInfo: [MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.SubscriptionInfo]? = nil,
+            subscriptionInfo: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.SubscriptionInfo]>? = nil,
             subtype: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.Subtype? = nil,
             usageRestriction: MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.UsageRestriction? = nil,
-            useForProducts: [MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.UseForProducts]? = nil,
+            useForProducts: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.UseForProducts]>? = nil,
             useInCampaigns: Bool? = nil,
-            videoGroupIds: [String]? = nil,
+            videoGroupIds: Meta.Graph.Encoded<[String]>? = nil,
             whatsAppBusinessPhoneNumberId: String? = nil
         ) {
             self.allowedDomains = allowedDomains
@@ -228,7 +229,50 @@ extension MetaGraphContracts1.Ad.Account.Customaudiences.Request {
 }
 
 extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.AudienceLabels {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "APP_USERS": .appUsers
+            case "AT_RISK": .atRisk
+            case "CART_ABANDONERS": .cartAbandoners
+            case "DISENGAGED": .disengaged
+            case "DISQUALIFIED_LEADS": .disqualifiedLeads
+            case "ENGAGED_USERS": .engagedUsers
+            case "GENERAL_CUSTOMERS": .generalCustomers
+            case "HIGH_VALUE_CUSTOMERS": .highValueCustomers
+            case "LOW_VALUE_CUSTOMERS": .lowValueCustomers
+            case "OTHER_1": .other1
+            case "OTHER_2": .other2
+            case "OTHER_3": .other3
+            case "QUALIFIED_LEADS": .qualifiedLeads
+            case "RECENT_PURCHASERS": .recentPurchasers
+            case "TRIAL_USERS": .trialUsers
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .appUsers: "APP_USERS"
+        case .atRisk: "AT_RISK"
+        case .cartAbandoners: "CART_ABANDONERS"
+        case .disengaged: "DISENGAGED"
+        case .disqualifiedLeads: "DISQUALIFIED_LEADS"
+        case .engagedUsers: "ENGAGED_USERS"
+        case .generalCustomers: "GENERAL_CUSTOMERS"
+        case .highValueCustomers: "HIGH_VALUE_CUSTOMERS"
+        case .lowValueCustomers: "LOW_VALUE_CUSTOMERS"
+        case .other1: "OTHER_1"
+        case .other2: "OTHER_2"
+        case .other3: "OTHER_3"
+        case .qualifiedLeads: "QUALIFIED_LEADS"
+        case .recentPurchasers: "RECENT_PURCHASERS"
+        case .trialUsers: "TRIAL_USERS"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.ClaimObjective {
@@ -244,7 +288,24 @@ extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.Customer
 }
 
 extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.SubscriptionInfo {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "MESSENGER": .messenger
+            case "WHATSAPP": .whatsapp
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .messenger: "MESSENGER"
+        case .whatsapp: "WHATSAPP"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.Subtype {
@@ -256,26 +317,44 @@ extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.UsageRes
 }
 
 extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create.UseForProducts {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ADS": .ads
+            case "MARKETING_MESSAGES": .marketingMessages
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .ads: "ADS"
+        case .marketingMessages: "MARKETING_MESSAGES"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create {
-    public enum AudienceLabels: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case appUsers = "APP_USERS"
-        case atRisk = "AT_RISK"
-        case cartAbandoners = "CART_ABANDONERS"
-        case disengaged = "DISENGAGED"
-        case disqualifiedLeads = "DISQUALIFIED_LEADS"
-        case engagedUsers = "ENGAGED_USERS"
-        case generalCustomers = "GENERAL_CUSTOMERS"
-        case highValueCustomers = "HIGH_VALUE_CUSTOMERS"
-        case lowValueCustomers = "LOW_VALUE_CUSTOMERS"
-        case other1 = "OTHER_1"
-        case other2 = "OTHER_2"
-        case other3 = "OTHER_3"
-        case qualifiedLeads = "QUALIFIED_LEADS"
-        case recentPurchasers = "RECENT_PURCHASERS"
-        case trialUsers = "TRIAL_USERS"
+    public enum AudienceLabels: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case appUsers
+        case atRisk
+        case cartAbandoners
+        case disengaged
+        case disqualifiedLeads
+        case engagedUsers
+        case generalCustomers
+        case highValueCustomers
+        case lowValueCustomers
+        case other1
+        case other2
+        case other3
+        case qualifiedLeads
+        case recentPurchasers
+        case trialUsers
+        case other(String)
     }
 }
 
@@ -318,9 +397,10 @@ extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create {
 }
 
 extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create {
-    public enum SubscriptionInfo: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case messenger = "MESSENGER"
-        case whatsapp = "WHATSAPP"
+    public enum SubscriptionInfo: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case messenger
+        case whatsapp
+        case other(String)
     }
 }
 
@@ -357,8 +437,9 @@ extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create {
 }
 
 extension MetaGraphContracts1.Ad.Account.Customaudiences.Request.Create {
-    public enum UseForProducts: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case ads = "ADS"
-        case marketingMessages = "MARKETING_MESSAGES"
+    public enum UseForProducts: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case ads
+        case marketingMessages
+        case other(String)
     }
 }

@@ -21,17 +21,78 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Offline {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Conversion: Conversion.Interface, Sendable {
+    public struct BrandedContentAdPermissions: BrandedContentAdPermissions.Interface, Sendable {
         public protocol Interface {
-            var data: MetaGraphContracts7.Offline.Conversion.Data { get }
+            func get(igUserId: String, _ query: MetaGraphContracts7.Ig.User.BrandedContentAdPermissions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(igUserId: String, _ request: MetaGraphContracts7.Ig.User.BrandedContentAdPermissions.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.IGBCAdsPermission
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.BrandedContentAdPermissions: HTTP.Interface {}
+
+extension MetaGraphContracts7.Ig.User.BrandedContentAdPermissions.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.igUserId
+        "branded_content_ad_permissions"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.BrandedContentAdPermissions.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.BrandedContentAdPermissions.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igUserId
+        "branded_content_ad_permissions"
+        HTTP.Body.form(MetaGraphContracts7.Ig.User.BrandedContentAdPermissions.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.BrandedContentAdPermissions {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.BrandedContentAdPermissions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var creatorUsername: String?
+
+        public init(creatorUsername: String? = nil) {
+            self.creatorUsername = creatorUsername
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.BrandedContentAdPermissions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var creatorInstagramAccount: String?
+        public var creatorInstagramUsername: String?
+        public var revoke: Bool?
+
+        public init(creatorInstagramAccount: String? = nil, creatorInstagramUsername: String? = nil, revoke: Bool? = nil) {
+            self.creatorInstagramAccount = creatorInstagramAccount
+            self.creatorInstagramUsername = creatorInstagramUsername
+            self.revoke = revoke
+        }
+    }
+}

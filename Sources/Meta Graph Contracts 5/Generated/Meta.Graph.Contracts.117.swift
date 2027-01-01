@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Event {
+extension MetaGraphContracts5.Page.Post {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Roles: Roles.Interface, Sendable {
+    public struct SponsorTags: SponsorTags.Interface, Sendable {
         public protocol Interface {
-            func get(eventId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(pagePostId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Event.Roles: HTTP.Interface {}
+extension MetaGraphContracts5.Page.Post.SponsorTags: HTTP.Interface {}
 
-extension MetaGraphContracts5.Event.Roles.Get: HTTP.Operation {
+extension MetaGraphContracts5.Page.Post.SponsorTags.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.eventId
-        "roles"
+        \.pagePostId
+        "sponsor_tags"
     }
 }

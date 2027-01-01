@@ -26,31 +26,52 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogCategory: Hashable, Sendable, JSON.Coded {
-        public var criteriaValue: String?
-        public var description: String?
-        public var destinationUri: String?
-        public var imageUrl: String?
+    public struct MessengerBusinessTemplate: Hashable, Sendable, JSON.Coded {
+        public var category: String?
+        public var components: [JSON]?
+        public var creationTime: Int64?
+        public var id: String?
+        public var language: String?
+        public var languageCount: Int64?
+        public var lastUpdatedTime: String?
+        public var libraryTemplateName: String?
         public var name: String?
-        public var numItems: Int64?
-        public var tokens: [[String: String]]?
+        public var parameterFormat: String?
+        public var rejectedReason: String?
+        public var rejectionReasons: JSON?
+        public var specificRejectionReasons: JSON?
+        public var status: String?
 
         public init(
-            criteriaValue: String? = nil,
-            description: String? = nil,
-            destinationUri: String? = nil,
-            imageUrl: String? = nil,
+            category: String? = nil,
+            components: [JSON]? = nil,
+            creationTime: Int64? = nil,
+            id: String? = nil,
+            language: String? = nil,
+            languageCount: Int64? = nil,
+            lastUpdatedTime: String? = nil,
+            libraryTemplateName: String? = nil,
             name: String? = nil,
-            numItems: Int64? = nil,
-            tokens: [[String: String]]? = nil
+            parameterFormat: String? = nil,
+            rejectedReason: String? = nil,
+            rejectionReasons: JSON? = nil,
+            specificRejectionReasons: JSON? = nil,
+            status: String? = nil
         ) {
-            self.criteriaValue = criteriaValue
-            self.description = description
-            self.destinationUri = destinationUri
-            self.imageUrl = imageUrl
+            self.category = category
+            self.components = components
+            self.creationTime = creationTime
+            self.id = id
+            self.language = language
+            self.languageCount = languageCount
+            self.lastUpdatedTime = lastUpdatedTime
+            self.libraryTemplateName = libraryTemplateName
             self.name = name
-            self.numItems = numItems
-            self.tokens = tokens
+            self.parameterFormat = parameterFormat
+            self.rejectedReason = rejectedReason
+            self.rejectionReasons = rejectionReasons
+            self.specificRejectionReasons = specificRejectionReasons
+            self.status = status
         }
     }
 }

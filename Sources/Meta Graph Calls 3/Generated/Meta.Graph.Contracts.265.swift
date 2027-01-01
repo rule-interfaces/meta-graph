@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct BusinessUsers: Sendable {
@@ -42,13 +42,13 @@ extension Meta.Graph.Path.BusinessStep.BusinessUsers {
 
     public func create(
         email: String,
-        invitedUserType: [MetaGraphContracts2.Business.BusinessUsers.Request.Create.InvitedUserType]? = nil,
-        role: MetaGraphContracts2.Business.BusinessUsers.Request.Create.Role? = nil,
-        tasks: [MetaGraphContracts2.Business.BusinessUsers.Request.Create.Tasks]? = nil
+        invitedUserType: Meta.Graph.Encoded<[MetaGraphContracts3.Business.BusinessUsers.Request.Create.InvitedUserType]>? = nil,
+        role: MetaGraphContracts3.Business.BusinessUsers.Request.Create.Role? = nil,
+        tasks: Meta.Graph.Encoded<[MetaGraphContracts3.Business.BusinessUsers.Request.Create.Tasks]>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessUser {
         try await self.contract.business.businessUsers.create(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.BusinessUsers.Request.Create(email: email, invitedUserType: invitedUserType, role: role, tasks: tasks)
+            MetaGraphContracts3.Business.BusinessUsers.Request.Create(email: email, invitedUserType: invitedUserType, role: role, tasks: tasks)
         )
     }
 }

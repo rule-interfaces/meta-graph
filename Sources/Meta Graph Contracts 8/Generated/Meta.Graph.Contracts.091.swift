@@ -23,15 +23,28 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ArticlesAndPublications: ArticlesAndPublications.Interface, Sendable {
+    public struct OwnedDomain: OwnedDomain.Interface, Sendable {
         public protocol Interface {
-            var articlesAndPublications: MetaGraphContracts8.ProductFeed.ArticlesAndPublications.ArticlesAndPublications { get }
+            func get(ownedDomainId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.OwnedDomain
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.ArticlesAndPublications: HTTP.Interface {}
+extension MetaGraphContracts8.OwnedDomain: HTTP.Interface {}
+
+extension MetaGraphContracts8.OwnedDomain.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.ownedDomainId
+    }
+}

@@ -21,26 +21,36 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativePlaceDataForm: Hashable, Sendable, Form.Coded {
-        public var addressString: String?
-        public var label: String?
-        public var latitude: Double?
-        public var locationSourceId: String?
-        public var longitude: Double?
-        public var type: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAssetFeedSpecGroupRule: Hashable, Sendable, JSON.Coded {
+        public var bodyLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var captionLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var descriptionLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var imageLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var linkUrlLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var titleLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var videoLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
 
-        public init(addressString: String? = nil, label: String? = nil, latitude: Double? = nil, locationSourceId: String? = nil, longitude: Double? = nil, type: String? = nil) {
-            self.addressString = addressString
-            self.label = label
-            self.latitude = latitude
-            self.locationSourceId = locationSourceId
-            self.longitude = longitude
-            self.type = type
+        public init(
+            bodyLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            captionLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            descriptionLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            imageLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            linkUrlLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            titleLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            videoLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil
+        ) {
+            self.bodyLabel = bodyLabel
+            self.captionLabel = captionLabel
+            self.descriptionLabel = descriptionLabel
+            self.imageLabel = imageLabel
+            self.linkUrlLabel = linkUrlLabel
+            self.titleLabel = titleLabel
+            self.videoLabel = videoLabel
         }
     }
 }

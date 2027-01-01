@@ -23,7 +23,7 @@
 
 public import JSON
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_3
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Business.BusinessClientProductCatalogs {
@@ -52,7 +52,7 @@ extension Meta.Graph.Path.Business.BusinessClientProductCatalogs.ClientProductCa
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.clientProductCatalogs.clientProductCatalogs.get(
             businessClientProductCatalogsId: self.businessClientProductCatalogsId,
-            MetaGraphContracts2.Business.ClientProductCatalogs.ClientProductCatalogs.Request.GetQuery(
+            MetaGraphContracts3.Business.ClientProductCatalogs.ClientProductCatalogs.Request.GetQuery(
                 after: after,
                 before: before,
                 dateFormat: dateFormat,

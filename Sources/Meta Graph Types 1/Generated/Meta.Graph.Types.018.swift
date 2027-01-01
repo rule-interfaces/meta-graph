@@ -26,43 +26,21 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PrivateLiftStudyInstance: Hashable, Sendable, JSON.Coded {
-        public var breakdownKey: String?
-        public var createdTime: String?
-        public var featureList: [String]?
+    public struct AdCreationPackageConfig: Hashable, Sendable, JSON.Coded {
+        public var apiVersion: String?
         public var id: String?
-        public var issuerCertificate: String?
-        public var latestStatusUpdateTime: String?
-        public var runId: String?
-        public var serverHostnames: [String]?
-        public var serverIps: [String]?
+        public var isEligibleForDefaultOptIn: Bool?
+        public var objective: String?
+        public var packageId: String?
         public var status: String?
-        public var tier: String?
 
-        public init(
-            breakdownKey: String? = nil,
-            createdTime: String? = nil,
-            featureList: [String]? = nil,
-            id: String? = nil,
-            issuerCertificate: String? = nil,
-            latestStatusUpdateTime: String? = nil,
-            runId: String? = nil,
-            serverHostnames: [String]? = nil,
-            serverIps: [String]? = nil,
-            status: String? = nil,
-            tier: String? = nil
-        ) {
-            self.breakdownKey = breakdownKey
-            self.createdTime = createdTime
-            self.featureList = featureList
+        public init(apiVersion: String? = nil, id: String? = nil, isEligibleForDefaultOptIn: Bool? = nil, objective: String? = nil, packageId: String? = nil, status: String? = nil) {
+            self.apiVersion = apiVersion
             self.id = id
-            self.issuerCertificate = issuerCertificate
-            self.latestStatusUpdateTime = latestStatusUpdateTime
-            self.runId = runId
-            self.serverHostnames = serverHostnames
-            self.serverIps = serverIps
+            self.isEligibleForDefaultOptIn = isEligibleForDefaultOptIn
+            self.objective = objective
+            self.packageId = packageId
             self.status = status
-            self.tier = tier
         }
     }
 }

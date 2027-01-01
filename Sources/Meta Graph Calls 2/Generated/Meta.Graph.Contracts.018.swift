@@ -24,19 +24,19 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_4
 
 extension Meta.Graph.Path.Business.BusinessUser {
-    public struct AssignedWhatsappBusinessAccounts: Sendable {
+    public struct AssignedProductCatalogs: Sendable {
         package let contract: MetaGraphContracts.API
         package let businessUserId: String
     }
 }
 
 extension Meta.Graph.Path.Business.BusinessUser {
-    public var assignedWhatsappBusinessAccounts: Meta.Graph.Path.Business.BusinessUser.AssignedWhatsappBusinessAccounts { .init(contract: contract, businessUserId: businessUserId) }
+    public var assignedProductCatalogs: Meta.Graph.Path.Business.BusinessUser.AssignedProductCatalogs { .init(contract: contract, businessUserId: businessUserId) }
 }
 
-extension Meta.Graph.Path.Business.BusinessUser.AssignedWhatsappBusinessAccounts {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.business.user.assignedWhatsappBusinessAccounts.get(businessUserId: self.businessUserId) }
+extension Meta.Graph.Path.Business.BusinessUser.AssignedProductCatalogs {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.business.user.assignedProductCatalogs.get(businessUserId: self.businessUserId) }
 }

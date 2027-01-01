@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -31,7 +32,6 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts1.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -75,16 +75,16 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var datePreset: MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery.DatePreset?
-        public var effectiveStatus: [MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery.EffectiveStatus]?
+        public var effectiveStatus: JSON.Text<[MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery.EffectiveStatus]>?
         public var isCompleted: Bool?
-        public var timeRange: [String: String]?
+        public var timeRange: JSON.Text<JSON>?
         public var updatedSince: Int64?
 
         public init(
             datePreset: MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery.DatePreset? = nil,
-            effectiveStatus: [MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery.EffectiveStatus]? = nil,
+            effectiveStatus: JSON.Text<[MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery.EffectiveStatus]>? = nil,
             isCompleted: Bool? = nil,
-            timeRange: [String: String]? = nil,
+            timeRange: JSON.Text<JSON>? = nil,
             updatedSince: Int64? = nil
         ) {
             self.datePreset = datePreset
@@ -100,24 +100,24 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
         public var name: String
-        public var adSetGoal: [String: String]?
-        public var adlabels: [[String: String]]?
-        public var adsetSchedule: [[String: String]]?
+        public var adSetGoal: Meta.Graph.Encoded<JSON>?
+        public var adlabels: Meta.Graph.Encoded<[JSON]>?
+        public var adsetSchedule: Meta.Graph.Encoded<[JSON]>?
         public var attributionCountType: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.AttributionCountType?
-        public var attributionSpec: [[String: String]]?
+        public var attributionSpec: Meta.Graph.Encoded<[JSON]>?
         public var automaticManualState: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.AutomaticManualState?
-        public var bidAdjustments: [String: String]?
+        public var bidAdjustments: Meta.Graph.Encoded<JSON>?
         public var bidAmount: Int64?
-        public var bidConstraints: [String: [String: String]]?
+        public var bidConstraints: Meta.Graph.Encoded<[String: JSON]>?
         public var bidStrategy: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.BidStrategy?
         public var billingEvent: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.BillingEvent?
-        public var budgetScheduleSpecs: [[String: String]]?
+        public var budgetScheduleSpecs: Meta.Graph.Encoded<[JSON]>?
         public var budgetSource: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.BudgetSource?
         public var budgetSplitSetId: String?
-        public var campaignAttribution: [String: String]?
+        public var campaignAttribution: Meta.Graph.Encoded<JSON>?
         public var campaignId: String?
-        public var campaignSpec: [String: String]?
-        public var creativeSequence: [String]?
+        public var campaignSpec: Meta.Graph.Encoded<JSON>?
+        public var creativeSequence: Meta.Graph.Encoded<[String]>?
         public var creativeSequenceRepetitionPattern: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.CreativeSequenceRepetitionPattern?
         public var dailyBudget: Int64?
         public var dailyImps: Int64?
@@ -128,9 +128,9 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request {
         public var dsaBeneficiary: String?
         public var dsaPayor: String?
         public var endTime: String?
-        public var executionOptions: [MetaGraphContracts1.Ad.Account.Adsets.Request.Create.ExecutionOptions]?
+        public var executionOptions: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Adsets.Request.Create.ExecutionOptions]>?
         public var existingCustomerBudgetPercentage: Int64?
-        public var frequencyControlSpecs: [[String: String]]?
+        public var frequencyControlSpecs: Meta.Graph.Encoded<[JSON]>?
         public var fullFunnelExplorationMode: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.FullFunnelExplorationMode?
         public var isBaSkipDelayedEligible: Bool?
         public var isBudgetScheduleEnabled: Bool?
@@ -144,31 +144,31 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request {
         public var lifetimeMinSpendTarget: Int64?
         public var lifetimeSpendCap: Int64?
         public var lineNumber: Int64?
-        public var liveVideoAdCampaignConfig: [String: String]?
+        public var liveVideoAdCampaignConfig: Meta.Graph.Encoded<JSON>?
         public var maxBudgetSpendPercentage: Int64?
         public var minBudgetSpendPercentage: Int64?
         public var multiEventConversionAttributionWindowSeconds: Int64?
         public var multiOptimizationGoalWeight: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.MultiOptimizationGoalWeight?
         public var optimizationGoal: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.OptimizationGoal?
         public var optimizationSubEvent: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.OptimizationSubEvent?
-        public var pacingType: [String]?
-        public var placementSoftOptOut: [String: String]?
-        public var promotedObject: [String: String]?
+        public var pacingType: Meta.Graph.Encoded<[String]>?
+        public var placementSoftOptOut: Meta.Graph.Encoded<JSON>?
+        public var promotedObject: Meta.Graph.Encoded<JSON>?
         public var rbPredictionId: String?
-        public var regionalRegulatedCategories: [MetaGraphContracts1.Ad.Account.Adsets.Request.Create.RegionalRegulatedCategories]?
-        public var regionalRegulationIdentities: [String: String]?
+        public var regionalRegulatedCategories: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Adsets.Request.Create.RegionalRegulatedCategories]>?
+        public var regionalRegulationIdentities: Meta.Graph.Encoded<JSON>?
         public var relativeValue: Double?
         public var rfPredictionId: String?
         public var sourceAdsetId: String?
         public var startTime: String?
         public var status: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.Status?
-        public var targeting: Meta.Graph.TargetingForm?
-        public var timeBasedAdRotationIdBlocks: [[Int64]]?
-        public var timeBasedAdRotationIntervals: [Int64]?
+        public var targeting: Meta.Graph.Encoded<Meta.Graph.Targeting>?
+        public var timeBasedAdRotationIdBlocks: Meta.Graph.Encoded<[[Int64]]>?
+        public var timeBasedAdRotationIntervals: Meta.Graph.Encoded<[Int64]>?
         public var timeStart: String?
         public var timeStop: String?
         public var toplineId: String?
-        public var trendingTopicsSpec: [String: String]?
+        public var trendingTopicsSpec: Meta.Graph.Encoded<JSON>?
         public var tuneForCategory: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.TuneForCategory?
         public var valueRuleSetId: String?
         public var valueRulesApplied: Bool?
@@ -176,24 +176,24 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request {
         @inline(never)
         public init(
             name: String,
-            adSetGoal: [String: String]? = nil,
-            adlabels: [[String: String]]? = nil,
-            adsetSchedule: [[String: String]]? = nil,
+            adSetGoal: Meta.Graph.Encoded<JSON>? = nil,
+            adlabels: Meta.Graph.Encoded<[JSON]>? = nil,
+            adsetSchedule: Meta.Graph.Encoded<[JSON]>? = nil,
             attributionCountType: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.AttributionCountType? = nil,
-            attributionSpec: [[String: String]]? = nil,
+            attributionSpec: Meta.Graph.Encoded<[JSON]>? = nil,
             automaticManualState: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.AutomaticManualState? = nil,
-            bidAdjustments: [String: String]? = nil,
+            bidAdjustments: Meta.Graph.Encoded<JSON>? = nil,
             bidAmount: Int64? = nil,
-            bidConstraints: [String: [String: String]]? = nil,
+            bidConstraints: Meta.Graph.Encoded<[String: JSON]>? = nil,
             bidStrategy: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.BidStrategy? = nil,
             billingEvent: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.BillingEvent? = nil,
-            budgetScheduleSpecs: [[String: String]]? = nil,
+            budgetScheduleSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
             budgetSource: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.BudgetSource? = nil,
             budgetSplitSetId: String? = nil,
-            campaignAttribution: [String: String]? = nil,
+            campaignAttribution: Meta.Graph.Encoded<JSON>? = nil,
             campaignId: String? = nil,
-            campaignSpec: [String: String]? = nil,
-            creativeSequence: [String]? = nil,
+            campaignSpec: Meta.Graph.Encoded<JSON>? = nil,
+            creativeSequence: Meta.Graph.Encoded<[String]>? = nil,
             creativeSequenceRepetitionPattern: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.CreativeSequenceRepetitionPattern? = nil,
             dailyBudget: Int64? = nil,
             dailyImps: Int64? = nil,
@@ -204,9 +204,9 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request {
             dsaBeneficiary: String? = nil,
             dsaPayor: String? = nil,
             endTime: String? = nil,
-            executionOptions: [MetaGraphContracts1.Ad.Account.Adsets.Request.Create.ExecutionOptions]? = nil,
+            executionOptions: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Adsets.Request.Create.ExecutionOptions]>? = nil,
             existingCustomerBudgetPercentage: Int64? = nil,
-            frequencyControlSpecs: [[String: String]]? = nil,
+            frequencyControlSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
             fullFunnelExplorationMode: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.FullFunnelExplorationMode? = nil,
             isBaSkipDelayedEligible: Bool? = nil,
             isBudgetScheduleEnabled: Bool? = nil,
@@ -220,31 +220,31 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request {
             lifetimeMinSpendTarget: Int64? = nil,
             lifetimeSpendCap: Int64? = nil,
             lineNumber: Int64? = nil,
-            liveVideoAdCampaignConfig: [String: String]? = nil,
+            liveVideoAdCampaignConfig: Meta.Graph.Encoded<JSON>? = nil,
             maxBudgetSpendPercentage: Int64? = nil,
             minBudgetSpendPercentage: Int64? = nil,
             multiEventConversionAttributionWindowSeconds: Int64? = nil,
             multiOptimizationGoalWeight: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.MultiOptimizationGoalWeight? = nil,
             optimizationGoal: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.OptimizationGoal? = nil,
             optimizationSubEvent: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.OptimizationSubEvent? = nil,
-            pacingType: [String]? = nil,
-            placementSoftOptOut: [String: String]? = nil,
-            promotedObject: [String: String]? = nil,
+            pacingType: Meta.Graph.Encoded<[String]>? = nil,
+            placementSoftOptOut: Meta.Graph.Encoded<JSON>? = nil,
+            promotedObject: Meta.Graph.Encoded<JSON>? = nil,
             rbPredictionId: String? = nil,
-            regionalRegulatedCategories: [MetaGraphContracts1.Ad.Account.Adsets.Request.Create.RegionalRegulatedCategories]? = nil,
-            regionalRegulationIdentities: [String: String]? = nil,
+            regionalRegulatedCategories: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Adsets.Request.Create.RegionalRegulatedCategories]>? = nil,
+            regionalRegulationIdentities: Meta.Graph.Encoded<JSON>? = nil,
             relativeValue: Double? = nil,
             rfPredictionId: String? = nil,
             sourceAdsetId: String? = nil,
             startTime: String? = nil,
             status: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.Status? = nil,
-            targeting: Meta.Graph.TargetingForm? = nil,
-            timeBasedAdRotationIdBlocks: [[Int64]]? = nil,
-            timeBasedAdRotationIntervals: [Int64]? = nil,
+            targeting: Meta.Graph.Encoded<Meta.Graph.Targeting>? = nil,
+            timeBasedAdRotationIdBlocks: Meta.Graph.Encoded<[[Int64]]>? = nil,
+            timeBasedAdRotationIntervals: Meta.Graph.Encoded<[Int64]>? = nil,
             timeStart: String? = nil,
             timeStop: String? = nil,
             toplineId: String? = nil,
-            trendingTopicsSpec: [String: String]? = nil,
+            trendingTopicsSpec: Meta.Graph.Encoded<JSON>? = nil,
             tuneForCategory: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.TuneForCategory? = nil,
             valueRuleSetId: String? = nil,
             valueRulesApplied: Bool? = nil
@@ -331,7 +331,44 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery.DatePreset {
 }
 
 extension MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery.EffectiveStatus {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "ACTIVE": .active
+            case "ADSET_PAUSED": .adsetPaused
+            case "ARCHIVED": .archived
+            case "CAMPAIGN_PAUSED": .campaignPaused
+            case "DELETED": .deleted
+            case "DISAPPROVED": .disapproved
+            case "IN_PROCESS": .inProcess
+            case "PAUSED": .paused
+            case "PENDING_BILLING_INFO": .pendingBillingInfo
+            case "PENDING_REVIEW": .pendingReview
+            case "PREAPPROVED": .preapproved
+            case "WITH_ISSUES": .withIssues
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .active: "ACTIVE"
+        case .adsetPaused: "ADSET_PAUSED"
+        case .archived: "ARCHIVED"
+        case .campaignPaused: "CAMPAIGN_PAUSED"
+        case .deleted: "DELETED"
+        case .disapproved: "DISAPPROVED"
+        case .inProcess: "IN_PROCESS"
+        case .paused: "PAUSED"
+        case .pendingBillingInfo: "PENDING_BILLING_INFO"
+        case .pendingReview: "PENDING_REVIEW"
+        case .preapproved: "PREAPPROVED"
+        case .withIssues: "WITH_ISSUES"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery {
@@ -360,19 +397,20 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery {
 }
 
 extension MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery {
-    public enum EffectiveStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case active = "ACTIVE"
-        case adsetPaused = "ADSET_PAUSED"
-        case archived = "ARCHIVED"
-        case campaignPaused = "CAMPAIGN_PAUSED"
-        case deleted = "DELETED"
-        case disapproved = "DISAPPROVED"
-        case inProcess = "IN_PROCESS"
-        case paused = "PAUSED"
-        case pendingBillingInfo = "PENDING_BILLING_INFO"
-        case pendingReview = "PENDING_REVIEW"
-        case preapproved = "PREAPPROVED"
-        case withIssues = "WITH_ISSUES"
+    public enum EffectiveStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case adsetPaused
+        case archived
+        case campaignPaused
+        case deleted
+        case disapproved
+        case inProcess
+        case paused
+        case pendingBillingInfo
+        case pendingReview
+        case preapproved
+        case withIssues
+        case other(String)
     }
 }
 
@@ -405,7 +443,24 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request.Create.DestinationType {
 }
 
 extension MetaGraphContracts1.Ad.Account.Adsets.Request.Create.ExecutionOptions {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "include_recommendations": .includeRecommendations
+            case "validate_only": .validateOnly
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .includeRecommendations: "include_recommendations"
+        case .validateOnly: "validate_only"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.Adsets.Request.Create.FullFunnelExplorationMode {
@@ -425,7 +480,80 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request.Create.OptimizationSubEv
 }
 
 extension MetaGraphContracts1.Ad.Account.Adsets.Request.Create.RegionalRegulatedCategories {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "0": ._0
+            case "1": ._1
+            case "2": ._2
+            case "3": ._3
+            case "4": ._4
+            case "5": ._5
+            case "6": ._6
+            case "7": ._7
+            case "8": ._8
+            case "9": ._9
+            case "10": ._10
+            case "11": ._11
+            case "12": ._12
+            case "13": ._13
+            case "14": ._14
+            case "15": ._15
+            case "16": ._16
+            case "17": ._17
+            case "18": ._18
+            case "19": ._19
+            case "20": ._20
+            case "21": ._21
+            case "22": ._22
+            case "24": ._24
+            case "25": ._25
+            case "26": ._26
+            case "27": ._27
+            case "28": ._28
+            case "29": ._29
+            case "30": ._30
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case ._0: "0"
+        case ._1: "1"
+        case ._2: "2"
+        case ._3: "3"
+        case ._4: "4"
+        case ._5: "5"
+        case ._6: "6"
+        case ._7: "7"
+        case ._8: "8"
+        case ._9: "9"
+        case ._10: "10"
+        case ._11: "11"
+        case ._12: "12"
+        case ._13: "13"
+        case ._14: "14"
+        case ._15: "15"
+        case ._16: "16"
+        case ._17: "17"
+        case ._18: "18"
+        case ._19: "19"
+        case ._20: "20"
+        case ._21: "21"
+        case ._22: "22"
+        case ._24: "24"
+        case ._25: "25"
+        case ._26: "26"
+        case ._27: "27"
+        case ._28: "28"
+        case ._29: "29"
+        case ._30: "30"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.Adsets.Request.Create.Status {
@@ -519,9 +647,10 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request.Create {
 }
 
 extension MetaGraphContracts1.Ad.Account.Adsets.Request.Create {
-    public enum ExecutionOptions: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case includeRecommendations = "include_recommendations"
-        case validateOnly = "validate_only"
+    public enum ExecutionOptions: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case includeRecommendations
+        case validateOnly
+        case other(String)
     }
 }
 
@@ -597,37 +726,38 @@ extension MetaGraphContracts1.Ad.Account.Adsets.Request.Create {
 }
 
 extension MetaGraphContracts1.Ad.Account.Adsets.Request.Create {
-    public enum RegionalRegulatedCategories: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case _0 = "0"
-        case _1 = "1"
-        case _2 = "2"
-        case _3 = "3"
-        case _4 = "4"
-        case _5 = "5"
-        case _6 = "6"
-        case _7 = "7"
-        case _8 = "8"
-        case _9 = "9"
-        case _10 = "10"
-        case _11 = "11"
-        case _12 = "12"
-        case _13 = "13"
-        case _14 = "14"
-        case _15 = "15"
-        case _16 = "16"
-        case _17 = "17"
-        case _18 = "18"
-        case _19 = "19"
-        case _20 = "20"
-        case _21 = "21"
-        case _22 = "22"
-        case _24 = "24"
-        case _25 = "25"
-        case _26 = "26"
-        case _27 = "27"
-        case _28 = "28"
-        case _29 = "29"
-        case _30 = "30"
+    public enum RegionalRegulatedCategories: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case _0
+        case _1
+        case _2
+        case _3
+        case _4
+        case _5
+        case _6
+        case _7
+        case _8
+        case _9
+        case _10
+        case _11
+        case _12
+        case _13
+        case _14
+        case _15
+        case _16
+        case _17
+        case _18
+        case _19
+        case _20
+        case _21
+        case _22
+        case _24
+        case _25
+        case _26
+        case _27
+        case _28
+        case _29
+        case _30
+        case other(String)
     }
 }
 

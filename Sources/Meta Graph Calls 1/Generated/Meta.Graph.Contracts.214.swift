@@ -22,8 +22,8 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad {
     public struct AdStudy: Sendable {
@@ -40,24 +40,24 @@ extension Meta.Graph.Path.Ad.AdStudy {
     public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudy { try await self.contract.ad.study.get(adStudyId: self.adStudyId) }
 
     public func update(
-        cells: [[String: String]]? = nil,
+        cells: Meta.Graph.Encoded<[JSON]>? = nil,
         clientBusiness: String? = nil,
         confidenceLevel: Double? = nil,
         cooldownStartTime: Int64? = nil,
-        creativeTestConfig: [String: String]? = nil,
+        creativeTestConfig: Meta.Graph.Encoded<JSON>? = nil,
         description: String? = nil,
         endTime: Int64? = nil,
-        executionOptions: [String]? = nil,
+        executionOptions: Meta.Graph.Encoded<[String]>? = nil,
         name: String? = nil,
-        objectives: [[String: String]]? = nil,
+        objectives: Meta.Graph.Encoded<[JSON]>? = nil,
         observationEndTime: Int64? = nil,
         startTime: Int64? = nil,
-        type: MetaGraphContracts11.Ad.Study.Request.Update.TypeValue? = nil,
-        viewers: [Int64]? = nil
+        type: MetaGraphContracts2.Ad.Study.Request.Update.TypeValue? = nil,
+        viewers: Meta.Graph.Encoded<[Int64]>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudy {
         try await self.contract.ad.study.update(
             adStudyId: self.adStudyId,
-            MetaGraphContracts11.Ad.Study.Request.Update(
+            MetaGraphContracts2.Ad.Study.Request.Update(
                 cells: cells,
                 clientBusiness: clientBusiness,
                 confidenceLevel: confidenceLevel,
@@ -81,7 +81,7 @@ extension Meta.Graph.Path.Ad.AdStudy {
     public func checkpoint(checkpointData: String, checkpointName: String, component: String, instanceId: String? = nil, runId: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudy {
         try await self.contract.ad.study.checkpoint(
             adStudyId: self.adStudyId,
-            MetaGraphContracts11.Ad.Study.Request.Checkpoint(checkpointData: checkpointData, checkpointName: checkpointName, component: component, instanceId: instanceId, runId: runId)
+            MetaGraphContracts2.Ad.Study.Request.Checkpoint(checkpointData: checkpointData, checkpointName: checkpointName, component: component, instanceId: instanceId, runId: runId)
         )
     }
 }

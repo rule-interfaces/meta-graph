@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Generatepreviews: Sendable {
@@ -39,18 +41,18 @@ extension Meta.Graph.Path.Ad.AdAccount {
 extension Meta.Graph.Path.Ad.AdAccount.Generatepreviews {
     public func get(
         adFormat: MetaGraphContracts1.Ad.Account.Generatepreviews.Request.GetQuery.AdFormat,
-        creative: Meta.Graph.Looped<Meta.Graph.AdCreativeForm>,
+        creative: JSON.Text<Meta.Graph.AdCreative>,
         creativeFeature: MetaGraphContracts1.Ad.Account.Generatepreviews.Request.GetQuery.CreativeFeature? = nil,
         dynamicAssetLabel: String? = nil,
-        dynamicCreativeSpec: [String: String]? = nil,
-        dynamicCustomization: [String: String]? = nil,
+        dynamicCreativeSpec: JSON.Text<JSON>? = nil,
+        dynamicCustomization: JSON.Text<JSON>? = nil,
         endDate: String? = nil,
         height: Int64? = nil,
         locale: String? = nil,
-        message: [String: String]? = nil,
+        message: JSON.Text<JSON>? = nil,
         placePageId: Int64? = nil,
-        post: [String: String]? = nil,
-        productItemIds: [String]? = nil,
+        post: JSON.Text<JSON>? = nil,
+        productItemIds: JSON.Text<[String]>? = nil,
         renderType: String? = nil,
         startDate: String? = nil,
         width: Int64? = nil

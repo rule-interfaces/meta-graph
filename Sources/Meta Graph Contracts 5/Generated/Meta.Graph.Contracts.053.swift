@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Catalog.Website {
+extension MetaGraphContracts5.Ads.ValueAdjustmentRuleCollection {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Settings: Settings.Interface, Sendable {
+    public struct Rules: Rules.Interface, Sendable {
         public protocol Interface {
-            func get(catalogWebsiteSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogWebsiteSettings
+            func get(adsValueAdjustmentRuleCollectionId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Catalog.Website.Settings: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.ValueAdjustmentRuleCollection.Rules: HTTP.Interface {}
 
-extension MetaGraphContracts5.Catalog.Website.Settings.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.ValueAdjustmentRuleCollection.Rules.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.catalogWebsiteSettingsId
+        \.adsValueAdjustmentRuleCollectionId
+        "rules"
     }
 }

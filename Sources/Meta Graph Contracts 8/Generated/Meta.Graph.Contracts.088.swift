@@ -32,65 +32,43 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed.AppsAndSoftware {
+extension MetaGraphContracts8.OpportunityScoreChangelog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AppsAndSoftware: AppsAndSoftware.Interface, Sendable {
+    public struct OpportunityScoreHistory: OpportunityScoreHistory.Interface, Sendable {
         public protocol Interface {
-            func get(productFeedAppsAndSoftwareId: String, _ query: MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(opportunityScoreChangelogId: String, _ query: MetaGraphContracts8.OpportunityScoreChangelog.OpportunityScoreHistory.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware: HTTP.Interface {}
+extension MetaGraphContracts8.OpportunityScoreChangelog.OpportunityScoreHistory: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware.Get: HTTP.Operation {
+extension MetaGraphContracts8.OpportunityScoreChangelog.OpportunityScoreHistory.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedAppsAndSoftwareId
-        "apps_and_software"
-        HTTP.Query.form(MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.self)
+        \.opportunityScoreChangelogId
+        "opportunity_score_history"
+        HTTP.Query.form(MetaGraphContracts8.OpportunityScoreChangelog.OpportunityScoreHistory.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware {
+extension MetaGraphContracts8.OpportunityScoreChangelog.OpportunityScoreHistory {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request {
+extension MetaGraphContracts8.OpportunityScoreChangelog.OpportunityScoreHistory.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var displayFormat: MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.DisplayFormat?
-        public var limit: Int64?
-        public var summary: Bool?
+        public var fromDate: String?
+        public var getReason: Bool?
+        public var toDate: String?
 
-        public init(
-            after: String? = nil,
-            before: String? = nil,
-            displayFormat: MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.DisplayFormat? = nil,
-            limit: Int64? = nil,
-            summary: Bool? = nil
-        ) {
-            self.after = after
-            self.before = before
-            self.displayFormat = displayFormat
-            self.limit = limit
-            self.summary = summary
+        public init(fromDate: String? = nil, getReason: Bool? = nil, toDate: String? = nil) {
+            self.fromDate = fromDate
+            self.getReason = getReason
+            self.toDate = toDate
         }
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.DisplayFormat {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery {
-    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case carouselAd = "CAROUSEL_AD"
-        case shopsPdp = "SHOPS_PDP"
-        case singleAd = "SINGLE_AD"
     }
 }

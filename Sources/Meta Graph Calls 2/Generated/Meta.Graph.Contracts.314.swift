@@ -24,19 +24,19 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Page.PagePost {
-    public struct To: Sendable {
+    public struct SponsorTags: Sendable {
         package let contract: MetaGraphContracts.API
         package let pagePostId: String
     }
 }
 
 extension Meta.Graph.Path.Page.PagePost {
-    public var to: Meta.Graph.Path.Page.PagePost.To { .init(contract: contract, pagePostId: pagePostId) }
+    public var sponsorTags: Meta.Graph.Path.Page.PagePost.SponsorTags { .init(contract: contract, pagePostId: pagePostId) }
 }
 
-extension Meta.Graph.Path.Page.PagePost.To {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.to.get(pagePostId: self.pagePostId) }
+extension Meta.Graph.Path.Page.PagePost.SponsorTags {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.sponsorTags.get(pagePostId: self.pagePostId) }
 }

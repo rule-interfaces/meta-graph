@@ -29,216 +29,173 @@
     extension Allocations {
         @Test
         func `Routes 1`() {
-            Self.record("MetaGraphContracts6.FameKumo.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.FameKumo.Get.route) }
-            Self.record("MetaGraphContracts6.FbImageCopyrightMatch.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.FbImageCopyrightMatch.Get.route) }
-            Self.record("MetaGraphContracts6.FantasyGame.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.FantasyGame.Get.route) }
-            Self.record("MetaGraphContracts6.Flight.ChannelsToIntegrityStatus.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Flight.ChannelsToIntegrityStatus.Get.route) }
-            Self.record("MetaGraphContracts6.Flight.OverrideDetails.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Flight.OverrideDetails.Get.route) }
-            Self.record("MetaGraphContracts6.Flight.VideosMetadata.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Flight.VideosMetadata.Get.route) }
-            Self.record("MetaGraphContracts6.Flight.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Flight.Get.route) }
-            Self.record("MetaGraphContracts6.Flight.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Flight.Update.route) }
-            Self.record("MetaGraphContracts6.Franchise.Program.Member.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Franchise.Program.Member.Get.route) }
-            Self.record("MetaGraphContracts6.Franchise.Program.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Franchise.Program.Get.route) }
-            Self.record("MetaGraphContracts6.FundraiserPersonToCharity.Donations.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.FundraiserPersonToCharity.Donations.Get.route) }
-            Self.record("MetaGraphContracts6.FundraiserPersonToCharity.ExternalDonations.Get.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.FundraiserPersonToCharity.ExternalDonations.Get.route)
+            Self.record("MetaGraphContracts6.ArticlesAndPublicationsItem.Delete.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.ArticlesAndPublicationsItem.Delete.route) }
+            Self.record("MetaGraphContracts6.Assigned.AdAccounts.AssignedAdAccounts.Get.route", expected: 3) {
+                Benchmark.consume(MetaGraphContracts6.Assigned.AdAccounts.AssignedAdAccounts.Get.route)
             }
-            Self.record("MetaGraphContracts6.FundraiserPersonToCharity.ExternalDonations.Create.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.FundraiserPersonToCharity.ExternalDonations.Create.route)
+            Self.record("MetaGraphContracts6.Assigned.ProductCatalogs.AssignedProductCatalogs.Get.route", expected: 3) {
+                Benchmark.consume(MetaGraphContracts6.Assigned.ProductCatalogs.AssignedProductCatalogs.Get.route)
             }
-            Self.record("MetaGraphContracts6.FundraiserPersonToCharity.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.FundraiserPersonToCharity.Get.route) }
-            Self.record("MetaGraphContracts6.FundraiserPersonToCharity.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.FundraiserPersonToCharity.Update.route) }
-            Self.record("MetaGraphContracts6.FundraiserPersonToCharity.EndFundraiser.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.FundraiserPersonToCharity.EndFundraiser.route) }
-            Self.record("MetaGraphContracts6.GeoGatingPolicy.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.GeoGatingPolicy.Get.route) }
-            Self.record("MetaGraphContracts6.Group.Admins.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Admins.Create.route) }
-            Self.record("MetaGraphContracts6.Group.Admins.Delete.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Admins.Delete.route) }
-            Self.record("MetaGraphContracts6.Group.Albums.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Albums.Get.route) }
-            Self.record("MetaGraphContracts6.Group.Docs.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Docs.Get.route) }
-            Self.record("MetaGraphContracts6.Group.Events.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Events.Get.route) }
-            Self.record("MetaGraphContracts6.Group.Feed.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Feed.Get.route) }
-            Self.record("MetaGraphContracts6.Group.Feed.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Feed.Create.route) }
-            Self.record("MetaGraphContracts6.Group.Files.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Files.Get.route) }
-            Self.record("MetaGraphContracts6.Group.Groups.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Groups.Get.route) }
-            Self.record("MetaGraphContracts6.Group.LiveVideos.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.LiveVideos.Get.route) }
-            Self.record("MetaGraphContracts6.Group.LiveVideos.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.LiveVideos.Create.route) }
-            Self.record("MetaGraphContracts6.Group.Members.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Members.Create.route) }
-            Self.record("MetaGraphContracts6.Group.Members.Delete.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Members.Delete.route) }
-            Self.record("MetaGraphContracts6.Group.OptedInMembers.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.OptedInMembers.Get.route) }
-            Self.record("MetaGraphContracts6.Group.Picture.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Picture.Get.route) }
-            Self.record("MetaGraphContracts6.Group.Videos.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Videos.Get.route) }
-            Self.record("MetaGraphContracts6.Group.Videos.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Videos.Create.route) }
-            Self.record("MetaGraphContracts6.Group.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Group.Get.route) }
-            Self.record("MetaGraphContracts6.Group.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Group.Update.route) }
-            Self.record("MetaGraphContracts6.Group.Photos.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Group.Photos.route) }
-            Self.record("MetaGraphContracts6.HighDemandPeriod.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.HighDemandPeriod.Get.route) }
-            Self.record("MetaGraphContracts6.HighDemandPeriod.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.HighDemandPeriod.Update.route) }
-            Self.record("MetaGraphContracts6.HighDemandPeriod.Delete.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.HighDemandPeriod.Delete.route) }
-            Self.record("MetaGraphContracts6.HomeListing.ChannelsToIntegrityStatus.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.HomeListing.ChannelsToIntegrityStatus.Get.route) }
-            Self.record("MetaGraphContracts6.HomeListing.OverrideDetails.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.HomeListing.OverrideDetails.Get.route) }
-            Self.record("MetaGraphContracts6.HomeListing.VideosMetadata.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.HomeListing.VideosMetadata.Get.route) }
-            Self.record("MetaGraphContracts6.HomeListing.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.HomeListing.Get.route) }
-            Self.record("MetaGraphContracts6.HomeListing.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.HomeListing.Update.route) }
-            Self.record("MetaGraphContracts6.HomeListing.Delete.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.HomeListing.Delete.route) }
-            Self.record("MetaGraphContracts6.Hotel.ChannelsToIntegrityStatus.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Hotel.ChannelsToIntegrityStatus.Get.route) }
-            Self.record("MetaGraphContracts6.Hotel.HotelRooms.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Hotel.HotelRooms.Get.route) }
-            Self.record("MetaGraphContracts6.Hotel.OverrideDetails.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Hotel.OverrideDetails.Get.route) }
-            Self.record("MetaGraphContracts6.Hotel.VideosMetadata.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Hotel.VideosMetadata.Get.route) }
+            Self.record("MetaGraphContracts6.Audio.Asset.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Audio.Asset.Get.route) }
+            Self.record("MetaGraphContracts6.Audio.Copyright.UpdateRecords.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Audio.Copyright.UpdateRecords.Get.route) }
+            Self.record("MetaGraphContracts6.Audio.Copyright.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Audio.Copyright.Get.route) }
+            Self.record("MetaGraphContracts6.Audio.Isrc.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Audio.Isrc.Get.route) }
+            Self.record("MetaGraphContracts6.Audio.SubLabel.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Audio.SubLabel.Get.route) }
+            Self.record("MetaGraphContracts6.AutomotiveModel.ChannelsToIntegrityStatus.Get.route", expected: 3) {
+                Benchmark.consume(MetaGraphContracts6.AutomotiveModel.ChannelsToIntegrityStatus.Get.route)
+            }
+            Self.record("MetaGraphContracts6.AutomotiveModel.OverrideDetails.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.AutomotiveModel.OverrideDetails.Get.route) }
+            Self.record("MetaGraphContracts6.AutomotiveModel.VideosMetadata.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.AutomotiveModel.VideosMetadata.Get.route) }
+            Self.record("MetaGraphContracts6.AutomotiveModel.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.AutomotiveModel.Get.route) }
+            Self.record("MetaGraphContracts6.Avatar.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Avatar.Get.route) }
+            Self.record("MetaGraphContracts6.BcpCampaign.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.BcpCampaign.Get.route) }
+            Self.record("MetaGraphContracts6.BenchmarkAvailability.Insights.BenchmarkAvailability.Get.route", expected: 4) {
+                Benchmark.consume(MetaGraphContracts6.BenchmarkAvailability.Insights.BenchmarkAvailability.Get.route)
+            }
+            Self.record("MetaGraphContracts6.BidSchedule.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.BidSchedule.Get.route) }
+            Self.record("MetaGraphContracts6.BlindPig.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.BlindPig.Get.route) }
+            Self.record("MetaGraphContracts6.Brand.RequestNode.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Brand.RequestNode.Get.route) }
+            Self.record("MetaGraphContracts6.Brand.SafetyDownloadable.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Brand.SafetyDownloadable.Get.route) }
+            Self.record("MetaGraphContracts6.Cpas.AdCreationTemplate.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Cpas.AdCreationTemplate.Get.route) }
+            Self.record("MetaGraphContracts6.Cpas.AdvertiserPartnershipRecommendation.Get.route", expected: 2) {
+                Benchmark.consume(MetaGraphContracts6.Cpas.AdvertiserPartnershipRecommendation.Get.route)
+            }
+            Self.record("MetaGraphContracts6.Cpas.BusinessSetupConfig.AdAccounts.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Cpas.BusinessSetupConfig.AdAccounts.Get.route) }
+            Self.record("MetaGraphContracts6.Cpas.BusinessSetupConfig.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Cpas.BusinessSetupConfig.Get.route) }
+            Self.record("MetaGraphContracts6.Cpas.CollaborationRequest.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Cpas.CollaborationRequest.Get.route) }
+            Self.record("MetaGraphContracts6.Cpas.LsbImageBank.BackupImages.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Cpas.LsbImageBank.BackupImages.Get.route) }
+            Self.record("MetaGraphContracts6.Cpas.LsbImageBank.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Cpas.LsbImageBank.Get.route) }
+            Self.record("MetaGraphContracts6.Cpas.MerchantConfig.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Cpas.MerchantConfig.Get.route) }
+            Self.record("MetaGraphContracts6.Cpas.ParentCatalogSettings.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Cpas.ParentCatalogSettings.Get.route) }
+            Self.record("MetaGraphContracts6.CrmAddress.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.CrmAddress.Get.route) }
+            Self.record("MetaGraphContracts6.CtxPartnerAppWelcomeMessageFlow.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.CtxPartnerAppWelcomeMessageFlow.Get.route) }
+            Self.record("MetaGraphContracts6.CalibratorExistingRule.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.CalibratorExistingRule.Get.route) }
+            Self.record("MetaGraphContracts6.CallAdsPhoneData.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.CallAdsPhoneData.Get.route) }
+            Self.record("MetaGraphContracts6.Campaign.AdStudies.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Campaign.AdStudies.Get.route) }
+            Self.record("MetaGraphContracts6.Campaign.AdrulesGoverned.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Campaign.AdrulesGoverned.Get.route) }
+            Self.record("MetaGraphContracts6.Campaign.Ads.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Campaign.Ads.Get.route) }
+            Self.record("MetaGraphContracts6.Campaign.Adsets.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Campaign.Adsets.Get.route) }
+            Self.record("MetaGraphContracts6.Campaign.BudgetSchedules.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Campaign.BudgetSchedules.Get.route) }
+            Self.record("MetaGraphContracts6.Campaign.BudgetSchedules.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Campaign.BudgetSchedules.Create.route) }
+            Self.record("MetaGraphContracts6.Campaign.Copies.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Campaign.Copies.Get.route) }
+            Self.record("MetaGraphContracts6.Campaign.Copies.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Campaign.Copies.Create.route) }
+            Self.record("MetaGraphContracts6.Campaign.Insights.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Campaign.Insights.Get.route) }
+            Self.record("MetaGraphContracts6.Campaign.Insights.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Campaign.Insights.Create.route) }
+            Self.record("MetaGraphContracts6.Campaign.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Campaign.Get.route) }
+            Self.record("MetaGraphContracts6.Campaign.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Campaign.Update.route) }
+            Self.record("MetaGraphContracts6.Campaign.Delete.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Campaign.Delete.route) }
+            Self.record("MetaGraphContracts6.Campaign.Adlabels.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Campaign.Adlabels.route) }
+            Self.record("MetaGraphContracts6.Canvas.Preview.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Canvas.Preview.Get.route) }
+            Self.record("MetaGraphContracts6.Canvas.Previews.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Canvas.Previews.Get.route) }
+            Self.record("MetaGraphContracts6.Canvas.DynamicSetting.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Canvas.DynamicSetting.Get.route) }
+            Self.record("MetaGraphContracts6.Canvas.Template.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Canvas.Template.Get.route) }
         }
 
         @Test
         func `Routes 2`() {
-            Self.record("MetaGraphContracts6.Hotel.Room.PricingVariables.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Hotel.Room.PricingVariables.Get.route) }
-            Self.record("MetaGraphContracts6.Hotel.Room.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Hotel.Room.Get.route) }
-            Self.record("MetaGraphContracts6.Hotel.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Hotel.Get.route) }
-            Self.record("MetaGraphContracts6.Hotel.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Hotel.Update.route) }
-            Self.record("MetaGraphContracts6.Hotel.Delete.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Hotel.Delete.route) }
-            Self.record("MetaGraphContracts6.Hours.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Hours.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.AccessTokenForIgOnlyApi.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.AccessTokenForIgOnlyApi.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.BoostMediaAd.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.BoostMediaAd.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Comment.Replies.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Comment.Replies.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Comment.Replies.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Comment.Replies.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.Comment.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.Comment.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Comment.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.Comment.Update.route) }
-            Self.record("MetaGraphContracts6.Ig.Comment.Delete.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.Comment.Delete.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.BoostAdsList.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.BoostAdsList.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.BrandedContentPartnerPromote.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.BrandedContentPartnerPromote.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.BrandedContentPartnerPromote.Create.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.Ig.Media.BrandedContentPartnerPromote.Create.route)
+            Self.record("MetaGraphContracts6.Canvas.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Canvas.Get.route) }
+            Self.record("MetaGraphContracts6.Canvas.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Canvas.Update.route) }
+            Self.record("MetaGraphContracts6.Catalog.ContentVersionConfig.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Catalog.ContentVersionConfig.Get.route) }
+            Self.record("MetaGraphContracts6.Catalog.Generic.Feeds.Uploads.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Catalog.Generic.Feeds.Uploads.Get.route) }
+            Self.record("MetaGraphContracts6.Catalog.Generic.IngestionSessionErrors.Errors.Get.route", expected: 3) {
+                Benchmark.consume(MetaGraphContracts6.Catalog.Generic.IngestionSessionErrors.Errors.Get.route)
             }
-            Self.record("MetaGraphContracts6.Ig.Media.Children.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.Children.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.Collaborators.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.Collaborators.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.Comments.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.Comments.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.Comments.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.Comments.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.Insights.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.Insights.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.PartnershipAdCode.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.PartnershipAdCode.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.PartnershipAdCode.Delete.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.PartnershipAdCode.Delete.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.ProductTags.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.ProductTags.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.ProductTags.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.ProductTags.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.BoostEligibilityInfo.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.Media.BoostEligibilityInfo.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Children.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Children.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Comments.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Insights.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Insights.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.Media.ForIgOnlyApi.Update.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.Media.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.Media.Update.route) }
-            Self.record("MetaGraphContracts6.Ig.Media.Delete.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.Media.Delete.route) }
-            Self.record("MetaGraphContracts6.Ig.RefreshAccessTokenForIgOnlyApi.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.RefreshAccessTokenForIgOnlyApi.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.UpcomingEvent.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.UpcomingEvent.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.UpcomingEvent.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.UpcomingEvent.Update.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Agencies.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.Agencies.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.AuthorizedAdaccounts.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.AvailableCatalogs.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.AvailableCatalogs.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.BrandedContentAdPermissions.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.BrandedContentAdPermissions.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.BrandedContentAdPermissions.Create.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.Ig.User.BrandedContentAdPermissions.Create.route)
+            Self.record("MetaGraphContracts6.Catalog.ItemOverride.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Catalog.ItemOverride.Get.route) }
+            Self.record("MetaGraphContracts6.Catalog.SmartPixelSettings.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Catalog.SmartPixelSettings.Get.route) }
+            Self.record("MetaGraphContracts6.Catalog.SubscribedApps.SubscribedApps.Delete.route", expected: 3) {
+                Benchmark.consume(MetaGraphContracts6.Catalog.SubscribedApps.SubscribedApps.Delete.route)
             }
-            Self.record("MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Get.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Get.route)
+            Self.record("MetaGraphContracts6.Catalog.Website.OnboardingSettings.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Catalog.Website.OnboardingSettings.Get.route) }
+            Self.record("MetaGraphContracts6.Catalog.Website.Settings.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Catalog.Website.Settings.Get.route) }
+            Self.record("MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries.Get.route", expected: 4) {
+                Benchmark.consume(MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries.Get.route)
             }
-            Self.record("MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Delete.route", expected: 5) { Benchmark.consume(MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Delete.route) }
-            Self.record("MetaGraphContracts6.Ig.User.CatalogProductSearch.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.CatalogProductSearch.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.CollaborationInvites.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.CollaborationInvites.Get.route) }
+            Self.record("MetaGraphContracts6.Category.Benchmark.Subcategories.Insights.CategoryBenchmark.Subcategories.Get.route", expected: 4) {
+                Benchmark.consume(MetaGraphContracts6.Category.Benchmark.Subcategories.Insights.CategoryBenchmark.Subcategories.Get.route)
+            }
+            Self.record("MetaGraphContracts6.ChinaBusinessOnboardingVettingRequest.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.ChinaBusinessOnboardingVettingRequest.Get.route) }
+            Self.record("MetaGraphContracts6.CloudGame.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.CloudGame.Get.route) }
+            Self.record("MetaGraphContracts6.CollaborativeAdsShareSettings.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.CollaborativeAdsShareSettings.Get.route) }
+            Self.record("MetaGraphContracts6.Comment.Comments.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Comment.Comments.Get.route) }
+            Self.record("MetaGraphContracts6.Comment.Comments.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Comment.Comments.Create.route) }
+            Self.record("MetaGraphContracts6.Comment.Likes.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Comment.Likes.Get.route) }
+            Self.record("MetaGraphContracts6.Comment.Likes.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Comment.Likes.Create.route) }
+            Self.record("MetaGraphContracts6.Comment.Likes.Delete.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Comment.Likes.Delete.route) }
+            Self.record("MetaGraphContracts6.Comment.Reactions.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Comment.Reactions.Get.route) }
+            Self.record("MetaGraphContracts6.Comment.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Comment.Get.route) }
+            Self.record("MetaGraphContracts6.Comment.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Comment.Update.route) }
+            Self.record("MetaGraphContracts6.Comment.Delete.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Comment.Delete.route) }
+            Self.record("MetaGraphContracts6.CommerceMerchantSettings.OrderManagementApps.Get.route", expected: 3) {
+                Benchmark.consume(MetaGraphContracts6.CommerceMerchantSettings.OrderManagementApps.Get.route)
+            }
+            Self.record("MetaGraphContracts6.CommerceMerchantSettings.ProductCatalogs.Get.route", expected: 3) {
+                Benchmark.consume(MetaGraphContracts6.CommerceMerchantSettings.ProductCatalogs.Get.route)
+            }
+            Self.record("MetaGraphContracts6.CommerceMerchantSettings.SetupStatus.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.CommerceMerchantSettings.SetupStatus.Get.route) }
+            Self.record("MetaGraphContracts6.CommerceMerchantSettings.Shops.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.CommerceMerchantSettings.Shops.Get.route) }
+            Self.record("MetaGraphContracts6.CommerceMerchantSettings.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.CommerceMerchantSettings.Get.route) }
+            Self.record("MetaGraphContracts6.CommerceMerchantSettings.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.CommerceMerchantSettings.Update.route) }
+            Self.record("MetaGraphContracts6.CommerceMerchantSettings.ShippingProfiles.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.CommerceMerchantSettings.ShippingProfiles.route) }
+            Self.record("MetaGraphContracts6.ContentBlockList.AppliedAdAccounts.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.ContentBlockList.AppliedAdAccounts.Get.route) }
+            Self.record("MetaGraphContracts6.ContentBlockList.FacebookContent.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.ContentBlockList.FacebookContent.Get.route) }
+            Self.record("MetaGraphContracts6.ContentBlockList.InstagramContent.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.ContentBlockList.InstagramContent.Get.route) }
+            Self.record("MetaGraphContracts6.ContentBlockList.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.ContentBlockList.Get.route) }
+            Self.record("MetaGraphContracts6.Copyright.MediaMisuse.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Copyright.MediaMisuse.Get.route) }
+            Self.record("MetaGraphContracts6.Copyright.OwnershipTransfer.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Copyright.OwnershipTransfer.Get.route) }
+            Self.record("MetaGraphContracts6.CreatorAssetCreative.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.CreatorAssetCreative.Get.route) }
+            Self.record("MetaGraphContracts6.CreditCard.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.CreditCard.Get.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Adaccounts.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Adaccounts.Get.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Adaccounts.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Adaccounts.Create.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Adaccounts.Delete.route", expected: 5) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Adaccounts.Delete.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Ads.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Ads.Get.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Health.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Health.Get.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Salts.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Salts.Get.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Salts.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Salts.Create.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Sessions.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Sessions.Get.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.SharedAccountInfo.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.SharedAccountInfo.Get.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Users.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Users.Create.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Users.Delete.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Users.Delete.route) }
         }
 
         @Test
         func `Routes 3`() {
-            Self.record("MetaGraphContracts6.Ig.User.CollaborationInvites.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.CollaborationInvites.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.CollaborativeMedia.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.CollaborativeMedia.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ConnectedThreadsUser.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ConnectedThreadsUser.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ContentPublishingLimit.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ContentPublishingLimit.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Conversations.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.Conversations.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.CreatorMarketplaceCreators.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.CreatorMarketplaceCreators.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Dataset.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.Dataset.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Dataset.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.Dataset.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Insights.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.Insights.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.InstagramBackedThreadsUser.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.InstagramBackedThreadsUser.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.InstagramBackedThreadsUser.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.InstagramBackedThreadsUser.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.LiveMedia.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.LiveMedia.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Media.List.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.Media.List.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Media.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.Media.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.MessengerProfile.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.MessengerProfile.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.MessengerProfile.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.MessengerProfile.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.MessengerProfile.Delete.route", expected: 5) { Benchmark.consume(MetaGraphContracts6.Ig.User.MessengerProfile.Delete.route) }
-            Self.record("MetaGraphContracts6.Ig.User.NotificationMessageTokens.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.NotificationMessageTokens.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ProductAppeal.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ProductAppeal.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ProductAppeal.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ProductAppeal.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.RecentlySearchedHashtags.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.RecentlySearchedHashtags.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ScheduledMedia.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ScheduledMedia.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Stories.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.Stories.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.SubscribedApps.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.SubscribedApps.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.SubscribedApps.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.SubscribedApps.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.SubscribedApps.Delete.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.SubscribedApps.Delete.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Tags.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.Tags.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ThreadOwner.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ThreadOwner.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.UpcomingEvents.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.UpcomingEvents.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.UpcomingEvents.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.UpcomingEvents.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Delete.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Delete.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.BusinessMessagingFeatureStatus.Get.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.BusinessMessagingFeatureStatus.Get.route)
-            }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.ContentPublishingLimit.Get.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.ContentPublishingLimit.Get.route)
-            }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Conversations.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Insights.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Insights.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.LiveMedia.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.LiveMedia.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Media.Create.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.MessengerProfile.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.MessengerProfile.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.MessengerProfile.Create.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.MessengerProfile.Create.route)
-            }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.MessengerProfile.Delete.route", expected: 5) {
-                Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.MessengerProfile.Delete.route)
-            }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Stories.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Stories.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Create.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Create.route)
-            }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Delete.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.SubscribedApps.Delete.route)
-            }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Tags.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Tags.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Get.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Get.route)
-            }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Create.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Create.route)
-            }
-        }
-
-        @Test
-        func `Routes 4`() {
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Delete.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.WelcomeMessageFlows.Delete.route)
-            }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Mediapublish.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Mediapublish.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Mentions.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Mentions.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Messageattachments.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Messageattachments.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Messages.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Messages.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Passthreadcontrol.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Passthreadcontrol.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ForIgOnlyApi.Releasethreadcontrol.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ForIgOnlyApi.Releasethreadcontrol.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Ig.User.Get.route) }
-            Self.record("MetaGraphContracts6.Ig.User.BusinessMessagingFeatureStatus.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.BusinessMessagingFeatureStatus.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ExtendThreadControl.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ExtendThreadControl.route) }
-            Self.record("MetaGraphContracts6.Ig.User.MediaPublish.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.MediaPublish.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Mentions.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.Mentions.route) }
-            Self.record("MetaGraphContracts6.Ig.User.MessageAttachments.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.MessageAttachments.route) }
-            Self.record("MetaGraphContracts6.Ig.User.Messages.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.Messages.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ModerateConversations.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ModerateConversations.route) }
-            Self.record("MetaGraphContracts6.Ig.User.PassThreadControl.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.PassThreadControl.route) }
-            Self.record("MetaGraphContracts6.Ig.User.ReleaseThreadControl.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.ReleaseThreadControl.route) }
-            Self.record("MetaGraphContracts6.Ig.User.RequestThreadControl.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.RequestThreadControl.route) }
-            Self.record("MetaGraphContracts6.Ig.User.TakeThreadControl.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Ig.User.TakeThreadControl.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Get.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Update.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Delete.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Delete.route) }
+            Self.record("MetaGraphContracts6.Custom.Audience.Usersreplace.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Audience.Usersreplace.route) }
+            Self.record("MetaGraphContracts6.Custom.Conversion.Stats.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Custom.Conversion.Stats.Get.route) }
+            Self.record("MetaGraphContracts6.Custom.Conversion.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Custom.Conversion.Get.route) }
+            Self.record("MetaGraphContracts6.Custom.Conversion.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Custom.Conversion.Update.route) }
+            Self.record("MetaGraphContracts6.Custom.Conversion.Delete.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Custom.Conversion.Delete.route) }
+            Self.record("MetaGraphContracts6.Destination.ChannelsToIntegrityStatus.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Destination.ChannelsToIntegrityStatus.Get.route) }
+            Self.record("MetaGraphContracts6.Destination.OverrideDetails.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Destination.OverrideDetails.Get.route) }
+            Self.record("MetaGraphContracts6.Destination.VideosMetadata.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Destination.VideosMetadata.Get.route) }
+            Self.record("MetaGraphContracts6.Destination.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Destination.Get.route) }
+            Self.record("MetaGraphContracts6.Dynamic.ArMetadata.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Dynamic.ArMetadata.Get.route) }
+            Self.record("MetaGraphContracts6.Dynamic.Item.Display.Bundle.Folder.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Dynamic.Item.Display.Bundle.Folder.Get.route) }
+            Self.record("MetaGraphContracts6.Dynamic.Item.Display.Bundle.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Dynamic.Item.Display.Bundle.Get.route) }
+            Self.record("MetaGraphContracts6.Dynamic.PriceConfigByDate.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Dynamic.PriceConfigByDate.Get.route) }
+            Self.record("MetaGraphContracts6.Dynamic.VideoMetadata.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Dynamic.VideoMetadata.Get.route) }
+            Self.record("MetaGraphContracts6.EducationExperience.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.EducationExperience.Get.route) }
+            Self.record("MetaGraphContracts6.Event.Comments.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.Comments.Get.route) }
+            Self.record("MetaGraphContracts6.Event.Feed.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.Feed.Get.route) }
+            Self.record("MetaGraphContracts6.Event.LiveVideos.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.LiveVideos.Get.route) }
+            Self.record("MetaGraphContracts6.Event.LiveVideos.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.LiveVideos.Create.route) }
+            Self.record("MetaGraphContracts6.Event.Photos.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.Photos.Get.route) }
+            Self.record("MetaGraphContracts6.Event.Picture.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.Picture.Get.route) }
+            Self.record("MetaGraphContracts6.Event.Posts.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.Posts.Get.route) }
+            Self.record("MetaGraphContracts6.Event.Roles.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.Roles.Get.route) }
+            Self.record("MetaGraphContracts6.Event.TicketTiers.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.TicketTiers.Get.route) }
+            Self.record("MetaGraphContracts6.Event.Videos.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.Videos.Get.route) }
+            Self.record("MetaGraphContracts6.Event.ExternalTicketInfo.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Event.ExternalTicketInfo.Get.route) }
+            Self.record("MetaGraphContracts6.Event.RegistrationSetting.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Event.RegistrationSetting.Get.route) }
+            Self.record("MetaGraphContracts6.Event.SourceGroup.SharedAccounts.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.SourceGroup.SharedAccounts.Get.route) }
+            Self.record("MetaGraphContracts6.Event.SourceGroup.SharedAccounts.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts6.Event.SourceGroup.SharedAccounts.Create.route) }
+            Self.record("MetaGraphContracts6.Event.SourceGroup.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Event.SourceGroup.Get.route) }
+            Self.record("MetaGraphContracts6.Event.SourceGroup.Update.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Event.SourceGroup.Update.route) }
+            Self.record("MetaGraphContracts6.Event.Ticket.Setting.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Event.Ticket.Setting.Get.route) }
+            Self.record("MetaGraphContracts6.Event.Ticket.Tier.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Event.Ticket.Tier.Get.route) }
+            Self.record("MetaGraphContracts6.Event.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts6.Event.Get.route) }
         }
     }
 #endif

@@ -32,88 +32,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Events: Events.Interface, Sendable {
+    public struct ClientAdAccounts: ClientAdAccounts.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.Events.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.ClientAdAccounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Events: HTTP.Interface {}
+extension MetaGraphContracts3.Business.ClientAdAccounts: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Events.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.ClientAdAccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "events"
-        HTTP.Query.form(MetaGraphContracts3.Page.Events.Request.GetQuery.self)
+        \.businessId
+        "client_ad_accounts"
+        HTTP.Query.form(MetaGraphContracts3.Business.ClientAdAccounts.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.Events {
+extension MetaGraphContracts3.Business.ClientAdAccounts {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Events.Request {
+extension MetaGraphContracts3.Business.ClientAdAccounts.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var eventStateFilter: [MetaGraphContracts3.Page.Events.Request.GetQuery.EventStateFilter]?
-        public var includeCanceled: Bool?
-        public var timeFilter: MetaGraphContracts3.Page.Events.Request.GetQuery.TimeFilter?
-        public var type: MetaGraphContracts3.Page.Events.Request.GetQuery.TypeValue?
+        public var searchQuery: String?
 
-        public init(
-            eventStateFilter: [MetaGraphContracts3.Page.Events.Request.GetQuery.EventStateFilter]? = nil,
-            includeCanceled: Bool? = nil,
-            timeFilter: MetaGraphContracts3.Page.Events.Request.GetQuery.TimeFilter? = nil,
-            type: MetaGraphContracts3.Page.Events.Request.GetQuery.TypeValue? = nil
-        ) {
-            self.eventStateFilter = eventStateFilter
-            self.includeCanceled = includeCanceled
-            self.timeFilter = timeFilter
-            self.type = type
+        public init(searchQuery: String? = nil) {
+            self.searchQuery = searchQuery
         }
-    }
-}
-
-extension MetaGraphContracts3.Page.Events.Request.GetQuery.EventStateFilter {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.Events.Request.GetQuery.TimeFilter {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.Events.Request.GetQuery.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.Events.Request.GetQuery {
-    public enum EventStateFilter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case canceled
-        case draft
-        case published
-        case scheduledDraftForPublication = "scheduled_draft_for_publication"
-    }
-}
-
-extension MetaGraphContracts3.Page.Events.Request.GetQuery {
-    public enum TimeFilter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case past
-        case upcoming
-    }
-}
-
-extension MetaGraphContracts3.Page.Events.Request.GetQuery {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case attending
-        case created
-        case declined
-        case maybe
-        case notReplied = "not_replied"
     }
 }

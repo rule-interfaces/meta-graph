@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct ThreatPrivacyGroupsOwner: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.ApplicationStep.ThreatPrivacyGroupsOwner {
     public func get(description: String? = nil, groupId: Int64? = nil, name: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.threatPrivacyGroupsOwner.get(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.ThreatPrivacyGroupsOwner.Request.GetQuery(description: description, groupId: groupId, name: name)
+            MetaGraphContracts5.Application.ThreatPrivacyGroupsOwner.Request.GetQuery(description: description, groupId: groupId, name: name)
         )
     }
 }

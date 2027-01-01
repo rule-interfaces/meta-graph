@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,58 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Business.User {
+extension MetaGraphContracts3.Ad.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedProductCatalogs: AssignedProductCatalogs.Interface, Sendable {
+    public struct Likes: Likes.Interface, Sendable {
         public protocol Interface {
-            func get(businessUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adVideoId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(adVideoId: String, _ request: MetaGraphContracts3.Ad.Video.Likes.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo
         }
     }
 }
 
-extension MetaGraphContracts3.Business.User.AssignedProductCatalogs: HTTP.Interface {}
+extension MetaGraphContracts3.Ad.Video.Likes: HTTP.Interface {}
 
-extension MetaGraphContracts3.Business.User.AssignedProductCatalogs.Get: HTTP.Operation {
+extension MetaGraphContracts3.Ad.Video.Likes.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessUserId
-        "assigned_product_catalogs"
+        \.adVideoId
+        "likes"
+    }
+}
+
+extension MetaGraphContracts3.Ad.Video.Likes.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adVideoId
+        "likes"
+        HTTP.Body.form(MetaGraphContracts3.Ad.Video.Likes.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts3.Ad.Video.Likes {
+    public enum Request {}
+}
+
+extension MetaGraphContracts3.Ad.Video.Likes.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var attributionIdV2: String?
+        public var feedbackSource: String?
+        public var nectarModule: String?
+        public var notify: Bool?
+        public var tracking: String?
+
+        public init(attributionIdV2: String? = nil, feedbackSource: String? = nil, nectarModule: String? = nil, notify: Bool? = nil, tracking: String? = nil) {
+            self.attributionIdV2 = attributionIdV2
+            self.feedbackSource = feedbackSource
+            self.nectarModule = nectarModule
+            self.notify = notify
+            self.tracking = tracking
+        }
     }
 }

@@ -31,7 +31,6 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts1.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -75,13 +74,13 @@ extension MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request {
     public struct Create: Hashable, Sendable, Form.Coded {
         public var name: String
         public var parentPage: String
-        public var locationTypes: [MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.LocationTypes]?
+        public var locationTypes: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.LocationTypes]>?
         public var targetedAreaType: MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.TargetedAreaType?
 
         public init(
             name: String,
             parentPage: String,
-            locationTypes: [MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.LocationTypes]? = nil,
+            locationTypes: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.LocationTypes]>? = nil,
             targetedAreaType: MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.TargetedAreaType? = nil
         ) {
             self.name = name
@@ -93,7 +92,24 @@ extension MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request {
 }
 
 extension MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.LocationTypes {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "home": .home
+            case "recent": .recent
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .home: "home"
+        case .recent: "recent"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.TargetedAreaType {
@@ -101,9 +117,10 @@ extension MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create.Targeted
 }
 
 extension MetaGraphContracts1.Ad.Account.AdPlacePageSets.Request.Create {
-    public enum LocationTypes: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+    public enum LocationTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case home
         case recent
+        case other(String)
     }
 }
 

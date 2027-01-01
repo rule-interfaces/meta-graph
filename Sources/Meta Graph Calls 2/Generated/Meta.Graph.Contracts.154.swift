@@ -21,21 +21,51 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+public import Meta_Graph_Contracts_7
 
-extension Meta.Graph.Path.Ig.IgMedia {
-    public struct BoostAdsList: Sendable {
+extension Meta.Graph.Path.Ig {
+    public struct IgMedia: Sendable {
         package let contract: MetaGraphContracts.API
         package let igMediaId: String
     }
 }
 
-extension Meta.Graph.Path.Ig.IgMedia {
-    public var boostAdsList: Meta.Graph.Path.Ig.IgMedia.BoostAdsList { .init(contract: contract, igMediaId: igMediaId) }
+extension Meta.Graph.Path.Ig {
+    public func igMedia(_ igMediaId: String) -> Meta.Graph.Path.Ig.IgMedia { .init(contract: contract, igMediaId: igMediaId) }
 }
 
-extension Meta.Graph.Path.Ig.IgMedia.BoostAdsList {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.boostAdsList.get(igMediaId: self.igMediaId) }
+extension Meta.Graph.Path.Ig.IgMedia {
+    public func get(
+        adAccountId: Int64? = nil,
+        boostableMediaCallsite: MetaGraphContracts7.Ig.Media.Request.GetQuery.BoostableMediaCallsite? = nil,
+        businessId: String? = nil,
+        primaryFbPageId: String? = nil,
+        primaryIgUserId: String? = nil,
+        secondaryFbPageId: String? = nil,
+        secondaryIgUserId: String? = nil,
+        fields: Meta.Graph.Joined<String>? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.IGMedia {
+        try await self.contract.ig.media.get(
+            igMediaId: self.igMediaId,
+            MetaGraphContracts7.Ig.Media.Request.GetQuery(
+                adAccountId: adAccountId,
+                boostableMediaCallsite: boostableMediaCallsite,
+                businessId: businessId,
+                primaryFbPageId: primaryFbPageId,
+                primaryIgUserId: primaryIgUserId,
+                secondaryFbPageId: secondaryFbPageId,
+                secondaryIgUserId: secondaryIgUserId,
+                fields: fields
+            )
+        )
+    }
+
+    public func update(commentEnabled: Bool? = nil, status: MetaGraphContracts7.Ig.Media.Request.Update.Status? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.IGMedia {
+        try await self.contract.ig.media.update(igMediaId: self.igMediaId, MetaGraphContracts7.Ig.Media.Request.Update(commentEnabled: commentEnabled, status: status))
+    }
+
+    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.delete(igMediaId: self.igMediaId) }
 }

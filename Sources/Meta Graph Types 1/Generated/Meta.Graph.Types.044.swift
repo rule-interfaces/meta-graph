@@ -26,31 +26,24 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BrandSafetyDownloadable: Hashable, Sendable, JSON.Coded {
-        public var accountContextId: String?
-        public var asyncJobPercentComplete: Int64?
-        public var asyncJobStatus: String?
-        public var fileName: String?
+    public struct AdsStartYourDayWidget: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var requestSurface: String?
-        public var url: String?
+        public var widgetId: String?
 
-        public init(
-            accountContextId: String? = nil,
-            asyncJobPercentComplete: Int64? = nil,
-            asyncJobStatus: String? = nil,
-            fileName: String? = nil,
-            id: String? = nil,
-            requestSurface: String? = nil,
-            url: String? = nil
-        ) {
-            self.accountContextId = accountContextId
-            self.asyncJobPercentComplete = asyncJobPercentComplete
-            self.asyncJobStatus = asyncJobStatus
-            self.fileName = fileName
+        public init(id: String? = nil, widgetId: String? = nil) {
             self.id = id
-            self.requestSurface = requestSurface
-            self.url = url
+            self.widgetId = widgetId
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdsSubscriptionDelete: Hashable, Sendable, JSON.Coded {
+        public var success: Bool?
+
+        public init(success: Bool? = nil) {
+            self.success = success
         }
     }
 }

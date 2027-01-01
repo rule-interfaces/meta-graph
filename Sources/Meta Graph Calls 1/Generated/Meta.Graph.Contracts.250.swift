@@ -21,7 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
@@ -40,6 +40,6 @@ extension Meta.Graph.Path.Ads.Insights.Report {
 
 extension Meta.Graph.Path.Ads.Insights.Report.AdsInsightsReportRun {
     public func delete(fields: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsInsightsReportRunDelete {
-        try await self.contract.ads.insights.report.run.delete(adsInsightsReportRunId: self.adsInsightsReportRunId, MetaGraphContracts4.Ads.Insights.Report.Run.Request.DeleteQuery(fields: fields))
+        try await self.contract.ads.insights.report.run.delete(adsInsightsReportRunId: self.adsInsightsReportRunId, MetaGraphContracts5.Ads.Insights.Report.Run.Request.DeleteQuery(fields: fields))
     }
 }

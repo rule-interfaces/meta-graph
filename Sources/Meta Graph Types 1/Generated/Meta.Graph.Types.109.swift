@@ -26,22 +26,37 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogAppsAndSoftwareItemDelete: Hashable, Sendable, JSON.Coded {
-        public var success: Bool?
+    public struct PageInsightsAsyncExportRun: Hashable, Sendable, JSON.Coded {
+        public var dataLevel: String?
+        public var filters: [JSON]?
+        public var format: String?
+        public var genReportDate: Int64?
+        public var id: String?
+        public var reportEndDate: Int64?
+        public var reportStartDate: Int64?
+        public var sorters: [JSON]?
+        public var status: String?
 
-        public init(success: Bool? = nil) {
-            self.success = success
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductCatalogAppsAndSoftwarePost: Hashable, Sendable, JSON.Coded {
-        public var id: Int64?
-
-        public init(id: Int64? = nil) {
+        public init(
+            dataLevel: String? = nil,
+            filters: [JSON]? = nil,
+            format: String? = nil,
+            genReportDate: Int64? = nil,
+            id: String? = nil,
+            reportEndDate: Int64? = nil,
+            reportStartDate: Int64? = nil,
+            sorters: [JSON]? = nil,
+            status: String? = nil
+        ) {
+            self.dataLevel = dataLevel
+            self.filters = filters
+            self.format = format
+            self.genReportDate = genReportDate
             self.id = id
+            self.reportEndDate = reportEndDate
+            self.reportStartDate = reportStartDate
+            self.sorters = sorters
+            self.status = status
         }
     }
 }

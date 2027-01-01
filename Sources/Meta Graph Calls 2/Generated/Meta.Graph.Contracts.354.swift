@@ -23,12 +23,12 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.ProductCatalog.Hotels {
-    public struct Item: Sendable {
+extension Meta.Graph.Path.ProductCatalog {
+    public struct Hotels: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.Hotels {
-    public var item: Meta.Graph.Path.ProductCatalog.Hotels.Item { .init(contract: contract) }
+extension Meta.Graph.Path.ProductCatalog {
+    public var hotels: Meta.Graph.Path.ProductCatalog.Hotels { .init(contract: contract) }
 }

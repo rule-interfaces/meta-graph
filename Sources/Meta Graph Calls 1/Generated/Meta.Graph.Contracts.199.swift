@@ -22,7 +22,8 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad.AdRule {
     public struct History: Sendable {
@@ -36,7 +37,7 @@ extension Meta.Graph.Path.Ad.AdRule {
 }
 
 extension Meta.Graph.Path.Ad.AdRule.History {
-    public func get(action: MetaGraphContracts11.Ad.Rule.History.Request.GetQuery.Action? = nil, hideNoChanges: Bool? = nil, objectId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ad.rule.history.get(adRuleId: self.adRuleId, MetaGraphContracts11.Ad.Rule.History.Request.GetQuery(action: action, hideNoChanges: hideNoChanges, objectId: objectId))
+    public func get(action: MetaGraphContracts2.Ad.Rule.History.Request.GetQuery.Action? = nil, hideNoChanges: Bool? = nil, objectId: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ad.rule.history.get(adRuleId: self.adRuleId, MetaGraphContracts2.Ad.Rule.History.Request.GetQuery(action: action, hideNoChanges: hideNoChanges, objectId: objectId))
     }
 }

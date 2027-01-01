@@ -21,24 +21,42 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PagePaymentOptionsForm: Hashable, Sendable, Form.Coded {
-        public var amex: Int64?
-        public var cashOnly: Int64?
-        public var discover: Int64?
-        public var mastercard: Int64?
-        public var visa: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TargetingGeoLocationPlace: Hashable, Sendable, JSON.Coded {
+        public var country: String?
+        public var distanceUnit: String?
+        public var key: String?
+        public var latitude: Double?
+        public var longitude: Double?
+        public var name: String?
+        public var primaryCityId: Int64?
+        public var radius: Double?
+        public var regionId: Int64?
 
-        public init(amex: Int64? = nil, cashOnly: Int64? = nil, discover: Int64? = nil, mastercard: Int64? = nil, visa: Int64? = nil) {
-            self.amex = amex
-            self.cashOnly = cashOnly
-            self.discover = discover
-            self.mastercard = mastercard
-            self.visa = visa
+        public init(
+            country: String? = nil,
+            distanceUnit: String? = nil,
+            key: String? = nil,
+            latitude: Double? = nil,
+            longitude: Double? = nil,
+            name: String? = nil,
+            primaryCityId: Int64? = nil,
+            radius: Double? = nil,
+            regionId: Int64? = nil
+        ) {
+            self.country = country
+            self.distanceUnit = distanceUnit
+            self.key = key
+            self.latitude = latitude
+            self.longitude = longitude
+            self.name = name
+            self.primaryCityId = primaryCityId
+            self.radius = radius
+            self.regionId = regionId
         }
     }
 }

@@ -23,8 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path {
     public struct CommerceMerchantSettingsStep: Sendable {
@@ -45,14 +44,14 @@ extension Meta.Graph.Path.CommerceMerchantSettingsStep {
     }
 
     public func update(
-        checkoutConfig: [String: String]? = nil,
+        checkoutConfig: Meta.Graph.Encoded<JSON>? = nil,
         koreaFtcListing: String? = nil,
-        merchantStatus: MetaGraphContracts5.CommerceMerchantSettings.Request.Update.MerchantStatus? = nil,
-        privacyPolicyLocalized: [String: String]? = nil
+        merchantStatus: MetaGraphContracts6.CommerceMerchantSettings.Request.Update.MerchantStatus? = nil,
+        privacyPolicyLocalized: Meta.Graph.Encoded<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.CommerceMerchantSettings {
         try await self.contract.commerceMerchantSettings.update(
             commerceMerchantSettingsId: self.commerceMerchantSettingsId,
-            MetaGraphContracts5.CommerceMerchantSettings.Request.Update(
+            MetaGraphContracts6.CommerceMerchantSettings.Request.Update(
                 checkoutConfig: checkoutConfig,
                 koreaFtcListing: koreaFtcListing,
                 merchantStatus: merchantStatus,
@@ -63,15 +62,15 @@ extension Meta.Graph.Path.CommerceMerchantSettingsStep {
 
     public func shippingProfiles(
         name: String,
-        shippingDestinations: [[String: String]],
-        handlingTime: [String: String]? = nil,
+        shippingDestinations: Meta.Graph.Encoded<[JSON]>,
+        handlingTime: Meta.Graph.Encoded<JSON>? = nil,
         isDefault: Bool? = nil,
         isDefaultShippingProfile: Bool? = nil,
         referenceId: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.commerceMerchantSettings.shippingProfiles(
             commerceMerchantSettingsId: self.commerceMerchantSettingsId,
-            MetaGraphContracts5.CommerceMerchantSettings.Request.ShippingProfiles(
+            MetaGraphContracts6.CommerceMerchantSettings.Request.ShippingProfiles(
                 name: name,
                 shippingDestinations: shippingDestinations,
                 handlingTime: handlingTime,

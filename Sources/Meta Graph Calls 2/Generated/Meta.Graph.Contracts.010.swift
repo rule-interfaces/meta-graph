@@ -21,21 +21,48 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
+public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+public import Meta_Graph_Contracts_4
 
-extension Meta.Graph.Path.Business {
-    public struct BusinessRequest: Sendable {
+extension Meta.Graph.Path.Business.BusinessRecommendations {
+    public struct Recommendations: Sendable {
         package let contract: MetaGraphContracts.API
-        package let businessRequestId: String
+        package let businessRecommendationsId: String
     }
 }
 
-extension Meta.Graph.Path.Business {
-    public func businessRequest(_ businessRequestId: String) -> Meta.Graph.Path.Business.BusinessRequest { .init(contract: contract, businessRequestId: businessRequestId) }
+extension Meta.Graph.Path.Business.BusinessRecommendations {
+    public var recommendations: Meta.Graph.Path.Business.BusinessRecommendations.Recommendations { .init(contract: contract, businessRecommendationsId: businessRecommendationsId) }
 }
 
-extension Meta.Graph.Path.Business.BusinessRequest {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessRequest { try await self.contract.business.requestNode.get(businessRequestId: self.businessRequestId) }
+extension Meta.Graph.Path.Business.BusinessRecommendations.Recommendations {
+    public func get(
+        adAccountIds: String? = nil,
+        after: String? = nil,
+        before: String? = nil,
+        fields: String? = nil,
+        limit: Int64? = nil,
+        locale: MetaGraphContracts4.Business.Recommendations.Recommendations.Request.GetQuery.Locale? = nil,
+        recommendationNames: String? = nil,
+        recommendationStages: String? = nil,
+        scopes: JSON.Text<[MetaGraphContracts4.Business.Recommendations.Recommendations.Request.GetQuery.Scopes]>? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.business.recommendations.recommendations.get(
+            businessRecommendationsId: self.businessRecommendationsId,
+            MetaGraphContracts4.Business.Recommendations.Recommendations.Request.GetQuery(
+                adAccountIds: adAccountIds,
+                after: after,
+                before: before,
+                fields: fields,
+                limit: limit,
+                locale: locale,
+                recommendationNames: recommendationNames,
+                recommendationStages: recommendationStages,
+                scopes: scopes
+            )
+        )
+    }
 }

@@ -24,54 +24,32 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MusicWorkCopyright: Hashable, Sendable, JSON.Coded {
-        public var availableUiActions: [String]?
-        public var claimStatus: String?
-        public var creationTime: String?
-        public var displayedFbMatchesCount: Int64?
-        public var displayedIgMatchesCount: Int64?
-        public var displayedMatchesCount: Int64?
-        public var hasRevShareEligibleIsrcs: Bool?
+    public struct DynamicItemDisplayBundleFolder: Hashable, Sendable, JSON.Coded {
+        public var categorizationCriteria: String?
         public var id: String?
-        public var isLinkingRequiredToMonetizeForManualClaim: Bool?
-        public var matchRule: Meta.Graph.VideoCopyrightRule?
-        public var status: String?
-        public var tags: [String]?
-        public var updateTime: String?
+        public var name: String?
+        public var productCatalog: Meta.Graph.ProductCatalog?
+        public var productSet: Meta.Graph.Indirect<Meta.Graph.ProductSet>?
+        public var validLabels: [[String: [String]]]?
 
         @inline(never)
         public init(
-            availableUiActions: [String]? = nil,
-            claimStatus: String? = nil,
-            creationTime: String? = nil,
-            displayedFbMatchesCount: Int64? = nil,
-            displayedIgMatchesCount: Int64? = nil,
-            displayedMatchesCount: Int64? = nil,
-            hasRevShareEligibleIsrcs: Bool? = nil,
+            categorizationCriteria: String? = nil,
             id: String? = nil,
-            isLinkingRequiredToMonetizeForManualClaim: Bool? = nil,
-            matchRule: Meta.Graph.VideoCopyrightRule? = nil,
-            status: String? = nil,
-            tags: [String]? = nil,
-            updateTime: String? = nil
+            name: String? = nil,
+            productCatalog: Meta.Graph.ProductCatalog? = nil,
+            productSet: Meta.Graph.Indirect<Meta.Graph.ProductSet>? = nil,
+            validLabels: [[String: [String]]]? = nil
         ) {
-            self.availableUiActions = availableUiActions
-            self.claimStatus = claimStatus
-            self.creationTime = creationTime
-            self.displayedFbMatchesCount = displayedFbMatchesCount
-            self.displayedIgMatchesCount = displayedIgMatchesCount
-            self.displayedMatchesCount = displayedMatchesCount
-            self.hasRevShareEligibleIsrcs = hasRevShareEligibleIsrcs
+            self.categorizationCriteria = categorizationCriteria
             self.id = id
-            self.isLinkingRequiredToMonetizeForManualClaim = isLinkingRequiredToMonetizeForManualClaim
-            self.matchRule = matchRule
-            self.status = status
-            self.tags = tags
-            self.updateTime = updateTime
+            self.name = name
+            self.productCatalog = productCatalog
+            self.productSet = productSet
+            self.validLabels = validLabels
         }
     }
 }

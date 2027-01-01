@@ -22,24 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog.Apps.And.Software {
-    public struct ProductCatalogAppsAndSoftwareItem: Sendable {
+    public struct Item: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogAppsAndSoftwareItemId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog.Apps.And.Software {
-    public func productCatalogAppsAndSoftwareItem(_ productCatalogAppsAndSoftwareItemId: String) -> Meta.Graph.Path.ProductCatalog.Apps.And.Software.ProductCatalogAppsAndSoftwareItem {
-        .init(contract: contract, productCatalogAppsAndSoftwareItemId: productCatalogAppsAndSoftwareItemId)
-    }
-}
-
-extension Meta.Graph.Path.ProductCatalog.Apps.And.Software.ProductCatalogAppsAndSoftwareItem {
-    public func delete() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAppsAndSoftwareItemDelete {
-        try await self.contract.productCatalog.apps.and.software.item.delete(productCatalogAppsAndSoftwareItemId: self.productCatalogAppsAndSoftwareItemId)
-    }
+    public var item: Meta.Graph.Path.ProductCatalog.Apps.And.Software.Item { .init(contract: contract) }
 }

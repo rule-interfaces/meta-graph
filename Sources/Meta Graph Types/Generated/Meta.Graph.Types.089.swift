@@ -24,22 +24,47 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductGroup: Hashable, Sendable, JSON.Coded {
+    public struct IGComment: Hashable, Sendable, JSON.Coded {
+        public var from: Meta.Graph.IGCommentFromUser?
+        public var hidden: Bool?
         public var id: String?
-        public var productCatalog: Meta.Graph.ProductCatalog?
-        public var retailerId: String?
-        public var variants: [Meta.Graph.ProductVariant]?
+        public var legacyInstagramCommentId: String?
+        public var likeCount: Int64?
+        public var media: Meta.Graph.IGMedia?
+        public var parentId: String?
+        public var text: String?
+        public var timestamp: String?
+        public var user: Meta.Graph.Indirect<Meta.Graph.IGUser>?
+        public var username: String?
 
         @inline(never)
-        public init(id: String? = nil, productCatalog: Meta.Graph.ProductCatalog? = nil, retailerId: String? = nil, variants: [Meta.Graph.ProductVariant]? = nil) {
+        public init(
+            from: Meta.Graph.IGCommentFromUser? = nil,
+            hidden: Bool? = nil,
+            id: String? = nil,
+            legacyInstagramCommentId: String? = nil,
+            likeCount: Int64? = nil,
+            media: Meta.Graph.IGMedia? = nil,
+            parentId: String? = nil,
+            text: String? = nil,
+            timestamp: String? = nil,
+            user: Meta.Graph.Indirect<Meta.Graph.IGUser>? = nil,
+            username: String? = nil
+        ) {
+            self.from = from
+            self.hidden = hidden
             self.id = id
-            self.productCatalog = productCatalog
-            self.retailerId = retailerId
-            self.variants = variants
+            self.legacyInstagramCommentId = legacyInstagramCommentId
+            self.likeCount = likeCount
+            self.media = media
+            self.parentId = parentId
+            self.text = text
+            self.timestamp = timestamp
+            self.user = user
+            self.username = username
         }
     }
 }

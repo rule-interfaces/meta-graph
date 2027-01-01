@@ -26,15 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadGenConditionalQuestionsGroupChoices: Hashable, Sendable, JSON.Coded {
-        public var customizedToken: String?
-        public var nextQuestionChoices: [Meta.Graph.LeadGenConditionalQuestionsGroupChoices]?
-        public var value: String?
+    public struct ProductItemVideoData: Hashable, Sendable, JSON.Coded {
+        public var tags: [String]?
+        public var url: String?
 
-        public init(customizedToken: String? = nil, nextQuestionChoices: [Meta.Graph.LeadGenConditionalQuestionsGroupChoices]? = nil, value: String? = nil) {
-            self.customizedToken = customizedToken
-            self.nextQuestionChoices = nextQuestionChoices
-            self.value = value
+        public init(tags: [String]? = nil, url: String? = nil) {
+            self.tags = tags
+            self.url = url
         }
     }
 }

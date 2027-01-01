@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,71 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.SystemUser {
+extension MetaGraphContracts9.ProductFeed.VehicleOffers {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedWhatsappBusinessAccounts: AssignedWhatsappBusinessAccounts.Interface, Sendable {
+    public struct VehicleOffers: VehicleOffers.Interface, Sendable {
         public protocol Interface {
-            func get(systemUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(productFeedVehicleOffersId: String, _ query: MetaGraphContracts9.ProductFeed.VehicleOffers.VehicleOffers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.SystemUser.AssignedWhatsappBusinessAccounts: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.VehicleOffers.VehicleOffers: HTTP.Interface {}
 
-extension MetaGraphContracts9.SystemUser.AssignedWhatsappBusinessAccounts.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.VehicleOffers.VehicleOffers.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.systemUserId
-        "assigned_whatsapp_business_accounts"
+        \.productFeedVehicleOffersId
+        "vehicle_offers"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.VehicleOffers.VehicleOffers.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.VehicleOffers.VehicleOffers {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductFeed.VehicleOffers.VehicleOffers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var displayFormat: MetaGraphContracts9.ProductFeed.VehicleOffers.VehicleOffers.Request.GetQuery.DisplayFormat?
+        public var fields: String?
+        public var filter: String?
+        public var limit: Int64?
+        public var summary: Bool?
+
+        public init(
+            after: String? = nil,
+            before: String? = nil,
+            displayFormat: MetaGraphContracts9.ProductFeed.VehicleOffers.VehicleOffers.Request.GetQuery.DisplayFormat? = nil,
+            fields: String? = nil,
+            filter: String? = nil,
+            limit: Int64? = nil,
+            summary: Bool? = nil
+        ) {
+            self.after = after
+            self.before = before
+            self.displayFormat = displayFormat
+            self.fields = fields
+            self.filter = filter
+            self.limit = limit
+            self.summary = summary
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.VehicleOffers.VehicleOffers.Request.GetQuery.DisplayFormat {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductFeed.VehicleOffers.VehicleOffers.Request.GetQuery {
+    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case carouselAd = "CAROUSEL_AD"
+        case shopsPdp = "SHOPS_PDP"
+        case singleAd = "SINGLE_AD"
     }
 }

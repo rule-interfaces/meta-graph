@@ -31,7 +31,7 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
 extension MetaGraphContracts1.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -85,13 +85,13 @@ extension MetaGraphContracts1.Ad.Account.Asyncadrequestsets.Request {
 extension MetaGraphContracts1.Ad.Account.Asyncadrequestsets.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var adSpecs: [[String: String]]
+        public var adSpecs: Meta.Graph.Encoded<[JSON]>
         public var name: String
         public var notificationMode: MetaGraphContracts1.Ad.Account.Asyncadrequestsets.Request.Create.NotificationMode?
         public var notificationUri: String?
 
         public init(
-            adSpecs: [[String: String]],
+            adSpecs: Meta.Graph.Encoded<[JSON]>,
             name: String,
             notificationMode: MetaGraphContracts1.Ad.Account.Asyncadrequestsets.Request.Create.NotificationMode? = nil,
             notificationUri: String? = nil

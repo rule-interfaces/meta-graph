@@ -22,16 +22,20 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_4
 
 extension Meta.Graph.Path.Business {
-    public struct BusinessRecommendations: Sendable {
+    public struct BusinessProject: Sendable {
         package let contract: MetaGraphContracts.API
-        package let businessRecommendationsId: String
+        package let businessProjectId: String
     }
 }
 
 extension Meta.Graph.Path.Business {
-    public func businessRecommendations(_ businessRecommendationsId: String) -> Meta.Graph.Path.Business.BusinessRecommendations {
-        .init(contract: contract, businessRecommendationsId: businessRecommendationsId)
-    }
+    public func businessProject(_ businessProjectId: String) -> Meta.Graph.Path.Business.BusinessProject { .init(contract: contract, businessProjectId: businessProjectId) }
+}
+
+extension Meta.Graph.Path.Business.BusinessProject {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessProject { try await self.contract.business.project.get(businessProjectId: self.businessProjectId) }
 }

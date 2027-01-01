@@ -21,31 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Instagram {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CollaborativeAdsShareSettings: CollaborativeAdsShareSettings.Interface, Sendable {
+    public struct User: User.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String) async throws(Meta.Graph.Failure) -> JSON
+            var upcomingEvents: MetaGraphContracts8.Instagram.User.UpcomingEvents { get }
+            func get(instagramUserId: String, _ query: MetaGraphContracts8.Instagram.User.Request.GetQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.InstagramUser
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.CollaborativeAdsShareSettings: HTTP.Interface {}
+extension MetaGraphContracts8.Instagram.User: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.CollaborativeAdsShareSettings.Get: HTTP.Operation {
+extension MetaGraphContracts8.Instagram.User.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "collaborative_ads_share_settings"
+        \.instagramUserId
+        HTTP.Query.form(MetaGraphContracts8.Instagram.User.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts8.Instagram.User {
+    public enum Request {}
+}
+
+extension MetaGraphContracts8.Instagram.User.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var adgroupId: String?
+
+        public init(adgroupId: String? = nil) {
+            self.adgroupId = adgroupId
+        }
     }
 }

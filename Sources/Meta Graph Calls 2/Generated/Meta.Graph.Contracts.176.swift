@@ -23,31 +23,21 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct Conversations: Sendable {
+    public struct ContentPublishingLimit: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var conversations: Meta.Graph.Path.Ig.IgUser.Conversations { .init(contract: contract, igUserId: igUserId) }
+    public var contentPublishingLimit: Meta.Graph.Path.Ig.IgUser.ContentPublishingLimit { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.Conversations {
-    public func get(
-        folder: String? = nil,
-        platform: MetaGraphContracts6.Ig.User.Conversations.Request.GetQuery.Platform? = nil,
-        tags: [String]? = nil,
-        updatedAfterMs: Int64? = nil,
-        updatedBeforeMs: Int64? = nil,
-        userId: String? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.conversations.get(
-            igUserId: self.igUserId,
-            MetaGraphContracts6.Ig.User.Conversations.Request.GetQuery(folder: folder, platform: platform, tags: tags, updatedAfterMs: updatedAfterMs, updatedBeforeMs: updatedBeforeMs, userId: userId)
-        )
+extension Meta.Graph.Path.Ig.IgUser.ContentPublishingLimit {
+    public func get(since: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.contentPublishingLimit.get(igUserId: self.igUserId, MetaGraphContracts7.Ig.User.ContentPublishingLimit.Request.GetQuery(since: since))
     }
 }

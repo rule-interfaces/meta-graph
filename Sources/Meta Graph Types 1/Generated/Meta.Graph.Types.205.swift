@@ -26,13 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AttributionSpec: Hashable, Sendable, JSON.Coded {
-        public var eventType: String?
-        public var windowDays: Int64?
+    public struct AdBidAdjustments: Hashable, Sendable, JSON.Coded {
+        public var ageRange: [String: Double]?
+        public var pageTypes: JSON?
+        public var userGroups: String?
 
-        public init(eventType: String? = nil, windowDays: Int64? = nil) {
-            self.eventType = eventType
-            self.windowDays = windowDays
+        public init(ageRange: [String: Double]? = nil, pageTypes: JSON? = nil, userGroups: String? = nil) {
+            self.ageRange = ageRange
+            self.pageTypes = pageTypes
+            self.userGroups = userGroups
         }
     }
 }

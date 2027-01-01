@@ -33,92 +33,64 @@ public import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Instagram.BusinessAsset {
+extension MetaGraphContracts7.Extended.Credit {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Agencies: Agencies.Interface, Sendable {
+    public struct InvoiceGroup: InvoiceGroup.Interface, Sendable {
         public protocol Interface {
-            func get(instagramBusinessAssetId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(
-                instagramBusinessAssetId: String,
-                _ request: MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request.Create
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.InstagramBusinessAsset
-            func delete(instagramBusinessAssetId: String, _ query: MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            var adAccounts: MetaGraphContracts7.Extended.Credit.InvoiceGroup.AdAccounts { get }
+            func get(extendedCreditInvoiceGroupId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditInvoiceGroup
+            func update(
+                extendedCreditInvoiceGroupId: String,
+                _ request: MetaGraphContracts7.Extended.Credit.InvoiceGroup.Request.Update
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditInvoiceGroup
+            func delete(extendedCreditInvoiceGroupId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.Agencies: HTTP.Interface {}
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup: HTTP.Interface {}
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Get: HTTP.Operation {
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.instagramBusinessAssetId
-        "agencies"
+        \.extendedCreditInvoiceGroupId
     }
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Create: HTTP.Operation {
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.instagramBusinessAssetId
-        "agencies"
-        HTTP.Body.form(MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request.Create.self)
+        \.extendedCreditInvoiceGroupId
+        HTTP.Body.form(MetaGraphContracts7.Extended.Credit.InvoiceGroup.Request.Update.self)
     }
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Delete: HTTP.Operation {
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
         "v27.0"
-        \.instagramBusinessAssetId
-        "agencies"
-        HTTP.Query.form(MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request.DeleteQuery.self)
+        \.extendedCreditInvoiceGroupId
     }
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.Agencies {
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request {
+extension MetaGraphContracts7.Extended.Credit.InvoiceGroup.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var business: String
-        public var permittedTasks: [MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request.Create.PermittedTasks]
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var emails: Meta.Graph.Encoded<[String]>?
+        public var name: String?
 
-        public init(business: String, permittedTasks: [MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request.Create.PermittedTasks]) {
-            self.business = business
-            self.permittedTasks = permittedTasks
+        public init(emails: Meta.Graph.Encoded<[String]>? = nil, name: String? = nil) {
+            self.emails = emails
+            self.name = name
         }
-    }
-}
-
-extension MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var business: String
-
-        public init(business: String) {
-            self.business = business
-        }
-    }
-}
-
-extension MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request.Create.PermittedTasks {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request.Create {
-    public enum PermittedTasks: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case advertise = "ADVERTISE"
-        case analyze = "ANALYZE"
-        case communityActivity = "COMMUNITY_ACTIVITY"
-        case content = "CONTENT"
-        case messages = "MESSAGES"
     }
 }

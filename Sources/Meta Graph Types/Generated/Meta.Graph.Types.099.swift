@@ -24,64 +24,71 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WhatsAppBusinessPreVerifiedPhoneNumber: Hashable, Sendable, JSON.Coded {
-        public var codeVerificationStatus: Meta.Graph.WhatsAppBusinessPreVerifiedPhoneNumber.CodeVerificationStatus?
-        public var codeVerificationTime: String?
+    public struct Lead: Hashable, Sendable, JSON.Coded {
+        public var adId: String?
+        public var adName: String?
+        public var adsetId: String?
+        public var adsetName: String?
+        public var campaignId: String?
+        public var campaignName: String?
+        public var createdTime: String?
+        public var customDisclaimerResponses: [Meta.Graph.UserLeadGenDisclaimerResponse]?
+        public var fieldData: [Meta.Graph.UserLeadGenFieldData]?
+        public var formId: String?
+        public var homeListing: Meta.Graph.HomeListing?
         public var id: String?
-        public var ownerBusiness: Meta.Graph.Business?
-        public var phoneNumber: String?
-        public var verificationExpiryTime: String?
+        public var isOrganic: Bool?
+        public var partnerName: String?
+        public var platform: String?
+        public var post: Meta.Graph.Link?
+        public var postSubmissionCheckResult: Meta.Graph.LeadGenPostSubmissionCheckResult?
+        public var retailerItemId: String?
+        public var vehicle: Meta.Graph.Vehicle?
 
+        @inline(never)
         public init(
-            codeVerificationStatus: Meta.Graph.WhatsAppBusinessPreVerifiedPhoneNumber.CodeVerificationStatus? = nil,
-            codeVerificationTime: String? = nil,
+            adId: String? = nil,
+            adName: String? = nil,
+            adsetId: String? = nil,
+            adsetName: String? = nil,
+            campaignId: String? = nil,
+            campaignName: String? = nil,
+            createdTime: String? = nil,
+            customDisclaimerResponses: [Meta.Graph.UserLeadGenDisclaimerResponse]? = nil,
+            fieldData: [Meta.Graph.UserLeadGenFieldData]? = nil,
+            formId: String? = nil,
+            homeListing: Meta.Graph.HomeListing? = nil,
             id: String? = nil,
-            ownerBusiness: Meta.Graph.Business? = nil,
-            phoneNumber: String? = nil,
-            verificationExpiryTime: String? = nil
+            isOrganic: Bool? = nil,
+            partnerName: String? = nil,
+            platform: String? = nil,
+            post: Meta.Graph.Link? = nil,
+            postSubmissionCheckResult: Meta.Graph.LeadGenPostSubmissionCheckResult? = nil,
+            retailerItemId: String? = nil,
+            vehicle: Meta.Graph.Vehicle? = nil
         ) {
-            self.codeVerificationStatus = codeVerificationStatus
-            self.codeVerificationTime = codeVerificationTime
+            self.adId = adId
+            self.adName = adName
+            self.adsetId = adsetId
+            self.adsetName = adsetName
+            self.campaignId = campaignId
+            self.campaignName = campaignName
+            self.createdTime = createdTime
+            self.customDisclaimerResponses = customDisclaimerResponses
+            self.fieldData = fieldData
+            self.formId = formId
+            self.homeListing = homeListing
             self.id = id
-            self.ownerBusiness = ownerBusiness
-            self.phoneNumber = phoneNumber
-            self.verificationExpiryTime = verificationExpiryTime
+            self.isOrganic = isOrganic
+            self.partnerName = partnerName
+            self.platform = platform
+            self.post = post
+            self.postSubmissionCheckResult = postSubmissionCheckResult
+            self.retailerItemId = retailerItemId
+            self.vehicle = vehicle
         }
-    }
-}
-
-extension Meta.Graph.WhatsAppBusinessPreVerifiedPhoneNumber.CodeVerificationStatus {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "EXPIRED": .expired
-            case "NOT_VERIFIED": .notVerified
-            case "VERIFIED": .verified
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .expired: "EXPIRED"
-        case .notVerified: "NOT_VERIFIED"
-        case .verified: "VERIFIED"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Meta.Graph.WhatsAppBusinessPreVerifiedPhoneNumber {
-    public enum CodeVerificationStatus: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case expired
-        case notVerified
-        case verified
-        case other(String)
     }
 }

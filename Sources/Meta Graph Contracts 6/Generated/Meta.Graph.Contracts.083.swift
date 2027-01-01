@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,60 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.Comment {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ScheduledMedia: ScheduledMedia.Interface, Sendable {
+    public struct Reactions: Reactions.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(commentId: String, _ query: MetaGraphContracts6.Comment.Reactions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.ScheduledMedia: HTTP.Interface {}
+extension MetaGraphContracts6.Comment.Reactions: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.ScheduledMedia.Get: HTTP.Operation {
+extension MetaGraphContracts6.Comment.Reactions.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserId
-        "scheduled_media"
+        \.commentId
+        "reactions"
+        HTTP.Query.form(MetaGraphContracts6.Comment.Reactions.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts6.Comment.Reactions {
+    public enum Request {}
+}
+
+extension MetaGraphContracts6.Comment.Reactions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var type: MetaGraphContracts6.Comment.Reactions.Request.GetQuery.TypeValue?
+
+        public init(type: MetaGraphContracts6.Comment.Reactions.Request.GetQuery.TypeValue? = nil) {
+            self.type = type
+        }
+    }
+}
+
+extension MetaGraphContracts6.Comment.Reactions.Request.GetQuery.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts6.Comment.Reactions.Request.GetQuery {
+    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case angry = "ANGRY"
+        case care = "CARE"
+        case fire = "FIRE"
+        case haha = "HAHA"
+        case hundred = "HUNDRED"
+        case like = "LIKE"
+        case love = "LOVE"
+        case none = "NONE"
+        case pride = "PRIDE"
+        case sad = "SAD"
+        case thankful = "THANKFUL"
+        case wow = "WOW"
     }
 }

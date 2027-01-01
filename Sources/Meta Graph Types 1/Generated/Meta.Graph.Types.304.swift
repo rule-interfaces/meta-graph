@@ -26,58 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeSiteLinksSpec: Hashable, Sendable, JSON.Coded {
-        public var isDefaultingEligible: Bool?
-        public var isSiteLinkSticky: Bool?
-        public var siteLinkClassification: String?
-        public var siteLinkExtraMetadata: String?
-        public var siteLinkHash: String?
-        public var siteLinkId: String?
-        public var siteLinkImageHash: String?
-        public var siteLinkImageUrl: String?
-        public var siteLinkLanguage: String?
-        public var siteLinkOriginalUrl: String?
-        public var siteLinkRecommendationType: String?
-        public var siteLinkTitle: String?
-        public var siteLinkUrl: String?
-        public var siteLinkUrlAnchor: String?
-        public var siteLinkUrlRecommenderType: String?
-        public var siteLinkWebsiteDataSource: String?
+    public struct ProductVariant: Hashable, Sendable, JSON.Coded {
+        public var label: String?
+        public var options: [String]?
+        public var productField: String?
 
-        public init(
-            isDefaultingEligible: Bool? = nil,
-            isSiteLinkSticky: Bool? = nil,
-            siteLinkClassification: String? = nil,
-            siteLinkExtraMetadata: String? = nil,
-            siteLinkHash: String? = nil,
-            siteLinkId: String? = nil,
-            siteLinkImageHash: String? = nil,
-            siteLinkImageUrl: String? = nil,
-            siteLinkLanguage: String? = nil,
-            siteLinkOriginalUrl: String? = nil,
-            siteLinkRecommendationType: String? = nil,
-            siteLinkTitle: String? = nil,
-            siteLinkUrl: String? = nil,
-            siteLinkUrlAnchor: String? = nil,
-            siteLinkUrlRecommenderType: String? = nil,
-            siteLinkWebsiteDataSource: String? = nil
-        ) {
-            self.isDefaultingEligible = isDefaultingEligible
-            self.isSiteLinkSticky = isSiteLinkSticky
-            self.siteLinkClassification = siteLinkClassification
-            self.siteLinkExtraMetadata = siteLinkExtraMetadata
-            self.siteLinkHash = siteLinkHash
-            self.siteLinkId = siteLinkId
-            self.siteLinkImageHash = siteLinkImageHash
-            self.siteLinkImageUrl = siteLinkImageUrl
-            self.siteLinkLanguage = siteLinkLanguage
-            self.siteLinkOriginalUrl = siteLinkOriginalUrl
-            self.siteLinkRecommendationType = siteLinkRecommendationType
-            self.siteLinkTitle = siteLinkTitle
-            self.siteLinkUrl = siteLinkUrl
-            self.siteLinkUrlAnchor = siteLinkUrlAnchor
-            self.siteLinkUrlRecommenderType = siteLinkUrlRecommenderType
-            self.siteLinkWebsiteDataSource = siteLinkWebsiteDataSource
+        public init(label: String? = nil, options: [String]? = nil, productField: String? = nil) {
+            self.label = label
+            self.options = options
+            self.productField = productField
         }
     }
 }

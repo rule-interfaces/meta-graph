@@ -22,27 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog.Hotels {
-    public struct ProductCatalogHotelsItem: Sendable {
+    public struct Item: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogHotelsItemId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog.Hotels {
-    public func productCatalogHotelsItem(_ productCatalogHotelsItemId: String) -> Meta.Graph.Path.ProductCatalog.Hotels.ProductCatalogHotelsItem {
-        .init(contract: contract, productCatalogHotelsItemId: productCatalogHotelsItemId)
-    }
-}
-
-extension Meta.Graph.Path.ProductCatalog.Hotels.ProductCatalogHotelsItem {
-    public func get(displayFormat: MetaGraphContracts8.ProductCatalog.Hotels.Item.Request.GetQuery.DisplayFormat? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogHotelsItemGet {
-        try await self.contract.productCatalog.hotels.item.get(
-            productCatalogHotelsItemId: self.productCatalogHotelsItemId,
-            MetaGraphContracts8.ProductCatalog.Hotels.Item.Request.GetQuery(displayFormat: displayFormat)
-        )
-    }
+    public var item: Meta.Graph.Path.ProductCatalog.Hotels.Item { .init(contract: contract) }
 }

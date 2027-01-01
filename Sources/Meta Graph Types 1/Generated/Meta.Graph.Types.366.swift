@@ -21,22 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct EventRegistrationSettingForm: Hashable, Sendable, Form.Coded {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAssetFeedSpecAssetLabel: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var questions: String?
-        public var targetType: String?
-        public var ticketTierIds: [String]?
+        public var name: String?
 
-        public init(id: String? = nil, questions: String? = nil, targetType: String? = nil, ticketTierIds: [String]? = nil) {
+        public init(id: String? = nil, name: String? = nil) {
             self.id = id
-            self.questions = questions
-            self.targetType = targetType
-            self.ticketTierIds = ticketTierIds
+            self.name = name
         }
     }
 }

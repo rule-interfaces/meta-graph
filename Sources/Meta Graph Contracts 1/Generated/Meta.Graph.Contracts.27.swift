@@ -31,7 +31,6 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts1.Ad.Account {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -86,9 +85,9 @@ extension MetaGraphContracts1.Ad.Account.Agencies.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
         public var business: String
-        public var permittedTasks: [MetaGraphContracts1.Ad.Account.Agencies.Request.Create.PermittedTasks]?
+        public var permittedTasks: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Agencies.Request.Create.PermittedTasks]>?
 
-        public init(business: String, permittedTasks: [MetaGraphContracts1.Ad.Account.Agencies.Request.Create.PermittedTasks]? = nil) {
+        public init(business: String, permittedTasks: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Agencies.Request.Create.PermittedTasks]>? = nil) {
             self.business = business
             self.permittedTasks = permittedTasks
         }
@@ -107,15 +106,39 @@ extension MetaGraphContracts1.Ad.Account.Agencies.Request {
 }
 
 extension MetaGraphContracts1.Ad.Account.Agencies.Request.Create.PermittedTasks {
-    public var description: String { rawValue }
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "AA_ANALYZE": .aaAnalyze
+            case "ADVERTISE": .advertise
+            case "ANALYZE": .analyze
+            case "DRAFT": .draft
+            case "MANAGE": .manage
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .aaAnalyze: "AA_ANALYZE"
+        case .advertise: "ADVERTISE"
+        case .analyze: "ANALYZE"
+        case .draft: "DRAFT"
+        case .manage: "MANAGE"
+        case .other(let value): value
+        }
+    }
 }
 
 extension MetaGraphContracts1.Ad.Account.Agencies.Request.Create {
-    public enum PermittedTasks: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case aaAnalyze = "AA_ANALYZE"
-        case advertise = "ADVERTISE"
-        case analyze = "ANALYZE"
-        case draft = "DRAFT"
-        case manage = "MANAGE"
+    public enum PermittedTasks: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case aaAnalyze
+        case advertise
+        case analyze
+        case draft
+        case manage
+        case other(String)
     }
 }

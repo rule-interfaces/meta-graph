@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct AuthorizedAdaccounts: Sendable {
@@ -38,6 +38,6 @@ extension Meta.Graph.Path.ApplicationStep {
 
 extension Meta.Graph.Path.ApplicationStep.AuthorizedAdaccounts {
     public func get(business: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.application.authorizedAdaccounts.get(applicationId: self.applicationId, MetaGraphContracts4.Application.AuthorizedAdaccounts.Request.GetQuery(business: business))
+        try await self.contract.application.authorizedAdaccounts.get(applicationId: self.applicationId, MetaGraphContracts5.Application.AuthorizedAdaccounts.Request.GetQuery(business: business))
     }
 }

@@ -21,8 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_13
+import Meta_Graph_Contracts_2
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ad.Campaign.AdCampaignAds {
@@ -45,7 +47,7 @@ extension Meta.Graph.Path.Ad.Campaign.AdCampaignAds.Ads {
         comparisonTimeRanges: String? = nil,
         dateFormat: String? = nil,
         datePreset: String? = nil,
-        effectiveStatus: [String]? = nil,
+        effectiveStatus: JSON.Text<[String]>? = nil,
         fields: String? = nil,
         filtering: String? = nil,
         includeDeleted: String? = nil,
@@ -53,7 +55,7 @@ extension Meta.Graph.Path.Ad.Campaign.AdCampaignAds.Ads {
         limit: Int64? = nil,
         offset: String? = nil,
         since: String? = nil,
-        sort: [String]? = nil,
+        sort: JSON.Text<[String]>? = nil,
         summary: String? = nil,
         timeRange: String? = nil,
         timezone: String? = nil,
@@ -63,7 +65,7 @@ extension Meta.Graph.Path.Ad.Campaign.AdCampaignAds.Ads {
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.campaign.ads.ads.get(
             adCampaignAdsId: self.adCampaignAdsId,
-            MetaGraphContracts11.Ad.Campaign.Ads.Ads.Request.GetQuery(
+            MetaGraphContracts2.Ad.Campaign.Ads.Ads.Request.GetQuery(
                 adDraftId: adDraftId,
                 after: after,
                 amCallTags: amCallTags,

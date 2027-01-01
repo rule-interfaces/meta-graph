@@ -25,8 +25,8 @@ public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Multipart
 public import JSON
-public import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad {
     public struct AdAccount: Sendable {
@@ -43,15 +43,15 @@ extension Meta.Graph.Path.Ad.AdAccount {
     public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccount { try await self.contract.ad.account.get(adAccountId: self.adAccountId) }
 
     public func update(
-        agencyClientDeclaration: [String: String]? = nil,
-        attributionSpec: [[String: String]]? = nil,
-        businessInfo: [String: String]? = nil,
-        currency: MetaGraphContracts11.Ad.Account.Request.Update.Currency? = nil,
-        customAudienceInfo: [String: String]? = nil,
+        agencyClientDeclaration: Meta.Graph.Encoded<JSON>? = nil,
+        attributionSpec: Meta.Graph.Encoded<[JSON]>? = nil,
+        businessInfo: Meta.Graph.Encoded<JSON>? = nil,
+        currency: MetaGraphContracts12.Ad.Account.Request.Update.Currency? = nil,
+        customAudienceInfo: Meta.Graph.Encoded<JSON>? = nil,
         defaultDsaBeneficiary: String? = nil,
         defaultDsaPayor: String? = nil,
         endAdvertiser: String? = nil,
-        existingCustomers: [String]? = nil,
+        existingCustomers: Meta.Graph.Encoded<[String]>? = nil,
         isBaSkipDelayedEligible: Bool? = nil,
         isNotificationsEnabled: Bool? = nil,
         mediaAgency: String? = nil,
@@ -60,11 +60,11 @@ extension Meta.Graph.Path.Ad.AdAccount {
         spendCap: Double? = nil,
         spendCapAction: String? = nil,
         timezoneId: Int64? = nil,
-        tosAccepted: [String: String]? = nil
+        tosAccepted: Meta.Graph.Encoded<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccount {
         try await self.contract.ad.account.update(
             adAccountId: self.adAccountId,
-            MetaGraphContracts11.Ad.Account.Request.Update(
+            MetaGraphContracts12.Ad.Account.Request.Update(
                 agencyClientDeclaration: agencyClientDeclaration,
                 attributionSpec: attributionSpec,
                 businessInfo: businessInfo,
@@ -90,30 +90,30 @@ extension Meta.Graph.Path.Ad.AdAccount {
     public func adPlacePageSetsAsync(
         name: String,
         parentPage: String,
-        locationTypes: [MetaGraphContracts11.Ad.Account.Request.AdPlacePageSetsAsync.LocationTypes]? = nil,
-        targetedAreaType: MetaGraphContracts11.Ad.Account.Request.AdPlacePageSetsAsync.TargetedAreaType? = nil
+        locationTypes: Meta.Graph.Encoded<[MetaGraphContracts12.Ad.Account.Request.AdPlacePageSetsAsync.LocationTypes]>? = nil,
+        targetedAreaType: MetaGraphContracts12.Ad.Account.Request.AdPlacePageSetsAsync.TargetedAreaType? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdPlacePageSet {
         try await self.contract.ad.account.adPlacePageSetsAsync(
             adAccountId: self.adAccountId,
-            MetaGraphContracts11.Ad.Account.Request.AdPlacePageSetsAsync(name: name, parentPage: parentPage, locationTypes: locationTypes, targetedAreaType: targetedAreaType)
+            MetaGraphContracts12.Ad.Account.Request.AdPlacePageSetsAsync(name: name, parentPage: parentPage, locationTypes: locationTypes, targetedAreaType: targetedAreaType)
         )
     }
 
-    public func asyncBatchRequests(adbatch: [[String: String]], name: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Campaign {
-        try await self.contract.ad.account.asyncBatchRequests(adAccountId: self.adAccountId, MetaGraphContracts11.Ad.Account.Request.AsyncBatchRequests(adbatch: adbatch, name: name))
+    public func asyncBatchRequests(adbatch: Meta.Graph.Encoded<[JSON]>, name: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Campaign {
+        try await self.contract.ad.account.asyncBatchRequests(adAccountId: self.adAccountId, MetaGraphContracts12.Ad.Account.Request.AsyncBatchRequests(adbatch: adbatch, name: name))
     }
 
     public func blockListDrafts(publisherUrlsFile: HTTP.Body.Multipart.File) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccount {
-        try await self.contract.ad.account.blockListDrafts(adAccountId: self.adAccountId, MetaGraphContracts11.Ad.Account.Request.BlockListDrafts(publisherUrlsFile: publisherUrlsFile))
+        try await self.contract.ad.account.blockListDrafts(adAccountId: self.adAccountId, MetaGraphContracts12.Ad.Account.Request.BlockListDrafts(publisherUrlsFile: publisherUrlsFile))
     }
 
     public func brandSafetyContentFilterLevels(
-        brandSafetyContentFilterLevels: [MetaGraphContracts11.Ad.Account.Request.BrandSafetyContentFilterLevels.BrandSafetyContentFilterLevelsValue],
+        brandSafetyContentFilterLevels: Meta.Graph.Encoded<[MetaGraphContracts12.Ad.Account.Request.BrandSafetyContentFilterLevels.BrandSafetyContentFilterLevelsValue]>,
         businessId: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccount {
         try await self.contract.ad.account.brandSafetyContentFilterLevels(
             adAccountId: self.adAccountId,
-            MetaGraphContracts11.Ad.Account.Request.BrandSafetyContentFilterLevels(brandSafetyContentFilterLevels: brandSafetyContentFilterLevels, businessId: businessId)
+            MetaGraphContracts12.Ad.Account.Request.BrandSafetyContentFilterLevels(brandSafetyContentFilterLevels: brandSafetyContentFilterLevels, businessId: businessId)
         )
     }
 
@@ -129,7 +129,7 @@ extension Meta.Graph.Path.Ad.AdAccount {
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.messageCampaign(
             adAccountId: self.adAccountId,
-            MetaGraphContracts11.Ad.Account.Request.MessageCampaign(
+            MetaGraphContracts12.Ad.Account.Request.MessageCampaign(
                 name: name,
                 pageId: pageId,
                 bidAmount: bidAmount,
@@ -145,13 +145,13 @@ extension Meta.Graph.Path.Ad.AdAccount {
     public func messages(
         messageId: Int64,
         customAudienceId: String? = nil,
-        message: [String: String]? = nil,
-        messengerDeliveryData: [String: String]? = nil,
+        message: Meta.Graph.Encoded<JSON>? = nil,
+        messengerDeliveryData: Meta.Graph.Encoded<JSON>? = nil,
         minConversationGapSeconds: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.messages(
             adAccountId: self.adAccountId,
-            MetaGraphContracts11.Ad.Account.Request.Messages(
+            MetaGraphContracts12.Ad.Account.Request.Messages(
                 messageId: messageId,
                 customAudienceId: customAudienceId,
                 message: message,
@@ -164,28 +164,28 @@ extension Meta.Graph.Path.Ad.AdAccount {
     public func productAudiences(
         name: String,
         productSetId: String,
-        allowedDomains: [String]? = nil,
+        allowedDomains: Meta.Graph.Encoded<[String]>? = nil,
         associatedAudienceId: Int64? = nil,
-        claimObjective: MetaGraphContracts11.Ad.Account.Request.ProductAudiences.ClaimObjective? = nil,
-        contentType: MetaGraphContracts11.Ad.Account.Request.ProductAudiences.ContentType? = nil,
-        creationParams: [String: String]? = nil,
+        claimObjective: MetaGraphContracts12.Ad.Account.Request.ProductAudiences.ClaimObjective? = nil,
+        contentType: MetaGraphContracts12.Ad.Account.Request.ProductAudiences.ContentType? = nil,
+        creationParams: Meta.Graph.Encoded<JSON>? = nil,
         description: String? = nil,
         enableFetchOrCreate: Bool? = nil,
         eventSourceGroup: String? = nil,
-        eventSources: [[String: String]]? = nil,
-        exclusions: [[String: String]]? = nil,
+        eventSources: Meta.Graph.Encoded<[JSON]>? = nil,
+        exclusions: Meta.Graph.Encoded<[JSON]>? = nil,
         inclusionOperator: String? = nil,
-        inclusions: [[String: String]]? = nil,
+        inclusions: Meta.Graph.Encoded<[JSON]>? = nil,
         isSnapshot: Bool? = nil,
         isValueBased: Bool? = nil,
         optOutLink: String? = nil,
         parentAudienceId: Int64? = nil,
         revSharePolicyId: Int64? = nil,
-        subtype: MetaGraphContracts11.Ad.Account.Request.ProductAudiences.Subtype? = nil
+        subtype: MetaGraphContracts12.Ad.Account.Request.ProductAudiences.Subtype? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomAudience {
         try await self.contract.ad.account.productAudiences(
             adAccountId: self.adAccountId,
-            MetaGraphContracts11.Ad.Account.Request.ProductAudiences(
+            MetaGraphContracts12.Ad.Account.Request.ProductAudiences(
                 name: name,
                 productSetId: productSetId,
                 allowedDomains: allowedDomains,
@@ -210,7 +210,7 @@ extension Meta.Graph.Path.Ad.AdAccount {
         )
     }
 
-    public func valueRuleSetTranslation(source: [String: String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ad.account.valueRuleSetTranslation(adAccountId: self.adAccountId, MetaGraphContracts11.Ad.Account.Request.ValueRuleSetTranslation(source: source))
+    public func valueRuleSetTranslation(source: Meta.Graph.Encoded<JSON>? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ad.account.valueRuleSetTranslation(adAccountId: self.adAccountId, MetaGraphContracts12.Ad.Account.Request.ValueRuleSetTranslation(source: source))
     }
 }

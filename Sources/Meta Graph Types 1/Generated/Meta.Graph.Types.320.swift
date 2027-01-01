@@ -21,16 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdAccountMarketingMessagesSettingsForm: Hashable, Sendable, Form.Coded {
-        public var whatsappActivationStatus: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAssetFeedSpecCallToAction: Hashable, Sendable, JSON.Coded {
+        public var adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]?
+        public var type: String?
+        public var value: Meta.Graph.AdCreativeLinkDataCallToActionValue?
 
-        public init(whatsappActivationStatus: String? = nil) {
-            self.whatsappActivationStatus = whatsappActivationStatus
+        public init(adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]? = nil, type: String? = nil, value: Meta.Graph.AdCreativeLinkDataCallToActionValue? = nil) {
+            self.adlabels = adlabels
+            self.type = type
+            self.value = value
         }
     }
 }

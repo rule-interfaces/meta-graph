@@ -30,22 +30,22 @@ import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog.Apps.And.Software {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Item: Item.Interface, Sendable {
+    public struct MeasurementReport: MeasurementReport.Interface, Sendable {
         public protocol Interface {
-            func delete(productCatalogAppsAndSoftwareItemId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAppsAndSoftwareItemDelete
+            func get(measurementReportId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MeasurementReport
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Apps.And.Software.Item: HTTP.Interface {}
+extension MetaGraphContracts8.MeasurementReport: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Apps.And.Software.Item.Delete: HTTP.Operation {
+extension MetaGraphContracts8.MeasurementReport.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
+        .get
         "v27.0"
-        \.productCatalogAppsAndSoftwareItemId
+        \.measurementReportId
     }
 }

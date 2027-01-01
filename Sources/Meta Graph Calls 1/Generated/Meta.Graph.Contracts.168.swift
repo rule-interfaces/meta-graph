@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Targetingsuggestions: Sendable {
@@ -39,16 +41,16 @@ extension Meta.Graph.Path.Ad.AdAccount {
 extension Meta.Graph.Path.Ad.AdAccount.Targetingsuggestions {
     public func get(
         appStore: MetaGraphContracts1.Ad.Account.Targetingsuggestions.Request.GetQuery.AppStore? = nil,
-        countries: [String]? = nil,
+        countries: JSON.Text<[String]>? = nil,
         limitType: MetaGraphContracts1.Ad.Account.Targetingsuggestions.Request.GetQuery.LimitType? = nil,
         mode: MetaGraphContracts1.Ad.Account.Targetingsuggestions.Request.GetQuery.Mode? = nil,
         objective: MetaGraphContracts1.Ad.Account.Targetingsuggestions.Request.GetQuery.Objective? = nil,
-        objects: [String: String]? = nil,
-        regulatedCategories: [MetaGraphContracts1.Ad.Account.Targetingsuggestions.Request.GetQuery.RegulatedCategories]? = nil,
-        regulatedCountries: [MetaGraphContracts1.Ad.Account.Targetingsuggestions.Request.GetQuery.RegulatedCountries]? = nil,
+        objects: JSON.Text<JSON>? = nil,
+        regulatedCategories: JSON.Text<[MetaGraphContracts1.Ad.Account.Targetingsuggestions.Request.GetQuery.RegulatedCategories]>? = nil,
+        regulatedCountries: JSON.Text<[MetaGraphContracts1.Ad.Account.Targetingsuggestions.Request.GetQuery.RegulatedCountries]>? = nil,
         sessionId: Int64? = nil,
-        targetingList: [[String: String]]? = nil,
-        whitelistedTypes: [MetaGraphContracts1.Ad.Account.Targetingsuggestions.Request.GetQuery.WhitelistedTypes]? = nil
+        targetingList: JSON.Text<[JSON]>? = nil,
+        whitelistedTypes: JSON.Text<[MetaGraphContracts1.Ad.Account.Targetingsuggestions.Request.GetQuery.WhitelistedTypes]>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.targetingsuggestions.get(
             adAccountId: self.adAccountId,

@@ -26,13 +26,11 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeRecommenderSettings: Hashable, Sendable, JSON.Coded {
-        public var preferredEvents: [String]?
-        public var productSalesChannel: String?
+    public struct AdCreativeGenerativeAssetSpec: Hashable, Sendable, JSON.Coded {
+        public var transparencyMetadata: JSON?
 
-        public init(preferredEvents: [String]? = nil, productSalesChannel: String? = nil) {
-            self.preferredEvents = preferredEvents
-            self.productSalesChannel = productSalesChannel
+        public init(transparencyMetadata: JSON? = nil) {
+            self.transparencyMetadata = transparencyMetadata
         }
     }
 }

@@ -21,17 +21,42 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+public import Meta_Graph_Contracts_9
 
-extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogHomeListings: Sendable {
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogFlights {
+    public struct Flights: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogHomeListingsId: String
+        package let productCatalogFlightsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogHomeListings(_ productCatalogHomeListingsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogHomeListings {
-        .init(contract: contract, productCatalogHomeListingsId: productCatalogHomeListingsId)
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogFlights {
+    public var flights: Meta.Graph.Path.ProductCatalog.ProductCatalogFlights.Flights { .init(contract: contract, productCatalogFlightsId: productCatalogFlightsId) }
+}
+
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogFlights.Flights {
+    public func get(
+        after: String? = nil,
+        before: String? = nil,
+        displayFormat: MetaGraphContracts9.ProductCatalog.Flights.Flights.Request.GetQuery.DisplayFormat? = nil,
+        fields: String? = nil,
+        filter: String? = nil,
+        limit: Int64? = nil,
+        summary: Bool? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.productCatalog.flights.flights.get(
+            productCatalogFlightsId: self.productCatalogFlightsId,
+            MetaGraphContracts9.ProductCatalog.Flights.Flights.Request.GetQuery(
+                after: after,
+                before: before,
+                displayFormat: displayFormat,
+                fields: fields,
+                filter: filter,
+                limit: limit,
+                summary: summary
+            )
+        )
     }
 }

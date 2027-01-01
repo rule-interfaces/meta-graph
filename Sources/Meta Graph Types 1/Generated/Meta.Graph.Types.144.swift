@@ -21,45 +21,16 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeMediaSourcingSpecForm: Hashable, Sendable, Form.Coded {
-        public var bodies: [[String: String]]?
-        public var descriptions: [[String: String]]?
-        public var destinations: [[String: String]]?
-        public var images: [[String: String]]?
-        public var playables: [[String: String]]?
-        public var posts: [[String: String]]?
-        public var pushMetadataIds: [String]?
-        public var relatedMedia: [String: String]?
-        public var titles: [[String: String]]?
-        public var videos: [[String: String]]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct RTBDynamicPostCommentsPost: Hashable, Sendable, JSON.Coded {
+        public var id: String?
 
-        public init(
-            bodies: [[String: String]]? = nil,
-            descriptions: [[String: String]]? = nil,
-            destinations: [[String: String]]? = nil,
-            images: [[String: String]]? = nil,
-            playables: [[String: String]]? = nil,
-            posts: [[String: String]]? = nil,
-            pushMetadataIds: [String]? = nil,
-            relatedMedia: [String: String]? = nil,
-            titles: [[String: String]]? = nil,
-            videos: [[String: String]]? = nil
-        ) {
-            self.bodies = bodies
-            self.descriptions = descriptions
-            self.destinations = destinations
-            self.images = images
-            self.playables = playables
-            self.posts = posts
-            self.pushMetadataIds = pushMetadataIds
-            self.relatedMedia = relatedMedia
-            self.titles = titles
-            self.videos = videos
+        public init(id: String? = nil) {
+            self.id = id
         }
     }
 }

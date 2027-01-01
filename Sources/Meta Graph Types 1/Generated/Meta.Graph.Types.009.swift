@@ -26,24 +26,87 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdAccountRecommendations: Hashable, Sendable, JSON.Coded {
-        public var recommendations: [JSON]?
+    public struct AdAsyncRequestSet: Hashable, Sendable, JSON.Coded {
+        public var canceledCount: Int64?
+        public var createdTime: String?
+        public var errorCount: Int64?
+        public var id: String?
+        public var inProgressCount: Int64?
+        public var initialCount: Int64?
+        public var isCompleted: Bool?
+        public var name: String?
+        public var notificationMode: Meta.Graph.AdAsyncRequestSet.NotificationMode?
+        public var notificationResult: Meta.Graph.AdAsyncRequestSetNotificationResult?
+        public var notificationStatus: String?
+        public var notificationUri: String?
+        public var ownerId: String?
+        public var successCount: Int64?
+        public var totalCount: Int64?
+        public var updatedTime: String?
 
-        public init(recommendations: [JSON]? = nil) {
-            self.recommendations = recommendations
+        public init(
+            canceledCount: Int64? = nil,
+            createdTime: String? = nil,
+            errorCount: Int64? = nil,
+            id: String? = nil,
+            inProgressCount: Int64? = nil,
+            initialCount: Int64? = nil,
+            isCompleted: Bool? = nil,
+            name: String? = nil,
+            notificationMode: Meta.Graph.AdAsyncRequestSet.NotificationMode? = nil,
+            notificationResult: Meta.Graph.AdAsyncRequestSetNotificationResult? = nil,
+            notificationStatus: String? = nil,
+            notificationUri: String? = nil,
+            ownerId: String? = nil,
+            successCount: Int64? = nil,
+            totalCount: Int64? = nil,
+            updatedTime: String? = nil
+        ) {
+            self.canceledCount = canceledCount
+            self.createdTime = createdTime
+            self.errorCount = errorCount
+            self.id = id
+            self.inProgressCount = inProgressCount
+            self.initialCount = initialCount
+            self.isCompleted = isCompleted
+            self.name = name
+            self.notificationMode = notificationMode
+            self.notificationResult = notificationResult
+            self.notificationStatus = notificationStatus
+            self.notificationUri = notificationUri
+            self.ownerId = ownerId
+            self.successCount = successCount
+            self.totalCount = totalCount
+            self.updatedTime = updatedTime
         }
     }
 }
 
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AdAccountSubscribedApps: Hashable, Sendable, JSON.Coded {
-        public var appId: String?
-        public var appName: String?
+extension Meta.Graph.AdAsyncRequestSet.NotificationMode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "OFF": .off
+            case "ON_COMPLETE": .onComplete
+            default: .other(rawValue)
+            }
+    }
 
-        public init(appId: String? = nil, appName: String? = nil) {
-            self.appId = appId
-            self.appName = appName
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .off: "OFF"
+        case .onComplete: "ON_COMPLETE"
+        case .other(let value): value
         }
+    }
+}
+
+extension Meta.Graph.AdAsyncRequestSet {
+    public enum NotificationMode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case off
+        case onComplete
+        case other(String)
     }
 }

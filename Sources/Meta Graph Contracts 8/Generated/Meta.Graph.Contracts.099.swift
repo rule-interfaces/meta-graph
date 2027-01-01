@@ -23,29 +23,16 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductFeed {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Schedule: Schedule.Interface, Sendable {
+    public struct Payment: Payment.Interface, Sendable {
         public protocol Interface {
-            func get(productFeedScheduleId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedSchedule
+            var enginePayment: MetaGraphContracts8.Payment.EnginePayment { get }
+            var subscription: MetaGraphContracts8.Payment.Subscription { get }
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Schedule: HTTP.Interface {}
-
-extension MetaGraphContracts8.ProductFeed.Schedule.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.productFeedScheduleId
-    }
-}
+extension MetaGraphContracts8.Payment: HTTP.Interface {}

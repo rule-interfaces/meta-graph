@@ -21,50 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
 
-extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUploads {
-    public struct Uploads: Sendable {
+extension Meta.Graph.Path.Offline.Conversion.Data.Set {
+    public struct OfflineConversionDataSetUploads: Sendable {
         package let contract: MetaGraphContracts.API
         package let offlineConversionDataSetUploadsId: String
     }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUploads {
-    public var uploads: Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUploads.Uploads {
+extension Meta.Graph.Path.Offline.Conversion.Data.Set {
+    public func offlineConversionDataSetUploads(_ offlineConversionDataSetUploadsId: String) -> Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUploads {
         .init(contract: contract, offlineConversionDataSetUploadsId: offlineConversionDataSetUploadsId)
-    }
-}
-
-extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUploads.Uploads {
-    public func get(
-        after: String? = nil,
-        before: String? = nil,
-        dateFormat: String? = nil,
-        endTime: String? = nil,
-        fields: String? = nil,
-        limit: Int64? = nil,
-        order: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery.Order? = nil,
-        sortBy: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery.SortBy? = nil,
-        startTime: String? = nil,
-        uploadTag: String? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.offline.conversion.data.set.uploads.uploads.get(
-            offlineConversionDataSetUploadsId: self.offlineConversionDataSetUploadsId,
-            MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads.Request.GetQuery(
-                after: after,
-                before: before,
-                dateFormat: dateFormat,
-                endTime: endTime,
-                fields: fields,
-                limit: limit,
-                order: order,
-                sortBy: sortBy,
-                startTime: startTime,
-                uploadTag: uploadTag
-            )
-        )
     }
 }

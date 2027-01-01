@@ -26,31 +26,22 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RightsManagerDataExport: Hashable, Sendable, JSON.Coded {
-        public var downloadUri: String?
-        public var exportScope: String?
-        public var id: String?
-        public var name: String?
-        public var recordType: String?
-        public var timeRangeEnd: String?
-        public var timeRangeStart: String?
+    public struct ProductCatalogMediaTitlesPost: Hashable, Sendable, JSON.Coded {
+        public var id: Int64?
 
-        public init(
-            downloadUri: String? = nil,
-            exportScope: String? = nil,
-            id: String? = nil,
-            name: String? = nil,
-            recordType: String? = nil,
-            timeRangeEnd: String? = nil,
-            timeRangeStart: String? = nil
-        ) {
-            self.downloadUri = downloadUri
-            self.exportScope = exportScope
+        public init(id: Int64? = nil) {
             self.id = id
-            self.name = name
-            self.recordType = recordType
-            self.timeRangeEnd = timeRangeEnd
-            self.timeRangeStart = timeRangeStart
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductCatalogProfessionalServicesItemPut: Hashable, Sendable, JSON.Coded {
+        public var success: Bool?
+
+        public init(success: Bool? = nil) {
+            self.success = success
         }
     }
 }

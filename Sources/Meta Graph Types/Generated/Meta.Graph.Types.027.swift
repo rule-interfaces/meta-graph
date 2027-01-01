@@ -24,60 +24,68 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BusinessUser: Hashable, Sendable, JSON.Coded {
+    public struct AdStudy: Hashable, Sendable, JSON.Coded {
         public var business: Meta.Graph.Business?
-        public var businessRoleRequest: Meta.Graph.BusinessRoleRequest?
-        public var email: String?
-        public var financePermission: String?
-        public var firstName: String?
+        public var canceledTime: String?
+        public var clientBusiness: Meta.Graph.Business?
+        public var cooldownStartTime: String?
+        public var createdBy: Meta.Graph.User?
+        public var createdTime: String?
+        public var description: String?
+        public var endTime: String?
         public var id: String?
-        public var ipPermission: String?
-        public var lastName: String?
-        public var markedForRemoval: Bool?
+        public var measurementContact: Meta.Graph.User?
         public var name: String?
-        public var pendingEmail: String?
-        public var role: String?
-        public var tasks: [String]?
-        public var title: String?
-        public var twoFacStatus: String?
+        public var observationEndTime: String?
+        public var resultsFirstAvailableDate: String?
+        public var salesContact: Meta.Graph.User?
+        public var startTime: String?
+        public var type: String?
+        public var updatedBy: Meta.Graph.User?
+        public var updatedTime: String?
 
         @inline(never)
         public init(
             business: Meta.Graph.Business? = nil,
-            businessRoleRequest: Meta.Graph.BusinessRoleRequest? = nil,
-            email: String? = nil,
-            financePermission: String? = nil,
-            firstName: String? = nil,
+            canceledTime: String? = nil,
+            clientBusiness: Meta.Graph.Business? = nil,
+            cooldownStartTime: String? = nil,
+            createdBy: Meta.Graph.User? = nil,
+            createdTime: String? = nil,
+            description: String? = nil,
+            endTime: String? = nil,
             id: String? = nil,
-            ipPermission: String? = nil,
-            lastName: String? = nil,
-            markedForRemoval: Bool? = nil,
+            measurementContact: Meta.Graph.User? = nil,
             name: String? = nil,
-            pendingEmail: String? = nil,
-            role: String? = nil,
-            tasks: [String]? = nil,
-            title: String? = nil,
-            twoFacStatus: String? = nil
+            observationEndTime: String? = nil,
+            resultsFirstAvailableDate: String? = nil,
+            salesContact: Meta.Graph.User? = nil,
+            startTime: String? = nil,
+            type: String? = nil,
+            updatedBy: Meta.Graph.User? = nil,
+            updatedTime: String? = nil
         ) {
             self.business = business
-            self.businessRoleRequest = businessRoleRequest
-            self.email = email
-            self.financePermission = financePermission
-            self.firstName = firstName
+            self.canceledTime = canceledTime
+            self.clientBusiness = clientBusiness
+            self.cooldownStartTime = cooldownStartTime
+            self.createdBy = createdBy
+            self.createdTime = createdTime
+            self.description = description
+            self.endTime = endTime
             self.id = id
-            self.ipPermission = ipPermission
-            self.lastName = lastName
-            self.markedForRemoval = markedForRemoval
+            self.measurementContact = measurementContact
             self.name = name
-            self.pendingEmail = pendingEmail
-            self.role = role
-            self.tasks = tasks
-            self.title = title
-            self.twoFacStatus = twoFacStatus
+            self.observationEndTime = observationEndTime
+            self.resultsFirstAvailableDate = resultsFirstAvailableDate
+            self.salesContact = salesContact
+            self.startTime = startTime
+            self.type = type
+            self.updatedBy = updatedBy
+            self.updatedTime = updatedTime
         }
     }
 }

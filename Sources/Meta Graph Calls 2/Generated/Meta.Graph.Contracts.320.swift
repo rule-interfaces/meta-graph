@@ -24,11 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Partner {
-    public struct CenterExportFile: Sendable {
+    public struct AccountLinking: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Partner {
-    public var centerExportFile: Meta.Graph.Path.Partner.CenterExportFile { .init(contract: contract) }
+    public var accountLinking: Meta.Graph.Path.Partner.AccountLinking { .init(contract: contract) }
 }

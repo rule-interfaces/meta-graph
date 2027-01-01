@@ -23,12 +23,12 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.ProductCatalog.Apps {
-    public struct And: Sendable {
+extension Meta.Graph.Path.ProductCatalog {
+    public struct Apps: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.Apps {
-    public var and: Meta.Graph.Path.ProductCatalog.Apps.And { .init(contract: contract) }
+extension Meta.Graph.Path.ProductCatalog {
+    public var apps: Meta.Graph.Path.ProductCatalog.Apps { .init(contract: contract) }
 }

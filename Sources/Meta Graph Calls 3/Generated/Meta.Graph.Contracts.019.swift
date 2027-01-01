@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 public import Meta_Graph_Calls_2
-import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductFeed {
@@ -41,8 +41,8 @@ extension Meta.Graph.Path.ProductFeed {
 extension Meta.Graph.Path.ProductFeed.ProductFeedRule {
     public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedRule { try await self.contract.productFeed.rule.get(productFeedRuleId: self.productFeedRuleId) }
 
-    public func update(params: [String: String]) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedRule {
-        try await self.contract.productFeed.rule.update(productFeedRuleId: self.productFeedRuleId, MetaGraphContracts8.ProductFeed.Rule.Request.Update(params: params))
+    public func update(params: Meta.Graph.Encoded<JSON>) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedRule {
+        try await self.contract.productFeed.rule.update(productFeedRuleId: self.productFeedRuleId, MetaGraphContracts9.ProductFeed.Rule.Request.Update(params: params))
     }
 
     public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.productFeed.rule.delete(productFeedRuleId: self.productFeedRuleId) }

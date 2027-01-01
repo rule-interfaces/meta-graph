@@ -24,32 +24,26 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path.Page.PageUserMessageThreadLabel {
-    public struct Label: Sendable {
+extension Meta.Graph.Path.Page {
+    public struct PageUserMessageThreadLabel: Sendable {
         package let contract: MetaGraphContracts.API
         package let pageUserMessageThreadLabelId: String
     }
 }
 
-extension Meta.Graph.Path.Page.PageUserMessageThreadLabel {
-    public var label: Meta.Graph.Path.Page.PageUserMessageThreadLabel.Label { .init(contract: contract, pageUserMessageThreadLabelId: pageUserMessageThreadLabelId) }
+extension Meta.Graph.Path.Page {
+    public func pageUserMessageThreadLabel(_ pageUserMessageThreadLabelId: String) -> Meta.Graph.Path.Page.PageUserMessageThreadLabel {
+        .init(contract: contract, pageUserMessageThreadLabelId: pageUserMessageThreadLabelId)
+    }
 }
 
-extension Meta.Graph.Path.Page.PageUserMessageThreadLabel.Label {
-    public func create(user: Int64) async throws(Meta.Graph.Failure) -> Meta.Graph.PageUserMessageThreadLabel {
-        try await self.contract.page.userMessageThreadLabel.label.create(
-            pageUserMessageThreadLabelId: self.pageUserMessageThreadLabelId,
-            MetaGraphContracts4.Page.UserMessageThreadLabel.Label.Request.Create(user: user)
-        )
+extension Meta.Graph.Path.Page.PageUserMessageThreadLabel {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PageUserMessageThreadLabel {
+        try await self.contract.page.userMessageThreadLabel.get(pageUserMessageThreadLabelId: self.pageUserMessageThreadLabelId)
     }
 
-    public func delete(user: Int64) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.page.userMessageThreadLabel.label.delete(
-            pageUserMessageThreadLabelId: self.pageUserMessageThreadLabelId,
-            MetaGraphContracts4.Page.UserMessageThreadLabel.Label.Request.DeleteQuery(user: user)
-        )
-    }
+    public func delete() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.userMessageThreadLabel.delete(pageUserMessageThreadLabelId: self.pageUserMessageThreadLabelId) }
 }

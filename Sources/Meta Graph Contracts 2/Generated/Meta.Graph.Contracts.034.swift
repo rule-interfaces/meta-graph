@@ -21,31 +21,86 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Async {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ClientWhatsappBusinessAccounts: ClientWhatsappBusinessAccounts.Interface, Sendable {
+    public struct RequestSet: RequestSet.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            var requests: MetaGraphContracts2.Ad.Async.RequestSet.Requests { get }
+            func get(adAsyncRequestSetId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAsyncRequestSet
+            func update(adAsyncRequestSetId: String, _ request: MetaGraphContracts2.Ad.Async.RequestSet.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAsyncRequestSet
+            func delete(adAsyncRequestSetId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.ClientWhatsappBusinessAccounts: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Async.RequestSet: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.ClientWhatsappBusinessAccounts.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Async.RequestSet.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "client_whatsapp_business_accounts"
+        \.adAsyncRequestSetId
+    }
+}
+
+extension MetaGraphContracts2.Ad.Async.RequestSet.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adAsyncRequestSetId
+        HTTP.Body.form(MetaGraphContracts2.Ad.Async.RequestSet.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts2.Ad.Async.RequestSet.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.adAsyncRequestSetId
+    }
+}
+
+extension MetaGraphContracts2.Ad.Async.RequestSet {
+    public enum Request {}
+}
+
+extension MetaGraphContracts2.Ad.Async.RequestSet.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var name: String?
+        public var notificationMode: MetaGraphContracts2.Ad.Async.RequestSet.Request.Update.NotificationMode?
+        public var notificationUri: String?
+
+        public init(name: String? = nil, notificationMode: MetaGraphContracts2.Ad.Async.RequestSet.Request.Update.NotificationMode? = nil, notificationUri: String? = nil) {
+            self.name = name
+            self.notificationMode = notificationMode
+            self.notificationUri = notificationUri
+        }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Async.RequestSet.Request.Update.NotificationMode {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts2.Ad.Async.RequestSet.Request.Update {
+    public enum NotificationMode: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case off = "OFF"
+        case onComplete = "ON_COMPLETE"
     }
 }

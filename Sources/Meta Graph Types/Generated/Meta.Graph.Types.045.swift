@@ -24,57 +24,74 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CanvasTemplate: Hashable, Sendable, JSON.Coded {
-        public var channels: [[String: [[String: String]]]]?
-        public var description: String?
-        public var document: Meta.Graph.Indirect<Meta.Graph.Canvas>?
+    public struct ProductCatalog: Hashable, Sendable, JSON.Coded {
+        public var adAccountToCollaborativeAdsShareSettings: Meta.Graph.CollaborativeAdsShareSettings?
+        public var agencyCollaborativeAdsShareSettings: Meta.Graph.CollaborativeAdsShareSettings?
+        public var business: Meta.Graph.Indirect<Meta.Graph.Business>?
+        public var catalogStore: Meta.Graph.StoreCatalogSettings?
+        public var commerceMerchantSettings: Meta.Graph.CommerceMerchantSettings?
+        public var creatorUser: Meta.Graph.User?
+        public var daDisplaySettings: Meta.Graph.ProductCatalogImageSettings?
+        public var defaultImageUrl: String?
+        public var fallbackImageUrl: [String]?
+        public var feedCount: Int64?
         public var id: String?
-        public var isMultiTabSupportable: Bool?
-        public var isNew: Bool?
+        public var isCatalogSegment: Bool?
+        public var isLocalCatalog: Bool?
         public var name: String?
-        public var objectives: [[String: JSON]]?
-        public var ownerId: Meta.Graph.User?
-        public var requiredCapabilities: [String]?
-        public var snapshotPhoto: Meta.Graph.Photo?
-        public var status: String?
-        public var subVerticals: [String]?
-        public var verticals: [[String: String]]?
+        public var ownerBusiness: Meta.Graph.Indirect<Meta.Graph.Business>?
+        public var productCount: Int64?
+        public var showAssignPermissions: Bool?
+        public var storeCatalogSettings: Meta.Graph.StoreCatalogSettings?
+        public var userAccessExpireTime: String?
+        public var vertical: String?
 
         @inline(never)
         public init(
-            channels: [[String: [[String: String]]]]? = nil,
-            description: String? = nil,
-            document: Meta.Graph.Indirect<Meta.Graph.Canvas>? = nil,
+            adAccountToCollaborativeAdsShareSettings: Meta.Graph.CollaborativeAdsShareSettings? = nil,
+            agencyCollaborativeAdsShareSettings: Meta.Graph.CollaborativeAdsShareSettings? = nil,
+            business: Meta.Graph.Indirect<Meta.Graph.Business>? = nil,
+            catalogStore: Meta.Graph.StoreCatalogSettings? = nil,
+            commerceMerchantSettings: Meta.Graph.CommerceMerchantSettings? = nil,
+            creatorUser: Meta.Graph.User? = nil,
+            daDisplaySettings: Meta.Graph.ProductCatalogImageSettings? = nil,
+            defaultImageUrl: String? = nil,
+            fallbackImageUrl: [String]? = nil,
+            feedCount: Int64? = nil,
             id: String? = nil,
-            isMultiTabSupportable: Bool? = nil,
-            isNew: Bool? = nil,
+            isCatalogSegment: Bool? = nil,
+            isLocalCatalog: Bool? = nil,
             name: String? = nil,
-            objectives: [[String: JSON]]? = nil,
-            ownerId: Meta.Graph.User? = nil,
-            requiredCapabilities: [String]? = nil,
-            snapshotPhoto: Meta.Graph.Photo? = nil,
-            status: String? = nil,
-            subVerticals: [String]? = nil,
-            verticals: [[String: String]]? = nil
+            ownerBusiness: Meta.Graph.Indirect<Meta.Graph.Business>? = nil,
+            productCount: Int64? = nil,
+            showAssignPermissions: Bool? = nil,
+            storeCatalogSettings: Meta.Graph.StoreCatalogSettings? = nil,
+            userAccessExpireTime: String? = nil,
+            vertical: String? = nil
         ) {
-            self.channels = channels
-            self.description = description
-            self.document = document
+            self.adAccountToCollaborativeAdsShareSettings = adAccountToCollaborativeAdsShareSettings
+            self.agencyCollaborativeAdsShareSettings = agencyCollaborativeAdsShareSettings
+            self.business = business
+            self.catalogStore = catalogStore
+            self.commerceMerchantSettings = commerceMerchantSettings
+            self.creatorUser = creatorUser
+            self.daDisplaySettings = daDisplaySettings
+            self.defaultImageUrl = defaultImageUrl
+            self.fallbackImageUrl = fallbackImageUrl
+            self.feedCount = feedCount
             self.id = id
-            self.isMultiTabSupportable = isMultiTabSupportable
-            self.isNew = isNew
+            self.isCatalogSegment = isCatalogSegment
+            self.isLocalCatalog = isLocalCatalog
             self.name = name
-            self.objectives = objectives
-            self.ownerId = ownerId
-            self.requiredCapabilities = requiredCapabilities
-            self.snapshotPhoto = snapshotPhoto
-            self.status = status
-            self.subVerticals = subVerticals
-            self.verticals = verticals
+            self.ownerBusiness = ownerBusiness
+            self.productCount = productCount
+            self.showAssignPermissions = showAssignPermissions
+            self.storeCatalogSettings = storeCatalogSettings
+            self.userAccessExpireTime = userAccessExpireTime
+            self.vertical = vertical
         }
     }
 }

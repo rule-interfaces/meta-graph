@@ -21,63 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeSiteLinksSpecForm: Hashable, Sendable, Form.Coded {
-        public var isDefaultingEligible: Bool?
-        public var isSiteLinkSticky: Bool?
-        public var siteLinkClassification: String?
-        public var siteLinkExtraMetadata: String?
-        public var siteLinkHash: String?
-        public var siteLinkId: String?
-        public var siteLinkImageHash: String?
-        public var siteLinkImageUrl: String?
-        public var siteLinkLanguage: String?
-        public var siteLinkOriginalUrl: String?
-        public var siteLinkRecommendationType: String?
-        public var siteLinkTitle: String?
-        public var siteLinkUrl: String?
-        public var siteLinkUrlAnchor: String?
-        public var siteLinkUrlRecommenderType: String?
-        public var siteLinkWebsiteDataSource: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UserLeadGenDisclaimerResponse: Hashable, Sendable, JSON.Coded {
+        public var checkboxKey: String?
+        public var isChecked: String?
 
-        public init(
-            isDefaultingEligible: Bool? = nil,
-            isSiteLinkSticky: Bool? = nil,
-            siteLinkClassification: String? = nil,
-            siteLinkExtraMetadata: String? = nil,
-            siteLinkHash: String? = nil,
-            siteLinkId: String? = nil,
-            siteLinkImageHash: String? = nil,
-            siteLinkImageUrl: String? = nil,
-            siteLinkLanguage: String? = nil,
-            siteLinkOriginalUrl: String? = nil,
-            siteLinkRecommendationType: String? = nil,
-            siteLinkTitle: String? = nil,
-            siteLinkUrl: String? = nil,
-            siteLinkUrlAnchor: String? = nil,
-            siteLinkUrlRecommenderType: String? = nil,
-            siteLinkWebsiteDataSource: String? = nil
-        ) {
-            self.isDefaultingEligible = isDefaultingEligible
-            self.isSiteLinkSticky = isSiteLinkSticky
-            self.siteLinkClassification = siteLinkClassification
-            self.siteLinkExtraMetadata = siteLinkExtraMetadata
-            self.siteLinkHash = siteLinkHash
-            self.siteLinkId = siteLinkId
-            self.siteLinkImageHash = siteLinkImageHash
-            self.siteLinkImageUrl = siteLinkImageUrl
-            self.siteLinkLanguage = siteLinkLanguage
-            self.siteLinkOriginalUrl = siteLinkOriginalUrl
-            self.siteLinkRecommendationType = siteLinkRecommendationType
-            self.siteLinkTitle = siteLinkTitle
-            self.siteLinkUrl = siteLinkUrl
-            self.siteLinkUrlAnchor = siteLinkUrlAnchor
-            self.siteLinkUrlRecommenderType = siteLinkUrlRecommenderType
-            self.siteLinkWebsiteDataSource = siteLinkWebsiteDataSource
+        public init(checkboxKey: String? = nil, isChecked: String? = nil) {
+            self.checkboxKey = checkboxKey
+            self.isChecked = isChecked
         }
     }
 }

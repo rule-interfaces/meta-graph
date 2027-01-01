@@ -21,7 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +33,67 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Offsite.SignalContainerBusinessObject {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct LinkedPage: LinkedPage.Interface, Sendable {
+    public struct Conversations: Conversations.Interface, Sendable {
         public protocol Interface {
-            func get(offsiteSignalContainerBusinessObjectId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(igUserId: String, _ query: MetaGraphContracts7.Ig.User.Conversations.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offsite.SignalContainerBusinessObject.LinkedPage: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.Conversations: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offsite.SignalContainerBusinessObject.LinkedPage.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.Conversations.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offsiteSignalContainerBusinessObjectId
-        "linked_page"
+        \.igUserId
+        "conversations"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.Conversations.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.Conversations {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.Conversations.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var folder: String?
+        public var platform: MetaGraphContracts7.Ig.User.Conversations.Request.GetQuery.Platform?
+        public var tags: JSON.Text<[String]>?
+        public var updatedAfterMs: Int64?
+        public var updatedBeforeMs: Int64?
+        public var userId: String?
+
+        public init(
+            folder: String? = nil,
+            platform: MetaGraphContracts7.Ig.User.Conversations.Request.GetQuery.Platform? = nil,
+            tags: JSON.Text<[String]>? = nil,
+            updatedAfterMs: Int64? = nil,
+            updatedBeforeMs: Int64? = nil,
+            userId: String? = nil
+        ) {
+            self.folder = folder
+            self.platform = platform
+            self.tags = tags
+            self.updatedAfterMs = updatedAfterMs
+            self.updatedBeforeMs = updatedBeforeMs
+            self.userId = userId
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.Conversations.Request.GetQuery.Platform {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts7.Ig.User.Conversations.Request.GetQuery {
+    public enum Platform: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case instagram = "INSTAGRAM"
+        case messenger = "MESSENGER"
     }
 }

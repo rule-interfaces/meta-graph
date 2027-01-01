@@ -21,7 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +33,85 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Offline.ProductItem {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ChannelsToIntegrityStatus: ChannelsToIntegrityStatus.Interface, Sendable {
+    public struct BrandedContentAdvertisableMedias: BrandedContentAdvertisableMedias.Interface, Sendable {
         public protocol Interface {
-            func get(offlineProductItemId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(igUserId: String, _ query: MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.ProductItem.ChannelsToIntegrityStatus: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.ProductItem.ChannelsToIntegrityStatus.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineProductItemId
-        "channels_to_integrity_status"
+        \.igUserId
+        "branded_content_advertisable_medias"
+        HTTP.Query.form(MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var adCode: String?
+        public var creatorUsername: String?
+        public var mediaRelationship: JSON.Text<[MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery.MediaRelationship]>?
+        public var onlyFetchAllowlisted: Bool?
+        public var onlyFetchRecommendedContent: Bool?
+        public var permalinks: JSON.Text<[String]>?
+
+        public init(
+            adCode: String? = nil,
+            creatorUsername: String? = nil,
+            mediaRelationship: JSON.Text<[MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery.MediaRelationship]>? = nil,
+            onlyFetchAllowlisted: Bool? = nil,
+            onlyFetchRecommendedContent: Bool? = nil,
+            permalinks: JSON.Text<[String]>? = nil
+        ) {
+            self.adCode = adCode
+            self.creatorUsername = creatorUsername
+            self.mediaRelationship = mediaRelationship
+            self.onlyFetchAllowlisted = onlyFetchAllowlisted
+            self.onlyFetchRecommendedContent = onlyFetchRecommendedContent
+            self.permalinks = permalinks
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery.MediaRelationship {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "IS_TAGGED": .isTagged
+            case "OWNED": .owned
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .isTagged: "IS_TAGGED"
+        case .owned: "OWNED"
+        case .other(let value): value
+        }
+    }
+}
+
+extension MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery {
+    public enum MediaRelationship: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case isTagged
+        case owned
+        case other(String)
     }
 }

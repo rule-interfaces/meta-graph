@@ -22,7 +22,7 @@
 //
 
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_3
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Business.Asset {
@@ -46,7 +46,7 @@ extension Meta.Graph.Path.Business.Asset.BusinessAssetSharingAgreement {
     public func update(requestResponse: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessAssetSharingAgreement {
         try await self.contract.business.asset.sharingAgreement.update(
             businessAssetSharingAgreementId: self.businessAssetSharingAgreementId,
-            MetaGraphContracts2.Business.Asset.SharingAgreement.Request.Update(requestResponse: requestResponse)
+            MetaGraphContracts3.Business.Asset.SharingAgreement.Request.Update(requestResponse: requestResponse)
         )
     }
 }

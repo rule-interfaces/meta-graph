@@ -21,57 +21,45 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCampaignGoalForm: Hashable, Sendable, Form.Coded {
-        public var engagedAudiencesAudienceLabelExclusions: [String]?
-        public var engagedAudiencesAudienceLabelInclusions: [String]?
-        public var engagedAudiencesExclusions: [String]?
-        public var engagedAudiencesInclusions: [String]?
-        public var existingCustomersAudienceLabelExclusions: [String]?
-        public var existingCustomersAudienceLabelInclusions: [String]?
-        public var existingCustomersAutoExclusionRetentionDays: Int64?
-        public var existingCustomersExclusionAutoSelectionState: Int64?
-        public var existingCustomersExclusions: [String]?
-        public var existingCustomersInclusions: [String]?
-        public var isCaExpansionEnabled: Bool?
-        public var isLookalikeInclusionEnabled: Bool?
-        public var lookalikeInclusions: [String]?
-        public var type: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeMediaSourcingSpec: Hashable, Sendable, JSON.Coded {
+        public var bodies: [JSON]?
+        public var descriptions: [JSON]?
+        public var destinations: [JSON]?
+        public var images: [JSON]?
+        public var playables: [JSON]?
+        public var posts: [JSON]?
+        public var pushMetadataIds: [String]?
+        public var relatedMedia: JSON?
+        public var titles: [JSON]?
+        public var videos: [JSON]?
 
         public init(
-            engagedAudiencesAudienceLabelExclusions: [String]? = nil,
-            engagedAudiencesAudienceLabelInclusions: [String]? = nil,
-            engagedAudiencesExclusions: [String]? = nil,
-            engagedAudiencesInclusions: [String]? = nil,
-            existingCustomersAudienceLabelExclusions: [String]? = nil,
-            existingCustomersAudienceLabelInclusions: [String]? = nil,
-            existingCustomersAutoExclusionRetentionDays: Int64? = nil,
-            existingCustomersExclusionAutoSelectionState: Int64? = nil,
-            existingCustomersExclusions: [String]? = nil,
-            existingCustomersInclusions: [String]? = nil,
-            isCaExpansionEnabled: Bool? = nil,
-            isLookalikeInclusionEnabled: Bool? = nil,
-            lookalikeInclusions: [String]? = nil,
-            type: Int64? = nil
+            bodies: [JSON]? = nil,
+            descriptions: [JSON]? = nil,
+            destinations: [JSON]? = nil,
+            images: [JSON]? = nil,
+            playables: [JSON]? = nil,
+            posts: [JSON]? = nil,
+            pushMetadataIds: [String]? = nil,
+            relatedMedia: JSON? = nil,
+            titles: [JSON]? = nil,
+            videos: [JSON]? = nil
         ) {
-            self.engagedAudiencesAudienceLabelExclusions = engagedAudiencesAudienceLabelExclusions
-            self.engagedAudiencesAudienceLabelInclusions = engagedAudiencesAudienceLabelInclusions
-            self.engagedAudiencesExclusions = engagedAudiencesExclusions
-            self.engagedAudiencesInclusions = engagedAudiencesInclusions
-            self.existingCustomersAudienceLabelExclusions = existingCustomersAudienceLabelExclusions
-            self.existingCustomersAudienceLabelInclusions = existingCustomersAudienceLabelInclusions
-            self.existingCustomersAutoExclusionRetentionDays = existingCustomersAutoExclusionRetentionDays
-            self.existingCustomersExclusionAutoSelectionState = existingCustomersExclusionAutoSelectionState
-            self.existingCustomersExclusions = existingCustomersExclusions
-            self.existingCustomersInclusions = existingCustomersInclusions
-            self.isCaExpansionEnabled = isCaExpansionEnabled
-            self.isLookalikeInclusionEnabled = isLookalikeInclusionEnabled
-            self.lookalikeInclusions = lookalikeInclusions
-            self.type = type
+            self.bodies = bodies
+            self.descriptions = descriptions
+            self.destinations = destinations
+            self.images = images
+            self.playables = playables
+            self.posts = posts
+            self.pushMetadataIds = pushMetadataIds
+            self.relatedMedia = relatedMedia
+            self.titles = titles
+            self.videos = videos
         }
     }
 }

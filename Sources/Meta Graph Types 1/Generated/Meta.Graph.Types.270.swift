@@ -26,17 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductItemError: Hashable, Sendable, JSON.Coded {
-        public var description: String?
-        public var errorPriority: String?
-        public var errorType: String?
-        public var title: String?
+    public struct CoverPhoto: Hashable, Sendable, JSON.Coded {
+        public var coverId: String?
+        public var id: String?
+        public var offsetX: Double?
+        public var offsetY: Double?
+        public var source: String?
 
-        public init(description: String? = nil, errorPriority: String? = nil, errorType: String? = nil, title: String? = nil) {
-            self.description = description
-            self.errorPriority = errorPriority
-            self.errorType = errorType
-            self.title = title
+        public init(coverId: String? = nil, id: String? = nil, offsetX: Double? = nil, offsetY: Double? = nil, source: String? = nil) {
+            self.coverId = coverId
+            self.id = id
+            self.offsetX = offsetX
+            self.offsetY = offsetY
+            self.source = source
         }
     }
 }

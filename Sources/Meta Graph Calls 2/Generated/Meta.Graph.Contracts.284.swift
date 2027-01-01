@@ -22,13 +22,20 @@
 //
 
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_8
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path {
-    public struct OpportunityScoreChangelog: Sendable {
+extension Meta.Graph.Path.Open {
+    public struct OpenGraphContext: Sendable {
         package let contract: MetaGraphContracts.API
+        package let openGraphContextId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var opportunityScoreChangelog: Meta.Graph.Path.OpportunityScoreChangelog { .init(contract: contract) }
+extension Meta.Graph.Path.Open {
+    public func openGraphContext(_ openGraphContextId: String) -> Meta.Graph.Path.Open.OpenGraphContext { .init(contract: contract, openGraphContextId: openGraphContextId) }
+}
+
+extension Meta.Graph.Path.Open.OpenGraphContext {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.OpenGraphContext { try await self.contract.open.graphContext.get(openGraphContextId: self.openGraphContextId) }
 }

@@ -30,22 +30,22 @@ import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Cpas {
+extension MetaGraphContracts5.Ads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ParentCatalogSettings: ParentCatalogSettings.Interface, Sendable {
+    public struct McmeConversion: McmeConversion.Interface, Sendable {
         public protocol Interface {
-            func get(cpasParentCatalogSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CPASParentCatalogSettings
+            func get(adsMcmeConversionId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsMcmeConversion
         }
     }
 }
 
-extension MetaGraphContracts5.Cpas.ParentCatalogSettings: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.McmeConversion: HTTP.Interface {}
 
-extension MetaGraphContracts5.Cpas.ParentCatalogSettings.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.McmeConversion.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.cpasParentCatalogSettingsId
+        \.adsMcmeConversionId
     }
 }

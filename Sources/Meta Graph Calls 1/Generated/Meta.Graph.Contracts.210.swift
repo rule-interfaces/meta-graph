@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
-public import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
 
 extension Meta.Graph.Path.Ad.AdSet {
     public struct DeliveryEstimate: Sendable {
@@ -38,13 +39,13 @@ extension Meta.Graph.Path.Ad.AdSet {
 
 extension Meta.Graph.Path.Ad.AdSet.DeliveryEstimate {
     public func get(
-        optimizationGoal: MetaGraphContracts11.Ad.Set.DeliveryEstimate.Request.GetQuery.OptimizationGoal? = nil,
-        promotedObject: [String: String]? = nil,
-        targetingSpec: Meta.Graph.TargetingForm? = nil
+        optimizationGoal: MetaGraphContracts2.Ad.Set.DeliveryEstimate.Request.GetQuery.OptimizationGoal? = nil,
+        promotedObject: JSON.Text<JSON>? = nil,
+        targetingSpec: JSON.Text<Meta.Graph.Targeting>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.set.deliveryEstimate.get(
             adSetId: self.adSetId,
-            MetaGraphContracts11.Ad.Set.DeliveryEstimate.Request.GetQuery(optimizationGoal: optimizationGoal, promotedObject: promotedObject, targetingSpec: targetingSpec)
+            MetaGraphContracts2.Ad.Set.DeliveryEstimate.Request.GetQuery(optimizationGoal: optimizationGoal, promotedObject: promotedObject, targetingSpec: targetingSpec)
         )
     }
 }

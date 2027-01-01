@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,52 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set {
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SharedAccounts: SharedAccounts.Interface, Sendable {
+    public struct Children: Children.Interface, Sendable {
         public protocol Interface {
-            func get(offlineConversionDataSetId: String, _ query: MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(igMediaForIgOnlyApiId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAccounts: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Children: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAccounts.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.Media.ForIgOnlyApi.Children.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineConversionDataSetId
-        "shared_accounts"
-        HTTP.Query.form(MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAccounts {
-    public enum Request {}
-}
-
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAccounts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var actionSource: MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery.ActionSource
-        public var business: String
-
-        public init(actionSource: MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery.ActionSource, business: String) {
-            self.actionSource = actionSource
-            self.business = business
-        }
-    }
-}
-
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery.ActionSource {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery {
-    public enum ActionSource: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case physicalStore = "PHYSICAL_STORE"
-        case website = "WEBSITE"
+        \.igMediaForIgOnlyApiId
+        "children"
     }
 }

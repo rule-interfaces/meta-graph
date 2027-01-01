@@ -24,84 +24,41 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Comment: Hashable, Sendable, JSON.Coded {
-        public var adminCreator: Meta.Graph.User?
-        public var application: Meta.Graph.Application?
-        public var attachment: JSON?
-        public var canComment: Bool?
-        public var canHide: Bool?
-        public var canLike: Bool?
-        public var canRemove: Bool?
-        public var canReplyPrivately: Bool?
-        public var commentCount: Int64?
-        public var createdTime: String?
-        public var from: JSON?
+    public struct AdColumnSizes: Hashable, Sendable, JSON.Coded {
+        public var admarketAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
+        public var appId: String?
+        public var columns: [[String: String]]?
         public var id: String?
-        public var isHidden: Bool?
-        public var isPrivate: Bool?
-        public var likeCount: Int64?
-        public var liveBroadcastTimestamp: Int64?
-        public var message: String?
-        public var messageTags: [Meta.Graph.EntityAtTextRange]?
-        public var object: JSON?
-        public var parent: Meta.Graph.Indirect<Meta.Graph.Comment>?
-        public var permalinkUrl: String?
-        public var privateReplyConversation: JSON?
-        public var userLikes: Bool?
+        public var owner: Meta.Graph.User?
+        public var page: String?
+        public var report: String?
+        public var tab: String?
+        public var view: String?
 
         @inline(never)
         public init(
-            adminCreator: Meta.Graph.User? = nil,
-            application: Meta.Graph.Application? = nil,
-            attachment: JSON? = nil,
-            canComment: Bool? = nil,
-            canHide: Bool? = nil,
-            canLike: Bool? = nil,
-            canRemove: Bool? = nil,
-            canReplyPrivately: Bool? = nil,
-            commentCount: Int64? = nil,
-            createdTime: String? = nil,
-            from: JSON? = nil,
+            admarketAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil,
+            appId: String? = nil,
+            columns: [[String: String]]? = nil,
             id: String? = nil,
-            isHidden: Bool? = nil,
-            isPrivate: Bool? = nil,
-            likeCount: Int64? = nil,
-            liveBroadcastTimestamp: Int64? = nil,
-            message: String? = nil,
-            messageTags: [Meta.Graph.EntityAtTextRange]? = nil,
-            object: JSON? = nil,
-            parent: Meta.Graph.Indirect<Meta.Graph.Comment>? = nil,
-            permalinkUrl: String? = nil,
-            privateReplyConversation: JSON? = nil,
-            userLikes: Bool? = nil
+            owner: Meta.Graph.User? = nil,
+            page: String? = nil,
+            report: String? = nil,
+            tab: String? = nil,
+            view: String? = nil
         ) {
-            self.adminCreator = adminCreator
-            self.application = application
-            self.attachment = attachment
-            self.canComment = canComment
-            self.canHide = canHide
-            self.canLike = canLike
-            self.canRemove = canRemove
-            self.canReplyPrivately = canReplyPrivately
-            self.commentCount = commentCount
-            self.createdTime = createdTime
-            self.from = from
+            self.admarketAccount = admarketAccount
+            self.appId = appId
+            self.columns = columns
             self.id = id
-            self.isHidden = isHidden
-            self.isPrivate = isPrivate
-            self.likeCount = likeCount
-            self.liveBroadcastTimestamp = liveBroadcastTimestamp
-            self.message = message
-            self.messageTags = messageTags
-            self.object = object
-            self.parent = parent
-            self.permalinkUrl = permalinkUrl
-            self.privateReplyConversation = privateReplyConversation
-            self.userLikes = userLikes
+            self.owner = owner
+            self.page = page
+            self.report = report
+            self.tab = tab
+            self.view = view
         }
     }
 }

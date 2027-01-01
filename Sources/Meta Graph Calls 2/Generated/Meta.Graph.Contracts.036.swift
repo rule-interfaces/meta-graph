@@ -23,22 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Canvas {
-    public struct DynamicSetting: Sendable {
+extension Meta.Graph.Path {
+    public struct Campaign: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Canvas {
-    public var dynamicSetting: Meta.Graph.Path.Canvas.DynamicSetting { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var campaign: Meta.Graph.Path.Campaign { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Canvas {
-    public struct Template: Sendable {
+extension Meta.Graph.Path {
+    public struct Canvas: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Canvas {
-    public var template: Meta.Graph.Path.Canvas.Template { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var canvas: Meta.Graph.Path.Canvas { .init(contract: contract) }
 }

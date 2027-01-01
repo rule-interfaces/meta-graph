@@ -21,61 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts9.UnifiedThread {
+extension MetaGraphContracts9.ProductFeed.Rule {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Messages: Messages.Interface, Sendable {
+    public struct PreviewSamples: PreviewSamples.Interface, Sendable {
         public protocol Interface {
-            func get(unifiedThreadId: String, _ query: MetaGraphContracts9.UnifiedThread.Messages.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var rulePreviewSamples: MetaGraphContracts9.ProductFeed.Rule.PreviewSamples.RulePreviewSamples { get }
         }
     }
 }
 
-extension MetaGraphContracts9.UnifiedThread.Messages: HTTP.Interface {}
-
-extension MetaGraphContracts9.UnifiedThread.Messages.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.unifiedThreadId
-        "messages"
-        HTTP.Query.form(MetaGraphContracts9.UnifiedThread.Messages.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts9.UnifiedThread.Messages {
-    public enum Request {}
-}
-
-extension MetaGraphContracts9.UnifiedThread.Messages.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var source: MetaGraphContracts9.UnifiedThread.Messages.Request.GetQuery.Source?
-
-        public init(source: MetaGraphContracts9.UnifiedThread.Messages.Request.GetQuery.Source? = nil) {
-            self.source = source
-        }
-    }
-}
-
-extension MetaGraphContracts9.UnifiedThread.Messages.Request.GetQuery.Source {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts9.UnifiedThread.Messages.Request.GetQuery {
-    public enum Source: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case all = "ALL"
-        case participants = "PARTICIPANTS"
-    }
-}
+extension MetaGraphContracts9.ProductFeed.Rule.PreviewSamples: HTTP.Interface {}

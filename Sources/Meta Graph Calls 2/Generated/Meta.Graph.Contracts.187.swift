@@ -23,19 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct ScheduledMedia: Sendable {
+    public struct RecentlySearchedHashtags: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var scheduledMedia: Meta.Graph.Path.Ig.IgUser.ScheduledMedia { .init(contract: contract, igUserId: igUserId) }
+    public var recentlySearchedHashtags: Meta.Graph.Path.Ig.IgUser.RecentlySearchedHashtags { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.ScheduledMedia {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.scheduledMedia.get(igUserId: self.igUserId) }
+extension Meta.Graph.Path.Ig.IgUser.RecentlySearchedHashtags {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.recentlySearchedHashtags.get(igUserId: self.igUserId) }
 }

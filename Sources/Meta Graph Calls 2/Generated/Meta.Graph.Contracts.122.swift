@@ -24,21 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path {
-    public struct Group: Sendable {
+    public struct FundraiserPersonToCharity: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var group: Meta.Graph.Path.Group { .init(contract: contract) }
+    public var fundraiserPersonToCharity: Meta.Graph.Path.FundraiserPersonToCharity { .init(contract: contract) }
 }
 
 extension Meta.Graph.Path {
-    public struct HighDemandPeriod: Sendable {
+    public struct GeoGatingPolicy: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var highDemandPeriod: Meta.Graph.Path.HighDemandPeriod { .init(contract: contract) }
+    public var geoGatingPolicy: Meta.Graph.Path.GeoGatingPolicy { .init(contract: contract) }
 }

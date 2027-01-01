@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,90 +33,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Canvases: Canvases.Interface, Sendable {
+    public struct AdsReportingMmmReports: AdsReportingMmmReports.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.Canvases.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.Canvases.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Canvas
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.AdsReportingMmmReports.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Canvases: HTTP.Interface {}
+extension MetaGraphContracts3.Business.AdsReportingMmmReports: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Canvases.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.AdsReportingMmmReports.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "canvases"
-        HTTP.Query.form(MetaGraphContracts3.Page.Canvases.Request.GetQuery.self)
+        \.businessId
+        "ads_reporting_mmm_reports"
+        HTTP.Query.form(MetaGraphContracts3.Business.AdsReportingMmmReports.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.Canvases.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.pageId
-        "canvases"
-        HTTP.Body.form(MetaGraphContracts3.Page.Canvases.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts3.Page.Canvases {
+extension MetaGraphContracts3.Business.AdsReportingMmmReports {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Canvases.Request {
+extension MetaGraphContracts3.Business.AdsReportingMmmReports.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var isHidden: Bool?
-        public var isPublished: Bool?
+        public var filtering: JSON.Text<[JSON]>?
 
-        public init(isHidden: Bool? = nil, isPublished: Bool? = nil) {
-            self.isHidden = isHidden
-            self.isPublished = isPublished
-        }
-    }
-}
-
-extension MetaGraphContracts3.Page.Canvases.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var backgroundColor: String?
-        public var bodyElementIds: [String]?
-        public var enableSwipeToOpen: Bool?
-        public var heroAssetFacebookPostId: String?
-        public var heroAssetInstagramMediaId: String?
-        public var isHidden: Bool?
-        public var isPublished: Bool?
-        public var name: String?
-        public var sourceTemplateId: String?
-
-        public init(
-            backgroundColor: String? = nil,
-            bodyElementIds: [String]? = nil,
-            enableSwipeToOpen: Bool? = nil,
-            heroAssetFacebookPostId: String? = nil,
-            heroAssetInstagramMediaId: String? = nil,
-            isHidden: Bool? = nil,
-            isPublished: Bool? = nil,
-            name: String? = nil,
-            sourceTemplateId: String? = nil
-        ) {
-            self.backgroundColor = backgroundColor
-            self.bodyElementIds = bodyElementIds
-            self.enableSwipeToOpen = enableSwipeToOpen
-            self.heroAssetFacebookPostId = heroAssetFacebookPostId
-            self.heroAssetInstagramMediaId = heroAssetInstagramMediaId
-            self.isHidden = isHidden
-            self.isPublished = isPublished
-            self.name = name
-            self.sourceTemplateId = sourceTemplateId
+        public init(filtering: JSON.Text<[JSON]>? = nil) {
+            self.filtering = filtering
         }
     }
 }

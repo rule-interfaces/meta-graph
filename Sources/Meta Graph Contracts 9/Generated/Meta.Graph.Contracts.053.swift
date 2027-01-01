@@ -21,30 +21,65 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Robot: Robot.Interface, Sendable {
+    public struct DestinationItem: DestinationItem.Interface, Sendable {
         public protocol Interface {
-            func get(robotId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Robot
+            func get(
+                productCatalogDestinationItemId: String,
+                _ query: MetaGraphContracts9.ProductCatalog.DestinationItem.Request.GetQuery
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogDestinationItemGet
         }
     }
 }
 
-extension MetaGraphContracts9.Robot: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.DestinationItem: HTTP.Interface {}
 
-extension MetaGraphContracts9.Robot.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.DestinationItem.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.robotId
+        \.productCatalogDestinationItemId
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.DestinationItem.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.DestinationItem {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductCatalog.DestinationItem.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var displayFormat: MetaGraphContracts9.ProductCatalog.DestinationItem.Request.GetQuery.DisplayFormat?
+
+        public init(displayFormat: MetaGraphContracts9.ProductCatalog.DestinationItem.Request.GetQuery.DisplayFormat? = nil) {
+            self.displayFormat = displayFormat
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductCatalog.DestinationItem.Request.GetQuery.DisplayFormat {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductCatalog.DestinationItem.Request.GetQuery {
+    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case carouselAd = "CAROUSEL_AD"
+        case shopsPdp = "SHOPS_PDP"
+        case singleAd = "SINGLE_AD"
     }
 }

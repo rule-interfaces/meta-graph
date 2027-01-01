@@ -23,19 +23,29 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+public import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Live.LiveVideo {
-    public struct CrosspostSharedPages: Sendable {
+    public struct Comments: Sendable {
         package let contract: MetaGraphContracts.API
         package let liveVideoId: String
     }
 }
 
 extension Meta.Graph.Path.Live.LiveVideo {
-    public var crosspostSharedPages: Meta.Graph.Path.Live.LiveVideo.CrosspostSharedPages { .init(contract: contract, liveVideoId: liveVideoId) }
+    public var comments: Meta.Graph.Path.Live.LiveVideo.Comments { .init(contract: contract, liveVideoId: liveVideoId) }
 }
 
-extension Meta.Graph.Path.Live.LiveVideo.CrosspostSharedPages {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.live.video.crosspostSharedPages.get(liveVideoId: self.liveVideoId) }
+extension Meta.Graph.Path.Live.LiveVideo.Comments {
+    public func get(
+        filter: MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.Filter? = nil,
+        liveFilter: MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.LiveFilter? = nil,
+        order: MetaGraphContracts8.Live.Video.Comments.Request.GetQuery.Order? = nil,
+        since: String? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.live.video.comments.get(
+            liveVideoId: self.liveVideoId,
+            MetaGraphContracts8.Live.Video.Comments.Request.GetQuery(filter: filter, liveFilter: liveFilter, order: order, since: since)
+        )
+    }
 }

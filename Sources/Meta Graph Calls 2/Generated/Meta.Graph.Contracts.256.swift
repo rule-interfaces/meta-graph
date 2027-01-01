@@ -21,24 +21,25 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.Offline.Conversion.Data {
-    public struct OfflineConversionDataSet: Sendable {
+extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload {
+    public struct PullSessions: Sendable {
         package let contract: MetaGraphContracts.API
-        package let offlineConversionDataSetId: String
+        package let offlineConversionDataSetUploadId: String
     }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data {
-    public func offlineConversionDataSet(_ offlineConversionDataSetId: String) -> Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-        .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId)
+extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload {
+    public var pullSessions: Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload.PullSessions {
+        .init(contract: contract, offlineConversionDataSetUploadId: offlineConversionDataSetUploadId)
     }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.OfflineConversionDataSet {
-        try await self.contract.offline.conversion.data.set.get(offlineConversionDataSetId: self.offlineConversionDataSetId)
+extension Meta.Graph.Path.Offline.Conversion.Data.Set.OfflineConversionDataSetUpload.PullSessions {
+    public func get() async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.offline.conversion.data.set.upload.pullSessions.get(offlineConversionDataSetUploadId: self.offlineConversionDataSetUploadId)
     }
 }

@@ -26,11 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CatalogBasedTargeting: Hashable, Sendable, JSON.Coded {
-        public var geoTargetingType: String?
+    public struct PageCategory: Hashable, Sendable, JSON.Coded {
+        public var apiEnum: String?
+        public var fbPageCategories: [Meta.Graph.PageCategory]?
+        public var id: String?
+        public var name: String?
 
-        public init(geoTargetingType: String? = nil) {
-            self.geoTargetingType = geoTargetingType
+        public init(apiEnum: String? = nil, fbPageCategories: [Meta.Graph.PageCategory]? = nil, id: String? = nil, name: String? = nil) {
+            self.apiEnum = apiEnum
+            self.fbPageCategories = fbPageCategories
+            self.id = id
+            self.name = name
         }
     }
 }

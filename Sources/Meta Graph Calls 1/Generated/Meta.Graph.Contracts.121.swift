@@ -21,10 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Adsets: Sendable {
@@ -40,9 +41,9 @@ extension Meta.Graph.Path.Ad.AdAccount {
 extension Meta.Graph.Path.Ad.AdAccount.Adsets {
     public func get(
         datePreset: MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery.DatePreset? = nil,
-        effectiveStatus: [MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery.EffectiveStatus]? = nil,
+        effectiveStatus: JSON.Text<[MetaGraphContracts1.Ad.Account.Adsets.Request.GetQuery.EffectiveStatus]>? = nil,
         isCompleted: Bool? = nil,
-        timeRange: [String: String]? = nil,
+        timeRange: JSON.Text<JSON>? = nil,
         updatedSince: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.adsets.get(
@@ -53,24 +54,24 @@ extension Meta.Graph.Path.Ad.AdAccount.Adsets {
 
     public func create(
         name: String,
-        adSetGoal: [String: String]? = nil,
-        adlabels: [[String: String]]? = nil,
-        adsetSchedule: [[String: String]]? = nil,
+        adSetGoal: Meta.Graph.Encoded<JSON>? = nil,
+        adlabels: Meta.Graph.Encoded<[JSON]>? = nil,
+        adsetSchedule: Meta.Graph.Encoded<[JSON]>? = nil,
         attributionCountType: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.AttributionCountType? = nil,
-        attributionSpec: [[String: String]]? = nil,
+        attributionSpec: Meta.Graph.Encoded<[JSON]>? = nil,
         automaticManualState: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.AutomaticManualState? = nil,
-        bidAdjustments: [String: String]? = nil,
+        bidAdjustments: Meta.Graph.Encoded<JSON>? = nil,
         bidAmount: Int64? = nil,
-        bidConstraints: [String: [String: String]]? = nil,
+        bidConstraints: Meta.Graph.Encoded<[String: JSON]>? = nil,
         bidStrategy: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.BidStrategy? = nil,
         billingEvent: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.BillingEvent? = nil,
-        budgetScheduleSpecs: [[String: String]]? = nil,
+        budgetScheduleSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
         budgetSource: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.BudgetSource? = nil,
         budgetSplitSetId: String? = nil,
-        campaignAttribution: [String: String]? = nil,
+        campaignAttribution: Meta.Graph.Encoded<JSON>? = nil,
         campaignId: String? = nil,
-        campaignSpec: [String: String]? = nil,
-        creativeSequence: [String]? = nil,
+        campaignSpec: Meta.Graph.Encoded<JSON>? = nil,
+        creativeSequence: Meta.Graph.Encoded<[String]>? = nil,
         creativeSequenceRepetitionPattern: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.CreativeSequenceRepetitionPattern? = nil,
         dailyBudget: Int64? = nil,
         dailyImps: Int64? = nil,
@@ -81,9 +82,9 @@ extension Meta.Graph.Path.Ad.AdAccount.Adsets {
         dsaBeneficiary: String? = nil,
         dsaPayor: String? = nil,
         endTime: String? = nil,
-        executionOptions: [MetaGraphContracts1.Ad.Account.Adsets.Request.Create.ExecutionOptions]? = nil,
+        executionOptions: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Adsets.Request.Create.ExecutionOptions]>? = nil,
         existingCustomerBudgetPercentage: Int64? = nil,
-        frequencyControlSpecs: [[String: String]]? = nil,
+        frequencyControlSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
         fullFunnelExplorationMode: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.FullFunnelExplorationMode? = nil,
         isBaSkipDelayedEligible: Bool? = nil,
         isBudgetScheduleEnabled: Bool? = nil,
@@ -97,31 +98,31 @@ extension Meta.Graph.Path.Ad.AdAccount.Adsets {
         lifetimeMinSpendTarget: Int64? = nil,
         lifetimeSpendCap: Int64? = nil,
         lineNumber: Int64? = nil,
-        liveVideoAdCampaignConfig: [String: String]? = nil,
+        liveVideoAdCampaignConfig: Meta.Graph.Encoded<JSON>? = nil,
         maxBudgetSpendPercentage: Int64? = nil,
         minBudgetSpendPercentage: Int64? = nil,
         multiEventConversionAttributionWindowSeconds: Int64? = nil,
         multiOptimizationGoalWeight: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.MultiOptimizationGoalWeight? = nil,
         optimizationGoal: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.OptimizationGoal? = nil,
         optimizationSubEvent: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.OptimizationSubEvent? = nil,
-        pacingType: [String]? = nil,
-        placementSoftOptOut: [String: String]? = nil,
-        promotedObject: [String: String]? = nil,
+        pacingType: Meta.Graph.Encoded<[String]>? = nil,
+        placementSoftOptOut: Meta.Graph.Encoded<JSON>? = nil,
+        promotedObject: Meta.Graph.Encoded<JSON>? = nil,
         rbPredictionId: String? = nil,
-        regionalRegulatedCategories: [MetaGraphContracts1.Ad.Account.Adsets.Request.Create.RegionalRegulatedCategories]? = nil,
-        regionalRegulationIdentities: [String: String]? = nil,
+        regionalRegulatedCategories: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Adsets.Request.Create.RegionalRegulatedCategories]>? = nil,
+        regionalRegulationIdentities: Meta.Graph.Encoded<JSON>? = nil,
         relativeValue: Double? = nil,
         rfPredictionId: String? = nil,
         sourceAdsetId: String? = nil,
         startTime: String? = nil,
         status: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.Status? = nil,
-        targeting: Meta.Graph.TargetingForm? = nil,
-        timeBasedAdRotationIdBlocks: [[Int64]]? = nil,
-        timeBasedAdRotationIntervals: [Int64]? = nil,
+        targeting: Meta.Graph.Encoded<Meta.Graph.Targeting>? = nil,
+        timeBasedAdRotationIdBlocks: Meta.Graph.Encoded<[[Int64]]>? = nil,
+        timeBasedAdRotationIntervals: Meta.Graph.Encoded<[Int64]>? = nil,
         timeStart: String? = nil,
         timeStop: String? = nil,
         toplineId: String? = nil,
-        trendingTopicsSpec: [String: String]? = nil,
+        trendingTopicsSpec: Meta.Graph.Encoded<JSON>? = nil,
         tuneForCategory: MetaGraphContracts1.Ad.Account.Adsets.Request.Create.TuneForCategory? = nil,
         valueRuleSetId: String? = nil,
         valueRulesApplied: Bool? = nil

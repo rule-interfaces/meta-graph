@@ -22,7 +22,7 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Ads.Pixel.AdsPixelOfflineEventUploads {
     public struct OfflineEventUploads: Sendable {
@@ -45,14 +45,14 @@ extension Meta.Graph.Path.Ads.Pixel.AdsPixelOfflineEventUploads.OfflineEventUplo
         endTime: String? = nil,
         fields: String? = nil,
         limit: Int64? = nil,
-        order: MetaGraphContracts4.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery.Order? = nil,
-        sortBy: MetaGraphContracts4.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery.SortBy? = nil,
+        order: MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery.Order? = nil,
+        sortBy: MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery.SortBy? = nil,
         startTime: String? = nil,
         uploadTag: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ads.pixel.offlineEventUploads.offlineEventUploads.get(
             adsPixelOfflineEventUploadsId: self.adsPixelOfflineEventUploadsId,
-            MetaGraphContracts4.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery(
+            MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.OfflineEventUploads.Request.GetQuery(
                 after: after,
                 before: before,
                 dateFormat: dateFormat,

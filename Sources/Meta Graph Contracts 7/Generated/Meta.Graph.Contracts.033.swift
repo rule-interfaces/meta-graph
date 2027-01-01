@@ -29,42 +29,62 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Live.Video {
+extension MetaGraphContracts7.Group {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct InputStream: InputStream.Interface, Sendable {
+    public struct Picture: Picture.Interface, Sendable {
         public protocol Interface {
-            func get(liveVideoInputStreamId: String, _ query: MetaGraphContracts7.Live.Video.InputStream.Request.GetQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.LiveVideoInputStream
+            func get(groupId: String, _ query: MetaGraphContracts7.Group.Picture.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Live.Video.InputStream: HTTP.Interface {}
+extension MetaGraphContracts7.Group.Picture: HTTP.Interface {}
 
-extension MetaGraphContracts7.Live.Video.InputStream.Get: HTTP.Operation {
+extension MetaGraphContracts7.Group.Picture.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.liveVideoInputStreamId
-        HTTP.Query.form(MetaGraphContracts7.Live.Video.InputStream.Request.GetQuery.self)
+        \.groupId
+        "picture"
+        HTTP.Query.form(MetaGraphContracts7.Group.Picture.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts7.Live.Video.InputStream {
+extension MetaGraphContracts7.Group.Picture {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Live.Video.InputStream.Request {
+extension MetaGraphContracts7.Group.Picture.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var targetToken: String?
+        public var height: Int64?
+        public var redirect: Bool?
+        public var type: MetaGraphContracts7.Group.Picture.Request.GetQuery.TypeValue?
+        public var width: Int64?
 
-        public init(targetToken: String? = nil) {
-            self.targetToken = targetToken
+        public init(height: Int64? = nil, redirect: Bool? = nil, type: MetaGraphContracts7.Group.Picture.Request.GetQuery.TypeValue? = nil, width: Int64? = nil) {
+            self.height = height
+            self.redirect = redirect
+            self.type = type
+            self.width = width
         }
+    }
+}
+
+extension MetaGraphContracts7.Group.Picture.Request.GetQuery.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts7.Group.Picture.Request.GetQuery {
+    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case album
+        case large
+        case normal
+        case small
+        case square
     }
 }

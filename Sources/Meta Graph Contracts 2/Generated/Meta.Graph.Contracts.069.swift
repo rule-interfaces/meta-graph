@@ -26,26 +26,27 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct PendingSharedOffsiteSignalContainerBusinessObjects: PendingSharedOffsiteSignalContainerBusinessObjects.Interface, Sendable {
+    public struct ReportRun: ReportRun.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            var insights: MetaGraphContracts2.Ad.ReportRun.Insights { get }
+            func get(adReportRunId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdReportRun
         }
     }
 }
 
-extension MetaGraphContracts2.Business.PendingSharedOffsiteSignalContainerBusinessObjects: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.ReportRun: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.PendingSharedOffsiteSignalContainerBusinessObjects.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.ReportRun.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "pending_shared_offsite_signal_container_business_objects"
+        \.adReportRunId
     }
 }

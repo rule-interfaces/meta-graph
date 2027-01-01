@@ -21,16 +21,54 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdAssetMessageExtensionsForm: Hashable, Sendable, Form.Coded {
-        public var type: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Location: Hashable, Sendable, JSON.Coded {
+        public var city: String?
+        public var cityId: Int64?
+        public var country: String?
+        public var countryCode: String?
+        public var latitude: Double?
+        public var locatedIn: String?
+        public var longitude: Double?
+        public var name: String?
+        public var region: String?
+        public var regionId: Int64?
+        public var state: String?
+        public var street: String?
+        public var zip: String?
 
-        public init(type: String? = nil) {
-            self.type = type
+        public init(
+            city: String? = nil,
+            cityId: Int64? = nil,
+            country: String? = nil,
+            countryCode: String? = nil,
+            latitude: Double? = nil,
+            locatedIn: String? = nil,
+            longitude: Double? = nil,
+            name: String? = nil,
+            region: String? = nil,
+            regionId: Int64? = nil,
+            state: String? = nil,
+            street: String? = nil,
+            zip: String? = nil
+        ) {
+            self.city = city
+            self.cityId = cityId
+            self.country = country
+            self.countryCode = countryCode
+            self.latitude = latitude
+            self.locatedIn = locatedIn
+            self.longitude = longitude
+            self.name = name
+            self.region = region
+            self.regionId = regionId
+            self.state = state
+            self.street = street
+            self.zip = zip
         }
     }
 }

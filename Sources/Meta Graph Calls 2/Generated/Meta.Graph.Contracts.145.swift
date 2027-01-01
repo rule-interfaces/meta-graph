@@ -23,19 +23,33 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public struct Stories: Sendable {
+    public struct MessengerProfile: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi {
-    public var stories: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Stories { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
+    public var messengerProfile: Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.MessengerProfile { .init(contract: contract, igUserForIgOnlyApiId: igUserForIgOnlyApiId) }
 }
 
-extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.Stories {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.forIgOnlyApi.stories.get(igUserForIgOnlyApiId: self.igUserForIgOnlyApiId) }
+extension Meta.Graph.Path.Ig.User.IgUserForIgOnlyApi.MessengerProfile {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.forIgOnlyApi.messengerProfile.get(igUserForIgOnlyApiId: self.igUserForIgOnlyApiId) }
+
+    public func create(iceBreakers: Meta.Graph.Encoded<[JSON]>? = nil, persistentMenu: Meta.Graph.Encoded<[JSON]>? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.messengerProfile.create(
+            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request.Create(iceBreakers: iceBreakers, persistentMenu: persistentMenu)
+        )
+    }
+
+    public func delete(fields: Meta.Graph.Joined<MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request.DeleteQuery.FieldsValue>) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.forIgOnlyApi.messengerProfile.delete(
+            igUserForIgOnlyApiId: self.igUserForIgOnlyApiId,
+            MetaGraphContracts7.Ig.User.ForIgOnlyApi.MessengerProfile.Request.DeleteQuery(fields: fields)
+        )
+    }
 }

@@ -22,24 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogArticlesAndPublications: Sendable {
+    public struct ProductCatalogActivities: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogArticlesAndPublicationsId: String
+        package let productCatalogActivitiesId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogArticlesAndPublications(_ productCatalogArticlesAndPublicationsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogArticlesAndPublications {
-        .init(contract: contract, productCatalogArticlesAndPublicationsId: productCatalogArticlesAndPublicationsId)
+    public func productCatalogActivities(_ productCatalogActivitiesId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogActivities {
+        .init(contract: contract, productCatalogActivitiesId: productCatalogActivitiesId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogArticlesAndPublications {
-    public func articlesAndPublications() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogArticlesAndPublicationsPost {
-        try await self.contract.productCatalog.articlesAndPublications.articlesAndPublications(productCatalogArticlesAndPublicationsId: self.productCatalogArticlesAndPublicationsId)
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogActivities {
+    public func activities() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogActivitiesPost {
+        try await self.contract.productCatalog.activities.activities(productCatalogActivitiesId: self.productCatalogActivitiesId)
     }
 }

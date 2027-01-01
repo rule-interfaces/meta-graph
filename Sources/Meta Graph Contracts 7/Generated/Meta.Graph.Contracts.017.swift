@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.LeadgenForm {
+extension MetaGraphContracts7.Franchise {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Leads: Leads.Interface, Sendable {
+    public struct Program: Program.Interface, Sendable {
         public protocol Interface {
-            func get(leadgenFormId: String) async throws(Meta.Graph.Failure) -> JSON
+            var member: MetaGraphContracts7.Franchise.Program.Member { get }
+            func get(franchiseProgramId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.FranchiseProgram
         }
     }
 }
 
-extension MetaGraphContracts7.LeadgenForm.Leads: HTTP.Interface {}
+extension MetaGraphContracts7.Franchise.Program: HTTP.Interface {}
 
-extension MetaGraphContracts7.LeadgenForm.Leads.Get: HTTP.Operation {
+extension MetaGraphContracts7.Franchise.Program.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.leadgenFormId
-        "leads"
+        \.franchiseProgramId
     }
 }

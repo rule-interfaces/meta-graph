@@ -30,24 +30,22 @@ import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Activities: Activities.Interface, Sendable {
+    public struct ManagementSiteLink: ManagementSiteLink.Interface, Sendable {
         public protocol Interface {
-            var item: MetaGraphContracts8.ProductCatalog.Activities.Item { get }
-            func activities(productCatalogActivitiesId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogActivitiesPost
+            func get(managementSiteLinkId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ManagementSiteLink
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Activities: HTTP.Interface {}
+extension MetaGraphContracts8.ManagementSiteLink: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Activities.Activities: HTTP.Operation {
+extension MetaGraphContracts8.ManagementSiteLink.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .get
         "v27.0"
-        \.productCatalogActivitiesId
-        "activities"
+        \.managementSiteLinkId
     }
 }

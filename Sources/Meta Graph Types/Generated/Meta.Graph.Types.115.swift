@@ -21,70 +21,64 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdStudyForm: Hashable, Sendable, Form.Coded {
-        public var business: Meta.Graph.BusinessForm?
-        public var canceledTime: String?
-        public var clientBusiness: Meta.Graph.BusinessForm?
-        public var cooldownStartTime: String?
-        public var createdBy: Meta.Graph.UserForm?
-        public var createdTime: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PagePostExperiment: Hashable, Sendable, JSON.Coded {
+        public var autoResolveSettings: JSON?
+        public var controlVideoId: String?
+        public var creationTime: String?
+        public var creator: Meta.Graph.User?
+        public var declaredWinningTime: String?
+        public var declaredWinningVideoId: String?
         public var description: String?
-        public var endTime: String?
+        public var experimentVideoIds: [String]?
         public var id: String?
-        public var measurementContact: Meta.Graph.UserForm?
+        public var insightSnapshots: [[String: [[String: JSON]]]]?
         public var name: String?
-        public var observationEndTime: String?
-        public var resultsFirstAvailableDate: String?
-        public var salesContact: Meta.Graph.UserForm?
-        public var startTime: String?
-        public var type: String?
-        public var updatedBy: Meta.Graph.UserForm?
+        public var optimizationGoal: String?
+        public var publishStatus: String?
+        public var publishTime: String?
+        public var scheduledExperimentTimestamp: String?
         public var updatedTime: String?
 
         @inline(never)
         public init(
-            business: Meta.Graph.BusinessForm? = nil,
-            canceledTime: String? = nil,
-            clientBusiness: Meta.Graph.BusinessForm? = nil,
-            cooldownStartTime: String? = nil,
-            createdBy: Meta.Graph.UserForm? = nil,
-            createdTime: String? = nil,
+            autoResolveSettings: JSON? = nil,
+            controlVideoId: String? = nil,
+            creationTime: String? = nil,
+            creator: Meta.Graph.User? = nil,
+            declaredWinningTime: String? = nil,
+            declaredWinningVideoId: String? = nil,
             description: String? = nil,
-            endTime: String? = nil,
+            experimentVideoIds: [String]? = nil,
             id: String? = nil,
-            measurementContact: Meta.Graph.UserForm? = nil,
+            insightSnapshots: [[String: [[String: JSON]]]]? = nil,
             name: String? = nil,
-            observationEndTime: String? = nil,
-            resultsFirstAvailableDate: String? = nil,
-            salesContact: Meta.Graph.UserForm? = nil,
-            startTime: String? = nil,
-            type: String? = nil,
-            updatedBy: Meta.Graph.UserForm? = nil,
+            optimizationGoal: String? = nil,
+            publishStatus: String? = nil,
+            publishTime: String? = nil,
+            scheduledExperimentTimestamp: String? = nil,
             updatedTime: String? = nil
         ) {
-            self.business = business
-            self.canceledTime = canceledTime
-            self.clientBusiness = clientBusiness
-            self.cooldownStartTime = cooldownStartTime
-            self.createdBy = createdBy
-            self.createdTime = createdTime
+            self.autoResolveSettings = autoResolveSettings
+            self.controlVideoId = controlVideoId
+            self.creationTime = creationTime
+            self.creator = creator
+            self.declaredWinningTime = declaredWinningTime
+            self.declaredWinningVideoId = declaredWinningVideoId
             self.description = description
-            self.endTime = endTime
+            self.experimentVideoIds = experimentVideoIds
             self.id = id
-            self.measurementContact = measurementContact
+            self.insightSnapshots = insightSnapshots
             self.name = name
-            self.observationEndTime = observationEndTime
-            self.resultsFirstAvailableDate = resultsFirstAvailableDate
-            self.salesContact = salesContact
-            self.startTime = startTime
-            self.type = type
-            self.updatedBy = updatedBy
+            self.optimizationGoal = optimizationGoal
+            self.publishStatus = publishStatus
+            self.publishTime = publishTime
+            self.scheduledExperimentTimestamp = scheduledExperimentTimestamp
             self.updatedTime = updatedTime
         }
     }

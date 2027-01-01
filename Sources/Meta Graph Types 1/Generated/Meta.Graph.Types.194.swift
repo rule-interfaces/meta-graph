@@ -21,18 +21,18 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct IDNameForm: Hashable, Sendable, Form.Coded {
-        public var id: String?
-        public var name: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCreativeAutomationSpec: Hashable, Sendable, JSON.Coded {
+        public var decisionType: String?
+        public var enrollmentStatus: String?
 
-        public init(id: String? = nil, name: String? = nil) {
-            self.id = id
-            self.name = name
+        public init(decisionType: String? = nil, enrollmentStatus: String? = nil) {
+            self.decisionType = decisionType
+            self.enrollmentStatus = enrollmentStatus
         }
     }
 }

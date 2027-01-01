@@ -21,21 +21,25 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError {
-    public struct Samples: Sendable {
+extension Meta.Graph.Path.ProductFeed.Upload {
+    public struct ProductFeedUploadError: Sendable {
         package let contract: MetaGraphContracts.API
         package let productFeedUploadErrorId: String
     }
 }
 
-extension Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError {
-    public var samples: Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError.Samples { .init(contract: contract, productFeedUploadErrorId: productFeedUploadErrorId) }
+extension Meta.Graph.Path.ProductFeed.Upload {
+    public func productFeedUploadError(_ productFeedUploadErrorId: String) -> Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError {
+        .init(contract: contract, productFeedUploadErrorId: productFeedUploadErrorId)
+    }
 }
 
-extension Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError.Samples {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.productFeed.upload.error.samples.get(productFeedUploadErrorId: self.productFeedUploadErrorId) }
+extension Meta.Graph.Path.ProductFeed.Upload.ProductFeedUploadError {
+    public func list() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedUploadError {
+        try await self.contract.productFeed.upload.error.list(productFeedUploadErrorId: self.productFeedUploadErrorId)
+    }
 }

@@ -21,62 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Dataset: Dataset.Interface, Sendable {
+    public struct Businessprojects: Businessprojects.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.Dataset.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Dataset
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Dataset: HTTP.Interface {}
+extension MetaGraphContracts3.Business.Businessprojects: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Dataset.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.Businessprojects.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "dataset"
-    }
-}
-
-extension MetaGraphContracts3.Page.Dataset.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.pageId
-        "dataset"
-        HTTP.Body.form(MetaGraphContracts3.Page.Dataset.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts3.Page.Dataset {
-    public enum Request {}
-}
-
-extension MetaGraphContracts3.Page.Dataset.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var datasetName: String?
-
-        public init(datasetName: String? = nil) {
-            self.datasetName = datasetName
-        }
+        \.businessId
+        "businessprojects"
     }
 }

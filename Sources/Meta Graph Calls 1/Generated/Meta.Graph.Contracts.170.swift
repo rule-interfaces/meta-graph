@@ -23,9 +23,9 @@
 
 public import JSON
 import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Tracking: Sendable {
@@ -41,7 +41,7 @@ extension Meta.Graph.Path.Ad.AdAccount {
 extension Meta.Graph.Path.Ad.AdAccount.Tracking {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ad.account.tracking.get(adAccountId: self.adAccountId) }
 
-    public func create(trackingSpecs: [String: String]) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccount {
+    public func create(trackingSpecs: Meta.Graph.Encoded<JSON>) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccount {
         try await self.contract.ad.account.tracking.create(adAccountId: self.adAccountId, MetaGraphContracts1.Ad.Account.Tracking.Request.Create(trackingSpecs: trackingSpecs))
     }
 }

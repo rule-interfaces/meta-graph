@@ -26,17 +26,21 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadGenThankYouPageGatedFile: Hashable, Sendable, JSON.Coded {
-        public var fileCdnUrl: String?
-        public var fileName: String?
-        public var fileSizeBytes: Int64?
-        public var id: String?
+    public struct DynamicPostChildAttachment: Hashable, Sendable, JSON.Coded {
+        public var description: String?
+        public var imageUrl: String?
+        public var link: String?
+        public var placeId: String?
+        public var productId: String?
+        public var title: String?
 
-        public init(fileCdnUrl: String? = nil, fileName: String? = nil, fileSizeBytes: Int64? = nil, id: String? = nil) {
-            self.fileCdnUrl = fileCdnUrl
-            self.fileName = fileName
-            self.fileSizeBytes = fileSizeBytes
-            self.id = id
+        public init(description: String? = nil, imageUrl: String? = nil, link: String? = nil, placeId: String? = nil, productId: String? = nil, title: String? = nil) {
+            self.description = description
+            self.imageUrl = imageUrl
+            self.link = link
+            self.placeId = placeId
+            self.productId = productId
+            self.title = title
         }
     }
 }

@@ -23,28 +23,38 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public struct Salts: Sendable {
+    public struct Health: Sendable {
         package let contract: MetaGraphContracts.API
         package let customAudienceId: String
     }
 }
 
 extension Meta.Graph.Path.Custom.CustomAudience {
-    public var salts: Meta.Graph.Path.Custom.CustomAudience.Salts { .init(contract: contract, customAudienceId: customAudienceId) }
+    public var health: Meta.Graph.Path.Custom.CustomAudience.Health { .init(contract: contract, customAudienceId: customAudienceId) }
 }
 
-extension Meta.Graph.Path.Custom.CustomAudience.Salts {
-    public func get(params: [String]? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.custom.audience.salts.get(customAudienceId: self.customAudienceId, MetaGraphContracts5.Custom.Audience.Salts.Request.GetQuery(params: params))
-    }
-
-    public func create(salt: String, validFrom: String, validTo: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomAudience {
-        try await self.contract.custom.audience.salts.create(
+extension Meta.Graph.Path.Custom.CustomAudience.Health {
+    public func get(
+        calculatedDate: String? = nil,
+        processedDate: String? = nil,
+        valueAggregationDuration: Int64? = nil,
+        valueCountry: String? = nil,
+        valueCurrency: String? = nil,
+        valueVersion: Int64? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.custom.audience.health.get(
             customAudienceId: self.customAudienceId,
-            MetaGraphContracts5.Custom.Audience.Salts.Request.Create(salt: salt, validFrom: validFrom, validTo: validTo)
+            MetaGraphContracts6.Custom.Audience.Health.Request.GetQuery(
+                calculatedDate: calculatedDate,
+                processedDate: processedDate,
+                valueAggregationDuration: valueAggregationDuration,
+                valueCountry: valueCountry,
+                valueCurrency: valueCurrency,
+                valueVersion: valueVersion
+            )
         )
     }
 }

@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Photo {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SponsorTags: SponsorTags.Interface, Sendable {
+    public struct Stories: Stories.Interface, Sendable {
         public protocol Interface {
-            func get(photoId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(igUserForIgOnlyApiId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Photo.SponsorTags: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.Stories: HTTP.Interface {}
 
-extension MetaGraphContracts7.Photo.SponsorTags.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.ForIgOnlyApi.Stories.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.photoId
-        "sponsor_tags"
+        \.igUserForIgOnlyApiId
+        "stories"
     }
 }

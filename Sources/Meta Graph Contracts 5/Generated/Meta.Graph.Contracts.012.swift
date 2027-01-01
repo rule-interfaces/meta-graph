@@ -30,22 +30,23 @@ import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Brand {
+extension MetaGraphContracts5.Ads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct RequestNode: RequestNode.Interface, Sendable {
+    public struct ConversionGoal: ConversionGoal.Interface, Sendable {
         public protocol Interface {
-            func get(brandRequestId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.BrandRequest
+            var conversionEvents: MetaGraphContracts5.Ads.ConversionGoal.ConversionEvents { get }
+            func get(adsConversionGoalId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsConversionGoal
         }
     }
 }
 
-extension MetaGraphContracts5.Brand.RequestNode: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.ConversionGoal: HTTP.Interface {}
 
-extension MetaGraphContracts5.Brand.RequestNode.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.ConversionGoal.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.brandRequestId
+        \.adsConversionGoalId
     }
 }

@@ -21,14 +21,22 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_5
 
-extension Meta.Graph.Path.Page {
-    public struct UpcomingChange: Sendable {
+extension Meta.Graph.Path.Page.Post.PagePostExperiment {
+    public struct VideoInsights: Sendable {
         package let contract: MetaGraphContracts.API
+        package let pagePostExperimentId: String
     }
 }
 
-extension Meta.Graph.Path.Page {
-    public var upcomingChange: Meta.Graph.Path.Page.UpcomingChange { .init(contract: contract) }
+extension Meta.Graph.Path.Page.Post.PagePostExperiment {
+    public var videoInsights: Meta.Graph.Path.Page.Post.PagePostExperiment.VideoInsights { .init(contract: contract, pagePostExperimentId: pagePostExperimentId) }
+}
+
+extension Meta.Graph.Path.Page.Post.PagePostExperiment.VideoInsights {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.page.post.experiment.videoInsights.get(pagePostExperimentId: self.pagePostExperimentId) }
 }

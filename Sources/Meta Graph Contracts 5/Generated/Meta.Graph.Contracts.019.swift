@@ -23,28 +23,15 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Cpas {
+extension MetaGraphContracts5.Ads.Insights.Report.Run {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CollaborationRequest: CollaborationRequest.Interface, Sendable {
+    public struct Insights: Insights.Interface, Sendable {
         public protocol Interface {
-            func get(cpasCollaborationRequestId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CPASCollaborationRequest
+            var insights: MetaGraphContracts5.Ads.Insights.Report.Run.Insights.Insights { get }
         }
     }
 }
 
-extension MetaGraphContracts5.Cpas.CollaborationRequest: HTTP.Interface {}
-
-extension MetaGraphContracts5.Cpas.CollaborationRequest.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.cpasCollaborationRequestId
-    }
-}
+extension MetaGraphContracts5.Ads.Insights.Report.Run.Insights: HTTP.Interface {}

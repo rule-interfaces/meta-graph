@@ -22,27 +22,29 @@
 //
 
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
+public import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogFlightItem: Sendable {
+    public struct ProductCatalogDestinationItem: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogFlightItemId: String
+        package let productCatalogDestinationItemId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogFlightItem(_ productCatalogFlightItemId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogFlightItem {
-        .init(contract: contract, productCatalogFlightItemId: productCatalogFlightItemId)
+    public func productCatalogDestinationItem(_ productCatalogDestinationItemId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogDestinationItem {
+        .init(contract: contract, productCatalogDestinationItemId: productCatalogDestinationItemId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogFlightItem {
-    public func get(displayFormat: MetaGraphContracts8.ProductCatalog.FlightItem.Request.GetQuery.DisplayFormat? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogFlightItemGet {
-        try await self.contract.productCatalog.flightItem.get(
-            productCatalogFlightItemId: self.productCatalogFlightItemId,
-            MetaGraphContracts8.ProductCatalog.FlightItem.Request.GetQuery(displayFormat: displayFormat)
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogDestinationItem {
+    public func get(
+        displayFormat: MetaGraphContracts9.ProductCatalog.DestinationItem.Request.GetQuery.DisplayFormat? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogDestinationItemGet {
+        try await self.contract.productCatalog.destinationItem.get(
+            productCatalogDestinationItemId: self.productCatalogDestinationItemId,
+            MetaGraphContracts9.ProductCatalog.DestinationItem.Request.GetQuery(displayFormat: displayFormat)
         )
     }
 }

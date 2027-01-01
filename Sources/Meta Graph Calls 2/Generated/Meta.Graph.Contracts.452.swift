@@ -21,14 +21,28 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_9
 
-extension Meta.Graph.Path.ProductFeed {
-    public struct Schedule: Sendable {
+extension Meta.Graph.Path.ProductFeed.Rule.ProductFeedRulePreviewSamples {
+    public struct RulePreviewSamples: Sendable {
         package let contract: MetaGraphContracts.API
+        package let productFeedRulePreviewSamplesId: String
     }
 }
 
-extension Meta.Graph.Path.ProductFeed {
-    public var schedule: Meta.Graph.Path.ProductFeed.Schedule { .init(contract: contract) }
+extension Meta.Graph.Path.ProductFeed.Rule.ProductFeedRulePreviewSamples {
+    public var rulePreviewSamples: Meta.Graph.Path.ProductFeed.Rule.ProductFeedRulePreviewSamples.RulePreviewSamples {
+        .init(contract: contract, productFeedRulePreviewSamplesId: productFeedRulePreviewSamplesId)
+    }
+}
+
+extension Meta.Graph.Path.ProductFeed.Rule.ProductFeedRulePreviewSamples.RulePreviewSamples {
+    public func get(attribute: String? = nil, fields: String? = nil, params: String? = nil, ruleType: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.productFeed.rule.previewSamples.rulePreviewSamples.get(
+            productFeedRulePreviewSamplesId: self.productFeedRulePreviewSamplesId,
+            MetaGraphContracts9.ProductFeed.Rule.PreviewSamples.RulePreviewSamples.Request.GetQuery(attribute: attribute, fields: fields, params: params, ruleType: ruleType)
+        )
+    }
 }

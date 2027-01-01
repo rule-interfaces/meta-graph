@@ -26,43 +26,61 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativeMarketingMessageStructuredSpec: Hashable, Sendable, JSON.Coded {
-        public var assetCustomization: JSON?
-        public var autoreply: JSON?
-        public var buttons: [JSON]?
-        public var conversationTemplateId: String?
-        public var footer: String?
-        public var greeting: String?
-        public var isOptimizedText: Bool?
-        public var language: String?
-        public var offer: JSON?
-        public var referencedAdgroupId: String?
-        public var whatsAppBusinessPhoneNumberId: String?
+    public struct AdCreativeBrandedContentAds: Hashable, Sendable, JSON.Coded {
+        public var actingBusinessId: String?
+        public var adFormat: Int64?
+        public var automatedAdgroupCreation: Bool?
+        public var contentSearchInput: String?
+        public var creatorAdPermissionType: String?
+        public var deliverDynamicPartnerContent: Bool?
+        public var facebookBoostPostAccessToken: String?
+        public var instagramBoostPostAccessToken: String?
+        public var isMcaInternal: Bool?
+        public var parentSourceFacebookPostId: String?
+        public var parentSourceInstagramMediaId: String?
+        public var partners: [Meta.Graph.AdCreativeBrandedContentAdsPartners]?
+        public var productSetPartnerSelectionStatus: String?
+        public var promotedPageId: String?
+        public var testimonial: String?
+        public var testimonialLocale: String?
+        public var uiVersion: Int64?
 
         public init(
-            assetCustomization: JSON? = nil,
-            autoreply: JSON? = nil,
-            buttons: [JSON]? = nil,
-            conversationTemplateId: String? = nil,
-            footer: String? = nil,
-            greeting: String? = nil,
-            isOptimizedText: Bool? = nil,
-            language: String? = nil,
-            offer: JSON? = nil,
-            referencedAdgroupId: String? = nil,
-            whatsAppBusinessPhoneNumberId: String? = nil
+            actingBusinessId: String? = nil,
+            adFormat: Int64? = nil,
+            automatedAdgroupCreation: Bool? = nil,
+            contentSearchInput: String? = nil,
+            creatorAdPermissionType: String? = nil,
+            deliverDynamicPartnerContent: Bool? = nil,
+            facebookBoostPostAccessToken: String? = nil,
+            instagramBoostPostAccessToken: String? = nil,
+            isMcaInternal: Bool? = nil,
+            parentSourceFacebookPostId: String? = nil,
+            parentSourceInstagramMediaId: String? = nil,
+            partners: [Meta.Graph.AdCreativeBrandedContentAdsPartners]? = nil,
+            productSetPartnerSelectionStatus: String? = nil,
+            promotedPageId: String? = nil,
+            testimonial: String? = nil,
+            testimonialLocale: String? = nil,
+            uiVersion: Int64? = nil
         ) {
-            self.assetCustomization = assetCustomization
-            self.autoreply = autoreply
-            self.buttons = buttons
-            self.conversationTemplateId = conversationTemplateId
-            self.footer = footer
-            self.greeting = greeting
-            self.isOptimizedText = isOptimizedText
-            self.language = language
-            self.offer = offer
-            self.referencedAdgroupId = referencedAdgroupId
-            self.whatsAppBusinessPhoneNumberId = whatsAppBusinessPhoneNumberId
+            self.actingBusinessId = actingBusinessId
+            self.adFormat = adFormat
+            self.automatedAdgroupCreation = automatedAdgroupCreation
+            self.contentSearchInput = contentSearchInput
+            self.creatorAdPermissionType = creatorAdPermissionType
+            self.deliverDynamicPartnerContent = deliverDynamicPartnerContent
+            self.facebookBoostPostAccessToken = facebookBoostPostAccessToken
+            self.instagramBoostPostAccessToken = instagramBoostPostAccessToken
+            self.isMcaInternal = isMcaInternal
+            self.parentSourceFacebookPostId = parentSourceFacebookPostId
+            self.parentSourceInstagramMediaId = parentSourceInstagramMediaId
+            self.partners = partners
+            self.productSetPartnerSelectionStatus = productSetPartnerSelectionStatus
+            self.promotedPageId = promotedPageId
+            self.testimonial = testimonial
+            self.testimonialLocale = testimonialLocale
+            self.uiVersion = uiVersion
         }
     }
 }

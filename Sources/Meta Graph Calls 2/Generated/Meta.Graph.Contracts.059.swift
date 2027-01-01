@@ -23,15 +23,13 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkCountries.Insights {
-    public struct CategoryBenchmark: Sendable {
+extension Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkCountries {
+    public struct Insights: Sendable {
         package let contract: MetaGraphContracts.API
         package let categoryBenchmarkCountriesId: String
     }
 }
 
-extension Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkCountries.Insights {
-    public var categoryBenchmark: Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkCountries.Insights.CategoryBenchmark {
-        .init(contract: contract, categoryBenchmarkCountriesId: categoryBenchmarkCountriesId)
-    }
+extension Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkCountries {
+    public var insights: Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkCountries.Insights { .init(contract: contract, categoryBenchmarkCountriesId: categoryBenchmarkCountriesId) }
 }

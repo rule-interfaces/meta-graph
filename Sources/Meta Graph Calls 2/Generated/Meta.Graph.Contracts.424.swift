@@ -22,29 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogAutomotiveItem: Sendable {
+    public struct ProductCatalogArticlesAndPublications: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogAutomotiveItemId: String
+        package let productCatalogArticlesAndPublicationsId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogAutomotiveItem(_ productCatalogAutomotiveItemId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogAutomotiveItem {
-        .init(contract: contract, productCatalogAutomotiveItemId: productCatalogAutomotiveItemId)
+    public func productCatalogArticlesAndPublications(_ productCatalogArticlesAndPublicationsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogArticlesAndPublications {
+        .init(contract: contract, productCatalogArticlesAndPublicationsId: productCatalogArticlesAndPublicationsId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogAutomotiveItem {
-    public func get(
-        displayFormat: MetaGraphContracts8.ProductCatalog.AutomotiveItem.Request.GetQuery.DisplayFormat? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAutomotiveItemGet {
-        try await self.contract.productCatalog.automotiveItem.get(
-            productCatalogAutomotiveItemId: self.productCatalogAutomotiveItemId,
-            MetaGraphContracts8.ProductCatalog.AutomotiveItem.Request.GetQuery(displayFormat: displayFormat)
-        )
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogArticlesAndPublications {
+    public func articlesAndPublications() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogArticlesAndPublicationsPost {
+        try await self.contract.productCatalog.articlesAndPublications.articlesAndPublications(productCatalogArticlesAndPublicationsId: self.productCatalogArticlesAndPublicationsId)
     }
 }

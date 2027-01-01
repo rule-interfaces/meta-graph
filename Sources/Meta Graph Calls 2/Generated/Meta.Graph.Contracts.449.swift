@@ -23,12 +23,12 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.ProductFeed.Rule {
-    public struct PreviewSamples: Sendable {
+extension Meta.Graph.Path.ProductFeed {
+    public struct Rule: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.ProductFeed.Rule {
-    public var previewSamples: Meta.Graph.Path.ProductFeed.Rule.PreviewSamples { .init(contract: contract) }
+extension Meta.Graph.Path.ProductFeed {
+    public var rule: Meta.Graph.Path.ProductFeed.Rule { .init(contract: contract) }
 }

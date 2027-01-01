@@ -26,19 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadGenLegalContentCheckbox: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var isCheckedByDefault: Bool?
-        public var isRequired: Bool?
-        public var key: String?
-        public var text: String?
+    public struct AdCreativeBrandedContentAdsPartners: Hashable, Sendable, JSON.Coded {
+        public var fbPageId: String?
+        public var hasCreateAdsAccess: Bool?
+        public var identityType: String?
+        public var igAssetId: String?
+        public var igUserId: String?
 
-        public init(id: String? = nil, isCheckedByDefault: Bool? = nil, isRequired: Bool? = nil, key: String? = nil, text: String? = nil) {
-            self.id = id
-            self.isCheckedByDefault = isCheckedByDefault
-            self.isRequired = isRequired
-            self.key = key
-            self.text = text
+        public init(fbPageId: String? = nil, hasCreateAdsAccess: Bool? = nil, identityType: String? = nil, igAssetId: String? = nil, igUserId: String? = nil) {
+            self.fbPageId = fbPageId
+            self.hasCreateAdsAccess = hasCreateAdsAccess
+            self.identityType = identityType
+            self.igAssetId = igAssetId
+            self.igUserId = igUserId
         }
     }
 }

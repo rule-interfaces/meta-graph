@@ -153,23 +153,6 @@
             Self.record("MetaGraphContracts1.Ad.Account.Usersofanyaudience.Delete.route", expected: 3) { Benchmark.consume(MetaGraphContracts1.Ad.Account.Usersofanyaudience.Delete.route) }
             Self.record("MetaGraphContracts1.Ad.Account.ValueRuleSet.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts1.Ad.Account.ValueRuleSet.Get.route) }
             Self.record("MetaGraphContracts1.Ad.Account.ValueRuleSet.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts1.Ad.Account.ValueRuleSet.Create.route) }
-            Self.record("MetaGraphContracts1.Ad.Account.VideoAds.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts1.Ad.Account.VideoAds.Get.route) }
-            Self.record("MetaGraphContracts1.Ad.Account.VideoAds.Create.route", expected: 3) { Benchmark.consume(MetaGraphContracts1.Ad.Account.VideoAds.Create.route) }
-            Self.record("MetaGraphContracts1.Ad.Account.Ad.Creatives.Adcreatives.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts1.Ad.Account.Ad.Creatives.Adcreatives.Get.route) }
-            Self.record("MetaGraphContracts1.Ad.Account.Ad.Sets.Adsets.route", expected: 3) { Benchmark.consume(MetaGraphContracts1.Ad.Account.Ad.Sets.Adsets.route) }
-            Self.record("MetaGraphContracts1.Ad.Account.Ad.Videos.Advideos.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts1.Ad.Account.Ad.Videos.Advideos.Get.route) }
-            Self.record("MetaGraphContracts1.Ad.Account.AgencyFeeConfig.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts1.Ad.Account.AgencyFeeConfig.Get.route) }
-            Self.record("MetaGraphContracts1.Ad.Account.CreationRequest.Adaccounts.Get.route", expected: 3) { Benchmark.consume(MetaGraphContracts1.Ad.Account.CreationRequest.Adaccounts.Get.route) }
-            Self.record("MetaGraphContracts1.Ad.Account.CreationRequest.Get.route", expected: 2) { Benchmark.consume(MetaGraphContracts1.Ad.Account.CreationRequest.Get.route) }
-            Self.record("MetaGraphContracts1.Ad.Account.CreativeStickers.CreativeStickers.route", expected: 3) {
-                Benchmark.consume(MetaGraphContracts1.Ad.Account.CreativeStickers.CreativeStickers.route)
-            }
-            Self.record("MetaGraphContracts1.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.ListFeatures.Get.route", expected: 4) {
-                Benchmark.consume(MetaGraphContracts1.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.ListFeatures.Get.route)
-            }
-            Self.record("MetaGraphContracts1.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.Create.route", expected: 4) {
-                Benchmark.consume(MetaGraphContracts1.Ad.Account.InsightsFeatureSettings.Insights.FeatureSettings.Create.route)
-            }
         }
     }
 #endif

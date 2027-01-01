@@ -22,20 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_6
 
 extension Meta.Graph.Path.Cpas {
-    public struct CpasLsbImageBank: Sendable {
+    public struct CpasCollaborationRequest: Sendable {
         package let contract: MetaGraphContracts.API
-        package let cpasLsbImageBankId: String
+        package let cpasCollaborationRequestId: String
     }
 }
 
 extension Meta.Graph.Path.Cpas {
-    public func cpasLsbImageBank(_ cpasLsbImageBankId: String) -> Meta.Graph.Path.Cpas.CpasLsbImageBank { .init(contract: contract, cpasLsbImageBankId: cpasLsbImageBankId) }
+    public func cpasCollaborationRequest(_ cpasCollaborationRequestId: String) -> Meta.Graph.Path.Cpas.CpasCollaborationRequest {
+        .init(contract: contract, cpasCollaborationRequestId: cpasCollaborationRequestId)
+    }
 }
 
-extension Meta.Graph.Path.Cpas.CpasLsbImageBank {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CPASLsbImageBank { try await self.contract.cpas.lsbImageBank.get(cpasLsbImageBankId: self.cpasLsbImageBankId) }
+extension Meta.Graph.Path.Cpas.CpasCollaborationRequest {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CPASCollaborationRequest {
+        try await self.contract.cpas.collaborationRequest.get(cpasCollaborationRequestId: self.cpasCollaborationRequestId)
+    }
 }

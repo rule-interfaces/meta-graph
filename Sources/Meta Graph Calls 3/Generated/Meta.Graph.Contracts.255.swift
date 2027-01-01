@@ -21,11 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
-public import Meta_Graph_Types_2
+public import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct Adnetworkanalytics: Sendable {
@@ -40,20 +40,20 @@ extension Meta.Graph.Path.BusinessStep {
 
 extension Meta.Graph.Path.BusinessStep.Adnetworkanalytics {
     public func get(
-        metrics: [MetaGraphContracts2.Business.Adnetworkanalytics.Request.GetQuery.Metrics],
-        aggregationPeriod: MetaGraphContracts2.Business.Adnetworkanalytics.Request.GetQuery.AggregationPeriod? = nil,
-        breakdowns: [MetaGraphContracts2.Business.Adnetworkanalytics.Request.GetQuery.Breakdowns]? = nil,
-        filters: [[String: String]]? = nil,
+        metrics: JSON.Text<[MetaGraphContracts3.Business.Adnetworkanalytics.Request.GetQuery.Metrics]>,
+        aggregationPeriod: MetaGraphContracts3.Business.Adnetworkanalytics.Request.GetQuery.AggregationPeriod? = nil,
+        breakdowns: JSON.Text<[MetaGraphContracts3.Business.Adnetworkanalytics.Request.GetQuery.Breakdowns]>? = nil,
+        filters: JSON.Text<[JSON]>? = nil,
         limit: Int64? = nil,
-        orderingColumn: MetaGraphContracts2.Business.Adnetworkanalytics.Request.GetQuery.OrderingColumn? = nil,
-        orderingType: MetaGraphContracts2.Business.Adnetworkanalytics.Request.GetQuery.OrderingType? = nil,
+        orderingColumn: MetaGraphContracts3.Business.Adnetworkanalytics.Request.GetQuery.OrderingColumn? = nil,
+        orderingType: MetaGraphContracts3.Business.Adnetworkanalytics.Request.GetQuery.OrderingType? = nil,
         shouldIncludeUntil: Bool? = nil,
         since: String? = nil,
         until: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.adnetworkanalytics.get(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.Adnetworkanalytics.Request.GetQuery(
+            MetaGraphContracts3.Business.Adnetworkanalytics.Request.GetQuery(
                 metrics: metrics,
                 aggregationPeriod: aggregationPeriod,
                 breakdowns: breakdowns,
@@ -69,19 +69,19 @@ extension Meta.Graph.Path.BusinessStep.Adnetworkanalytics {
     }
 
     public func create(
-        metrics: [MetaGraphContracts2.Business.Adnetworkanalytics.Request.Create.Metrics],
-        aggregationPeriod: MetaGraphContracts2.Business.Adnetworkanalytics.Request.Create.AggregationPeriod? = nil,
-        breakdowns: [MetaGraphContracts2.Business.Adnetworkanalytics.Request.Create.Breakdowns]? = nil,
-        filters: [[String: String]]? = nil,
+        metrics: Meta.Graph.Encoded<[MetaGraphContracts3.Business.Adnetworkanalytics.Request.Create.Metrics]>,
+        aggregationPeriod: MetaGraphContracts3.Business.Adnetworkanalytics.Request.Create.AggregationPeriod? = nil,
+        breakdowns: Meta.Graph.Encoded<[MetaGraphContracts3.Business.Adnetworkanalytics.Request.Create.Breakdowns]>? = nil,
+        filters: Meta.Graph.Encoded<[JSON]>? = nil,
         limit: Int64? = nil,
-        orderingColumn: MetaGraphContracts2.Business.Adnetworkanalytics.Request.Create.OrderingColumn? = nil,
-        orderingType: MetaGraphContracts2.Business.Adnetworkanalytics.Request.Create.OrderingType? = nil,
+        orderingColumn: MetaGraphContracts3.Business.Adnetworkanalytics.Request.Create.OrderingColumn? = nil,
+        orderingType: MetaGraphContracts3.Business.Adnetworkanalytics.Request.Create.OrderingType? = nil,
         since: String? = nil,
         until: String? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Business {
         try await self.contract.business.adnetworkanalytics.create(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.Adnetworkanalytics.Request.Create(
+            MetaGraphContracts3.Business.Adnetworkanalytics.Request.Create(
                 metrics: metrics,
                 aggregationPeriod: aggregationPeriod,
                 breakdowns: breakdowns,

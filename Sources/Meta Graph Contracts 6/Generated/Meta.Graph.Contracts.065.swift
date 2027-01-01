@@ -21,78 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.Catalog.Website {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BrandedContentAdvertisableMedias: BrandedContentAdvertisableMedias.Interface, Sendable {
+    public struct Settings: Settings.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String, _ query: MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(catalogWebsiteSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogWebsiteSettings
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias: HTTP.Interface {}
+extension MetaGraphContracts6.Catalog.Website.Settings: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Get: HTTP.Operation {
+extension MetaGraphContracts6.Catalog.Website.Settings.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserId
-        "branded_content_advertisable_medias"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias {
-    public enum Request {}
-}
-
-extension MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var adCode: String?
-        public var creatorUsername: String?
-        public var mediaRelationship: [MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery.MediaRelationship]?
-        public var onlyFetchAllowlisted: Bool?
-        public var onlyFetchRecommendedContent: Bool?
-        public var permalinks: [String]?
-
-        public init(
-            adCode: String? = nil,
-            creatorUsername: String? = nil,
-            mediaRelationship: [MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery.MediaRelationship]? = nil,
-            onlyFetchAllowlisted: Bool? = nil,
-            onlyFetchRecommendedContent: Bool? = nil,
-            permalinks: [String]? = nil
-        ) {
-            self.adCode = adCode
-            self.creatorUsername = creatorUsername
-            self.mediaRelationship = mediaRelationship
-            self.onlyFetchAllowlisted = onlyFetchAllowlisted
-            self.onlyFetchRecommendedContent = onlyFetchRecommendedContent
-            self.permalinks = permalinks
-        }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery.MediaRelationship {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts6.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery {
-    public enum MediaRelationship: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case isTagged = "IS_TAGGED"
-        case owned = "OWNED"
+        \.catalogWebsiteSettingsId
     }
 }

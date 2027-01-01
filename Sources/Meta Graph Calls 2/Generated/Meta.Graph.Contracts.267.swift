@@ -24,11 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Offline {
-    public struct TermsOfService: Sendable {
+    public struct ProductItem: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Offline {
-    public var termsOfService: Meta.Graph.Path.Offline.TermsOfService { .init(contract: contract) }
+    public var productItem: Meta.Graph.Path.Offline.ProductItem { .init(contract: contract) }
 }

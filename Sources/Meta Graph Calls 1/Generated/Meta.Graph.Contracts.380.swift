@@ -22,7 +22,7 @@
 //
 
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_4
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Business.Owned {

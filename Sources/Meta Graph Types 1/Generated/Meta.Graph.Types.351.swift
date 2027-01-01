@@ -21,20 +21,16 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PageParkingForm: Hashable, Sendable, Form.Coded {
-        public var lot: Int64?
-        public var street: Int64?
-        public var valet: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct TargetingGeoLocationLocationCluster: Hashable, Sendable, JSON.Coded {
+        public var key: Int64?
 
-        public init(lot: Int64? = nil, street: Int64? = nil, valet: Int64? = nil) {
-            self.lot = lot
-            self.street = street
-            self.valet = valet
+        public init(key: Int64? = nil) {
+            self.key = key
         }
     }
 }

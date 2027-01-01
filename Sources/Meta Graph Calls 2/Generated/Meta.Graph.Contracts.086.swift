@@ -23,22 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Dynamic {
-    public struct ArMetadata: Sendable {
+extension Meta.Graph.Path {
+    public struct Destination: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Dynamic {
-    public var arMetadata: Meta.Graph.Path.Dynamic.ArMetadata { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var destination: Meta.Graph.Path.Destination { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Dynamic {
-    public struct Item: Sendable {
+extension Meta.Graph.Path {
+    public struct Dynamic: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Dynamic {
-    public var item: Meta.Graph.Path.Dynamic.Item { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var dynamic: Meta.Graph.Path.Dynamic { .init(contract: contract) }
 }

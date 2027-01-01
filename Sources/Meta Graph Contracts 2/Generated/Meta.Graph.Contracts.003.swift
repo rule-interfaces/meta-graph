@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -32,166 +33,125 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Ad.Account.Light.Adsets {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct LightAdsets: LightAdsets.Interface, Sendable {
+    public struct Copies: Copies.Interface, Sendable {
         public protocol Interface {
-            func get(adAccountLightAdsetsId: String, _ query: MetaGraphContracts2.Ad.Account.Light.Adsets.LightAdsets.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(adId: String, _ query: MetaGraphContracts2.Ad.Copies.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(adId: String, _ request: MetaGraphContracts2.Ad.Copies.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Ad
         }
     }
 }
 
-extension MetaGraphContracts2.Ad.Account.Light.Adsets.LightAdsets: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Copies: HTTP.Interface {}
 
-extension MetaGraphContracts2.Ad.Account.Light.Adsets.LightAdsets.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Copies.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.adAccountLightAdsetsId
-        "light_adsets"
-        HTTP.Query.form(MetaGraphContracts2.Ad.Account.Light.Adsets.LightAdsets.Request.GetQuery.self)
+        \.adId
+        "copies"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Copies.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts2.Ad.Account.Light.Adsets.LightAdsets {
+extension MetaGraphContracts2.Ad.Copies.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adId
+        "copies"
+        HTTP.Body.form(MetaGraphContracts2.Ad.Copies.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts2.Ad.Copies {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Ad.Account.Light.Adsets.LightAdsets.Request {
+extension MetaGraphContracts2.Ad.Copies.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var adDraftId: Int64?
-        public var after: String?
-        public var amCallTags: String?
-        public var before: String?
-        public var comparisonTimeRanges: String?
-        public var datePreset: MetaGraphContracts2.Ad.Account.Light.Adsets.LightAdsets.Request.GetQuery.DatePreset?
-        public var effectiveStatus: [String]?
-        public var fields: String?
-        public var filtering: String?
-        public var fromAdtable: Bool?
-        public var includeDeleted: Bool?
-        public var includeDrafts: Bool?
-        public var isCompleted: Bool?
-        public var limit: Int64?
-        public var offset: Int64?
-        public var sort: [String]?
-        public var summary: String?
-        public var timeRange: String?
+        public var datePreset: MetaGraphContracts2.Ad.Copies.Request.GetQuery.DatePreset?
+        public var effectiveStatus: JSON.Text<[String]>?
+        public var timeRange: JSON.Text<JSON>?
         public var updatedSince: Int64?
-        public var useEmployeeDraft: Bool?
 
         public init(
-            adDraftId: Int64? = nil,
-            after: String? = nil,
-            amCallTags: String? = nil,
-            before: String? = nil,
-            comparisonTimeRanges: String? = nil,
-            datePreset: MetaGraphContracts2.Ad.Account.Light.Adsets.LightAdsets.Request.GetQuery.DatePreset? = nil,
-            effectiveStatus: [String]? = nil,
-            fields: String? = nil,
-            filtering: String? = nil,
-            fromAdtable: Bool? = nil,
-            includeDeleted: Bool? = nil,
-            includeDrafts: Bool? = nil,
-            isCompleted: Bool? = nil,
-            limit: Int64? = nil,
-            offset: Int64? = nil,
-            sort: [String]? = nil,
-            summary: String? = nil,
-            timeRange: String? = nil,
-            updatedSince: Int64? = nil,
-            useEmployeeDraft: Bool? = nil
+            datePreset: MetaGraphContracts2.Ad.Copies.Request.GetQuery.DatePreset? = nil,
+            effectiveStatus: JSON.Text<[String]>? = nil,
+            timeRange: JSON.Text<JSON>? = nil,
+            updatedSince: Int64? = nil
         ) {
-            self.adDraftId = adDraftId
-            self.after = after
-            self.amCallTags = amCallTags
-            self.before = before
-            self.comparisonTimeRanges = comparisonTimeRanges
             self.datePreset = datePreset
             self.effectiveStatus = effectiveStatus
-            self.fields = fields
-            self.filtering = filtering
-            self.fromAdtable = fromAdtable
-            self.includeDeleted = includeDeleted
-            self.includeDrafts = includeDrafts
-            self.isCompleted = isCompleted
-            self.limit = limit
-            self.offset = offset
-            self.sort = sort
-            self.summary = summary
             self.timeRange = timeRange
             self.updatedSince = updatedSince
-            self.useEmployeeDraft = useEmployeeDraft
         }
     }
 }
 
-extension MetaGraphContracts2.Ad.Account.Light.Adsets.LightAdsets.Request.GetQuery.DatePreset {
+extension MetaGraphContracts2.Ad.Copies.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var adsetId: String?
+        public var creativeParameters: Meta.Graph.Encoded<Meta.Graph.AdCreative>?
+        public var renameOptions: Meta.Graph.Encoded<JSON>?
+        public var statusOption: MetaGraphContracts2.Ad.Copies.Request.Create.StatusOption?
+
+        public init(
+            adsetId: String? = nil,
+            creativeParameters: Meta.Graph.Encoded<Meta.Graph.AdCreative>? = nil,
+            renameOptions: Meta.Graph.Encoded<JSON>? = nil,
+            statusOption: MetaGraphContracts2.Ad.Copies.Request.Create.StatusOption? = nil
+        ) {
+            self.adsetId = adsetId
+            self.creativeParameters = creativeParameters
+            self.renameOptions = renameOptions
+            self.statusOption = statusOption
+        }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Copies.Request.GetQuery.DatePreset {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts2.Ad.Account.Light.Adsets.LightAdsets.Request.GetQuery {
+extension MetaGraphContracts2.Ad.Copies.Request.GetQuery {
     public enum DatePreset: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case dataMaximum = "DATA_MAXIMUM"
-        case last12M = "LAST_12M"
-        case last14D = "LAST_14D"
-        case last14Days = "LAST_14_DAYS"
-        case last180D = "LAST_180D"
-        case last180Days = "LAST_180_DAYS"
-        case last24M = "LAST_24M"
-        case last28D = "LAST_28D"
-        case last28Days = "LAST_28_DAYS"
-        case last2D = "LAST_2D"
-        case last2Days = "LAST_2_DAYS"
-        case last30D = "LAST_30D"
-        case last30Days = "LAST_30_DAYS"
-        case last3D = "LAST_3D"
-        case last3Days = "LAST_3_DAYS"
-        case last3Months = "LAST_3_MONTHS"
-        case last40D = "LAST_40D"
-        case last60D = "LAST_60D"
-        case last7D = "LAST_7D"
-        case last7Days = "LAST_7_DAYS"
-        case last8Days = "LAST_8_DAYS"
-        case last90D = "LAST_90D"
-        case last90Days = "LAST_90_DAYS"
-        case lastMonth = "LAST_MONTH"
-        case lastNd32 = "LAST_ND_3_2"
-        case lastNd43 = "LAST_ND_4_3"
-        case lastNd54 = "LAST_ND_5_4"
-        case lastNd65 = "LAST_ND_6_5"
-        case lastNd76 = "LAST_ND_7_6"
-        case lastNd87 = "LAST_ND_8_7"
-        case lastNm10 = "LAST_NM_1_0"
-        case lastNm20 = "LAST_NM_2_0"
-        case lastNm30 = "LAST_NM_3_0"
-        case lastNm32 = "LAST_NM_3_2"
-        case lastNm43 = "LAST_NM_4_3"
-        case lastNm54 = "LAST_NM_5_4"
-        case lastNq20 = "LAST_NQ_2_0"
-        case lastNq21 = "LAST_NQ_2_1"
-        case lastNq30 = "LAST_NQ_3_0"
-        case lastNq31 = "LAST_NQ_3_1"
-        case lastQuarter = "LAST_QUARTER"
-        case lastWeek = "LAST_WEEK"
-        case lastWeekMonSun = "LAST_WEEK_MON_SUN"
-        case lastWeekSunSat = "LAST_WEEK_SUN_SAT"
-        case lastYear = "LAST_YEAR"
-        case lifetime = "LIFETIME"
-        case maximum = "MAXIMUM"
-        case none = "NONE"
-        case thisMonth = "THIS_MONTH"
-        case thisMonthNoToday = "THIS_MONTH_NO_TODAY"
-        case thisQuarter = "THIS_QUARTER"
-        case thisWeek = "THIS_WEEK"
-        case thisWeekMonNoToday = "THIS_WEEK_MON_NO_TODAY"
-        case thisWeekMonToday = "THIS_WEEK_MON_TODAY"
-        case thisWeekSunNoToday = "THIS_WEEK_SUN_NO_TODAY"
-        case thisWeekSunToday = "THIS_WEEK_SUN_TODAY"
-        case thisYear = "THIS_YEAR"
-        case today = "TODAY"
-        case yesterday = "YESTERDAY"
+        case dataMaximum = "data_maximum"
+        case last14D = "last_14d"
+        case last28D = "last_28d"
+        case last30D = "last_30d"
+        case last3D = "last_3d"
+        case last7D = "last_7d"
+        case last90D = "last_90d"
+        case lastMonth = "last_month"
+        case lastQuarter = "last_quarter"
+        case lastWeekMonSun = "last_week_mon_sun"
+        case lastWeekSunSat = "last_week_sun_sat"
+        case lastYear = "last_year"
+        case maximum
+        case thisMonth = "this_month"
+        case thisQuarter = "this_quarter"
+        case thisWeekMonToday = "this_week_mon_today"
+        case thisWeekSunToday = "this_week_sun_today"
+        case thisYear = "this_year"
+        case today
+        case yesterday
+    }
+}
+
+extension MetaGraphContracts2.Ad.Copies.Request.Create.StatusOption {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts2.Ad.Copies.Request.Create {
+    public enum StatusOption: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case active = "ACTIVE"
+        case inheritedFromSource = "INHERITED_FROM_SOURCE"
+        case paused = "PAUSED"
     }
 }

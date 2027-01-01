@@ -23,21 +23,24 @@
 
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
+import Meta_Graph_Contracts_4
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Page {
-    public struct PageLeadsAccessConfig: Sendable {
+    public struct PageInsightsAsyncExportRun: Sendable {
         package let contract: MetaGraphContracts.API
-        package let pageLeadsAccessConfigId: String
+        package let pageInsightsAsyncExportRunId: String
     }
 }
 
 extension Meta.Graph.Path.Page {
-    public func pageLeadsAccessConfig(_ pageLeadsAccessConfigId: String) -> Meta.Graph.Path.Page.PageLeadsAccessConfig { .init(contract: contract, pageLeadsAccessConfigId: pageLeadsAccessConfigId) }
+    public func pageInsightsAsyncExportRun(_ pageInsightsAsyncExportRunId: String) -> Meta.Graph.Path.Page.PageInsightsAsyncExportRun {
+        .init(contract: contract, pageInsightsAsyncExportRunId: pageInsightsAsyncExportRunId)
+    }
 }
 
-extension Meta.Graph.Path.Page.PageLeadsAccessConfig {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PageLeadsAccessConfig {
-        try await self.contract.page.leadsAccessConfig.get(pageLeadsAccessConfigId: self.pageLeadsAccessConfigId)
+extension Meta.Graph.Path.Page.PageInsightsAsyncExportRun {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PageInsightsAsyncExportRun {
+        try await self.contract.page.insightsAsyncExportRun.get(pageInsightsAsyncExportRunId: self.pageInsightsAsyncExportRunId)
     }
 }

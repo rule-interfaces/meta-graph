@@ -26,13 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IGVideoCopyrightCheckStatus: Hashable, Sendable, JSON.Coded {
-        public var matchesFound: Bool?
-        public var status: String?
+    public struct VideoUploadLimits: Hashable, Sendable, JSON.Coded {
+        public var length: Int64?
+        public var size: Int64?
 
-        public init(matchesFound: Bool? = nil, status: String? = nil) {
-            self.matchesFound = matchesFound
-            self.status = status
+        public init(length: Int64? = nil, size: Int64? = nil) {
+            self.length = length
+            self.size = size
         }
     }
 }

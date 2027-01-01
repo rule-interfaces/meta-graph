@@ -32,103 +32,65 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business.ClientProductCatalogs {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Insights: Insights.Interface, Sendable {
+    public struct ClientProductCatalogs: ClientProductCatalogs.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.Insights.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(
+                businessClientProductCatalogsId: String,
+                _ query: MetaGraphContracts3.Business.ClientProductCatalogs.ClientProductCatalogs.Request.GetQuery
+            ) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.Insights: HTTP.Interface {}
+extension MetaGraphContracts3.Business.ClientProductCatalogs.ClientProductCatalogs: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.Insights.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.ClientProductCatalogs.ClientProductCatalogs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "insights"
-        HTTP.Query.form(MetaGraphContracts3.Page.Insights.Request.GetQuery.self)
+        \.businessClientProductCatalogsId
+        "client_product_catalogs"
+        HTTP.Query.form(MetaGraphContracts3.Business.ClientProductCatalogs.ClientProductCatalogs.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.Insights {
+extension MetaGraphContracts3.Business.ClientProductCatalogs.ClientProductCatalogs {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.Insights.Request {
+extension MetaGraphContracts3.Business.ClientProductCatalogs.ClientProductCatalogs.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var breakdown: [[String: String]]?
-        public var datePreset: MetaGraphContracts3.Page.Insights.Request.GetQuery.DatePreset?
-        public var metric: [[String: String]]?
-        public var period: MetaGraphContracts3.Page.Insights.Request.GetQuery.Period?
-        public var showDescriptionFromApiDoc: Bool?
-        public var since: String?
-        public var until: String?
+        public var after: String?
+        public var before: String?
+        public var dateFormat: String?
+        public var fields: String?
+        public var filtering: String?
+        public var limit: Int64?
+        public var sort: String?
+        public var summary: String?
 
         public init(
-            breakdown: [[String: String]]? = nil,
-            datePreset: MetaGraphContracts3.Page.Insights.Request.GetQuery.DatePreset? = nil,
-            metric: [[String: String]]? = nil,
-            period: MetaGraphContracts3.Page.Insights.Request.GetQuery.Period? = nil,
-            showDescriptionFromApiDoc: Bool? = nil,
-            since: String? = nil,
-            until: String? = nil
+            after: String? = nil,
+            before: String? = nil,
+            dateFormat: String? = nil,
+            fields: String? = nil,
+            filtering: String? = nil,
+            limit: Int64? = nil,
+            sort: String? = nil,
+            summary: String? = nil
         ) {
-            self.breakdown = breakdown
-            self.datePreset = datePreset
-            self.metric = metric
-            self.period = period
-            self.showDescriptionFromApiDoc = showDescriptionFromApiDoc
-            self.since = since
-            self.until = until
+            self.after = after
+            self.before = before
+            self.dateFormat = dateFormat
+            self.fields = fields
+            self.filtering = filtering
+            self.limit = limit
+            self.sort = sort
+            self.summary = summary
         }
-    }
-}
-
-extension MetaGraphContracts3.Page.Insights.Request.GetQuery.DatePreset {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.Insights.Request.GetQuery.Period {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.Insights.Request.GetQuery {
-    public enum DatePreset: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case dataMaximum = "data_maximum"
-        case last14D = "last_14d"
-        case last28D = "last_28d"
-        case last30D = "last_30d"
-        case last3D = "last_3d"
-        case last7D = "last_7d"
-        case last90D = "last_90d"
-        case lastMonth = "last_month"
-        case lastQuarter = "last_quarter"
-        case lastWeekMonSun = "last_week_mon_sun"
-        case lastWeekSunSat = "last_week_sun_sat"
-        case lastYear = "last_year"
-        case maximum
-        case thisMonth = "this_month"
-        case thisQuarter = "this_quarter"
-        case thisWeekMonToday = "this_week_mon_today"
-        case thisWeekSunToday = "this_week_sun_today"
-        case thisYear = "this_year"
-        case today
-        case yesterday
-    }
-}
-
-extension MetaGraphContracts3.Page.Insights.Request.GetQuery {
-    public enum Period: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case day
-        case days28 = "days_28"
-        case lifetime
-        case month
-        case totalOverRange = "total_over_range"
-        case week
     }
 }

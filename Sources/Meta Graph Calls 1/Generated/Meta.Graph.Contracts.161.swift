@@ -23,8 +23,8 @@
 
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Reachfrequencypredictions: Sendable {
@@ -42,15 +42,15 @@ extension Meta.Graph.Path.Ad.AdAccount.Reachfrequencypredictions {
 
     public func create(
         action: MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.Action? = nil,
-        adFormats: [[String: String]]? = nil,
+        adFormats: Meta.Graph.Encoded<[JSON]>? = nil,
         auctionEntryOptionIndex: Int64? = nil,
         budget: Int64? = nil,
         buyingType: MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.BuyingType? = nil,
         campaignGroupId: String? = nil,
-        dayPartingSchedule: [[String: String]]? = nil,
+        dayPartingSchedule: Meta.Graph.Encoded<[JSON]>? = nil,
         dealId: String? = nil,
         destinationId: Int64? = nil,
-        destinationIds: [String]? = nil,
+        destinationIds: Meta.Graph.Encoded<[String]>? = nil,
         endTime: Int64? = nil,
         exceptions: Bool? = nil,
         existingCampaignId: String? = nil,
@@ -58,7 +58,7 @@ extension Meta.Graph.Path.Ad.AdAccount.Reachfrequencypredictions {
         frequencyCap: Int64? = nil,
         grpBuying: Bool? = nil,
         impression: Int64? = nil,
-        instreamPackages: [MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.InstreamPackages]? = nil,
+        instreamPackages: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Reachfrequencypredictions.Request.Create.InstreamPackages]>? = nil,
         intervalFrequencyCapResetPeriod: Int64? = nil,
         isBalancedFrequency: Bool? = nil,
         isBonusMedia: Bool? = nil,
@@ -82,8 +82,8 @@ extension Meta.Graph.Path.Ad.AdAccount.Reachfrequencypredictions {
         targetCpm: Int64? = nil,
         targetFrequency: Int64? = nil,
         targetFrequencyResetPeriod: Int64? = nil,
-        targetSpec: Meta.Graph.TargetingForm? = nil,
-        trendingTopicsSpec: [String: String]? = nil,
+        targetSpec: Meta.Graph.Encoded<Meta.Graph.Targeting>? = nil,
+        trendingTopicsSpec: Meta.Graph.Encoded<JSON>? = nil,
         videoViewLengthConstraint: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.ReachFrequencyPrediction {
         try await self.contract.ad.account.reachfrequencypredictions.create(

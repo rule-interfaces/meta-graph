@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Hotel {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct MeasurementReport: MeasurementReport.Interface, Sendable {
+    public struct ChannelsToIntegrityStatus: ChannelsToIntegrityStatus.Interface, Sendable {
         public protocol Interface {
-            func get(measurementReportId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MeasurementReport
+            func get(hotelId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.MeasurementReport: HTTP.Interface {}
+extension MetaGraphContracts7.Hotel.ChannelsToIntegrityStatus: HTTP.Interface {}
 
-extension MetaGraphContracts7.MeasurementReport.Get: HTTP.Operation {
+extension MetaGraphContracts7.Hotel.ChannelsToIntegrityStatus.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.measurementReportId
+        \.hotelId
+        "channels_to_integrity_status"
     }
 }

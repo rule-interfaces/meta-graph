@@ -21,64 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.AutomotiveModel {
+extension MetaGraphContracts5.Alm {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OverrideDetails: OverrideDetails.Interface, Sendable {
+    public struct EndAdvertiserInfo: EndAdvertiserInfo.Interface, Sendable {
         public protocol Interface {
-            func get(automotiveModelId: String, _ query: MetaGraphContracts5.AutomotiveModel.OverrideDetails.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(almEndAdvertiserInfoId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ALMEndAdvertiserInfo
         }
     }
 }
 
-extension MetaGraphContracts5.AutomotiveModel.OverrideDetails: HTTP.Interface {}
+extension MetaGraphContracts5.Alm.EndAdvertiserInfo: HTTP.Interface {}
 
-extension MetaGraphContracts5.AutomotiveModel.OverrideDetails.Get: HTTP.Operation {
+extension MetaGraphContracts5.Alm.EndAdvertiserInfo.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.automotiveModelId
-        "override_details"
-        HTTP.Query.form(MetaGraphContracts5.AutomotiveModel.OverrideDetails.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts5.AutomotiveModel.OverrideDetails {
-    public enum Request {}
-}
-
-extension MetaGraphContracts5.AutomotiveModel.OverrideDetails.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var keys: [String]?
-        public var type: MetaGraphContracts5.AutomotiveModel.OverrideDetails.Request.GetQuery.TypeValue?
-
-        public init(keys: [String]? = nil, type: MetaGraphContracts5.AutomotiveModel.OverrideDetails.Request.GetQuery.TypeValue? = nil) {
-            self.keys = keys
-            self.type = type
-        }
-    }
-}
-
-extension MetaGraphContracts5.AutomotiveModel.OverrideDetails.Request.GetQuery.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts5.AutomotiveModel.OverrideDetails.Request.GetQuery {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case country = "COUNTRY"
-        case language = "LANGUAGE"
-        case languageAndCountry = "LANGUAGE_AND_COUNTRY"
+        \.almEndAdvertiserInfoId
     }
 }

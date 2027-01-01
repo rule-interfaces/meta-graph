@@ -21,50 +21,47 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct IGCommentForm: Hashable, Sendable, Form.Coded {
-        public var from: Meta.Graph.IGCommentFromUserForm?
-        public var hidden: Bool?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductSet: Hashable, Sendable, JSON.Coded {
+        public var autoCreationUrl: String?
+        public var filter: String?
         public var id: String?
-        public var legacyInstagramCommentId: String?
-        public var likeCount: Int64?
-        public var media: Meta.Graph.IGMediaForm?
-        public var parentId: String?
-        public var text: String?
-        public var timestamp: String?
-        public var user: Meta.Graph.Looped<Meta.Graph.IGUserForm>?
-        public var username: String?
+        public var latestMetadata: Meta.Graph.ProductSetMetadata?
+        public var liveMetadata: Meta.Graph.ProductSetMetadata?
+        public var name: String?
+        public var orderingInfo: [Int64]?
+        public var productCatalog: Meta.Graph.ProductCatalog?
+        public var productCount: Int64?
+        public var retailerId: String?
 
         @inline(never)
         public init(
-            from: Meta.Graph.IGCommentFromUserForm? = nil,
-            hidden: Bool? = nil,
+            autoCreationUrl: String? = nil,
+            filter: String? = nil,
             id: String? = nil,
-            legacyInstagramCommentId: String? = nil,
-            likeCount: Int64? = nil,
-            media: Meta.Graph.IGMediaForm? = nil,
-            parentId: String? = nil,
-            text: String? = nil,
-            timestamp: String? = nil,
-            user: Meta.Graph.Looped<Meta.Graph.IGUserForm>? = nil,
-            username: String? = nil
+            latestMetadata: Meta.Graph.ProductSetMetadata? = nil,
+            liveMetadata: Meta.Graph.ProductSetMetadata? = nil,
+            name: String? = nil,
+            orderingInfo: [Int64]? = nil,
+            productCatalog: Meta.Graph.ProductCatalog? = nil,
+            productCount: Int64? = nil,
+            retailerId: String? = nil
         ) {
-            self.from = from
-            self.hidden = hidden
+            self.autoCreationUrl = autoCreationUrl
+            self.filter = filter
             self.id = id
-            self.legacyInstagramCommentId = legacyInstagramCommentId
-            self.likeCount = likeCount
-            self.media = media
-            self.parentId = parentId
-            self.text = text
-            self.timestamp = timestamp
-            self.user = user
-            self.username = username
+            self.latestMetadata = latestMetadata
+            self.liveMetadata = liveMetadata
+            self.name = name
+            self.orderingInfo = orderingInfo
+            self.productCatalog = productCatalog
+            self.productCount = productCount
+            self.retailerId = retailerId
         }
     }
 }

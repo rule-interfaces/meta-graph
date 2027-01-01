@@ -26,31 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativePromotionMetadataSpec: Hashable, Sendable, JSON.Coded {
-        public var endDate: Int64?
-        public var id: String?
-        public var promotionSource: String?
-        public var promotionType: String?
-        public var promotionValue: Double?
-        public var requiredCode: String?
-        public var startDate: Int64?
+    public struct VideoCopyrightSegment: Hashable, Sendable, JSON.Coded {
+        public var durationInSec: Double?
+        public var mediaType: String?
+        public var startTimeInSec: Double?
 
-        public init(
-            endDate: Int64? = nil,
-            id: String? = nil,
-            promotionSource: String? = nil,
-            promotionType: String? = nil,
-            promotionValue: Double? = nil,
-            requiredCode: String? = nil,
-            startDate: Int64? = nil
-        ) {
-            self.endDate = endDate
-            self.id = id
-            self.promotionSource = promotionSource
-            self.promotionType = promotionType
-            self.promotionValue = promotionValue
-            self.requiredCode = requiredCode
-            self.startDate = startDate
+        public init(durationInSec: Double? = nil, mediaType: String? = nil, startTimeInSec: Double? = nil) {
+            self.durationInSec = durationInSec
+            self.mediaType = mediaType
+            self.startTimeInSec = startTimeInSec
         }
     }
 }

@@ -26,15 +26,13 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReachFrequencyDayPart: Hashable, Sendable, JSON.Coded {
-        public var days: [Int64]?
-        public var endMinute: Int64?
-        public var startMinute: Int64?
+    public struct TargetingRelaxation: Hashable, Sendable, JSON.Coded {
+        public var customAudience: Int64?
+        public var lookalike: Int64?
 
-        public init(days: [Int64]? = nil, endMinute: Int64? = nil, startMinute: Int64? = nil) {
-            self.days = days
-            self.endMinute = endMinute
-            self.startMinute = startMinute
+        public init(customAudience: Int64? = nil, lookalike: Int64? = nil) {
+            self.customAudience = customAudience
+            self.lookalike = lookalike
         }
     }
 }

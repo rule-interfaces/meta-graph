@@ -21,42 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogDestinations {
-    public struct Destinations: Sendable {
+extension Meta.Graph.Path.ProductCatalog {
+    public struct ProductCatalogDestinations: Sendable {
         package let contract: MetaGraphContracts.API
         package let productCatalogDestinationsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogDestinations {
-    public var destinations: Meta.Graph.Path.ProductCatalog.ProductCatalogDestinations.Destinations { .init(contract: contract, productCatalogDestinationsId: productCatalogDestinationsId) }
-}
-
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogDestinations.Destinations {
-    public func get(
-        after: String? = nil,
-        before: String? = nil,
-        displayFormat: MetaGraphContracts8.ProductCatalog.Destinations.Destinations.Request.GetQuery.DisplayFormat? = nil,
-        fields: String? = nil,
-        filter: String? = nil,
-        limit: Int64? = nil,
-        summary: Bool? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.productCatalog.destinations.destinations.get(
-            productCatalogDestinationsId: self.productCatalogDestinationsId,
-            MetaGraphContracts8.ProductCatalog.Destinations.Destinations.Request.GetQuery(
-                after: after,
-                before: before,
-                displayFormat: displayFormat,
-                fields: fields,
-                filter: filter,
-                limit: limit,
-                summary: summary
-            )
-        )
+extension Meta.Graph.Path.ProductCatalog {
+    public func productCatalogDestinations(_ productCatalogDestinationsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogDestinations {
+        .init(contract: contract, productCatalogDestinationsId: productCatalogDestinationsId)
     }
 }

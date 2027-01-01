@@ -21,9 +21,12 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
 public import JSON
 import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ad.AdAccount {
@@ -38,7 +41,7 @@ extension Meta.Graph.Path.Ad.AdAccount {
 }
 
 extension Meta.Graph.Path.Ad.AdAccount.SavedAudiences {
-    public func get(businessId: String? = nil, fields: [String]? = nil, filtering: [[String: String]]? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func get(businessId: String? = nil, fields: Meta.Graph.Joined<String>? = nil, filtering: JSON.Text<[JSON]>? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.savedAudiences.get(
             adAccountId: self.adAccountId,
             MetaGraphContracts1.Ad.Account.SavedAudiences.Request.GetQuery(businessId: businessId, fields: fields, filtering: filtering)

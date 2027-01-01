@@ -26,37 +26,21 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdAccountCreativeStickersPost: Hashable, Sendable, JSON.Coded {
+    public struct AdsValueAdjustmentRuleCollection: Hashable, Sendable, JSON.Coded {
         public var id: String?
+        public var isDefaultSetting: Bool?
+        public var lastAttachTime: String?
+        public var name: String?
+        public var productType: String?
         public var status: String?
-        public var success: Bool?
 
-        public init(id: String? = nil, status: String? = nil, success: Bool? = nil) {
+        public init(id: String? = nil, isDefaultSetting: Bool? = nil, lastAttachTime: String? = nil, name: String? = nil, productType: String? = nil, status: String? = nil) {
             self.id = id
+            self.isDefaultSetting = isDefaultSetting
+            self.lastAttachTime = lastAttachTime
+            self.name = name
+            self.productType = productType
             self.status = status
-            self.success = success
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AdAccountInsightsFeatureSettingsPost: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-
-        public init(id: String? = nil) {
-            self.id = id
-        }
-    }
-}
-
-extension Meta.Graph {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCampaignBudgetSchedulesPost: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-
-        public init(id: String? = nil) {
-            self.id = id
         }
     }
 }

@@ -27,38 +27,68 @@ public import Meta_Graph_Types_1
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AppRequest: Hashable, Sendable, JSON.Coded {
-        public var actionType: String?
-        public var application: Meta.Graph.Application?
-        public var createdTime: String?
-        public var data: String?
-        public var from: JSON?
+    public struct AdProposal: Hashable, Sendable, JSON.Coded {
+        public var adProposalTypeName: String?
+        public var adaccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
+        public var creationTime: String?
+        public var creator: Meta.Graph.User?
+        public var deliveryInterface: String?
+        public var expirationTime: String?
+        public var hasConflict: Bool?
         public var id: String?
+        public var kpiMetric: String?
         public var message: String?
-        public var object: JSON?
-        public var to: JSON?
+        public var name: String?
+        public var proposalDtsTemplate: String?
+        public var proposalTemplateName: String?
+        public var recommendation: String?
+        public var reviewTime: String?
+        public var reviewedBy: Meta.Graph.User?
+        public var sendTime: String?
+        public var status: String?
+        public var useTesting: Bool?
 
         @inline(never)
         public init(
-            actionType: String? = nil,
-            application: Meta.Graph.Application? = nil,
-            createdTime: String? = nil,
-            data: String? = nil,
-            from: JSON? = nil,
+            adProposalTypeName: String? = nil,
+            adaccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil,
+            creationTime: String? = nil,
+            creator: Meta.Graph.User? = nil,
+            deliveryInterface: String? = nil,
+            expirationTime: String? = nil,
+            hasConflict: Bool? = nil,
             id: String? = nil,
+            kpiMetric: String? = nil,
             message: String? = nil,
-            object: JSON? = nil,
-            to: JSON? = nil
+            name: String? = nil,
+            proposalDtsTemplate: String? = nil,
+            proposalTemplateName: String? = nil,
+            recommendation: String? = nil,
+            reviewTime: String? = nil,
+            reviewedBy: Meta.Graph.User? = nil,
+            sendTime: String? = nil,
+            status: String? = nil,
+            useTesting: Bool? = nil
         ) {
-            self.actionType = actionType
-            self.application = application
-            self.createdTime = createdTime
-            self.data = data
-            self.from = from
+            self.adProposalTypeName = adProposalTypeName
+            self.adaccount = adaccount
+            self.creationTime = creationTime
+            self.creator = creator
+            self.deliveryInterface = deliveryInterface
+            self.expirationTime = expirationTime
+            self.hasConflict = hasConflict
             self.id = id
+            self.kpiMetric = kpiMetric
             self.message = message
-            self.object = object
-            self.to = to
+            self.name = name
+            self.proposalDtsTemplate = proposalDtsTemplate
+            self.proposalTemplateName = proposalTemplateName
+            self.recommendation = recommendation
+            self.reviewTime = reviewTime
+            self.reviewedBy = reviewedBy
+            self.sendTime = sendTime
+            self.status = status
+            self.useTesting = useTesting
         }
     }
 }

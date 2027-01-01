@@ -21,16 +21,45 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PaymentPricepointsForm: Hashable, Sendable, Form.Coded {
-        public var mobile: [[String: String]]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdCustomizationRuleSpec: Hashable, Sendable, JSON.Coded {
+        public var caption: String?
+        public var customizationSpec: JSON?
+        public var description: String?
+        public var imageHash: String?
+        public var link: String?
+        public var message: String?
+        public var name: String?
+        public var priority: Int64?
+        public var templateUrlSpec: Meta.Graph.AdCreativeTemplateURLSpec?
+        public var videoId: Int64?
 
-        public init(mobile: [[String: String]]? = nil) {
-            self.mobile = mobile
+        public init(
+            caption: String? = nil,
+            customizationSpec: JSON? = nil,
+            description: String? = nil,
+            imageHash: String? = nil,
+            link: String? = nil,
+            message: String? = nil,
+            name: String? = nil,
+            priority: Int64? = nil,
+            templateUrlSpec: Meta.Graph.AdCreativeTemplateURLSpec? = nil,
+            videoId: Int64? = nil
+        ) {
+            self.caption = caption
+            self.customizationSpec = customizationSpec
+            self.description = description
+            self.imageHash = imageHash
+            self.link = link
+            self.message = message
+            self.name = name
+            self.priority = priority
+            self.templateUrlSpec = templateUrlSpec
+            self.videoId = videoId
         }
     }
 }

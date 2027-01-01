@@ -22,7 +22,7 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ads.Insights.Report.Run.AdsInsightsReportRunInsights {
@@ -47,7 +47,7 @@ extension Meta.Graph.Path.Ads.Insights.Report.Run.AdsInsightsReportRunInsights.I
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ads.insights.report.run.insights.insights.get(
             adsInsightsReportRunInsightsId: self.adsInsightsReportRunInsightsId,
-            MetaGraphContracts4.Ads.Insights.Report.Run.Insights.Insights.Request.GetQuery(after: after, before: before, defaultSummary: defaultSummary, fields: fields, limit: limit, summary: summary)
+            MetaGraphContracts5.Ads.Insights.Report.Run.Insights.Insights.Request.GetQuery(after: after, before: before, defaultSummary: defaultSummary, fields: fields, limit: limit, summary: summary)
         )
     }
 }

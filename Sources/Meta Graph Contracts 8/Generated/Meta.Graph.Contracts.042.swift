@@ -28,26 +28,23 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog.Apps.And {
+extension MetaGraphContracts8.Media.Copyright {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Software: Software.Interface, Sendable {
+    public struct Attribution: Attribution.Interface, Sendable {
         public protocol Interface {
-            var item: MetaGraphContracts8.ProductCatalog.Apps.And.Software.Item { get }
-            func appsAndSoftware(productCatalogAppsAndSoftwareId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAppsAndSoftwarePost
+            func get(mediaCopyrightAttributionId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MediaCopyrightAttribution
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Apps.And.Software: HTTP.Interface {}
+extension MetaGraphContracts8.Media.Copyright.Attribution: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Apps.And.Software.AppsAndSoftware: HTTP.Operation {
+extension MetaGraphContracts8.Media.Copyright.Attribution.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .get
         "v27.0"
-        \.productCatalogAppsAndSoftwareId
-        "apps_and_software"
+        \.mediaCopyrightAttributionId
     }
 }

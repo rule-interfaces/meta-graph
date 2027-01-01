@@ -23,30 +23,38 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
+public import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public struct Uploads: Sendable {
+    public struct Stats: Sendable {
         package let contract: MetaGraphContracts.API
         package let offlineConversionDataSetId: String
     }
 }
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public var uploads: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Uploads { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
+    public var stats: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Stats { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Uploads {
+extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Stats {
     public func get(
-        endTime: String? = nil,
-        order: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.Order? = nil,
-        sortBy: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.SortBy? = nil,
-        startTime: String? = nil,
-        uploadTag: String? = nil
+        aggrTime: MetaGraphContracts8.Offline.Conversion.Data.Set.Stats.Request.GetQuery.AggrTime? = nil,
+        end: Int64? = nil,
+        granularity: MetaGraphContracts8.Offline.Conversion.Data.Set.Stats.Request.GetQuery.Granularity? = nil,
+        skipEmptyValues: Bool? = nil,
+        start: Int64? = nil,
+        userTimezoneId: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.offline.conversion.data.set.uploads.get(
+        try await self.contract.offline.conversion.data.set.stats.get(
             offlineConversionDataSetId: self.offlineConversionDataSetId,
-            MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery(endTime: endTime, order: order, sortBy: sortBy, startTime: startTime, uploadTag: uploadTag)
+            MetaGraphContracts8.Offline.Conversion.Data.Set.Stats.Request.GetQuery(
+                aggrTime: aggrTime,
+                end: end,
+                granularity: granularity,
+                skipEmptyValues: skipEmptyValues,
+                start: start,
+                userTimezoneId: userTimezoneId
+            )
         )
     }
 }

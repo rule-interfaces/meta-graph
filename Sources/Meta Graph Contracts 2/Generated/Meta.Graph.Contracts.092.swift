@@ -23,15 +23,29 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Study {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CatalogAdvertiserInsights: CatalogAdvertiserInsights.Interface, Sendable {
+    public struct Cells: Cells.Interface, Sendable {
         public protocol Interface {
-            var catalogAdvertiserInsights: MetaGraphContracts2.Business.CatalogAdvertiserInsights.CatalogAdvertiserInsights { get }
+            func get(adStudyId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.CatalogAdvertiserInsights: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Study.Cells: HTTP.Interface {}
+
+extension MetaGraphContracts2.Ad.Study.Cells.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.adStudyId
+        "cells"
+    }
+}

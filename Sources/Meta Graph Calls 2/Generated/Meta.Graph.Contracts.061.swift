@@ -21,17 +21,34 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path.Category.Benchmark {
-    public struct CategoryBenchmarkSubcategories: Sendable {
+extension Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkCountries.Insights.CategoryBenchmark {
+    public struct Countries: Sendable {
         package let contract: MetaGraphContracts.API
-        package let categoryBenchmarkSubcategoriesId: String
+        package let categoryBenchmarkCountriesId: String
     }
 }
 
-extension Meta.Graph.Path.Category.Benchmark {
-    public func categoryBenchmarkSubcategories(_ categoryBenchmarkSubcategoriesId: String) -> Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkSubcategories {
-        .init(contract: contract, categoryBenchmarkSubcategoriesId: categoryBenchmarkSubcategoriesId)
+extension Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkCountries.Insights.CategoryBenchmark {
+    public var countries: Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkCountries.Insights.CategoryBenchmark.Countries {
+        .init(contract: contract, categoryBenchmarkCountriesId: categoryBenchmarkCountriesId)
+    }
+}
+
+extension Meta.Graph.Path.Category.Benchmark.CategoryBenchmarkCountries.Insights.CategoryBenchmark.Countries {
+    public func get(category: String, compareWith: String? = nil, datePreset: String? = nil, entity: String? = nil, sortBy: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.category.benchmark.countries.insights.categoryBenchmark.countries.get(
+            categoryBenchmarkCountriesId: self.categoryBenchmarkCountriesId,
+            MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries.Request.GetQuery(
+                category: category,
+                compareWith: compareWith,
+                datePreset: datePreset,
+                entity: entity,
+                sortBy: sortBy
+            )
+        )
     }
 }

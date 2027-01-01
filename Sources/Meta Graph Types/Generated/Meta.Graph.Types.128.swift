@@ -21,165 +21,89 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdVideoForm: Hashable, Sendable, Form.Coded {
-        public var id: String
-        public var adBreaks: [Int64]?
-        public var adminCreator: Meta.Graph.UserForm?
-        public var audioIsrc: Meta.Graph.AudioIsrcForm?
-        public var backdatedTime: String?
-        public var backdatedTimeGranularity: String?
-        public var boostEligibilityInfo: [String: String]?
-        public var contentCategory: String?
-        public var contentTags: [String]?
-        public var copyright: Meta.Graph.VideoCopyrightForm?
-        public var copyrightCheckInformation: [String: String]?
-        public var copyrightMonitoringStatus: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PaymentSubscription: Hashable, Sendable, JSON.Coded {
+        public var amount: String?
+        public var appParamData: String?
+        public var application: Meta.Graph.Application?
+        public var billingPeriod: String?
+        public var canceledReason: String?
         public var createdTime: String?
-        public var customLabels: [String]?
-        public var description: String?
-        public var embedHtml: [String: String]?
-        public var embeddable: Bool?
-        public var event: Meta.Graph.EventForm?
-        public var expiration: [String: String]?
-        public var format: [[String: String]]?
-        public var from: [String: String]?
-        public var icon: String?
-        public var isCrosspostVideo: Bool?
-        public var isCrosspostingEligible: Bool?
-        public var isEpisode: Bool?
-        public var isInstagramEligible: Bool?
-        public var isReferenceOnly: Bool?
-        public var length: Double?
-        public var liveAudienceCount: Int64?
-        public var liveStatus: String?
-        public var musicVideoCopyright: Meta.Graph.MusicVideoCopyrightForm?
-        public var permalinkUrl: String?
-        public var picture: String?
-        public var place: Meta.Graph.PlaceForm?
-        public var postId: String?
-        public var postViews: Int64?
-        public var premiereLivingRoomStatus: String?
-        public var privacy: Meta.Graph.PrivacyForm?
-        public var published: Bool?
-        public var replaceAudioStatus: String?
-        public var scheduledPublishTime: String?
-        public var selectedAudioSpec: [String: String]?
-        public var source: String?
-        public var spherical: Bool?
-        public var status: Meta.Graph.VideoStatusForm?
-        public var title: String?
-        public var universalVideoId: String?
+        public var currency: String?
+        public var id: String?
+        public var lastPayment: Meta.Graph.Indirect<Meta.Graph.PaymentEnginePayment>?
+        public var nextBillTime: String?
+        public var nextPeriodAmount: String?
+        public var nextPeriodCurrency: String?
+        public var nextPeriodProduct: String?
+        public var paymentStatus: String?
+        public var pendingCancel: Bool?
+        public var periodStartTime: String?
+        public var product: String?
+        public var status: String?
+        public var test: Int64?
+        public var trialAmount: String?
+        public var trialCurrency: String?
+        public var trialExpiryTime: String?
         public var updatedTime: String?
-        public var views: Int64?
+        public var user: Meta.Graph.User?
 
         @inline(never)
         public init(
-            id: String,
-            adBreaks: [Int64]? = nil,
-            adminCreator: Meta.Graph.UserForm? = nil,
-            audioIsrc: Meta.Graph.AudioIsrcForm? = nil,
-            backdatedTime: String? = nil,
-            backdatedTimeGranularity: String? = nil,
-            boostEligibilityInfo: [String: String]? = nil,
-            contentCategory: String? = nil,
-            contentTags: [String]? = nil,
-            copyright: Meta.Graph.VideoCopyrightForm? = nil,
-            copyrightCheckInformation: [String: String]? = nil,
-            copyrightMonitoringStatus: String? = nil,
+            amount: String? = nil,
+            appParamData: String? = nil,
+            application: Meta.Graph.Application? = nil,
+            billingPeriod: String? = nil,
+            canceledReason: String? = nil,
             createdTime: String? = nil,
-            customLabels: [String]? = nil,
-            description: String? = nil,
-            embedHtml: [String: String]? = nil,
-            embeddable: Bool? = nil,
-            event: Meta.Graph.EventForm? = nil,
-            expiration: [String: String]? = nil,
-            format: [[String: String]]? = nil,
-            from: [String: String]? = nil,
-            icon: String? = nil,
-            isCrosspostVideo: Bool? = nil,
-            isCrosspostingEligible: Bool? = nil,
-            isEpisode: Bool? = nil,
-            isInstagramEligible: Bool? = nil,
-            isReferenceOnly: Bool? = nil,
-            length: Double? = nil,
-            liveAudienceCount: Int64? = nil,
-            liveStatus: String? = nil,
-            musicVideoCopyright: Meta.Graph.MusicVideoCopyrightForm? = nil,
-            permalinkUrl: String? = nil,
-            picture: String? = nil,
-            place: Meta.Graph.PlaceForm? = nil,
-            postId: String? = nil,
-            postViews: Int64? = nil,
-            premiereLivingRoomStatus: String? = nil,
-            privacy: Meta.Graph.PrivacyForm? = nil,
-            published: Bool? = nil,
-            replaceAudioStatus: String? = nil,
-            scheduledPublishTime: String? = nil,
-            selectedAudioSpec: [String: String]? = nil,
-            source: String? = nil,
-            spherical: Bool? = nil,
-            status: Meta.Graph.VideoStatusForm? = nil,
-            title: String? = nil,
-            universalVideoId: String? = nil,
+            currency: String? = nil,
+            id: String? = nil,
+            lastPayment: Meta.Graph.Indirect<Meta.Graph.PaymentEnginePayment>? = nil,
+            nextBillTime: String? = nil,
+            nextPeriodAmount: String? = nil,
+            nextPeriodCurrency: String? = nil,
+            nextPeriodProduct: String? = nil,
+            paymentStatus: String? = nil,
+            pendingCancel: Bool? = nil,
+            periodStartTime: String? = nil,
+            product: String? = nil,
+            status: String? = nil,
+            test: Int64? = nil,
+            trialAmount: String? = nil,
+            trialCurrency: String? = nil,
+            trialExpiryTime: String? = nil,
             updatedTime: String? = nil,
-            views: Int64? = nil
+            user: Meta.Graph.User? = nil
         ) {
-            self.id = id
-            self.adBreaks = adBreaks
-            self.adminCreator = adminCreator
-            self.audioIsrc = audioIsrc
-            self.backdatedTime = backdatedTime
-            self.backdatedTimeGranularity = backdatedTimeGranularity
-            self.boostEligibilityInfo = boostEligibilityInfo
-            self.contentCategory = contentCategory
-            self.contentTags = contentTags
-            self.copyright = copyright
-            self.copyrightCheckInformation = copyrightCheckInformation
-            self.copyrightMonitoringStatus = copyrightMonitoringStatus
+            self.amount = amount
+            self.appParamData = appParamData
+            self.application = application
+            self.billingPeriod = billingPeriod
+            self.canceledReason = canceledReason
             self.createdTime = createdTime
-            self.customLabels = customLabels
-            self.description = description
-            self.embedHtml = embedHtml
-            self.embeddable = embeddable
-            self.event = event
-            self.expiration = expiration
-            self.format = format
-            self.from = from
-            self.icon = icon
-            self.isCrosspostVideo = isCrosspostVideo
-            self.isCrosspostingEligible = isCrosspostingEligible
-            self.isEpisode = isEpisode
-            self.isInstagramEligible = isInstagramEligible
-            self.isReferenceOnly = isReferenceOnly
-            self.length = length
-            self.liveAudienceCount = liveAudienceCount
-            self.liveStatus = liveStatus
-            self.musicVideoCopyright = musicVideoCopyright
-            self.permalinkUrl = permalinkUrl
-            self.picture = picture
-            self.place = place
-            self.postId = postId
-            self.postViews = postViews
-            self.premiereLivingRoomStatus = premiereLivingRoomStatus
-            self.privacy = privacy
-            self.published = published
-            self.replaceAudioStatus = replaceAudioStatus
-            self.scheduledPublishTime = scheduledPublishTime
-            self.selectedAudioSpec = selectedAudioSpec
-            self.source = source
-            self.spherical = spherical
+            self.currency = currency
+            self.id = id
+            self.lastPayment = lastPayment
+            self.nextBillTime = nextBillTime
+            self.nextPeriodAmount = nextPeriodAmount
+            self.nextPeriodCurrency = nextPeriodCurrency
+            self.nextPeriodProduct = nextPeriodProduct
+            self.paymentStatus = paymentStatus
+            self.pendingCancel = pendingCancel
+            self.periodStartTime = periodStartTime
+            self.product = product
             self.status = status
-            self.title = title
-            self.universalVideoId = universalVideoId
+            self.test = test
+            self.trialAmount = trialAmount
+            self.trialCurrency = trialCurrency
+            self.trialExpiryTime = trialExpiryTime
             self.updatedTime = updatedTime
-            self.views = views
+            self.user = user
         }
     }
 }

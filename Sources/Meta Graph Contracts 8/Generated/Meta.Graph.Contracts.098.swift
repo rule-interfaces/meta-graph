@@ -21,71 +21,30 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductFeed {
+extension MetaGraphContracts8.Payment {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Rule: Rule.Interface, Sendable {
+    public struct Subscription: Subscription.Interface, Sendable {
         public protocol Interface {
-            var previewSamples: MetaGraphContracts8.ProductFeed.Rule.PreviewSamples { get }
-            func get(productFeedRuleId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedRule
-            func update(productFeedRuleId: String, _ request: MetaGraphContracts8.ProductFeed.Rule.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedRule
-            func delete(productFeedRuleId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(paymentSubscriptionId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PaymentSubscription
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Rule: HTTP.Interface {}
+extension MetaGraphContracts8.Payment.Subscription: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Rule.Get: HTTP.Operation {
+extension MetaGraphContracts8.Payment.Subscription.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedRuleId
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Rule.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productFeedRuleId
-        HTTP.Body.form(MetaGraphContracts8.ProductFeed.Rule.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Rule.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.productFeedRuleId
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Rule {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductFeed.Rule.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var params: [String: String]
-
-        public init(params: [String: String]) {
-            self.params = params
-        }
+        \.paymentSubscriptionId
     }
 }

@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,79 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CommerceMerchantSettings: CommerceMerchantSettings.Interface, Sendable {
+    public struct Adspixels: Adspixels.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.Adspixels.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(businessId: String, _ request: MetaGraphContracts3.Business.Adspixels.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel
         }
     }
 }
 
-extension MetaGraphContracts3.Page.CommerceMerchantSettings: HTTP.Interface {}
+extension MetaGraphContracts3.Business.Adspixels: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.CommerceMerchantSettings.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.Adspixels.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "commerce_merchant_settings"
+        \.businessId
+        "adspixels"
+        HTTP.Query.form(MetaGraphContracts3.Business.Adspixels.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.Adspixels.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.businessId
+        "adspixels"
+        HTTP.Body.form(MetaGraphContracts3.Business.Adspixels.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts3.Business.Adspixels {
+    public enum Request {}
+}
+
+extension MetaGraphContracts3.Business.Adspixels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var idFilter: String?
+        public var nameFilter: String?
+        public var sortBy: MetaGraphContracts3.Business.Adspixels.Request.GetQuery.SortBy?
+
+        public init(idFilter: String? = nil, nameFilter: String? = nil, sortBy: MetaGraphContracts3.Business.Adspixels.Request.GetQuery.SortBy? = nil) {
+            self.idFilter = idFilter
+            self.nameFilter = nameFilter
+            self.sortBy = sortBy
+        }
+    }
+}
+
+extension MetaGraphContracts3.Business.Adspixels.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var name: String
+        public var isCrm: Bool?
+
+        public init(name: String, isCrm: Bool? = nil) {
+            self.name = name
+            self.isCrm = isCrm
+        }
+    }
+}
+
+extension MetaGraphContracts3.Business.Adspixels.Request.GetQuery.SortBy {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts3.Business.Adspixels.Request.GetQuery {
+    public enum SortBy: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case lastFiredTime = "LAST_FIRED_TIME"
+        case name = "NAME"
     }
 }

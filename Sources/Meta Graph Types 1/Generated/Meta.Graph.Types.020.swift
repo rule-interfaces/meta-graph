@@ -26,21 +26,37 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdStudyObjective: Hashable, Sendable, JSON.Coded {
+    public struct AdLightAdgroup: Hashable, Sendable, JSON.Coded {
+        public var adsetId: String?
         public var id: String?
-        public var isPrimary: Bool?
-        public var lastUpdatedResults: String?
-        public var name: String?
-        public var results: [String]?
-        public var type: String?
 
-        public init(id: String? = nil, isPrimary: Bool? = nil, lastUpdatedResults: String? = nil, name: String? = nil, results: [String]? = nil, type: String? = nil) {
+        public init(adsetId: String? = nil, id: String? = nil) {
+            self.adsetId = adsetId
             self.id = id
-            self.isPrimary = isPrimary
-            self.lastUpdatedResults = lastUpdatedResults
-            self.name = name
-            self.results = results
-            self.type = type
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdLightCampaignGroup: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+
+        public init(id: String? = nil) {
+            self.id = id
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdLightCampaign: Hashable, Sendable, JSON.Coded {
+        public var campaignId: String?
+        public var id: String?
+
+        public init(campaignId: String? = nil, id: String? = nil) {
+            self.campaignId = campaignId
+            self.id = id
         }
     }
 }

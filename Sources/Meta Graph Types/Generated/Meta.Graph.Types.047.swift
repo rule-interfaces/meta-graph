@@ -24,63 +24,18 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CatalogSmartPixelSettings: Hashable, Sendable, JSON.Coded {
-        public var allowedDomains: [String]?
-        public var availablePropertyFilters: [String]?
-        public var catalog: Meta.Graph.ProductCatalog?
-        public var cbbCustomOverrideFilters: [JSON]?
-        public var cbbDefaultFilter: [[String: [String]]]?
-        public var defaults: [[String: String]]?
-        public var filters: [[String: [String]]]?
+    public struct BusinessAssetGroup: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var isCbbEnabled: Bool?
-        public var isCreateEnabled: Bool?
-        public var isDeleteEnabled: Bool?
-        public var isUpdateEnabled: Bool?
-        public var microdataFormatPrecedence: [String]?
-        public var pixel: Meta.Graph.AdsPixel?
-        public var propertyFilter: [String]?
-        public var trustedDomains: [String]?
+        public var name: String?
+        public var ownerBusiness: Meta.Graph.Business?
 
-        @inline(never)
-        public init(
-            allowedDomains: [String]? = nil,
-            availablePropertyFilters: [String]? = nil,
-            catalog: Meta.Graph.ProductCatalog? = nil,
-            cbbCustomOverrideFilters: [JSON]? = nil,
-            cbbDefaultFilter: [[String: [String]]]? = nil,
-            defaults: [[String: String]]? = nil,
-            filters: [[String: [String]]]? = nil,
-            id: String? = nil,
-            isCbbEnabled: Bool? = nil,
-            isCreateEnabled: Bool? = nil,
-            isDeleteEnabled: Bool? = nil,
-            isUpdateEnabled: Bool? = nil,
-            microdataFormatPrecedence: [String]? = nil,
-            pixel: Meta.Graph.AdsPixel? = nil,
-            propertyFilter: [String]? = nil,
-            trustedDomains: [String]? = nil
-        ) {
-            self.allowedDomains = allowedDomains
-            self.availablePropertyFilters = availablePropertyFilters
-            self.catalog = catalog
-            self.cbbCustomOverrideFilters = cbbCustomOverrideFilters
-            self.cbbDefaultFilter = cbbDefaultFilter
-            self.defaults = defaults
-            self.filters = filters
+        public init(id: String? = nil, name: String? = nil, ownerBusiness: Meta.Graph.Business? = nil) {
             self.id = id
-            self.isCbbEnabled = isCbbEnabled
-            self.isCreateEnabled = isCreateEnabled
-            self.isDeleteEnabled = isDeleteEnabled
-            self.isUpdateEnabled = isUpdateEnabled
-            self.microdataFormatPrecedence = microdataFormatPrecedence
-            self.pixel = pixel
-            self.propertyFilter = propertyFilter
-            self.trustedDomains = trustedDomains
+            self.name = name
+            self.ownerBusiness = ownerBusiness
         }
     }
 }

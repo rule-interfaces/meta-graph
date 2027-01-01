@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct IndexedVideos: IndexedVideos.Interface, Sendable {
+    public struct ClientPixels: ClientPixels.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.IndexedVideos: HTTP.Interface {}
+extension MetaGraphContracts3.Business.ClientPixels: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.IndexedVideos.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.ClientPixels.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "indexed_videos"
+        \.businessId
+        "client_pixels"
     }
 }

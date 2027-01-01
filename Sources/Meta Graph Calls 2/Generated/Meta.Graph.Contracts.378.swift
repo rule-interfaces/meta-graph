@@ -21,28 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
 
-extension Meta.Graph.Path.ProductCatalog.Data.ProductCatalogDataSourcePriorities {
-    public struct DataSourcePriorities: Sendable {
+extension Meta.Graph.Path.ProductCatalog.Data {
+    public struct ProductCatalogDataSourcePriorities: Sendable {
         package let contract: MetaGraphContracts.API
         package let productCatalogDataSourcePrioritiesId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.Data.ProductCatalogDataSourcePriorities {
-    public var dataSourcePriorities: Meta.Graph.Path.ProductCatalog.Data.ProductCatalogDataSourcePriorities.DataSourcePriorities {
+extension Meta.Graph.Path.ProductCatalog.Data {
+    public func productCatalogDataSourcePriorities(_ productCatalogDataSourcePrioritiesId: String) -> Meta.Graph.Path.ProductCatalog.Data.ProductCatalogDataSourcePriorities {
         .init(contract: contract, productCatalogDataSourcePrioritiesId: productCatalogDataSourcePrioritiesId)
-    }
-}
-
-extension Meta.Graph.Path.ProductCatalog.Data.ProductCatalogDataSourcePriorities.DataSourcePriorities {
-    public func get(after: String? = nil, before: String? = nil, limit: Int64? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.productCatalog.data.sourcePriorities.dataSourcePriorities.get(
-            productCatalogDataSourcePrioritiesId: self.productCatalogDataSourcePrioritiesId,
-            MetaGraphContracts8.ProductCatalog.Data.SourcePriorities.DataSourcePriorities.Request.GetQuery(after: after, before: before, limit: limit)
-        )
     }
 }

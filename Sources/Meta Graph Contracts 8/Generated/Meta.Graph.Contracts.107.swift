@@ -28,37 +28,23 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts8.ProductFeed {
+extension MetaGraphContracts8.Place {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Upload: Upload.Interface, Sendable {
+    public struct Tag: Tag.Interface, Sendable {
         public protocol Interface {
-            var errors: MetaGraphContracts8.ProductFeed.Upload.Errors { get }
-            var error: MetaGraphContracts8.ProductFeed.Upload.Error { get }
-            func get(productFeedUploadId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedUpload
-            func errorReport(productFeedUploadId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedUpload
+            func get(placeTagId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.PlaceTag
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Upload: HTTP.Interface {}
+extension MetaGraphContracts8.Place.Tag: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Upload.Get: HTTP.Operation {
+extension MetaGraphContracts8.Place.Tag.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedUploadId
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Upload.ErrorReport: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productFeedUploadId
-        "error_report"
+        \.placeTagId
     }
 }

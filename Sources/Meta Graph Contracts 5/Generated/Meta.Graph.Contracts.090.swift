@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,66 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Custom.Audience {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Salts: Salts.Interface, Sendable {
+    public struct IosDialogConfigs: IosDialogConfigs.Interface, Sendable {
         public protocol Interface {
-            func get(customAudienceId: String, _ query: MetaGraphContracts5.Custom.Audience.Salts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(customAudienceId: String, _ request: MetaGraphContracts5.Custom.Audience.Salts.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomAudience
+            func get(applicationId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Custom.Audience.Salts: HTTP.Interface {}
+extension MetaGraphContracts5.Application.IosDialogConfigs: HTTP.Interface {}
 
-extension MetaGraphContracts5.Custom.Audience.Salts.Get: HTTP.Operation {
+extension MetaGraphContracts5.Application.IosDialogConfigs.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.customAudienceId
-        "salts"
-        HTTP.Query.form(MetaGraphContracts5.Custom.Audience.Salts.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts5.Custom.Audience.Salts.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.customAudienceId
-        "salts"
-        HTTP.Body.form(MetaGraphContracts5.Custom.Audience.Salts.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts5.Custom.Audience.Salts {
-    public enum Request {}
-}
-
-extension MetaGraphContracts5.Custom.Audience.Salts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var params: [String]?
-
-        public init(params: [String]? = nil) {
-            self.params = params
-        }
-    }
-}
-
-extension MetaGraphContracts5.Custom.Audience.Salts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var salt: String
-        public var validFrom: String
-        public var validTo: String
-
-        public init(salt: String, validFrom: String, validTo: String) {
-            self.salt = salt
-            self.validFrom = validFrom
-            self.validTo = validTo
-        }
+        \.applicationId
+        "ios_dialog_configs"
     }
 }

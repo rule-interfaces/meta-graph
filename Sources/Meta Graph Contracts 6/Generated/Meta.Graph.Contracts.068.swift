@@ -31,54 +31,51 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CollaborationInvites: CollaborationInvites.Interface, Sendable {
+    public struct Countries: Countries.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(igUserId: String, _ request: MetaGraphContracts6.Ig.User.CollaborationInvites.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGUserCollaborationInvites
+            func get(
+                categoryBenchmarkCountriesId: String,
+                _ query: MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries.Request.GetQuery
+            ) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.CollaborationInvites: HTTP.Interface {}
+extension MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.CollaborationInvites.Get: HTTP.Operation {
+extension MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserId
-        "collaboration_invites"
+        \.categoryBenchmarkCountriesId
+        "insights/category-benchmark/countries"
+        HTTP.Query.form(MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts6.Ig.User.CollaborationInvites.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.igUserId
-        "collaboration_invites"
-        HTTP.Body.form(MetaGraphContracts6.Ig.User.CollaborationInvites.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.CollaborationInvites {
+extension MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries {
     public enum Request {}
 }
 
-extension MetaGraphContracts6.Ig.User.CollaborationInvites.Request {
+extension MetaGraphContracts6.Category.Benchmark.Countries.Insights.CategoryBenchmark.Countries.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var accept: Bool
-        public var mediaId: String
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var category: String
+        public var compareWith: String?
+        public var datePreset: String?
+        public var entity: String?
+        public var sortBy: String?
 
-        public init(accept: Bool, mediaId: String) {
-            self.accept = accept
-            self.mediaId = mediaId
+        public init(category: String, compareWith: String? = nil, datePreset: String? = nil, entity: String? = nil, sortBy: String? = nil) {
+            self.category = category
+            self.compareWith = compareWith
+            self.datePreset = datePreset
+            self.entity = entity
+            self.sortBy = sortBy
         }
     }
 }

@@ -26,37 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReachFrequencyEstimatesCurve: Hashable, Sendable, JSON.Coded {
-        public var budget: [Int64]?
-        public var conversion: [Int64]?
-        public var cpm: [Int64]?
-        public var impression: [Int64]?
-        public var interpolatedReach: Double?
-        public var numPoints: Int64?
-        public var rawImpression: [Int64]?
-        public var rawReach: [Int64]?
-        public var reach: [Int64]?
+    public struct TargetingAutomation: Hashable, Sendable, JSON.Coded {
+        public var advantageAudience: Int64?
+        public var creativeAudiencePairing: Int64?
+        public var individualSetting: JSON?
+        public var sharedAudiences: Int64?
+        public var valueExpression: Int64?
 
-        public init(
-            budget: [Int64]? = nil,
-            conversion: [Int64]? = nil,
-            cpm: [Int64]? = nil,
-            impression: [Int64]? = nil,
-            interpolatedReach: Double? = nil,
-            numPoints: Int64? = nil,
-            rawImpression: [Int64]? = nil,
-            rawReach: [Int64]? = nil,
-            reach: [Int64]? = nil
-        ) {
-            self.budget = budget
-            self.conversion = conversion
-            self.cpm = cpm
-            self.impression = impression
-            self.interpolatedReach = interpolatedReach
-            self.numPoints = numPoints
-            self.rawImpression = rawImpression
-            self.rawReach = rawReach
-            self.reach = reach
+        public init(advantageAudience: Int64? = nil, creativeAudiencePairing: Int64? = nil, individualSetting: JSON? = nil, sharedAudiences: Int64? = nil, valueExpression: Int64? = nil) {
+            self.advantageAudience = advantageAudience
+            self.creativeAudiencePairing = creativeAudiencePairing
+            self.individualSetting = individualSetting
+            self.sharedAudiences = sharedAudiences
+            self.valueExpression = valueExpression
         }
     }
 }

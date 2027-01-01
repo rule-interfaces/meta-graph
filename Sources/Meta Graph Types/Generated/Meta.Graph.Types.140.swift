@@ -21,74 +21,34 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ExtendedCreditForm: Hashable, Sendable, Form.Coded {
-        public var allocatedAmount: Meta.Graph.CurrencyAmountForm?
-        public var balance: Meta.Graph.CurrencyAmountForm?
-        public var creditAvailable: Meta.Graph.CurrencyAmountForm?
-        public var creditType: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Shop: Hashable, Sendable, JSON.Coded {
+        public var commerceMerchantSettings: Meta.Graph.CommerceMerchantSettings?
+        public var fbSalesChannel: JSON?
         public var id: String?
-        public var isAccessRevoked: Bool?
-        public var isAutomatedExperience: Bool?
-        public var legalEntityName: String?
-        public var liableAddress: Meta.Graph.CRMAddressForm?
-        public var liableBizName: String?
-        public var maxBalance: Meta.Graph.CurrencyAmountForm?
-        public var onlineMaxBalance: Meta.Graph.CurrencyAmountForm?
-        public var ownerBusiness: Meta.Graph.Looped<Meta.Graph.BusinessForm>?
-        public var ownerBusinessName: String?
-        public var partitionFrom: String?
-        public var receivingCreditAllocationConfig: Meta.Graph.Looped<Meta.Graph.ExtendedCreditAllocationConfigForm>?
-        public var sendBillToAddress: Meta.Graph.CRMAddressForm?
-        public var sendBillToBizName: String?
-        public var soldToAddress: Meta.Graph.CRMAddressForm?
+        public var igSalesChannel: JSON?
+        public var shopStatus: String?
+        public var workspace: JSON?
 
-        @inline(never)
         public init(
-            allocatedAmount: Meta.Graph.CurrencyAmountForm? = nil,
-            balance: Meta.Graph.CurrencyAmountForm? = nil,
-            creditAvailable: Meta.Graph.CurrencyAmountForm? = nil,
-            creditType: String? = nil,
+            commerceMerchantSettings: Meta.Graph.CommerceMerchantSettings? = nil,
+            fbSalesChannel: JSON? = nil,
             id: String? = nil,
-            isAccessRevoked: Bool? = nil,
-            isAutomatedExperience: Bool? = nil,
-            legalEntityName: String? = nil,
-            liableAddress: Meta.Graph.CRMAddressForm? = nil,
-            liableBizName: String? = nil,
-            maxBalance: Meta.Graph.CurrencyAmountForm? = nil,
-            onlineMaxBalance: Meta.Graph.CurrencyAmountForm? = nil,
-            ownerBusiness: Meta.Graph.Looped<Meta.Graph.BusinessForm>? = nil,
-            ownerBusinessName: String? = nil,
-            partitionFrom: String? = nil,
-            receivingCreditAllocationConfig: Meta.Graph.Looped<Meta.Graph.ExtendedCreditAllocationConfigForm>? = nil,
-            sendBillToAddress: Meta.Graph.CRMAddressForm? = nil,
-            sendBillToBizName: String? = nil,
-            soldToAddress: Meta.Graph.CRMAddressForm? = nil
+            igSalesChannel: JSON? = nil,
+            shopStatus: String? = nil,
+            workspace: JSON? = nil
         ) {
-            self.allocatedAmount = allocatedAmount
-            self.balance = balance
-            self.creditAvailable = creditAvailable
-            self.creditType = creditType
+            self.commerceMerchantSettings = commerceMerchantSettings
+            self.fbSalesChannel = fbSalesChannel
             self.id = id
-            self.isAccessRevoked = isAccessRevoked
-            self.isAutomatedExperience = isAutomatedExperience
-            self.legalEntityName = legalEntityName
-            self.liableAddress = liableAddress
-            self.liableBizName = liableBizName
-            self.maxBalance = maxBalance
-            self.onlineMaxBalance = onlineMaxBalance
-            self.ownerBusiness = ownerBusiness
-            self.ownerBusinessName = ownerBusinessName
-            self.partitionFrom = partitionFrom
-            self.receivingCreditAllocationConfig = receivingCreditAllocationConfig
-            self.sendBillToAddress = sendBillToAddress
-            self.sendBillToBizName = sendBillToBizName
-            self.soldToAddress = soldToAddress
+            self.igSalesChannel = igSalesChannel
+            self.shopStatus = shopStatus
+            self.workspace = workspace
         }
     }
 }

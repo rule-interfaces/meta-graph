@@ -26,17 +26,33 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductFeedRule: Hashable, Sendable, JSON.Coded {
-        public var attribute: String?
-        public var id: String?
-        public var params: [[String: String]]?
-        public var ruleType: String?
+    public struct ProductCatalogActivitiesItemDelete: Hashable, Sendable, JSON.Coded {
+        public var success: Bool?
 
-        public init(attribute: String? = nil, id: String? = nil, params: [[String: String]]? = nil, ruleType: String? = nil) {
-            self.attribute = attribute
+        public init(success: Bool? = nil) {
+            self.success = success
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductCatalogActivitiesPost: Hashable, Sendable, JSON.Coded {
+        public var id: Int64?
+
+        public init(id: Int64? = nil) {
             self.id = id
-            self.params = params
-            self.ruleType = ruleType
+        }
+    }
+}
+
+extension Meta.Graph {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductCatalogAppsAndSoftwareItemDelete: Hashable, Sendable, JSON.Coded {
+        public var success: Bool?
+
+        public init(success: Bool? = nil) {
+            self.success = success
         }
     }
 }

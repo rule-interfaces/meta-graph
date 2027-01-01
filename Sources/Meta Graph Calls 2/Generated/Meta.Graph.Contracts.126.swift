@@ -21,24 +21,21 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_7
 
-extension Meta.Graph.Path {
-    public struct Hours: Sendable {
+extension Meta.Graph.Path.Hotel.HotelRoom {
+    public struct PricingVariables: Sendable {
         package let contract: MetaGraphContracts.API
+        package let hotelRoomId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var hours: Meta.Graph.Path.Hours { .init(contract: contract) }
+extension Meta.Graph.Path.Hotel.HotelRoom {
+    public var pricingVariables: Meta.Graph.Path.Hotel.HotelRoom.PricingVariables { .init(contract: contract, hotelRoomId: hotelRoomId) }
 }
 
-extension Meta.Graph.Path {
-    public struct Ig: Sendable {
-        package let contract: MetaGraphContracts.API
-    }
-}
-
-extension Meta.Graph.Path {
-    public var ig: Meta.Graph.Path.Ig { .init(contract: contract) }
+extension Meta.Graph.Path.Hotel.HotelRoom.PricingVariables {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.hotel.room.pricingVariables.get(hotelRoomId: self.hotelRoomId) }
 }

@@ -22,7 +22,7 @@
 //
 
 public import JSON
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 public import Meta_Graph_Types
 
 extension Meta.Graph.Path.Ads.AdsPixel {
@@ -38,14 +38,14 @@ extension Meta.Graph.Path.Ads.AdsPixel {
 
 extension Meta.Graph.Path.Ads.AdsPixel.SharedAccounts {
     public func get(business: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ads.pixel.sharedAccounts.get(adsPixelId: self.adsPixelId, MetaGraphContracts4.Ads.Pixel.SharedAccounts.Request.GetQuery(business: business))
+        try await self.contract.ads.pixel.sharedAccounts.get(adsPixelId: self.adsPixelId, MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request.GetQuery(business: business))
     }
 
     public func create(accountId: String, business: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPixel {
-        try await self.contract.ads.pixel.sharedAccounts.create(adsPixelId: self.adsPixelId, MetaGraphContracts4.Ads.Pixel.SharedAccounts.Request.Create(accountId: accountId, business: business))
+        try await self.contract.ads.pixel.sharedAccounts.create(adsPixelId: self.adsPixelId, MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request.Create(accountId: accountId, business: business))
     }
 
     public func delete(accountId: String, business: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ads.pixel.sharedAccounts.delete(adsPixelId: self.adsPixelId, MetaGraphContracts4.Ads.Pixel.SharedAccounts.Request.DeleteQuery(accountId: accountId, business: business))
+        try await self.contract.ads.pixel.sharedAccounts.delete(adsPixelId: self.adsPixelId, MetaGraphContracts5.Ads.Pixel.SharedAccounts.Request.DeleteQuery(accountId: accountId, business: business))
     }
 }

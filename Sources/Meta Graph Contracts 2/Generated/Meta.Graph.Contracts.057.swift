@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,62 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct OwnedOffsiteSignalContainerBusinessObjects: OwnedOffsiteSignalContainerBusinessObjects.Interface, Sendable {
+    public struct Label: Label.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            var adcreatives: MetaGraphContracts2.Ad.Label.Adcreatives { get }
+            var ads: MetaGraphContracts2.Ad.Label.Ads { get }
+            var adsets: MetaGraphContracts2.Ad.Label.Adsets { get }
+            var campaigns: MetaGraphContracts2.Ad.Label.Campaigns { get }
+            func get(adLabelId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdLabel
+            func update(adLabelId: String, _ request: MetaGraphContracts2.Ad.Label.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.AdLabel
+            func delete(adLabelId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.OwnedOffsiteSignalContainerBusinessObjects: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Label: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.OwnedOffsiteSignalContainerBusinessObjects.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Label.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "owned_offsite_signal_container_business_objects"
+        \.adLabelId
+    }
+}
+
+extension MetaGraphContracts2.Ad.Label.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adLabelId
+        HTTP.Body.form(MetaGraphContracts2.Ad.Label.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts2.Ad.Label.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.adLabelId
+    }
+}
+
+extension MetaGraphContracts2.Ad.Label {
+    public enum Request {}
+}
+
+extension MetaGraphContracts2.Ad.Label.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var name: String
+
+        public init(name: String) {
+            self.name = name
+        }
     }
 }

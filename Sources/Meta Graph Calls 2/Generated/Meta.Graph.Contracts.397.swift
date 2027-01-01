@@ -22,43 +22,13 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
-public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogAgencies: Sendable {
+    public struct VersionItemsBatch: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogAgenciesId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogAgencies(_ productCatalogAgenciesId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogAgencies {
-        .init(contract: contract, productCatalogAgenciesId: productCatalogAgenciesId)
-    }
-}
-
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogAgencies {
-    public func agencies(
-        business: String? = nil,
-        enabledCollabTerms: String? = nil,
-        fields: String? = nil,
-        permittedRoles: String? = nil,
-        permittedTasks: String? = nil,
-        skipDefaults: String? = nil,
-        utmSettings: String? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogAgenciesPost {
-        try await self.contract.productCatalog.agencies.agencies(
-            productCatalogAgenciesId: self.productCatalogAgenciesId,
-            MetaGraphContracts8.ProductCatalog.Agencies.Request.Agencies(
-                business: business,
-                enabledCollabTerms: enabledCollabTerms,
-                fields: fields,
-                permittedRoles: permittedRoles,
-                permittedTasks: permittedTasks,
-                skipDefaults: skipDefaults,
-                utmSettings: utmSettings
-            )
-        )
-    }
+    public var versionItemsBatch: Meta.Graph.Path.ProductCatalog.VersionItemsBatch { .init(contract: contract) }
 }

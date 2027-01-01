@@ -22,20 +22,20 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Event.Ticket {
-    public struct EventTicketTier: Sendable {
+    public struct EventTicketSetting: Sendable {
         package let contract: MetaGraphContracts.API
-        package let eventTicketTierId: String
+        package let eventTicketSettingId: String
     }
 }
 
 extension Meta.Graph.Path.Event.Ticket {
-    public func eventTicketTier(_ eventTicketTierId: String) -> Meta.Graph.Path.Event.Ticket.EventTicketTier { .init(contract: contract, eventTicketTierId: eventTicketTierId) }
+    public func eventTicketSetting(_ eventTicketSettingId: String) -> Meta.Graph.Path.Event.Ticket.EventTicketSetting { .init(contract: contract, eventTicketSettingId: eventTicketSettingId) }
 }
 
-extension Meta.Graph.Path.Event.Ticket.EventTicketTier {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.EventTicketTier { try await self.contract.event.ticket.tier.get(eventTicketTierId: self.eventTicketTierId) }
+extension Meta.Graph.Path.Event.Ticket.EventTicketSetting {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.EventTicketSetting { try await self.contract.event.ticket.setting.get(eventTicketSettingId: self.eventTicketSettingId) }
 }

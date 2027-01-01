@@ -21,47 +21,17 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_12
-public import Meta_Graph_Contracts_2
 
-extension Meta.Graph.Path.Business.BusinessRecommendations {
-    public struct Recommendations: Sendable {
+extension Meta.Graph.Path.Business {
+    public struct BusinessRecommendations: Sendable {
         package let contract: MetaGraphContracts.API
         package let businessRecommendationsId: String
     }
 }
 
-extension Meta.Graph.Path.Business.BusinessRecommendations {
-    public var recommendations: Meta.Graph.Path.Business.BusinessRecommendations.Recommendations { .init(contract: contract, businessRecommendationsId: businessRecommendationsId) }
-}
-
-extension Meta.Graph.Path.Business.BusinessRecommendations.Recommendations {
-    public func get(
-        adAccountIds: String? = nil,
-        after: String? = nil,
-        before: String? = nil,
-        fields: String? = nil,
-        limit: Int64? = nil,
-        locale: MetaGraphContracts2.Business.Recommendations.Recommendations.Request.GetQuery.Locale? = nil,
-        recommendationNames: String? = nil,
-        recommendationStages: String? = nil,
-        scopes: [MetaGraphContracts2.Business.Recommendations.Recommendations.Request.GetQuery.Scopes]? = nil
-    ) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.business.recommendations.recommendations.get(
-            businessRecommendationsId: self.businessRecommendationsId,
-            MetaGraphContracts2.Business.Recommendations.Recommendations.Request.GetQuery(
-                adAccountIds: adAccountIds,
-                after: after,
-                before: before,
-                fields: fields,
-                limit: limit,
-                locale: locale,
-                recommendationNames: recommendationNames,
-                recommendationStages: recommendationStages,
-                scopes: scopes
-            )
-        )
+extension Meta.Graph.Path.Business {
+    public func businessRecommendations(_ businessRecommendationsId: String) -> Meta.Graph.Path.Business.BusinessRecommendations {
+        .init(contract: contract, businessRecommendationsId: businessRecommendationsId)
     }
 }

@@ -21,24 +21,28 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_6
 
-extension Meta.Graph.Path {
-    public struct Extended: Sendable {
+extension Meta.Graph.Path.Event.EventSourceGroup {
+    public struct SharedAccounts: Sendable {
         package let contract: MetaGraphContracts.API
+        package let eventSourceGroupId: String
     }
 }
 
-extension Meta.Graph.Path {
-    public var extended: Meta.Graph.Path.Extended { .init(contract: contract) }
+extension Meta.Graph.Path.Event.EventSourceGroup {
+    public var sharedAccounts: Meta.Graph.Path.Event.EventSourceGroup.SharedAccounts { .init(contract: contract, eventSourceGroupId: eventSourceGroupId) }
 }
 
-extension Meta.Graph.Path.Extended {
-    public struct Credit: Sendable {
-        package let contract: MetaGraphContracts.API
+extension Meta.Graph.Path.Event.EventSourceGroup.SharedAccounts {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.event.sourceGroup.sharedAccounts.get(eventSourceGroupId: self.eventSourceGroupId) }
+
+    public func create(accounts: Meta.Graph.Encoded<[String]>) async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup {
+        try await self.contract.event.sourceGroup.sharedAccounts.create(
+            eventSourceGroupId: self.eventSourceGroupId,
+            MetaGraphContracts6.Event.SourceGroup.SharedAccounts.Request.Create(accounts: accounts)
+        )
     }
-}
-
-extension Meta.Graph.Path.Extended {
-    public var credit: Meta.Graph.Path.Extended.Credit { .init(contract: contract) }
 }

@@ -26,15 +26,19 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IosAppLink: Hashable, Sendable, JSON.Coded {
-        public var appName: String?
-        public var appStoreId: String?
-        public var url: String?
+    public struct AudiencePermissionForActions: Hashable, Sendable, JSON.Coded {
+        public var canEdit: Bool?
+        public var canSeeInsight: Bool?
+        public var canShare: Bool?
+        public var subtypeSupportsLookalike: Bool?
+        public var supportsRecipientLookalike: Bool?
 
-        public init(appName: String? = nil, appStoreId: String? = nil, url: String? = nil) {
-            self.appName = appName
-            self.appStoreId = appStoreId
-            self.url = url
+        public init(canEdit: Bool? = nil, canSeeInsight: Bool? = nil, canShare: Bool? = nil, subtypeSupportsLookalike: Bool? = nil, supportsRecipientLookalike: Bool? = nil) {
+            self.canEdit = canEdit
+            self.canSeeInsight = canSeeInsight
+            self.canShare = canShare
+            self.subtypeSupportsLookalike = subtypeSupportsLookalike
+            self.supportsRecipientLookalike = supportsRecipientLookalike
         }
     }
 }

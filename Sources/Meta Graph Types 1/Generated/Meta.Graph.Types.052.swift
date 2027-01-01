@@ -26,31 +26,61 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CPASMerchantConfig: Hashable, Sendable, JSON.Coded {
-        public var acceptedTos: Bool?
-        public var betaFeatures: [String]?
-        public var businessOutcomesStatus: [[String: String]]?
+    public struct BCPCampaign: Hashable, Sendable, JSON.Coded {
+        public var adsPermissionRequired: Bool?
+        public var applicationDeadline: String?
+        public var campaignGoal: String?
+        public var campaignGoalOther: String?
+        public var contentDeliveryDeadline: String?
+        public var contentDeliveryStartDate: String?
+        public var contentRequirements: [[String: Int64]]?
+        public var contentRequirementsDescription: String?
+        public var currency: String?
+        public var dealNegotiationType: String?
+        public var description: String?
+        public var hasFreeProduct: Bool?
         public var id: String?
-        public var isTestMerchant: Bool?
-        public var outcomesComplianceStatus: [[String: JSON]]?
-        public var qualifiedToOnboard: Bool?
+        public var name: String?
+        public var paymentAmountForAds: Int64?
+        public var paymentAmountForContent: Int64?
+        public var paymentDescription: String?
 
         public init(
-            acceptedTos: Bool? = nil,
-            betaFeatures: [String]? = nil,
-            businessOutcomesStatus: [[String: String]]? = nil,
+            adsPermissionRequired: Bool? = nil,
+            applicationDeadline: String? = nil,
+            campaignGoal: String? = nil,
+            campaignGoalOther: String? = nil,
+            contentDeliveryDeadline: String? = nil,
+            contentDeliveryStartDate: String? = nil,
+            contentRequirements: [[String: Int64]]? = nil,
+            contentRequirementsDescription: String? = nil,
+            currency: String? = nil,
+            dealNegotiationType: String? = nil,
+            description: String? = nil,
+            hasFreeProduct: Bool? = nil,
             id: String? = nil,
-            isTestMerchant: Bool? = nil,
-            outcomesComplianceStatus: [[String: JSON]]? = nil,
-            qualifiedToOnboard: Bool? = nil
+            name: String? = nil,
+            paymentAmountForAds: Int64? = nil,
+            paymentAmountForContent: Int64? = nil,
+            paymentDescription: String? = nil
         ) {
-            self.acceptedTos = acceptedTos
-            self.betaFeatures = betaFeatures
-            self.businessOutcomesStatus = businessOutcomesStatus
+            self.adsPermissionRequired = adsPermissionRequired
+            self.applicationDeadline = applicationDeadline
+            self.campaignGoal = campaignGoal
+            self.campaignGoalOther = campaignGoalOther
+            self.contentDeliveryDeadline = contentDeliveryDeadline
+            self.contentDeliveryStartDate = contentDeliveryStartDate
+            self.contentRequirements = contentRequirements
+            self.contentRequirementsDescription = contentRequirementsDescription
+            self.currency = currency
+            self.dealNegotiationType = dealNegotiationType
+            self.description = description
+            self.hasFreeProduct = hasFreeProduct
             self.id = id
-            self.isTestMerchant = isTestMerchant
-            self.outcomesComplianceStatus = outcomesComplianceStatus
-            self.qualifiedToOnboard = qualifiedToOnboard
+            self.name = name
+            self.paymentAmountForAds = paymentAmountForAds
+            self.paymentAmountForContent = paymentAmountForContent
+            self.paymentDescription = paymentDescription
         }
     }
 }

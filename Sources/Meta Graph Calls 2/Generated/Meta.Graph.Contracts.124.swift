@@ -22,30 +22,23 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_2
 
-extension Meta.Graph.Path.Hotel {
-    public struct Room: Sendable {
+extension Meta.Graph.Path {
+    public struct HomeListing: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Hotel {
-    public var room: Meta.Graph.Path.Hotel.Room { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var homeListing: Meta.Graph.Path.HomeListing { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Hotel {
-    public struct HotelRoom: Sendable {
+extension Meta.Graph.Path {
+    public struct Hotel: Sendable {
         package let contract: MetaGraphContracts.API
-        package let hotelRoomId: String
     }
 }
 
-extension Meta.Graph.Path.Hotel {
-    public func hotelRoom(_ hotelRoomId: String) -> Meta.Graph.Path.Hotel.HotelRoom { .init(contract: contract, hotelRoomId: hotelRoomId) }
-}
-
-extension Meta.Graph.Path.Hotel.HotelRoom {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.HotelRoom { try await self.contract.hotel.room.get(hotelRoomId: self.hotelRoomId) }
+extension Meta.Graph.Path {
+    public var hotel: Meta.Graph.Path.Hotel { .init(contract: contract) }
 }

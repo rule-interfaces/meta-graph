@@ -24,21 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.Catalog {
-    public struct SubscribedApps: Sendable {
+    public struct ItemOverride: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Catalog {
-    public var subscribedApps: Meta.Graph.Path.Catalog.SubscribedApps { .init(contract: contract) }
+    public var itemOverride: Meta.Graph.Path.Catalog.ItemOverride { .init(contract: contract) }
 }
 
 extension Meta.Graph.Path.Catalog {
-    public struct Website: Sendable {
+    public struct SmartPixelSettings: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.Catalog {
-    public var website: Meta.Graph.Path.Catalog.Website { .init(contract: contract) }
+    public var smartPixelSettings: Meta.Graph.Path.Catalog.SmartPixelSettings { .init(contract: contract) }
 }

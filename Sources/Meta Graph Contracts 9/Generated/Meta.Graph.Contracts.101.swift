@@ -31,110 +31,53 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts9.User {
+extension MetaGraphContracts9.ProductFeed.Upload {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AdStudies: AdStudies.Interface, Sendable {
+    public struct Errors: Errors.Interface, Sendable {
         public protocol Interface {
-            func get(userId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(userId: String, _ request: MetaGraphContracts9.User.AdStudies.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.AdStudy
+            var errors: MetaGraphContracts9.ProductFeed.Upload.Errors.Errors { get }
+            func get(productFeedUploadId: String, _ query: MetaGraphContracts9.ProductFeed.Upload.Errors.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.User.AdStudies: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.Upload.Errors: HTTP.Interface {}
 
-extension MetaGraphContracts9.User.AdStudies.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.Upload.Errors.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.userId
-        "ad_studies"
+        \.productFeedUploadId
+        "errors"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.Upload.Errors.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.User.AdStudies.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.userId
-        "ad_studies"
-        HTTP.Body.form(MetaGraphContracts9.User.AdStudies.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts9.User.AdStudies {
+extension MetaGraphContracts9.ProductFeed.Upload.Errors {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.User.AdStudies.Request {
+extension MetaGraphContracts9.ProductFeed.Upload.Errors.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var cells: [[String: String]]?
-        public var clientBusiness: String?
-        public var confidenceLevel: Double?
-        public var cooldownStartTime: Int64?
-        public var creativeTestConfig: [String: String]?
-        public var description: String?
-        public var endTime: Int64?
-        public var executionOptions: [String]?
-        public var name: String?
-        public var objectives: [[String: String]]?
-        public var observationEndTime: Int64?
-        public var startTime: Int64?
-        public var type: MetaGraphContracts9.User.AdStudies.Request.Create.TypeValue?
-        public var viewers: [Int64]?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var errorPriority: MetaGraphContracts9.ProductFeed.Upload.Errors.Request.GetQuery.ErrorPriority?
 
-        public init(
-            cells: [[String: String]]? = nil,
-            clientBusiness: String? = nil,
-            confidenceLevel: Double? = nil,
-            cooldownStartTime: Int64? = nil,
-            creativeTestConfig: [String: String]? = nil,
-            description: String? = nil,
-            endTime: Int64? = nil,
-            executionOptions: [String]? = nil,
-            name: String? = nil,
-            objectives: [[String: String]]? = nil,
-            observationEndTime: Int64? = nil,
-            startTime: Int64? = nil,
-            type: MetaGraphContracts9.User.AdStudies.Request.Create.TypeValue? = nil,
-            viewers: [Int64]? = nil
-        ) {
-            self.cells = cells
-            self.clientBusiness = clientBusiness
-            self.confidenceLevel = confidenceLevel
-            self.cooldownStartTime = cooldownStartTime
-            self.creativeTestConfig = creativeTestConfig
-            self.description = description
-            self.endTime = endTime
-            self.executionOptions = executionOptions
-            self.name = name
-            self.objectives = objectives
-            self.observationEndTime = observationEndTime
-            self.startTime = startTime
-            self.type = type
-            self.viewers = viewers
+        public init(errorPriority: MetaGraphContracts9.ProductFeed.Upload.Errors.Request.GetQuery.ErrorPriority? = nil) {
+            self.errorPriority = errorPriority
         }
     }
 }
 
-extension MetaGraphContracts9.User.AdStudies.Request.Create.TypeValue {
+extension MetaGraphContracts9.ProductFeed.Upload.Errors.Request.GetQuery.ErrorPriority {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts9.User.AdStudies.Request.Create {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case backendAbTesting = "BACKEND_AB_TESTING"
-        case continuousLiftConfig = "CONTINUOUS_LIFT_CONFIG"
-        case creativeSpendEnforcement = "CREATIVE_SPEND_ENFORCEMENT"
-        case geoLift = "GEO_LIFT"
-        case lift = "LIFT"
-        case portfolioOptimizer = "PORTFOLIO_OPTIMIZER"
-        case splitTest = "SPLIT_TEST"
-        case versionControl = "VERSION_CONTROL"
+extension MetaGraphContracts9.ProductFeed.Upload.Errors.Request.GetQuery {
+    public enum ErrorPriority: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case high = "HIGH"
+        case low = "LOW"
+        case medium = "MEDIUM"
     }
 }

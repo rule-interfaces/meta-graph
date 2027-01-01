@@ -26,15 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReelStep: Hashable, Sendable, JSON.Coded {
-        public var videoId: String?
-        public var uploadUrl: String?
-        public var success: Bool?
+    public struct LiveVideoAdCampaignConfig: Hashable, Sendable, JSON.Coded {
+        public var declaredLiveSeconds: Int64?
+        public var id: String?
+        public var liveCadence: String?
+        public var liveVideoAdType: String?
 
-        public init(videoId: String? = nil, uploadUrl: String? = nil, success: Bool? = nil) {
-            self.videoId = videoId
-            self.uploadUrl = uploadUrl
-            self.success = success
+        public init(declaredLiveSeconds: Int64? = nil, id: String? = nil, liveCadence: String? = nil, liveVideoAdType: String? = nil) {
+            self.declaredLiveSeconds = declaredLiveSeconds
+            self.id = id
+            self.liveCadence = liveCadence
+            self.liveVideoAdType = liveVideoAdType
         }
     }
 }

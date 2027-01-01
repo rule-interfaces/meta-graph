@@ -21,17 +21,61 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Dynamic {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Item: Item.Interface, Sendable {
+    public struct WhatsappBusinessSolutions: WhatsappBusinessSolutions.Interface, Sendable {
         public protocol Interface {
-            var display: MetaGraphContracts5.Dynamic.Item.Display { get }
+            func get(applicationId: String, _ query: MetaGraphContracts5.Application.WhatsappBusinessSolutions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Dynamic.Item: HTTP.Interface {}
+extension MetaGraphContracts5.Application.WhatsappBusinessSolutions: HTTP.Interface {}
+
+extension MetaGraphContracts5.Application.WhatsappBusinessSolutions.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.applicationId
+        "whatsapp_business_solutions"
+        HTTP.Query.form(MetaGraphContracts5.Application.WhatsappBusinessSolutions.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Application.WhatsappBusinessSolutions {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Application.WhatsappBusinessSolutions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var role: MetaGraphContracts5.Application.WhatsappBusinessSolutions.Request.GetQuery.Role?
+
+        public init(role: MetaGraphContracts5.Application.WhatsappBusinessSolutions.Request.GetQuery.Role? = nil) {
+            self.role = role
+        }
+    }
+}
+
+extension MetaGraphContracts5.Application.WhatsappBusinessSolutions.Request.GetQuery.Role {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts5.Application.WhatsappBusinessSolutions.Request.GetQuery {
+    public enum Role: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case owner = "OWNER"
+        case partner = "PARTNER"
+    }
+}

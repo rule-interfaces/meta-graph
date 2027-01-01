@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Activities: Sendable {
@@ -43,7 +45,7 @@ extension Meta.Graph.Path.Ad.AdAccount.Activities {
         businessId: String? = nil,
         category: MetaGraphContracts1.Ad.Account.Activities.Request.GetQuery.Category? = nil,
         dataSource: MetaGraphContracts1.Ad.Account.Activities.Request.GetQuery.DataSource? = nil,
-        extraOids: [String]? = nil,
+        extraOids: JSON.Text<[String]>? = nil,
         limit: Int64? = nil,
         oid: String? = nil,
         since: String? = nil,

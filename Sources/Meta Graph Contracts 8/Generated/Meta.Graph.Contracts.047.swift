@@ -21,57 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Messenger.AdsPartialAutomatedStepList {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Batch: Batch.Interface, Sendable {
+    public struct Steps: Steps.Interface, Sendable {
         public protocol Interface {
-            func batch(productCatalogBatchId: String, _ request: MetaGraphContracts8.ProductCatalog.Batch.Request.Batch) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogBatchPost
+            func get(messengerAdsPartialAutomatedStepListId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Batch: HTTP.Interface {}
+extension MetaGraphContracts8.Messenger.AdsPartialAutomatedStepList.Steps: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Batch.Batch: HTTP.Operation {
+extension MetaGraphContracts8.Messenger.AdsPartialAutomatedStepList.Steps.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .get
         "v27.0"
-        \.productCatalogBatchId
-        "batch"
-        HTTP.Body.form(MetaGraphContracts8.ProductCatalog.Batch.Request.Batch.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.Batch {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.Batch.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Batch: Hashable, Sendable, Form.Coded {
-        public var allowUpsert: Bool?
-        public var fbeExternalBusinessId: String?
-        public var requests: String?
-        public var version: Int64?
-
-        public init(allowUpsert: Bool? = nil, fbeExternalBusinessId: String? = nil, requests: String? = nil, version: Int64? = nil) {
-            self.allowUpsert = allowUpsert
-            self.fbeExternalBusinessId = fbeExternalBusinessId
-            self.requests = requests
-            self.version = version
-        }
+        \.messengerAdsPartialAutomatedStepListId
+        "steps"
     }
 }

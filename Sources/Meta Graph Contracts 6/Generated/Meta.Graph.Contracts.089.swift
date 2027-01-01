@@ -31,115 +31,118 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct WelcomeMessageFlows: WelcomeMessageFlows.Interface, Sendable {
+    public struct CommerceMerchantSettings: CommerceMerchantSettings.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String, _ query: MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(
-                igUserId: String,
-                _ request: MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.Create
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGUserCTXPartnerAppWelcomeMessageFlow
-            func delete(igUserId: String, _ query: MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            var orderManagementApps: MetaGraphContracts6.CommerceMerchantSettings.OrderManagementApps { get }
+            var productCatalogs: MetaGraphContracts6.CommerceMerchantSettings.ProductCatalogs { get }
+            var setupStatus: MetaGraphContracts6.CommerceMerchantSettings.SetupStatus { get }
+            var shops: MetaGraphContracts6.CommerceMerchantSettings.Shops { get }
+            func get(commerceMerchantSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CommerceMerchantSettings
+            func update(
+                commerceMerchantSettingsId: String,
+                _ request: MetaGraphContracts6.CommerceMerchantSettings.Request.Update
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.CommerceMerchantSettings
+            func shippingProfiles(commerceMerchantSettingsId: String, _ request: MetaGraphContracts6.CommerceMerchantSettings.Request.ShippingProfiles) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.WelcomeMessageFlows: HTTP.Interface {}
+extension MetaGraphContracts6.CommerceMerchantSettings: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Get: HTTP.Operation {
+extension MetaGraphContracts6.CommerceMerchantSettings.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserId
-        "welcome_message_flows"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.GetQuery.self)
+        \.commerceMerchantSettingsId
     }
 }
 
-extension MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Create: HTTP.Operation {
+extension MetaGraphContracts6.CommerceMerchantSettings.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.igUserId
-        "welcome_message_flows"
-        HTTP.Body.form(MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.Create.self)
+        \.commerceMerchantSettingsId
+        HTTP.Body.form(MetaGraphContracts6.CommerceMerchantSettings.Request.Update.self)
     }
 }
 
-extension MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Delete: HTTP.Operation {
+extension MetaGraphContracts6.CommerceMerchantSettings.ShippingProfiles: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
+        .post
         "v27.0"
-        \.igUserId
-        "welcome_message_flows"
-        HTTP.Query.form(MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.DeleteQuery.self)
+        \.commerceMerchantSettingsId
+        "shipping_profiles"
+        HTTP.Body.form(MetaGraphContracts6.CommerceMerchantSettings.Request.ShippingProfiles.self)
     }
 }
 
-extension MetaGraphContracts6.Ig.User.WelcomeMessageFlows {
+extension MetaGraphContracts6.CommerceMerchantSettings {
     public enum Request {}
 }
 
-extension MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request {
+extension MetaGraphContracts6.CommerceMerchantSettings.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var appId: String?
-        public var flowId: String?
-
-        public init(appId: String? = nil, flowId: String? = nil) {
-            self.appId = appId
-            self.flowId = flowId
-        }
-    }
-}
-
-extension MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var eligiblePlatforms: [MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.Create.EligiblePlatforms]?
-        public var flowId: String?
-        public var name: String?
-        public var welcomeMessageFlow: [[String: String]]?
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var checkoutConfig: Meta.Graph.Encoded<JSON>?
+        public var koreaFtcListing: String?
+        public var merchantStatus: MetaGraphContracts6.CommerceMerchantSettings.Request.Update.MerchantStatus?
+        public var privacyPolicyLocalized: Meta.Graph.Encoded<JSON>?
 
         public init(
-            eligiblePlatforms: [MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.Create.EligiblePlatforms]? = nil,
-            flowId: String? = nil,
-            name: String? = nil,
-            welcomeMessageFlow: [[String: String]]? = nil
+            checkoutConfig: Meta.Graph.Encoded<JSON>? = nil,
+            koreaFtcListing: String? = nil,
+            merchantStatus: MetaGraphContracts6.CommerceMerchantSettings.Request.Update.MerchantStatus? = nil,
+            privacyPolicyLocalized: Meta.Graph.Encoded<JSON>? = nil
         ) {
-            self.eligiblePlatforms = eligiblePlatforms
-            self.flowId = flowId
-            self.name = name
-            self.welcomeMessageFlow = welcomeMessageFlow
+            self.checkoutConfig = checkoutConfig
+            self.koreaFtcListing = koreaFtcListing
+            self.merchantStatus = merchantStatus
+            self.privacyPolicyLocalized = privacyPolicyLocalized
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request {
+extension MetaGraphContracts6.CommerceMerchantSettings.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var flowId: String?
+    public struct ShippingProfiles: Hashable, Sendable, Form.Coded {
+        public var name: String
+        public var shippingDestinations: Meta.Graph.Encoded<[JSON]>
+        public var handlingTime: Meta.Graph.Encoded<JSON>?
+        public var isDefault: Bool?
+        public var isDefaultShippingProfile: Bool?
+        public var referenceId: String?
 
-        public init(flowId: String? = nil) {
-            self.flowId = flowId
+        public init(
+            name: String,
+            shippingDestinations: Meta.Graph.Encoded<[JSON]>,
+            handlingTime: Meta.Graph.Encoded<JSON>? = nil,
+            isDefault: Bool? = nil,
+            isDefaultShippingProfile: Bool? = nil,
+            referenceId: String? = nil
+        ) {
+            self.name = name
+            self.shippingDestinations = shippingDestinations
+            self.handlingTime = handlingTime
+            self.isDefault = isDefault
+            self.isDefaultShippingProfile = isDefaultShippingProfile
+            self.referenceId = referenceId
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.Create.EligiblePlatforms {
+extension MetaGraphContracts6.CommerceMerchantSettings.Request.Update.MerchantStatus {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts6.Ig.User.WelcomeMessageFlows.Request.Create {
-    public enum EligiblePlatforms: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case instagram = "INSTAGRAM"
-        case messenger = "MESSENGER"
-        case whatsapp = "WHATSAPP"
+extension MetaGraphContracts6.CommerceMerchantSettings.Request.Update {
+    public enum MerchantStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case enabled = "ENABLED"
+        case externallyDisabled = "EXTERNALLY_DISABLED"
     }
 }

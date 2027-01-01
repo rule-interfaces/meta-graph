@@ -21,53 +21,32 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed {
+extension MetaGraphContracts8.Offline {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Hotels: Hotels.Interface, Sendable {
+    public struct ProductItem: ProductItem.Interface, Sendable {
         public protocol Interface {
-            var hotels: MetaGraphContracts8.ProductFeed.Hotels.Hotels { get }
-            func get(productFeedId: String, _ query: MetaGraphContracts8.ProductFeed.Hotels.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var channelsToIntegrityStatus: MetaGraphContracts8.Offline.ProductItem.ChannelsToIntegrityStatus { get }
+            var overrideDetails: MetaGraphContracts8.Offline.ProductItem.OverrideDetails { get }
+            func get(offlineProductItemId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.OfflineProductItem
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Hotels: HTTP.Interface {}
+extension MetaGraphContracts8.Offline.ProductItem: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Hotels.Get: HTTP.Operation {
+extension MetaGraphContracts8.Offline.ProductItem.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedId
-        "hotels"
-        HTTP.Query.form(MetaGraphContracts8.ProductFeed.Hotels.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Hotels {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductFeed.Hotels.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var bulkPagination: Bool?
-        public var filter: [String: String]?
-
-        public init(bulkPagination: Bool? = nil, filter: [String: String]? = nil) {
-            self.bulkPagination = bulkPagination
-            self.filter = filter
-        }
+        \.offlineProductItemId
     }
 }

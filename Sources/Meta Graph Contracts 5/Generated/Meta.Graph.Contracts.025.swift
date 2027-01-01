@@ -30,22 +30,22 @@ import JSON
 public import Meta_Graph_Types
 public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Ads {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CrmAddress: CrmAddress.Interface, Sendable {
+    public struct PivotRules: PivotRules.Interface, Sendable {
         public protocol Interface {
-            func get(crmAddressId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CRMAddress
+            func get(adsPivotRulesId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsPivotRules
         }
     }
 }
 
-extension MetaGraphContracts5.CrmAddress: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.PivotRules: HTTP.Interface {}
 
-extension MetaGraphContracts5.CrmAddress.Get: HTTP.Operation {
+extension MetaGraphContracts5.Ads.PivotRules.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.crmAddressId
+        \.adsPivotRulesId
     }
 }

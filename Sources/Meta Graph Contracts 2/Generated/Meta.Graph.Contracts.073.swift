@@ -32,62 +32,110 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ReceivedAudienceSharingRequests: ReceivedAudienceSharingRequests.Interface, Sendable {
+    public struct Rule: Rule.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String, _ query: MetaGraphContracts2.Business.ReceivedAudienceSharingRequests.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var history: MetaGraphContracts2.Ad.Rule.History { get }
+            var evaluationSpec: MetaGraphContracts2.Ad.Rule.EvaluationSpec { get }
+            var executionSpec: MetaGraphContracts2.Ad.Rule.ExecutionSpec { get }
+            func get(adRuleId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdRule
+            func update(adRuleId: String, _ request: MetaGraphContracts2.Ad.Rule.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.AdRule
+            func delete(adRuleId: String) async throws(Meta.Graph.Failure) -> JSON
+            func execute(adRuleId: String) async throws(Meta.Graph.Failure) -> JSON
+            func preview(adRuleId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdRule
         }
     }
 }
 
-extension MetaGraphContracts2.Business.ReceivedAudienceSharingRequests: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Rule: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.ReceivedAudienceSharingRequests.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Rule.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "received_audience_sharing_requests"
-        HTTP.Query.form(MetaGraphContracts2.Business.ReceivedAudienceSharingRequests.Request.GetQuery.self)
+        \.adRuleId
     }
 }
 
-extension MetaGraphContracts2.Business.ReceivedAudienceSharingRequests {
+extension MetaGraphContracts2.Ad.Rule.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adRuleId
+        HTTP.Body.form(MetaGraphContracts2.Ad.Rule.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts2.Ad.Rule.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.adRuleId
+    }
+}
+
+extension MetaGraphContracts2.Ad.Rule.Execute: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adRuleId
+        "execute"
+    }
+}
+
+extension MetaGraphContracts2.Ad.Rule.Preview: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.adRuleId
+        "preview"
+    }
+}
+
+extension MetaGraphContracts2.Ad.Rule {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Business.ReceivedAudienceSharingRequests.Request {
+extension MetaGraphContracts2.Ad.Rule.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var initiatorId: String?
-        public var requestStatus: MetaGraphContracts2.Business.ReceivedAudienceSharingRequests.Request.GetQuery.RequestStatus?
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var evaluationSpec: Meta.Graph.Encoded<JSON>?
+        public var executionSpec: Meta.Graph.Encoded<JSON>?
+        public var name: String?
+        public var scheduleSpec: Meta.Graph.Encoded<JSON>?
+        public var status: MetaGraphContracts2.Ad.Rule.Request.Update.Status?
 
-        public init(initiatorId: String? = nil, requestStatus: MetaGraphContracts2.Business.ReceivedAudienceSharingRequests.Request.GetQuery.RequestStatus? = nil) {
-            self.initiatorId = initiatorId
-            self.requestStatus = requestStatus
+        public init(
+            evaluationSpec: Meta.Graph.Encoded<JSON>? = nil,
+            executionSpec: Meta.Graph.Encoded<JSON>? = nil,
+            name: String? = nil,
+            scheduleSpec: Meta.Graph.Encoded<JSON>? = nil,
+            status: MetaGraphContracts2.Ad.Rule.Request.Update.Status? = nil
+        ) {
+            self.evaluationSpec = evaluationSpec
+            self.executionSpec = executionSpec
+            self.name = name
+            self.scheduleSpec = scheduleSpec
+            self.status = status
         }
     }
 }
 
-extension MetaGraphContracts2.Business.ReceivedAudienceSharingRequests.Request.GetQuery.RequestStatus {
+extension MetaGraphContracts2.Ad.Rule.Request.Update.Status {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts2.Business.ReceivedAudienceSharingRequests.Request.GetQuery {
-    public enum RequestStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case approve = "APPROVE"
-        case canceled = "CANCELED"
-        case decline = "DECLINE"
-        case expired = "EXPIRED"
-        case inProgress = "IN_PROGRESS"
-        case mmaDirectAssetsApproved = "MMA_DIRECT_ASSETS_APPROVED"
-        case mmaDirectAssetsDeclined = "MMA_DIRECT_ASSETS_DECLINED"
-        case mmaDirectAssetsExpired = "MMA_DIRECT_ASSETS_EXPIRED"
-        case mmaDirectAssetsPending = "MMA_DIRECT_ASSETS_PENDING"
-        case pending = "PENDING"
-        case pendingEmailVerification = "PENDING_EMAIL_VERIFICATION"
-        case pendingIntegrityReview = "PENDING_INTEGRITY_REVIEW"
+extension MetaGraphContracts2.Ad.Rule.Request.Update {
+    public enum Status: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case deleted = "DELETED"
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        case hasIssues = "HAS_ISSUES"
     }
 }

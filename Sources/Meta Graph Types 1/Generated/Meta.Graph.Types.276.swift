@@ -26,13 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductItemLocalInfoLatLongShape: Hashable, Sendable, JSON.Coded {
-        public var latitude: Double?
-        public var longitude: Double?
+    public struct Currency: Hashable, Sendable, JSON.Coded {
+        public var currencyOffset: Int64?
+        public var usdExchange: Double?
+        public var usdExchangeInverse: Double?
+        public var userCurrency: String?
 
-        public init(latitude: Double? = nil, longitude: Double? = nil) {
-            self.latitude = latitude
-            self.longitude = longitude
+        public init(currencyOffset: Int64? = nil, usdExchange: Double? = nil, usdExchangeInverse: Double? = nil, userCurrency: String? = nil) {
+            self.currencyOffset = currencyOffset
+            self.usdExchange = usdExchange
+            self.usdExchangeInverse = usdExchangeInverse
+            self.userCurrency = userCurrency
         }
     }
 }

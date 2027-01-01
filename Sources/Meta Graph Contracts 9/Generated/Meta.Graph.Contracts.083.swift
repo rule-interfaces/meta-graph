@@ -21,36 +21,54 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductFeed {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SystemUser: SystemUser.Interface, Sendable {
+    public struct VehicleOffers: VehicleOffers.Interface, Sendable {
         public protocol Interface {
-            var assignedAdAccounts: MetaGraphContracts9.SystemUser.AssignedAdAccounts { get }
-            var assignedBusinessAssetGroups: MetaGraphContracts9.SystemUser.AssignedBusinessAssetGroups { get }
-            var assignedInstagramAccounts: MetaGraphContracts9.SystemUser.AssignedInstagramAccounts { get }
-            var assignedPages: MetaGraphContracts9.SystemUser.AssignedPages { get }
-            var assignedProductCatalogs: MetaGraphContracts9.SystemUser.AssignedProductCatalogs { get }
-            var assignedWhatsappBusinessAccounts: MetaGraphContracts9.SystemUser.AssignedWhatsappBusinessAccounts { get }
-            func get(systemUserId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.SystemUser
+            var vehicleOffers: MetaGraphContracts9.ProductFeed.VehicleOffers.VehicleOffers { get }
+            func get(productFeedId: String, _ query: MetaGraphContracts9.ProductFeed.VehicleOffers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.SystemUser: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.VehicleOffers: HTTP.Interface {}
 
-extension MetaGraphContracts9.SystemUser.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductFeed.VehicleOffers.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.systemUserId
+        \.productFeedId
+        "vehicle_offers"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.VehicleOffers.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.VehicleOffers {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductFeed.VehicleOffers.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var bulkPagination: Bool?
+        public var filter: JSON.Text<JSON>?
+
+        public init(bulkPagination: Bool? = nil, filter: JSON.Text<JSON>? = nil) {
+            self.bulkPagination = bulkPagination
+            self.filter = filter
+        }
     }
 }

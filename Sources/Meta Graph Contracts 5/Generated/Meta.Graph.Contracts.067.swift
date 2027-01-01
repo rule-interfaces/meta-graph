@@ -21,31 +21,60 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_JSON
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.App {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CloudGame: CloudGame.Interface, Sendable {
+    public struct RequestNode: RequestNode.Interface, Sendable {
         public protocol Interface {
-            func get(cloudGameId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CloudGame
+            func get(appRequestId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AppRequest
+            func delete(appRequestId: String, _ query: MetaGraphContracts5.App.RequestNode.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.CloudGame: HTTP.Interface {}
+extension MetaGraphContracts5.App.RequestNode: HTTP.Interface {}
 
-extension MetaGraphContracts5.CloudGame.Get: HTTP.Operation {
+extension MetaGraphContracts5.App.RequestNode.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.cloudGameId
+        \.appRequestId
+    }
+}
+
+extension MetaGraphContracts5.App.RequestNode.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.appRequestId
+        HTTP.Query.form(MetaGraphContracts5.App.RequestNode.Request.DeleteQuery.self).minimum(1, "ids") { $0.ids.value.count }
+    }
+}
+
+extension MetaGraphContracts5.App.RequestNode {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.App.RequestNode.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
+        public var ids: JSON.Text<[String]>
+
+        public init(ids: JSON.Text<[String]>) {
+            self.ids = ids
+        }
     }
 }

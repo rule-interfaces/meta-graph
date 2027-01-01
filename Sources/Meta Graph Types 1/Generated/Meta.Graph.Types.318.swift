@@ -21,20 +21,33 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CustomAudienceGroupForm: Hashable, Sendable, Form.Coded {
-        public var audienceTypeParamName: String?
-        public var existingCustomerTag: String?
-        public var newCustomerTag: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAssetFeedAdditionalData: Hashable, Sendable, JSON.Coded {
+        public var automatedProductTags: Bool?
+        public var brandPageId: String?
+        public var isClickToMessage: Bool?
+        public var multiShareEndCard: Bool?
+        public var pageWelcomeMessage: String?
+        public var partnerAppWelcomeMessageFlowId: String?
 
-        public init(audienceTypeParamName: String? = nil, existingCustomerTag: String? = nil, newCustomerTag: String? = nil) {
-            self.audienceTypeParamName = audienceTypeParamName
-            self.existingCustomerTag = existingCustomerTag
-            self.newCustomerTag = newCustomerTag
+        public init(
+            automatedProductTags: Bool? = nil,
+            brandPageId: String? = nil,
+            isClickToMessage: Bool? = nil,
+            multiShareEndCard: Bool? = nil,
+            pageWelcomeMessage: String? = nil,
+            partnerAppWelcomeMessageFlowId: String? = nil
+        ) {
+            self.automatedProductTags = automatedProductTags
+            self.brandPageId = brandPageId
+            self.isClickToMessage = isClickToMessage
+            self.multiShareEndCard = multiShareEndCard
+            self.pageWelcomeMessage = pageWelcomeMessage
+            self.partnerAppWelcomeMessageFlowId = partnerAppWelcomeMessageFlowId
         }
     }
 }

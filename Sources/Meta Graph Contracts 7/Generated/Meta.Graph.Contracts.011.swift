@@ -23,16 +23,29 @@
 
 public import HTTP
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
 extension MetaGraphContracts7 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Instagram: Instagram.Interface, Sendable {
+    public struct FantasyGame: FantasyGame.Interface, Sendable {
         public protocol Interface {
-            var businessAsset: MetaGraphContracts7.Instagram.BusinessAsset { get }
-            var user: MetaGraphContracts7.Instagram.User { get }
+            func get(fantasyGameId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.FantasyGame
         }
     }
 }
 
-extension MetaGraphContracts7.Instagram: HTTP.Interface {}
+extension MetaGraphContracts7.FantasyGame: HTTP.Interface {}
+
+extension MetaGraphContracts7.FantasyGame.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.fantasyGameId
+    }
+}

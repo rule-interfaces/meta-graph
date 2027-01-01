@@ -24,72 +24,34 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Lead: Hashable, Sendable, JSON.Coded {
-        public var adId: String?
-        public var adName: String?
-        public var adsetId: String?
-        public var adsetName: String?
-        public var campaignId: String?
-        public var campaignName: String?
-        public var createdTime: String?
-        public var customDisclaimerResponses: [Meta.Graph.UserLeadGenDisclaimerResponse]?
-        public var fieldData: [Meta.Graph.UserLeadGenFieldData]?
-        public var formId: String?
-        public var homeListing: Meta.Graph.HomeListing?
+    public struct CollaborativeAdsShareSettings: Hashable, Sendable, JSON.Coded {
+        public var additionalUtmParams: [[String: String]]?
+        public var agencyBusiness: Meta.Graph.Indirect<Meta.Graph.Business>?
         public var id: String?
-        public var isOrganic: Bool?
-        public var partnerName: String?
-        public var platform: String?
-        public var post: Meta.Graph.Link?
-        public var postSubmissionCheckResult: Meta.Graph.LeadGenPostSubmissionCheckResult?
-        public var retailerItemId: String?
-        public var vehicle: Meta.Graph.Vehicle?
+        public var productCatalogProxyId: String?
+        public var utmCampaign: String?
+        public var utmMedium: String?
+        public var utmSource: String?
 
-        @inline(never)
         public init(
-            adId: String? = nil,
-            adName: String? = nil,
-            adsetId: String? = nil,
-            adsetName: String? = nil,
-            campaignId: String? = nil,
-            campaignName: String? = nil,
-            createdTime: String? = nil,
-            customDisclaimerResponses: [Meta.Graph.UserLeadGenDisclaimerResponse]? = nil,
-            fieldData: [Meta.Graph.UserLeadGenFieldData]? = nil,
-            formId: String? = nil,
-            homeListing: Meta.Graph.HomeListing? = nil,
+            additionalUtmParams: [[String: String]]? = nil,
+            agencyBusiness: Meta.Graph.Indirect<Meta.Graph.Business>? = nil,
             id: String? = nil,
-            isOrganic: Bool? = nil,
-            partnerName: String? = nil,
-            platform: String? = nil,
-            post: Meta.Graph.Link? = nil,
-            postSubmissionCheckResult: Meta.Graph.LeadGenPostSubmissionCheckResult? = nil,
-            retailerItemId: String? = nil,
-            vehicle: Meta.Graph.Vehicle? = nil
+            productCatalogProxyId: String? = nil,
+            utmCampaign: String? = nil,
+            utmMedium: String? = nil,
+            utmSource: String? = nil
         ) {
-            self.adId = adId
-            self.adName = adName
-            self.adsetId = adsetId
-            self.adsetName = adsetName
-            self.campaignId = campaignId
-            self.campaignName = campaignName
-            self.createdTime = createdTime
-            self.customDisclaimerResponses = customDisclaimerResponses
-            self.fieldData = fieldData
-            self.formId = formId
-            self.homeListing = homeListing
+            self.additionalUtmParams = additionalUtmParams
+            self.agencyBusiness = agencyBusiness
             self.id = id
-            self.isOrganic = isOrganic
-            self.partnerName = partnerName
-            self.platform = platform
-            self.post = post
-            self.postSubmissionCheckResult = postSubmissionCheckResult
-            self.retailerItemId = retailerItemId
-            self.vehicle = vehicle
+            self.productCatalogProxyId = productCatalogProxyId
+            self.utmCampaign = utmCampaign
+            self.utmMedium = utmMedium
+            self.utmSource = utmSource
         }
     }
 }

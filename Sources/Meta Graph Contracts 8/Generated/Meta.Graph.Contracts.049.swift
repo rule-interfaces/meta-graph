@@ -21,17 +21,76 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog.Data {
+extension MetaGraphContracts8.Messenger {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SourcePriorities: SourcePriorities.Interface, Sendable {
+    public struct BusinessTemplate: BusinessTemplate.Interface, Sendable {
         public protocol Interface {
-            var dataSourcePriorities: MetaGraphContracts8.ProductCatalog.Data.SourcePriorities.DataSourcePriorities { get }
+            func get(messengerBusinessTemplateId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerBusinessTemplate
+            func update(
+                messengerBusinessTemplateId: String,
+                _ request: MetaGraphContracts8.Messenger.BusinessTemplate.Request.Update
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.MessengerBusinessTemplate
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Data.SourcePriorities: HTTP.Interface {}
+extension MetaGraphContracts8.Messenger.BusinessTemplate: HTTP.Interface {}
+
+extension MetaGraphContracts8.Messenger.BusinessTemplate.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.messengerBusinessTemplateId
+    }
+}
+
+extension MetaGraphContracts8.Messenger.BusinessTemplate.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.messengerBusinessTemplateId
+        HTTP.Body.form(MetaGraphContracts8.Messenger.BusinessTemplate.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts8.Messenger.BusinessTemplate {
+    public enum Request {}
+}
+
+extension MetaGraphContracts8.Messenger.BusinessTemplate.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var components: Meta.Graph.Encoded<[JSON]>?
+        public var parameterFormat: MetaGraphContracts8.Messenger.BusinessTemplate.Request.Update.ParameterFormat?
+
+        public init(components: Meta.Graph.Encoded<[JSON]>? = nil, parameterFormat: MetaGraphContracts8.Messenger.BusinessTemplate.Request.Update.ParameterFormat? = nil) {
+            self.components = components
+            self.parameterFormat = parameterFormat
+        }
+    }
+}
+
+extension MetaGraphContracts8.Messenger.BusinessTemplate.Request.Update.ParameterFormat {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Messenger.BusinessTemplate.Request.Update {
+    public enum ParameterFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case named = "NAMED"
+        case positional = "POSITIONAL"
+    }
+}

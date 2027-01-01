@@ -27,16 +27,23 @@ public import Interface
 
 extension MetaGraphContracts5 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Catalog: Catalog.Interface, Sendable {
+    public struct Ads: Ads.Interface, Sendable {
         public protocol Interface {
-            var contentVersionConfig: MetaGraphContracts5.Catalog.ContentVersionConfig { get }
-            var generic: MetaGraphContracts5.Catalog.Generic { get }
-            var itemOverride: MetaGraphContracts5.Catalog.ItemOverride { get }
-            var smartPixelSettings: MetaGraphContracts5.Catalog.SmartPixelSettings { get }
-            var subscribedApps: MetaGraphContracts5.Catalog.SubscribedApps { get }
-            var website: MetaGraphContracts5.Catalog.Website { get }
+            var conversionGoal: MetaGraphContracts5.Ads.ConversionGoal { get }
+            var creationSavedState: MetaGraphContracts5.Ads.CreationSavedState { get }
+            var insights: MetaGraphContracts5.Ads.Insights { get }
+            var mcmeConversion: MetaGraphContracts5.Ads.McmeConversion { get }
+            var namingTemplate: MetaGraphContracts5.Ads.NamingTemplate { get }
+            var pivotRules: MetaGraphContracts5.Ads.PivotRules { get }
+            var pixel: MetaGraphContracts5.Ads.Pixel { get }
+            var quickViews: MetaGraphContracts5.Ads.QuickViews { get }
+            var report: MetaGraphContracts5.Ads.Report { get }
+            var startYourDayWidget: MetaGraphContracts5.Ads.StartYourDayWidget { get }
+            var subscription: MetaGraphContracts5.Ads.Subscription { get }
+            var userSettings: MetaGraphContracts5.Ads.UserSettings { get }
+            var valueAdjustmentRuleCollection: MetaGraphContracts5.Ads.ValueAdjustmentRuleCollection { get }
         }
     }
 }
 
-extension MetaGraphContracts5.Catalog: HTTP.Interface {}
+extension MetaGraphContracts5.Ads: HTTP.Interface {}

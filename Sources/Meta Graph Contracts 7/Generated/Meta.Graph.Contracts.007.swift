@@ -31,106 +31,108 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Instagram.BusinessAsset {
+extension MetaGraphContracts7.Extended {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AssignedUsers: AssignedUsers.Interface, Sendable {
+    public struct Credit: Credit.Interface, Sendable {
         public protocol Interface {
-            func get(instagramBusinessAssetId: String, _ query: MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(
-                instagramBusinessAssetId: String,
-                _ request: MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.Create
-            ) async throws(Meta.Graph.Failure) -> Meta.Graph.InstagramBusinessAsset
-            func delete(instagramBusinessAssetId: String, _ query: MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            var extendedCreditInvoiceGroups: MetaGraphContracts7.Extended.Credit.ExtendedCreditInvoiceGroups { get }
+            var owningCreditAllocationConfigs: MetaGraphContracts7.Extended.Credit.OwningCreditAllocationConfigs { get }
+            var allocationConfig: MetaGraphContracts7.Extended.Credit.AllocationConfig { get }
+            var application: MetaGraphContracts7.Extended.Credit.Application { get }
+            var invoiceGroup: MetaGraphContracts7.Extended.Credit.InvoiceGroup { get }
+            func get(extendedCreditId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCredit
+            func whatsappCreditAttach(extendedCreditId: String, _ request: MetaGraphContracts7.Extended.Credit.Request.WhatsappCreditAttach) async throws(Meta.Graph.Failure) -> JSON
+            func whatsappCreditSharing(extendedCreditId: String, _ request: MetaGraphContracts7.Extended.Credit.Request.WhatsappCreditSharing) async throws(Meta.Graph.Failure) -> JSON
+            func whatsappCreditSharingAndAttach(
+                extendedCreditId: String,
+                _ request: MetaGraphContracts7.Extended.Credit.Request.WhatsappCreditSharingAndAttach
+            ) async throws(Meta.Graph.Failure) -> Meta.Graph.ExtendedCreditAllocationConfig
         }
     }
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers: HTTP.Interface {}
+extension MetaGraphContracts7.Extended.Credit: HTTP.Interface {}
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Get: HTTP.Operation {
+extension MetaGraphContracts7.Extended.Credit.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.instagramBusinessAssetId
-        "assigned_users"
-        HTTP.Query.form(MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.GetQuery.self)
+        \.extendedCreditId
     }
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Create: HTTP.Operation {
+extension MetaGraphContracts7.Extended.Credit.WhatsappCreditAttach: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.instagramBusinessAssetId
-        "assigned_users"
-        HTTP.Body.form(MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.Create.self)
+        \.extendedCreditId
+        "whatsapp_credit_attach"
+        HTTP.Body.form(MetaGraphContracts7.Extended.Credit.Request.WhatsappCreditAttach.self)
     }
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Delete: HTTP.Operation {
+extension MetaGraphContracts7.Extended.Credit.WhatsappCreditSharing: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
+        .post
         "v27.0"
-        \.instagramBusinessAssetId
-        "assigned_users"
-        HTTP.Query.form(MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.DeleteQuery.self)
+        \.extendedCreditId
+        "whatsapp_credit_sharing"
+        HTTP.Body.form(MetaGraphContracts7.Extended.Credit.Request.WhatsappCreditSharing.self)
     }
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers {
+extension MetaGraphContracts7.Extended.Credit.WhatsappCreditSharingAndAttach: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.extendedCreditId
+        "whatsapp_credit_sharing_and_attach"
+        HTTP.Body.form(MetaGraphContracts7.Extended.Credit.Request.WhatsappCreditSharingAndAttach.self)
+    }
+}
+
+extension MetaGraphContracts7.Extended.Credit {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request {
+extension MetaGraphContracts7.Extended.Credit.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var business: String
+    public struct WhatsappCreditAttach: Hashable, Sendable, Form.Coded {
+        public var wabaCurrency: String
+        public var wabaId: String
 
-        public init(business: String) {
-            self.business = business
+        public init(wabaCurrency: String, wabaId: String) {
+            self.wabaCurrency = wabaCurrency
+            self.wabaId = wabaId
         }
     }
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request {
+extension MetaGraphContracts7.Extended.Credit.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var user: Int64
-        public var tasks: [MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.Create.Tasks]?
+    public struct WhatsappCreditSharing: Hashable, Sendable, Form.Coded {
+        public var receivingBusinessId: String
 
-        public init(user: Int64, tasks: [MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.Create.Tasks]? = nil) {
-            self.user = user
-            self.tasks = tasks
+        public init(receivingBusinessId: String) {
+            self.receivingBusinessId = receivingBusinessId
         }
     }
 }
 
-extension MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request {
+extension MetaGraphContracts7.Extended.Credit.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var user: Int64
+    public struct WhatsappCreditSharingAndAttach: Hashable, Sendable, Form.Coded {
+        public var wabaCurrency: String
+        public var wabaId: String
 
-        public init(user: Int64) {
-            self.user = user
+        public init(wabaCurrency: String, wabaId: String) {
+            self.wabaCurrency = wabaCurrency
+            self.wabaId = wabaId
         }
-    }
-}
-
-extension MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.Create.Tasks {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Instagram.BusinessAsset.AssignedUsers.Request.Create {
-    public enum Tasks: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case advertise = "ADVERTISE"
-        case analyze = "ANALYZE"
-        case communityActivity = "COMMUNITY_ACTIVITY"
-        case content = "CONTENT"
-        case messages = "MESSAGES"
     }
 }

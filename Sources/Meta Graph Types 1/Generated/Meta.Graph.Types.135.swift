@@ -21,16 +21,92 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeContextualMultiAdsForm: Hashable, Sendable, Form.Coded {
-        public var enrollStatus: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductFeedUpload: Hashable, Sendable, JSON.Coded {
+        public var endTime: String?
+        public var errorCount: Int64?
+        public var errorReport: Meta.Graph.ProductFeedUploadErrorReport?
+        public var filename: String?
+        public var id: String?
+        public var inputMethod: Meta.Graph.ProductFeedUpload.InputMethod?
+        public var numDeletedItems: Int64?
+        public var numDetectedItems: Int64?
+        public var numInvalidItems: Int64?
+        public var numPersistedItems: Int64?
+        public var startTime: String?
+        public var url: String?
+        public var warningCount: Int64?
 
-        public init(enrollStatus: String? = nil) {
-            self.enrollStatus = enrollStatus
+        public init(
+            endTime: String? = nil,
+            errorCount: Int64? = nil,
+            errorReport: Meta.Graph.ProductFeedUploadErrorReport? = nil,
+            filename: String? = nil,
+            id: String? = nil,
+            inputMethod: Meta.Graph.ProductFeedUpload.InputMethod? = nil,
+            numDeletedItems: Int64? = nil,
+            numDetectedItems: Int64? = nil,
+            numInvalidItems: Int64? = nil,
+            numPersistedItems: Int64? = nil,
+            startTime: String? = nil,
+            url: String? = nil,
+            warningCount: Int64? = nil
+        ) {
+            self.endTime = endTime
+            self.errorCount = errorCount
+            self.errorReport = errorReport
+            self.filename = filename
+            self.id = id
+            self.inputMethod = inputMethod
+            self.numDeletedItems = numDeletedItems
+            self.numDetectedItems = numDetectedItems
+            self.numInvalidItems = numInvalidItems
+            self.numPersistedItems = numPersistedItems
+            self.startTime = startTime
+            self.url = url
+            self.warningCount = warningCount
         }
+    }
+}
+
+extension Meta.Graph.ProductFeedUpload.InputMethod {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "Google Sheets Fetch": .googleSheetsFetch
+            case "Manual Upload": .manualUpload
+            case "Reupload Last File": .reuploadLastFile
+            case "Server Fetch": .serverFetch
+            case "User initiated server fetch": .userInitiatedServerFetch
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .googleSheetsFetch: "Google Sheets Fetch"
+        case .manualUpload: "Manual Upload"
+        case .reuploadLastFile: "Reupload Last File"
+        case .serverFetch: "Server Fetch"
+        case .userInitiatedServerFetch: "User initiated server fetch"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.ProductFeedUpload {
+    public enum InputMethod: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case googleSheetsFetch
+        case manualUpload
+        case reuploadLastFile
+        case serverFetch
+        case userInitiatedServerFetch
+        case other(String)
     }
 }

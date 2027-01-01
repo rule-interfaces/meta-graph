@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,159 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Event {
+extension MetaGraphContracts5.Page.Post {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Comments: Comments.Interface, Sendable {
         public protocol Interface {
-            func get(eventId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(pagePostId: String, _ query: MetaGraphContracts5.Page.Post.Comments.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func create(pagePostId: String, _ request: MetaGraphContracts5.Page.Post.Comments.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.Comment
         }
     }
 }
 
-extension MetaGraphContracts5.Event.Comments: HTTP.Interface {}
+extension MetaGraphContracts5.Page.Post.Comments: HTTP.Interface {}
 
-extension MetaGraphContracts5.Event.Comments.Get: HTTP.Operation {
+extension MetaGraphContracts5.Page.Post.Comments.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.eventId
+        \.pagePostId
         "comments"
+        HTTP.Query.form(MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Comments.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.pagePostId
+        "comments"
+        HTTP.Body.form(MetaGraphContracts5.Page.Post.Comments.Request.Create.self)
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Comments {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Page.Post.Comments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var filter: MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.Filter?
+        public var liveFilter: MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.LiveFilter?
+        public var order: MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.Order?
+        public var since: String?
+
+        public init(
+            filter: MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.Filter? = nil,
+            liveFilter: MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.LiveFilter? = nil,
+            order: MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.Order? = nil,
+            since: String? = nil
+        ) {
+            self.filter = filter
+            self.liveFilter = liveFilter
+            self.order = order
+            self.since = since
+        }
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Comments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Create: Hashable, Sendable, Form.Coded {
+        public var attachmentId: String?
+        public var attachmentShareUrl: String?
+        public var attachmentUrl: String?
+        public var comment: String?
+        public var commentPrivacyValue: MetaGraphContracts5.Page.Post.Comments.Request.Create.CommentPrivacyValue?
+        public var feedbackSource: String?
+        public var message: String?
+        public var nectarModule: String?
+        public var parentCommentId: Meta.Graph.Encoded<JSON>?
+        public var postId: String?
+        public var tracking: String?
+
+        public init(
+            attachmentId: String? = nil,
+            attachmentShareUrl: String? = nil,
+            attachmentUrl: String? = nil,
+            comment: String? = nil,
+            commentPrivacyValue: MetaGraphContracts5.Page.Post.Comments.Request.Create.CommentPrivacyValue? = nil,
+            feedbackSource: String? = nil,
+            message: String? = nil,
+            nectarModule: String? = nil,
+            parentCommentId: Meta.Graph.Encoded<JSON>? = nil,
+            postId: String? = nil,
+            tracking: String? = nil
+        ) {
+            self.attachmentId = attachmentId
+            self.attachmentShareUrl = attachmentShareUrl
+            self.attachmentUrl = attachmentUrl
+            self.comment = comment
+            self.commentPrivacyValue = commentPrivacyValue
+            self.feedbackSource = feedbackSource
+            self.message = message
+            self.nectarModule = nectarModule
+            self.parentCommentId = parentCommentId
+            self.postId = postId
+            self.tracking = tracking
+        }
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.Filter {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.LiveFilter {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts5.Page.Post.Comments.Request.GetQuery.Order {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts5.Page.Post.Comments.Request.GetQuery {
+    public enum Filter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case stream
+        case toplevel
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Comments.Request.GetQuery {
+    public enum LiveFilter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case filterLowQuality = "filter_low_quality"
+        case noFilter = "no_filter"
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Comments.Request.GetQuery {
+    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case chronological
+        case reverseChronological = "reverse_chronological"
+    }
+}
+
+extension MetaGraphContracts5.Page.Post.Comments.Request.Create.CommentPrivacyValue {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts5.Page.Post.Comments.Request.Create {
+    public enum CommentPrivacyValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case declinedByAdminAssistant = "DECLINED_BY_ADMIN_ASSISTANT"
+        case defaultPrivacy = "DEFAULT_PRIVACY"
+        case friendsAndPostOwner = "FRIENDS_AND_POST_OWNER"
+        case friendsOnly = "FRIENDS_ONLY"
+        case graphqlMultipleValueHackDoNotUse = "GRAPHQL_MULTIPLE_VALUE_HACK_DO_NOT_USE"
+        case ownerOrCommenter = "OWNER_OR_COMMENTER"
+        case pendingApproval = "PENDING_APPROVAL"
+        case privateConversationParticipantsOnly = "PRIVATE_CONVERSATION_PARTICIPANTS_ONLY"
+        case removedByAdminAssistant = "REMOVED_BY_ADMIN_ASSISTANT"
+        case sideConversation = "SIDE_CONVERSATION"
+        case sideConversationAndPostOwner = "SIDE_CONVERSATION_AND_POST_OWNER"
+        case spotlightTab = "SPOTLIGHT_TAB"
     }
 }

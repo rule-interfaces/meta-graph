@@ -21,18 +21,88 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Lead {
+extension MetaGraphContracts7 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Gen: Gen.Interface, Sendable {
+    public struct Flight: Flight.Interface, Sendable {
         public protocol Interface {
-            var dataDraft: MetaGraphContracts7.Lead.Gen.DataDraft { get }
-            var directCrmIntegrationConfig: MetaGraphContracts7.Lead.Gen.DirectCrmIntegrationConfig { get }
+            var channelsToIntegrityStatus: MetaGraphContracts7.Flight.ChannelsToIntegrityStatus { get }
+            var overrideDetails: MetaGraphContracts7.Flight.OverrideDetails { get }
+            var videosMetadata: MetaGraphContracts7.Flight.VideosMetadata { get }
+            func get(flightId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Flight
+            func update(flightId: String, _ request: MetaGraphContracts7.Flight.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.Flight
         }
     }
 }
 
-extension MetaGraphContracts7.Lead.Gen: HTTP.Interface {}
+extension MetaGraphContracts7.Flight: HTTP.Interface {}
+
+extension MetaGraphContracts7.Flight.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.flightId
+    }
+}
+
+extension MetaGraphContracts7.Flight.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.flightId
+        HTTP.Body.form(MetaGraphContracts7.Flight.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts7.Flight {
+    public enum Request {}
+}
+
+extension MetaGraphContracts7.Flight.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var currency: String?
+        public var description: String?
+        public var destinationAirport: String?
+        public var destinationCity: String?
+        public var images: Meta.Graph.Encoded<[JSON]>?
+        public var originAirport: String?
+        public var originCity: String?
+        public var price: Int64?
+        public var url: String?
+
+        public init(
+            currency: String? = nil,
+            description: String? = nil,
+            destinationAirport: String? = nil,
+            destinationCity: String? = nil,
+            images: Meta.Graph.Encoded<[JSON]>? = nil,
+            originAirport: String? = nil,
+            originCity: String? = nil,
+            price: Int64? = nil,
+            url: String? = nil
+        ) {
+            self.currency = currency
+            self.description = description
+            self.destinationAirport = destinationAirport
+            self.destinationCity = destinationCity
+            self.images = images
+            self.originAirport = originAirport
+            self.originCity = originCity
+            self.price = price
+            self.url = url
+        }
+    }
+}

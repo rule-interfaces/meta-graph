@@ -21,50 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog {
+extension MetaGraphContracts8.Live.Video {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductSetsBatch: ProductSetsBatch.Interface, Sendable {
+    public struct Error: MetaGraphContracts8.Live.Video.Error.Interface, Sendable {
         public protocol Interface {
-            func get(productCatalogId: String, _ query: MetaGraphContracts8.ProductCatalog.ProductSetsBatch.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(liveVideoErrorId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.LiveVideoError
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.ProductSetsBatch: HTTP.Interface {}
+extension MetaGraphContracts8.Live.Video.Error: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.ProductSetsBatch.Get: HTTP.Operation {
+extension MetaGraphContracts8.Live.Video.Error.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productCatalogId
-        "product_sets_batch"
-        HTTP.Query.form(MetaGraphContracts8.ProductCatalog.ProductSetsBatch.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductCatalog.ProductSetsBatch {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductCatalog.ProductSetsBatch.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var handle: String
-
-        public init(handle: String) {
-            self.handle = handle
-        }
+        \.liveVideoErrorId
     }
 }

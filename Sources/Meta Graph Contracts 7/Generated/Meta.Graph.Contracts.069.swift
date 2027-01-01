@@ -26,28 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set {
+extension MetaGraphContracts7.Ig.User {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Upload: Upload.Interface, Sendable {
+    public struct Agencies: Agencies.Interface, Sendable {
         public protocol Interface {
-            var progress: MetaGraphContracts7.Offline.Conversion.Data.Set.Upload.Progress { get }
-            var pullSessions: MetaGraphContracts7.Offline.Conversion.Data.Set.Upload.PullSessions { get }
-            func get(offlineConversionDataSetUploadId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.OfflineConversionDataSetUpload
+            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Upload: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.User.Agencies: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Upload.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.User.Agencies.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineConversionDataSetUploadId
+        \.igUserId
+        "agencies"
     }
 }

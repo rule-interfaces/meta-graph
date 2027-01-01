@@ -21,42 +21,45 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ProfilePictureSourceForm: Hashable, Sendable, Form.Coded {
-        public var bottom: Int64?
-        public var cacheKey: String?
-        public var height: Int64?
-        public var isSilhouette: Bool?
-        public var left: Int64?
-        public var right: Int64?
-        public var top: Int64?
-        public var url: String?
-        public var width: Int64?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAssetFeedSpecCarouselChildAttachment: Hashable, Sendable, JSON.Coded {
+        public var bodyLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var callToActionTypeLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var captionLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var descriptionLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var imageLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var linkUrlLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var phoneDataIdsLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var staticCard: Bool?
+        public var titleLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
+        public var videoLabel: Meta.Graph.AdAssetFeedSpecAssetLabel?
 
         public init(
-            bottom: Int64? = nil,
-            cacheKey: String? = nil,
-            height: Int64? = nil,
-            isSilhouette: Bool? = nil,
-            left: Int64? = nil,
-            right: Int64? = nil,
-            top: Int64? = nil,
-            url: String? = nil,
-            width: Int64? = nil
+            bodyLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            callToActionTypeLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            captionLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            descriptionLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            imageLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            linkUrlLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            phoneDataIdsLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            staticCard: Bool? = nil,
+            titleLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil,
+            videoLabel: Meta.Graph.AdAssetFeedSpecAssetLabel? = nil
         ) {
-            self.bottom = bottom
-            self.cacheKey = cacheKey
-            self.height = height
-            self.isSilhouette = isSilhouette
-            self.left = left
-            self.right = right
-            self.top = top
-            self.url = url
-            self.width = width
+            self.bodyLabel = bodyLabel
+            self.callToActionTypeLabel = callToActionTypeLabel
+            self.captionLabel = captionLabel
+            self.descriptionLabel = descriptionLabel
+            self.imageLabel = imageLabel
+            self.linkUrlLabel = linkUrlLabel
+            self.phoneDataIdsLabel = phoneDataIdsLabel
+            self.staticCard = staticCard
+            self.titleLabel = titleLabel
+            self.videoLabel = videoLabel
         }
     }
 }

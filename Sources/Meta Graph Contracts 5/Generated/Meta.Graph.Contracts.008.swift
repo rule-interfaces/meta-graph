@@ -21,17 +21,61 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts5.BenchmarkAvailability {
+extension MetaGraphContracts5.Adgroup.FacebookFeedback {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Insights: Insights.Interface, Sendable {
+    public struct Comments: Comments.Interface, Sendable {
         public protocol Interface {
-            var benchmarkAvailability: MetaGraphContracts5.BenchmarkAvailability.Insights.BenchmarkAvailability { get }
+            func get(adgroupFacebookFeedbackId: String, _ query: MetaGraphContracts5.Adgroup.FacebookFeedback.Comments.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.BenchmarkAvailability.Insights: HTTP.Interface {}
+extension MetaGraphContracts5.Adgroup.FacebookFeedback.Comments: HTTP.Interface {}
+
+extension MetaGraphContracts5.Adgroup.FacebookFeedback.Comments.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.adgroupFacebookFeedbackId
+        "comments"
+        HTTP.Query.form(MetaGraphContracts5.Adgroup.FacebookFeedback.Comments.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Adgroup.FacebookFeedback.Comments {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Adgroup.FacebookFeedback.Comments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var order: MetaGraphContracts5.Adgroup.FacebookFeedback.Comments.Request.GetQuery.Order?
+
+        public init(order: MetaGraphContracts5.Adgroup.FacebookFeedback.Comments.Request.GetQuery.Order? = nil) {
+            self.order = order
+        }
+    }
+}
+
+extension MetaGraphContracts5.Adgroup.FacebookFeedback.Comments.Request.GetQuery.Order {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts5.Adgroup.FacebookFeedback.Comments.Request.GetQuery {
+    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case chronological
+        case reverseChronological = "reverse_chronological"
+    }
+}

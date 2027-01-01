@@ -24,32 +24,23 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAdsPhoneData: Hashable, Sendable, JSON.Coded {
-        public var callAdsPhoneDataUseCase: String?
-        public var callbackVariant: String?
-        public var destinationWebsiteUrl: String?
+    public struct EventSourceGroup: Hashable, Sendable, JSON.Coded {
+        public var business: Meta.Graph.Business?
+        public var eventSources: [Meta.Graph.ExternalEventSource]?
         public var id: String?
-        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
-        public var phoneNumber: String?
+        public var name: String?
+        public var ownerBusiness: Meta.Graph.Business?
 
-        public init(
-            callAdsPhoneDataUseCase: String? = nil,
-            callbackVariant: String? = nil,
-            destinationWebsiteUrl: String? = nil,
-            id: String? = nil,
-            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
-            phoneNumber: String? = nil
-        ) {
-            self.callAdsPhoneDataUseCase = callAdsPhoneDataUseCase
-            self.callbackVariant = callbackVariant
-            self.destinationWebsiteUrl = destinationWebsiteUrl
+        @inline(never)
+        public init(business: Meta.Graph.Business? = nil, eventSources: [Meta.Graph.ExternalEventSource]? = nil, id: String? = nil, name: String? = nil, ownerBusiness: Meta.Graph.Business? = nil) {
+            self.business = business
+            self.eventSources = eventSources
             self.id = id
-            self.page = page
-            self.phoneNumber = phoneNumber
+            self.name = name
+            self.ownerBusiness = ownerBusiness
         }
     }
 }

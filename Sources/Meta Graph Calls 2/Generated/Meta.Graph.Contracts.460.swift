@@ -21,25 +21,26 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_9
 
-extension Meta.Graph.Path.ProductFeed.Upload.Error {
-    public struct ProductFeedUploadErrorSample: Sendable {
+extension Meta.Graph.Path.ProductFeed.Upload.Error.ProductFeedUploadErrorSamples {
+    public struct Samples: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productFeedUploadErrorSampleId: String
+        package let productFeedUploadErrorSamplesId: String
     }
 }
 
-extension Meta.Graph.Path.ProductFeed.Upload.Error {
-    public func productFeedUploadErrorSample(_ productFeedUploadErrorSampleId: String) -> Meta.Graph.Path.ProductFeed.Upload.Error.ProductFeedUploadErrorSample {
-        .init(contract: contract, productFeedUploadErrorSampleId: productFeedUploadErrorSampleId)
-    }
+extension Meta.Graph.Path.ProductFeed.Upload.Error.ProductFeedUploadErrorSamples {
+    public var samples: Meta.Graph.Path.ProductFeed.Upload.Error.ProductFeedUploadErrorSamples.Samples { .init(contract: contract, productFeedUploadErrorSamplesId: productFeedUploadErrorSamplesId) }
 }
 
-extension Meta.Graph.Path.ProductFeed.Upload.Error.ProductFeedUploadErrorSample {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedUploadErrorSample {
-        try await self.contract.productFeed.upload.error.sample.get(productFeedUploadErrorSampleId: self.productFeedUploadErrorSampleId)
+extension Meta.Graph.Path.ProductFeed.Upload.Error.ProductFeedUploadErrorSamples.Samples {
+    public func get(after: String? = nil, before: String? = nil, fields: String? = nil, limit: Int64? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.productFeed.upload.error.samples.samples.get(
+            productFeedUploadErrorSamplesId: self.productFeedUploadErrorSamplesId,
+            MetaGraphContracts9.ProductFeed.Upload.Error.Samples.Samples.Request.GetQuery(after: after, before: before, fields: fields, limit: limit)
+        )
     }
 }

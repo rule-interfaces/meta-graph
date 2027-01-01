@@ -29,24 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductItem {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VideosMetadata: VideosMetadata.Interface, Sendable {
+    public struct CollaborativeAdsLsbImageBank: CollaborativeAdsLsbImageBank.Interface, Sendable {
         public protocol Interface {
-            var videosMetadata: MetaGraphContracts9.ProductItem.VideosMetadata.VideosMetadata { get }
-            func get(productItemId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(productCatalogId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductItem.VideosMetadata: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.CollaborativeAdsLsbImageBank: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductItem.VideosMetadata.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.CollaborativeAdsLsbImageBank.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productItemId
-        "videos_metadata"
+        \.productCatalogId
+        "collaborative_ads_lsb_image_bank"
     }
 }

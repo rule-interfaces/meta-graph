@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -61,12 +62,12 @@ extension MetaGraphContracts1.Ad.Account.Targetingvalidation {
 extension MetaGraphContracts1.Ad.Account.Targetingvalidation.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var idList: [Int64]?
+        public var idList: JSON.Text<[Int64]>?
         public var isExclusion: Bool?
-        public var nameList: [String]?
-        public var targetingList: [[String: String]]?
+        public var nameList: JSON.Text<[String]>?
+        public var targetingList: JSON.Text<[JSON]>?
 
-        public init(idList: [Int64]? = nil, isExclusion: Bool? = nil, nameList: [String]? = nil, targetingList: [[String: String]]? = nil) {
+        public init(idList: JSON.Text<[Int64]>? = nil, isExclusion: Bool? = nil, nameList: JSON.Text<[String]>? = nil, targetingList: JSON.Text<[JSON]>? = nil) {
             self.idList = idList
             self.isExclusion = isExclusion
             self.nameList = nameList

@@ -21,16 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdAssetFeedSpecEventsForm: Hashable, Sendable, Form.Coded {
-        public var id: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct LiveVideoRecommendedEncoderSettings: Hashable, Sendable, JSON.Coded {
+        public var audioCodecSettings: JSON?
+        public var streamingProtocol: String?
+        public var videoCodecSettings: JSON?
 
-        public init(id: String? = nil) {
-            self.id = id
+        public init(audioCodecSettings: JSON? = nil, streamingProtocol: String? = nil, videoCodecSettings: JSON? = nil) {
+            self.audioCodecSettings = audioCodecSettings
+            self.streamingProtocol = streamingProtocol
+            self.videoCodecSettings = videoCodecSettings
         }
     }
 }

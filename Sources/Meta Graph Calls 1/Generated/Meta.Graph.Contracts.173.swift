@@ -23,7 +23,8 @@
 
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ad.AdAccount {
@@ -47,7 +48,7 @@ extension Meta.Graph.Path.Ad.AdAccount.ValueRuleSet {
 
     public func create(
         name: String,
-        rules: [[String: String]],
+        rules: Meta.Graph.Encoded<[JSON]>,
         entryPoint: MetaGraphContracts1.Ad.Account.ValueRuleSet.Request.Create.EntryPoint? = nil,
         origin: MetaGraphContracts1.Ad.Account.ValueRuleSet.Request.Create.Origin? = nil,
         productType: MetaGraphContracts1.Ad.Account.ValueRuleSet.Request.Create.ProductType? = nil

@@ -26,13 +26,15 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdCreativePortraitCustomizations: Hashable, Sendable, JSON.Coded {
-        public var carouselDeliveryMode: String?
-        public var specifications: [JSON]?
+    public struct AdCreativeDestinationSpec: Hashable, Sendable, JSON.Coded {
+        public var destinationType: String?
+        public var nativeCommerceExperience: JSON?
+        public var website: JSON?
 
-        public init(carouselDeliveryMode: String? = nil, specifications: [JSON]? = nil) {
-            self.carouselDeliveryMode = carouselDeliveryMode
-            self.specifications = specifications
+        public init(destinationType: String? = nil, nativeCommerceExperience: JSON? = nil, website: JSON? = nil) {
+            self.destinationType = destinationType
+            self.nativeCommerceExperience = nativeCommerceExperience
+            self.website = website
         }
     }
 }

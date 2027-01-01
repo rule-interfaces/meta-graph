@@ -22,23 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Cpas {
-    public struct CpasBusinessSetupConfig: Sendable {
+    public struct CpasAdvertiserPartnershipRecommendation: Sendable {
         package let contract: MetaGraphContracts.API
-        package let cpasBusinessSetupConfigId: String
+        package let cpasAdvertiserPartnershipRecommendationId: String
     }
 }
 
 extension Meta.Graph.Path.Cpas {
-    public func cpasBusinessSetupConfig(_ cpasBusinessSetupConfigId: String) -> Meta.Graph.Path.Cpas.CpasBusinessSetupConfig {
-        .init(contract: contract, cpasBusinessSetupConfigId: cpasBusinessSetupConfigId)
+    public func cpasAdvertiserPartnershipRecommendation(_ cpasAdvertiserPartnershipRecommendationId: String) -> Meta.Graph.Path.Cpas.CpasAdvertiserPartnershipRecommendation {
+        .init(contract: contract, cpasAdvertiserPartnershipRecommendationId: cpasAdvertiserPartnershipRecommendationId)
     }
 }
 
-extension Meta.Graph.Path.Cpas.CpasBusinessSetupConfig {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CPASBusinessSetupConfig {
-        try await self.contract.cpas.businessSetupConfig.get(cpasBusinessSetupConfigId: self.cpasBusinessSetupConfigId)
+extension Meta.Graph.Path.Cpas.CpasAdvertiserPartnershipRecommendation {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CPASAdvertiserPartnershipRecommendation {
+        try await self.contract.cpas.advertiserPartnershipRecommendation.get(cpasAdvertiserPartnershipRecommendationId: self.cpasAdvertiserPartnershipRecommendationId)
     }
 }

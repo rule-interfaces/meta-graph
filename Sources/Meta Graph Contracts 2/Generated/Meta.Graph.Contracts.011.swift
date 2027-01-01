@@ -32,39 +32,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Account.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AdAccounts: AdAccounts.Interface, Sendable {
+    public struct Sets: Sets.Interface, Sendable {
         public protocol Interface {
-            func delete(businessId: String, _ query: MetaGraphContracts2.Business.AdAccounts.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func adsets(adAccountAdSetsId: String, _ request: MetaGraphContracts2.Ad.Account.Ad.Sets.Request.Adsets) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.AdAccounts: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Account.Ad.Sets: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.AdAccounts.Delete: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Account.Ad.Sets.Adsets: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
+        .post
         "v27.0"
-        \.businessId
-        "ad_accounts"
-        HTTP.Query.form(MetaGraphContracts2.Business.AdAccounts.Request.DeleteQuery.self)
+        \.adAccountAdSetsId
+        "adsets"
+        HTTP.Body.form(MetaGraphContracts2.Ad.Account.Ad.Sets.Request.Adsets.self)
     }
 }
 
-extension MetaGraphContracts2.Business.AdAccounts {
+extension MetaGraphContracts2.Ad.Account.Ad.Sets {
     public enum Request {}
 }
 
-extension MetaGraphContracts2.Business.AdAccounts.Request {
+extension MetaGraphContracts2.Ad.Account.Ad.Sets.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var adaccountId: String
+    public struct Adsets: Hashable, Sendable, Form.Coded {
+        public var fields: String?
 
-        public init(adaccountId: String) {
-            self.adaccountId = adaccountId
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }

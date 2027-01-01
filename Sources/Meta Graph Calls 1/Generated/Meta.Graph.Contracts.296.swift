@@ -22,7 +22,7 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Ads.AdsPixel {
     public struct OfflineEventUploads: Sendable {
@@ -38,14 +38,14 @@ extension Meta.Graph.Path.Ads.AdsPixel {
 extension Meta.Graph.Path.Ads.AdsPixel.OfflineEventUploads {
     public func get(
         endTime: String? = nil,
-        order: MetaGraphContracts4.Ads.Pixel.OfflineEventUploads.Request.GetQuery.Order? = nil,
-        sortBy: MetaGraphContracts4.Ads.Pixel.OfflineEventUploads.Request.GetQuery.SortBy? = nil,
+        order: MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.Request.GetQuery.Order? = nil,
+        sortBy: MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.Request.GetQuery.SortBy? = nil,
         startTime: String? = nil,
         uploadTag: String? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ads.pixel.offlineEventUploads.get(
             adsPixelId: self.adsPixelId,
-            MetaGraphContracts4.Ads.Pixel.OfflineEventUploads.Request.GetQuery(endTime: endTime, order: order, sortBy: sortBy, startTime: startTime, uploadTag: uploadTag)
+            MetaGraphContracts5.Ads.Pixel.OfflineEventUploads.Request.GetQuery(endTime: endTime, order: order, sortBy: sortBy, startTime: startTime, uploadTag: uploadTag)
         )
     }
 }

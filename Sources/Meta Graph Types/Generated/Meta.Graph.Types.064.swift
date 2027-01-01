@@ -24,62 +24,62 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadGenDataDraft: Hashable, Sendable, JSON.Coded {
-        public var blockDisplayForNonTargetedViewer: Bool?
-        public var createdTime: String?
-        public var disqualifiedEndComponent: JSON?
-        public var followUpActionUrl: String?
+    public struct CatalogSmartPixelSettings: Hashable, Sendable, JSON.Coded {
+        public var allowedDomains: [String]?
+        public var availablePropertyFilters: [String]?
+        public var catalog: Meta.Graph.ProductCatalog?
+        public var cbbCustomOverrideFilters: [JSON]?
+        public var cbbDefaultFilter: [[String: [String]]]?
+        public var defaults: [[String: String]]?
+        public var filters: [[String: [String]]]?
         public var id: String?
-        public var isOptimizedForQuality: Bool?
-        public var legalContent: JSON?
-        public var locale: String?
-        public var name: String?
-        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
-        public var questionPageCustomHeadline: String?
-        public var questions: [Meta.Graph.LeadGenDraftQuestion]?
-        public var shouldEnforceWorkEmail: Bool?
-        public var status: String?
-        public var thankYouPage: JSON?
-        public var trackingParameters: [[String: String]]?
+        public var isCbbEnabled: Bool?
+        public var isCreateEnabled: Bool?
+        public var isDeleteEnabled: Bool?
+        public var isUpdateEnabled: Bool?
+        public var microdataFormatPrecedence: [String]?
+        public var pixel: Meta.Graph.AdsPixel?
+        public var propertyFilter: [String]?
+        public var trustedDomains: [String]?
 
+        @inline(never)
         public init(
-            blockDisplayForNonTargetedViewer: Bool? = nil,
-            createdTime: String? = nil,
-            disqualifiedEndComponent: JSON? = nil,
-            followUpActionUrl: String? = nil,
+            allowedDomains: [String]? = nil,
+            availablePropertyFilters: [String]? = nil,
+            catalog: Meta.Graph.ProductCatalog? = nil,
+            cbbCustomOverrideFilters: [JSON]? = nil,
+            cbbDefaultFilter: [[String: [String]]]? = nil,
+            defaults: [[String: String]]? = nil,
+            filters: [[String: [String]]]? = nil,
             id: String? = nil,
-            isOptimizedForQuality: Bool? = nil,
-            legalContent: JSON? = nil,
-            locale: String? = nil,
-            name: String? = nil,
-            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
-            questionPageCustomHeadline: String? = nil,
-            questions: [Meta.Graph.LeadGenDraftQuestion]? = nil,
-            shouldEnforceWorkEmail: Bool? = nil,
-            status: String? = nil,
-            thankYouPage: JSON? = nil,
-            trackingParameters: [[String: String]]? = nil
+            isCbbEnabled: Bool? = nil,
+            isCreateEnabled: Bool? = nil,
+            isDeleteEnabled: Bool? = nil,
+            isUpdateEnabled: Bool? = nil,
+            microdataFormatPrecedence: [String]? = nil,
+            pixel: Meta.Graph.AdsPixel? = nil,
+            propertyFilter: [String]? = nil,
+            trustedDomains: [String]? = nil
         ) {
-            self.blockDisplayForNonTargetedViewer = blockDisplayForNonTargetedViewer
-            self.createdTime = createdTime
-            self.disqualifiedEndComponent = disqualifiedEndComponent
-            self.followUpActionUrl = followUpActionUrl
+            self.allowedDomains = allowedDomains
+            self.availablePropertyFilters = availablePropertyFilters
+            self.catalog = catalog
+            self.cbbCustomOverrideFilters = cbbCustomOverrideFilters
+            self.cbbDefaultFilter = cbbDefaultFilter
+            self.defaults = defaults
+            self.filters = filters
             self.id = id
-            self.isOptimizedForQuality = isOptimizedForQuality
-            self.legalContent = legalContent
-            self.locale = locale
-            self.name = name
-            self.page = page
-            self.questionPageCustomHeadline = questionPageCustomHeadline
-            self.questions = questions
-            self.shouldEnforceWorkEmail = shouldEnforceWorkEmail
-            self.status = status
-            self.thankYouPage = thankYouPage
-            self.trackingParameters = trackingParameters
+            self.isCbbEnabled = isCbbEnabled
+            self.isCreateEnabled = isCreateEnabled
+            self.isDeleteEnabled = isDeleteEnabled
+            self.isUpdateEnabled = isUpdateEnabled
+            self.microdataFormatPrecedence = microdataFormatPrecedence
+            self.pixel = pixel
+            self.propertyFilter = propertyFilter
+            self.trustedDomains = trustedDomains
         }
     }
 }

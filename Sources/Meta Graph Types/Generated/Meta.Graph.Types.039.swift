@@ -24,41 +24,43 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BusinessRequest: Hashable, Sendable, JSON.Coded {
-        public var accessor: Meta.Graph.Business?
-        public var creationTime: String?
+    public struct AudioIsrc: Hashable, Sendable, JSON.Coded {
+        public var allKgFeaturedArtists: String?
+        public var allKgMainArtists: String?
+        public var artistProfilePictureUrl: String?
+        public var canonicalAudioAsset: Meta.Graph.AudioAsset?
         public var id: String?
-        public var objectId: String?
-        public var objectType: String?
-        public var permittedTasks: [String]?
-        public var requestStatus: String?
-        public var requestType: String?
-        public var requestor: String?
+        public var isrc: String?
+        public var publishingRightsData: JSON?
+        public var topSearchableArtistId: String?
+        public var topSearchableArtistName: String?
+        public var topSearchableArtistProfilePicUrl: String?
 
         public init(
-            accessor: Meta.Graph.Business? = nil,
-            creationTime: String? = nil,
+            allKgFeaturedArtists: String? = nil,
+            allKgMainArtists: String? = nil,
+            artistProfilePictureUrl: String? = nil,
+            canonicalAudioAsset: Meta.Graph.AudioAsset? = nil,
             id: String? = nil,
-            objectId: String? = nil,
-            objectType: String? = nil,
-            permittedTasks: [String]? = nil,
-            requestStatus: String? = nil,
-            requestType: String? = nil,
-            requestor: String? = nil
+            isrc: String? = nil,
+            publishingRightsData: JSON? = nil,
+            topSearchableArtistId: String? = nil,
+            topSearchableArtistName: String? = nil,
+            topSearchableArtistProfilePicUrl: String? = nil
         ) {
-            self.accessor = accessor
-            self.creationTime = creationTime
+            self.allKgFeaturedArtists = allKgFeaturedArtists
+            self.allKgMainArtists = allKgMainArtists
+            self.artistProfilePictureUrl = artistProfilePictureUrl
+            self.canonicalAudioAsset = canonicalAudioAsset
             self.id = id
-            self.objectId = objectId
-            self.objectType = objectType
-            self.permittedTasks = permittedTasks
-            self.requestStatus = requestStatus
-            self.requestType = requestType
-            self.requestor = requestor
+            self.isrc = isrc
+            self.publishingRightsData = publishingRightsData
+            self.topSearchableArtistId = topSearchableArtistId
+            self.topSearchableArtistName = topSearchableArtistName
+            self.topSearchableArtistProfilePicUrl = topSearchableArtistProfilePicUrl
         }
     }
 }

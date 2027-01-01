@@ -22,24 +22,24 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_5
+import Meta_Graph_Contracts_6
 public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path.Catalog {
-    public struct CatalogContentVersionConfig: Sendable {
+extension Meta.Graph.Path.Catalog.Website {
+    public struct CatalogWebsiteSettings: Sendable {
         package let contract: MetaGraphContracts.API
-        package let catalogContentVersionConfigId: String
+        package let catalogWebsiteSettingsId: String
     }
 }
 
-extension Meta.Graph.Path.Catalog {
-    public func catalogContentVersionConfig(_ catalogContentVersionConfigId: String) -> Meta.Graph.Path.Catalog.CatalogContentVersionConfig {
-        .init(contract: contract, catalogContentVersionConfigId: catalogContentVersionConfigId)
+extension Meta.Graph.Path.Catalog.Website {
+    public func catalogWebsiteSettings(_ catalogWebsiteSettingsId: String) -> Meta.Graph.Path.Catalog.Website.CatalogWebsiteSettings {
+        .init(contract: contract, catalogWebsiteSettingsId: catalogWebsiteSettingsId)
     }
 }
 
-extension Meta.Graph.Path.Catalog.CatalogContentVersionConfig {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogContentVersionConfig {
-        try await self.contract.catalog.contentVersionConfig.get(catalogContentVersionConfigId: self.catalogContentVersionConfigId)
+extension Meta.Graph.Path.Catalog.Website.CatalogWebsiteSettings {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.CatalogWebsiteSettings {
+        try await self.contract.catalog.website.settings.get(catalogWebsiteSettingsId: self.catalogWebsiteSettingsId)
     }
 }

@@ -22,27 +22,32 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
+import Meta_Graph_Contracts_9
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogProductSets: Sendable {
+    public struct ProductCatalogProductGroups: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogProductSetsId: String
+        package let productCatalogProductGroupsId: String
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogProductSets(_ productCatalogProductSetsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogProductSets {
-        .init(contract: contract, productCatalogProductSetsId: productCatalogProductSetsId)
+    public func productCatalogProductGroups(_ productCatalogProductGroupsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogProductGroups {
+        .init(contract: contract, productCatalogProductGroupsId: productCatalogProductGroupsId)
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogProductSets {
-    public func productSets(fields: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProductSetsPost {
-        try await self.contract.productCatalog.productSets.productSets(
-            productCatalogProductSetsId: self.productCatalogProductSetsId,
-            MetaGraphContracts8.ProductCatalog.ProductSets.Request.ProductSets(fields: fields)
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogProductGroups {
+    public func productGroups(
+        fields: String? = nil,
+        retailerId: String? = nil,
+        retailerIdMode: String? = nil,
+        variants: String? = nil
+    ) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProductGroupsPost {
+        try await self.contract.productCatalog.productGroups.productGroups(
+            productCatalogProductGroupsId: self.productCatalogProductGroupsId,
+            MetaGraphContracts9.ProductCatalog.ProductGroups.Request.ProductGroups(fields: fields, retailerId: retailerId, retailerIdMode: retailerIdMode, variants: variants)
         )
     }
 }

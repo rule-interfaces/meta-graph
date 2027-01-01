@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 public import Meta_Graph_Calls_2
-public import Meta_Graph_Contracts_8
+public import Meta_Graph_Contracts_9
 
 extension Meta.Graph.Path.ProductFeed.ProductFeedAppsAndSoftware {
     public struct AppsAndSoftware: Sendable {
@@ -41,13 +41,13 @@ extension Meta.Graph.Path.ProductFeed.ProductFeedAppsAndSoftware.AppsAndSoftware
     public func get(
         after: String? = nil,
         before: String? = nil,
-        displayFormat: MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.DisplayFormat? = nil,
+        displayFormat: MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery.DisplayFormat? = nil,
         limit: Int64? = nil,
         summary: Bool? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.productFeed.appsAndSoftware.appsAndSoftware.get(
             productFeedAppsAndSoftwareId: self.productFeedAppsAndSoftwareId,
-            MetaGraphContracts8.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery(after: after, before: before, displayFormat: displayFormat, limit: limit, summary: summary)
+            MetaGraphContracts9.ProductFeed.AppsAndSoftware.AppsAndSoftware.Request.GetQuery(after: after, before: before, displayFormat: displayFormat, limit: limit, summary: summary)
         )
     }
 }

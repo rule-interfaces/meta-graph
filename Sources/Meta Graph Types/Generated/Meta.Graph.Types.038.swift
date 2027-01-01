@@ -24,23 +24,59 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BusinessProject: Hashable, Sendable, JSON.Coded {
-        public var business: Meta.Graph.Business?
-        public var createdTime: String?
-        public var creator: JSON?
+    public struct AudioCopyright: Hashable, Sendable, JSON.Coded {
+        public var audioAsset: Meta.Graph.AudioAsset?
+        public var creationTime: String?
+        public var displayedMatchesCount: Int64?
         public var id: String?
-        public var name: String?
+        public var inConflict: Bool?
+        public var isrc: String?
+        public var matchRule: Meta.Graph.VideoCopyrightRule?
+        public var ownershipCountries: [String]?
+        public var ownershipDetails: [[String: JSON]]?
+        public var referenceFileStatus: String?
+        public var ridgeMonitoringStatus: String?
+        public var tags: [String]?
+        public var updateTime: String?
+        public var whitelistedFbUsers: [JSON]?
+        public var whitelistedIgUsers: [String]?
 
-        public init(business: Meta.Graph.Business? = nil, createdTime: String? = nil, creator: JSON? = nil, id: String? = nil, name: String? = nil) {
-            self.business = business
-            self.createdTime = createdTime
-            self.creator = creator
+        @inline(never)
+        public init(
+            audioAsset: Meta.Graph.AudioAsset? = nil,
+            creationTime: String? = nil,
+            displayedMatchesCount: Int64? = nil,
+            id: String? = nil,
+            inConflict: Bool? = nil,
+            isrc: String? = nil,
+            matchRule: Meta.Graph.VideoCopyrightRule? = nil,
+            ownershipCountries: [String]? = nil,
+            ownershipDetails: [[String: JSON]]? = nil,
+            referenceFileStatus: String? = nil,
+            ridgeMonitoringStatus: String? = nil,
+            tags: [String]? = nil,
+            updateTime: String? = nil,
+            whitelistedFbUsers: [JSON]? = nil,
+            whitelistedIgUsers: [String]? = nil
+        ) {
+            self.audioAsset = audioAsset
+            self.creationTime = creationTime
+            self.displayedMatchesCount = displayedMatchesCount
             self.id = id
-            self.name = name
+            self.inConflict = inConflict
+            self.isrc = isrc
+            self.matchRule = matchRule
+            self.ownershipCountries = ownershipCountries
+            self.ownershipDetails = ownershipDetails
+            self.referenceFileStatus = referenceFileStatus
+            self.ridgeMonitoringStatus = ridgeMonitoringStatus
+            self.tags = tags
+            self.updateTime = updateTime
+            self.whitelistedFbUsers = whitelistedFbUsers
+            self.whitelistedIgUsers = whitelistedIgUsers
         }
     }
 }

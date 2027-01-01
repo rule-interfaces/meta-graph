@@ -21,63 +21,33 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Campaign {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct EventSourceGroups: EventSourceGroups.Interface, Sendable {
+    public struct Group: Group.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
-            func create(businessId: String, _ request: MetaGraphContracts2.Business.EventSourceGroups.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.EventSourceGroup
+            var adsets: MetaGraphContracts2.Ad.Campaign.Group.Adsets { get }
+            var budgetSchedules: MetaGraphContracts2.Ad.Campaign.Group.BudgetSchedules { get }
+            func delete(adCampaignGroupId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdCampaignGroupDelete
         }
     }
 }
 
-extension MetaGraphContracts2.Business.EventSourceGroups: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Campaign.Group: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.EventSourceGroups.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Campaign.Group.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
+        .delete
         "v27.0"
-        \.businessId
-        "event_source_groups"
-    }
-}
-
-extension MetaGraphContracts2.Business.EventSourceGroups.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.businessId
-        "event_source_groups"
-        HTTP.Body.form(MetaGraphContracts2.Business.EventSourceGroups.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts2.Business.EventSourceGroups {
-    public enum Request {}
-}
-
-extension MetaGraphContracts2.Business.EventSourceGroups.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var eventSources: [String]
-        public var name: String
-
-        public init(eventSources: [String], name: String) {
-            self.eventSources = eventSources
-            self.name = name
-        }
+        \.adCampaignGroupId
     }
 }

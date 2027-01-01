@@ -23,24 +23,21 @@
 
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_3
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.Page {
-    public struct PageOwnedProductCatalog: Sendable {
+    public struct PageLeadsAccessConfig: Sendable {
         package let contract: MetaGraphContracts.API
-        package let pageOwnedProductCatalogId: String
+        package let pageLeadsAccessConfigId: String
     }
 }
 
 extension Meta.Graph.Path.Page {
-    public func pageOwnedProductCatalog(_ pageOwnedProductCatalogId: String) -> Meta.Graph.Path.Page.PageOwnedProductCatalog {
-        .init(contract: contract, pageOwnedProductCatalogId: pageOwnedProductCatalogId)
-    }
+    public func pageLeadsAccessConfig(_ pageLeadsAccessConfigId: String) -> Meta.Graph.Path.Page.PageLeadsAccessConfig { .init(contract: contract, pageLeadsAccessConfigId: pageLeadsAccessConfigId) }
 }
 
-extension Meta.Graph.Path.Page.PageOwnedProductCatalog {
-    public func ownedProductCatalogs() async throws(Meta.Graph.Failure) -> Meta.Graph.PageOwnedProductCatalogPost {
-        try await self.contract.page.ownedProductCatalog.ownedProductCatalogs(pageOwnedProductCatalogId: self.pageOwnedProductCatalogId)
+extension Meta.Graph.Path.Page.PageLeadsAccessConfig {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.PageLeadsAccessConfig {
+        try await self.contract.page.leadsAccessConfig.get(pageLeadsAccessConfigId: self.pageLeadsAccessConfigId)
     }
 }

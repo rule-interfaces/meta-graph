@@ -32,47 +32,39 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductItem.VideosMetadata {
+extension MetaGraphContracts9.ProductCatalog {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VideosMetadata: VideosMetadata.Interface, Sendable {
+    public struct CheckMarketplacePartnerSellersStatus: CheckMarketplacePartnerSellersStatus.Interface, Sendable {
         public protocol Interface {
-            func get(productItemVideosMetadataId: String, _ query: MetaGraphContracts9.ProductItem.VideosMetadata.VideosMetadata.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(productCatalogId: String, _ query: MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerSellersStatus.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductItem.VideosMetadata.VideosMetadata: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerSellersStatus: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductItem.VideosMetadata.VideosMetadata.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerSellersStatus.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productItemVideosMetadataId
-        "videos_metadata"
-        HTTP.Query.form(MetaGraphContracts9.ProductItem.VideosMetadata.VideosMetadata.Request.GetQuery.self)
+        \.productCatalogId
+        "check_marketplace_partner_sellers_status"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerSellersStatus.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.ProductItem.VideosMetadata.VideosMetadata {
+extension MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerSellersStatus {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductItem.VideosMetadata.VideosMetadata.Request {
+extension MetaGraphContracts9.ProductCatalog.CheckMarketplacePartnerSellersStatus.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var after: String?
-        public var before: String?
-        public var fields: String?
-        public var limit: Int64?
-        public var summary: String?
+        public var sessionId: String
 
-        public init(after: String? = nil, before: String? = nil, fields: String? = nil, limit: Int64? = nil, summary: String? = nil) {
-            self.after = after
-            self.before = before
-            self.fields = fields
-            self.limit = limit
-            self.summary = summary
+        public init(sessionId: String) {
+            self.sessionId = sessionId
         }
     }
 }

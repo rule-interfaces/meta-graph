@@ -24,32 +24,38 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PageUpcomingChange: Hashable, Sendable, JSON.Coded {
-        public var changeType: String?
-        public var effectiveTime: String?
+    public struct FranchiseProgramMember: Hashable, Sendable, JSON.Coded {
+        public var business: Meta.Graph.Business?
+        public var endDate: String?
         public var id: String?
+        public var joinDate: String?
+        public var memberAdAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>?
+        public var memberUser: Meta.Graph.User?
+        public var membershipStatus: String?
         public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
-        public var proposal: Meta.Graph.Indirect<Meta.Graph.PageChangeProposal>?
-        public var timerStatus: String?
 
+        @inline(never)
         public init(
-            changeType: String? = nil,
-            effectiveTime: String? = nil,
+            business: Meta.Graph.Business? = nil,
+            endDate: String? = nil,
             id: String? = nil,
-            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
-            proposal: Meta.Graph.Indirect<Meta.Graph.PageChangeProposal>? = nil,
-            timerStatus: String? = nil
+            joinDate: String? = nil,
+            memberAdAccount: Meta.Graph.Indirect<Meta.Graph.AdAccount>? = nil,
+            memberUser: Meta.Graph.User? = nil,
+            membershipStatus: String? = nil,
+            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil
         ) {
-            self.changeType = changeType
-            self.effectiveTime = effectiveTime
+            self.business = business
+            self.endDate = endDate
             self.id = id
+            self.joinDate = joinDate
+            self.memberAdAccount = memberAdAccount
+            self.memberUser = memberUser
+            self.membershipStatus = membershipStatus
             self.page = page
-            self.proposal = proposal
-            self.timerStatus = timerStatus
         }
     }
 }

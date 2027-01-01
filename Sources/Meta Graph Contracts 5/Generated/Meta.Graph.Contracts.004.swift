@@ -23,32 +23,17 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-import JSON
-public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
 extension MetaGraphContracts5 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct AutomotiveModel: AutomotiveModel.Interface, Sendable {
+    public struct Alm: Alm.Interface, Sendable {
         public protocol Interface {
-            var channelsToIntegrityStatus: MetaGraphContracts5.AutomotiveModel.ChannelsToIntegrityStatus { get }
-            var overrideDetails: MetaGraphContracts5.AutomotiveModel.OverrideDetails { get }
-            var videosMetadata: MetaGraphContracts5.AutomotiveModel.VideosMetadata { get }
-            func get(automotiveModelId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AutomotiveModel
+            var adAccountInfo: MetaGraphContracts5.Alm.AdAccountInfo { get }
+            var endAdvertiserInfo: MetaGraphContracts5.Alm.EndAdvertiserInfo { get }
+            var event: MetaGraphContracts5.Alm.Event { get }
         }
     }
 }
 
-extension MetaGraphContracts5.AutomotiveModel: HTTP.Interface {}
-
-extension MetaGraphContracts5.AutomotiveModel.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.automotiveModelId
-    }
-}
+extension MetaGraphContracts5.Alm: HTTP.Interface {}

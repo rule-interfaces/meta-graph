@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Targetingbrowse: Sendable {
@@ -44,9 +46,9 @@ extension Meta.Graph.Path.Ad.AdAccount.Targetingbrowse {
         isReserved: Bool? = nil,
         limitType: MetaGraphContracts1.Ad.Account.Targetingbrowse.Request.GetQuery.LimitType? = nil,
         optimizationGoal: MetaGraphContracts1.Ad.Account.Targetingbrowse.Request.GetQuery.OptimizationGoal? = nil,
-        regulatedCategories: [MetaGraphContracts1.Ad.Account.Targetingbrowse.Request.GetQuery.RegulatedCategories]? = nil,
-        regulatedCountries: [MetaGraphContracts1.Ad.Account.Targetingbrowse.Request.GetQuery.RegulatedCountries]? = nil,
-        whitelistedTypes: [MetaGraphContracts1.Ad.Account.Targetingbrowse.Request.GetQuery.WhitelistedTypes]? = nil
+        regulatedCategories: JSON.Text<[MetaGraphContracts1.Ad.Account.Targetingbrowse.Request.GetQuery.RegulatedCategories]>? = nil,
+        regulatedCountries: JSON.Text<[MetaGraphContracts1.Ad.Account.Targetingbrowse.Request.GetQuery.RegulatedCountries]>? = nil,
+        whitelistedTypes: JSON.Text<[MetaGraphContracts1.Ad.Account.Targetingbrowse.Request.GetQuery.WhitelistedTypes]>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.targetingbrowse.get(
             adAccountId: self.adAccountId,

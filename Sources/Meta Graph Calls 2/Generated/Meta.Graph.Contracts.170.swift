@@ -21,32 +21,41 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_1
+public import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct BrandedContentTagApproval: Sendable {
+    public struct BrandedContentAdvertisableMedias: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var brandedContentTagApproval: Meta.Graph.Path.Ig.IgUser.BrandedContentTagApproval { .init(contract: contract, igUserId: igUserId) }
+    public var brandedContentAdvertisableMedias: Meta.Graph.Path.Ig.IgUser.BrandedContentAdvertisableMedias { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.BrandedContentTagApproval {
-    public func get(userIds: [Int64]) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.brandedContentTagApproval.get(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request.GetQuery(userIds: userIds))
-    }
-
-    public func create(userIds: [Int64]) async throws(Meta.Graph.Failure) -> Meta.Graph.BrandedContentShadowIGUserID {
-        try await self.contract.ig.user.brandedContentTagApproval.create(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request.Create(userIds: userIds))
-    }
-
-    public func delete(userIds: [Int64]) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.brandedContentTagApproval.delete(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.BrandedContentTagApproval.Request.DeleteQuery(userIds: userIds))
+extension Meta.Graph.Path.Ig.IgUser.BrandedContentAdvertisableMedias {
+    public func get(
+        adCode: String? = nil,
+        creatorUsername: String? = nil,
+        mediaRelationship: JSON.Text<[MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery.MediaRelationship]>? = nil,
+        onlyFetchAllowlisted: Bool? = nil,
+        onlyFetchRecommendedContent: Bool? = nil,
+        permalinks: JSON.Text<[String]>? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.user.brandedContentAdvertisableMedias.get(
+            igUserId: self.igUserId,
+            MetaGraphContracts7.Ig.User.BrandedContentAdvertisableMedias.Request.GetQuery(
+                adCode: adCode,
+                creatorUsername: creatorUsername,
+                mediaRelationship: mediaRelationship,
+                onlyFetchAllowlisted: onlyFetchAllowlisted,
+                onlyFetchRecommendedContent: onlyFetchRecommendedContent,
+                permalinks: permalinks
+            )
+        )
     }
 }

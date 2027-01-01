@@ -21,31 +21,50 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts6.Ig {
+extension MetaGraphContracts6.Campaign {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct BoostMediaAd: BoostMediaAd.Interface, Sendable {
+    public struct AdrulesGoverned: AdrulesGoverned.Interface, Sendable {
         public protocol Interface {
-            func get(igBoostMediaAdId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.IGBoostMediaAd
+            func get(campaignId: String, _ query: MetaGraphContracts6.Campaign.AdrulesGoverned.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.BoostMediaAd: HTTP.Interface {}
+extension MetaGraphContracts6.Campaign.AdrulesGoverned: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.BoostMediaAd.Get: HTTP.Operation {
+extension MetaGraphContracts6.Campaign.AdrulesGoverned.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igBoostMediaAdId
+        \.campaignId
+        "adrules_governed"
+        HTTP.Query.form(MetaGraphContracts6.Campaign.AdrulesGoverned.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts6.Campaign.AdrulesGoverned {
+    public enum Request {}
+}
+
+extension MetaGraphContracts6.Campaign.AdrulesGoverned.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var passEvaluation: Bool?
+
+        public init(passEvaluation: Bool? = nil) {
+            self.passEvaluation = passEvaluation
+        }
     }
 }

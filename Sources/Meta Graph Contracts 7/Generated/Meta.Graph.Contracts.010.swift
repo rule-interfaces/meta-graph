@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,39 +29,22 @@ public import Interface
 import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Instagram {
+extension MetaGraphContracts7 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct User: User.Interface, Sendable {
+    public struct FbImageCopyrightMatch: FbImageCopyrightMatch.Interface, Sendable {
         public protocol Interface {
-            var upcomingEvents: MetaGraphContracts7.Instagram.User.UpcomingEvents { get }
-            func get(instagramUserId: String, _ query: MetaGraphContracts7.Instagram.User.Request.GetQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.InstagramUser
+            func get(fbImageCopyrightMatchId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.FBImageCopyrightMatch
         }
     }
 }
 
-extension MetaGraphContracts7.Instagram.User: HTTP.Interface {}
+extension MetaGraphContracts7.FbImageCopyrightMatch: HTTP.Interface {}
 
-extension MetaGraphContracts7.Instagram.User.Get: HTTP.Operation {
+extension MetaGraphContracts7.FbImageCopyrightMatch.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.instagramUserId
-        HTTP.Query.form(MetaGraphContracts7.Instagram.User.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts7.Instagram.User {
-    public enum Request {}
-}
-
-extension MetaGraphContracts7.Instagram.User.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var adgroupId: String?
-
-        public init(adgroupId: String? = nil) {
-            self.adgroupId = adgroupId
-        }
+        \.fbImageCopyrightMatchId
     }
 }

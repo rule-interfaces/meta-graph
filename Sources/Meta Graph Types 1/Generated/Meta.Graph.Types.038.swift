@@ -26,31 +26,41 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AudioSubLabel: Hashable, Sendable, JSON.Coded {
-        public var expirationTimestamp: String?
-        public var flaggedTimestamp: String?
+    public struct AdsPivotRules: Hashable, Sendable, JSON.Coded {
+        public var creationTime: String?
+        public var creator: Meta.Graph.Profile?
+        public var description: String?
         public var id: String?
-        public var labelName: String?
-        public var lastUpdateTimestamp: String?
-        public var numAudioTracks: Int64?
-        public var state: String?
+        public var name: String?
+        public var permission: String?
+        public var rules: [JSON]?
+        public var scope: String?
+        public var updateBy: Meta.Graph.Profile?
+        public var updateTime: String?
 
+        @inline(never)
         public init(
-            expirationTimestamp: String? = nil,
-            flaggedTimestamp: String? = nil,
+            creationTime: String? = nil,
+            creator: Meta.Graph.Profile? = nil,
+            description: String? = nil,
             id: String? = nil,
-            labelName: String? = nil,
-            lastUpdateTimestamp: String? = nil,
-            numAudioTracks: Int64? = nil,
-            state: String? = nil
+            name: String? = nil,
+            permission: String? = nil,
+            rules: [JSON]? = nil,
+            scope: String? = nil,
+            updateBy: Meta.Graph.Profile? = nil,
+            updateTime: String? = nil
         ) {
-            self.expirationTimestamp = expirationTimestamp
-            self.flaggedTimestamp = flaggedTimestamp
+            self.creationTime = creationTime
+            self.creator = creator
+            self.description = description
             self.id = id
-            self.labelName = labelName
-            self.lastUpdateTimestamp = lastUpdateTimestamp
-            self.numAudioTracks = numAudioTracks
-            self.state = state
+            self.name = name
+            self.permission = permission
+            self.rules = rules
+            self.scope = scope
+            self.updateBy = updateBy
+            self.updateTime = updateTime
         }
     }
 }

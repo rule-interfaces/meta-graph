@@ -26,26 +26,25 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Ig.User {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct NotificationMessageTokens: NotificationMessageTokens.Interface, Sendable {
+    public struct CollaborativeAdsShareSettings: CollaborativeAdsShareSettings.Interface, Sendable {
         public protocol Interface {
-            func get(igUserId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(collaborativeAdsShareSettingsId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.CollaborativeAdsShareSettings
         }
     }
 }
 
-extension MetaGraphContracts6.Ig.User.NotificationMessageTokens: HTTP.Interface {}
+extension MetaGraphContracts6.CollaborativeAdsShareSettings: HTTP.Interface {}
 
-extension MetaGraphContracts6.Ig.User.NotificationMessageTokens.Get: HTTP.Operation {
+extension MetaGraphContracts6.CollaborativeAdsShareSettings.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.igUserId
-        "notification_message_tokens"
+        \.collaborativeAdsShareSettingsId
     }
 }

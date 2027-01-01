@@ -23,24 +23,19 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Offline.OfflineProductItem {
-    public struct OverrideDetails: Sendable {
+    public struct ChannelsToIntegrityStatus: Sendable {
         package let contract: MetaGraphContracts.API
         package let offlineProductItemId: String
     }
 }
 
 extension Meta.Graph.Path.Offline.OfflineProductItem {
-    public var overrideDetails: Meta.Graph.Path.Offline.OfflineProductItem.OverrideDetails { .init(contract: contract, offlineProductItemId: offlineProductItemId) }
+    public var channelsToIntegrityStatus: Meta.Graph.Path.Offline.OfflineProductItem.ChannelsToIntegrityStatus { .init(contract: contract, offlineProductItemId: offlineProductItemId) }
 }
 
-extension Meta.Graph.Path.Offline.OfflineProductItem.OverrideDetails {
-    public func get(keys: [String]? = nil, type: MetaGraphContracts7.Offline.ProductItem.OverrideDetails.Request.GetQuery.TypeValue? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.offline.productItem.overrideDetails.get(
-            offlineProductItemId: self.offlineProductItemId,
-            MetaGraphContracts7.Offline.ProductItem.OverrideDetails.Request.GetQuery(keys: keys, type: type)
-        )
-    }
+extension Meta.Graph.Path.Offline.OfflineProductItem.ChannelsToIntegrityStatus {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.offline.productItem.channelsToIntegrityStatus.get(offlineProductItemId: self.offlineProductItemId) }
 }

@@ -21,42 +21,31 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct VideoCopyrightRuleForm: Hashable, Sendable, Form.Coded {
-        public var conditionGroups: [Meta.Graph.VideoCopyrightConditionGroupForm]?
-        public var copyrights: [String]?
-        public var createdDate: String?
-        public var creator: Meta.Graph.UserForm?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ShadowIGMediaBuilder: Hashable, Sendable, JSON.Coded {
+        public var copyrightCheckStatus: Meta.Graph.IGVideoCopyrightCheckStatus?
         public var id: String?
-        public var isInMigration: Bool?
-        public var name: String?
-        public var validityStatus: String?
+        public var status: String?
+        public var statusCode: String?
+        public var videoStatus: Meta.Graph.IGResumableVideoUploadStatus?
 
-        @inline(never)
         public init(
-            conditionGroups: [Meta.Graph.VideoCopyrightConditionGroupForm]? = nil,
-            copyrights: [String]? = nil,
-            createdDate: String? = nil,
-            creator: Meta.Graph.UserForm? = nil,
+            copyrightCheckStatus: Meta.Graph.IGVideoCopyrightCheckStatus? = nil,
             id: String? = nil,
-            isInMigration: Bool? = nil,
-            name: String? = nil,
-            validityStatus: String? = nil
+            status: String? = nil,
+            statusCode: String? = nil,
+            videoStatus: Meta.Graph.IGResumableVideoUploadStatus? = nil
         ) {
-            self.conditionGroups = conditionGroups
-            self.copyrights = copyrights
-            self.createdDate = createdDate
-            self.creator = creator
+            self.copyrightCheckStatus = copyrightCheckStatus
             self.id = id
-            self.isInMigration = isInMigration
-            self.name = name
-            self.validityStatus = validityStatus
+            self.status = status
+            self.statusCode = statusCode
+            self.videoStatus = videoStatus
         }
     }
 }

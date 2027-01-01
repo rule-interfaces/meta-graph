@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 import Meta_Graph_Contracts_12
-import Meta_Graph_Contracts_2
+import Meta_Graph_Contracts_3
 
 extension Meta.Graph.Path.BusinessStep {
     public struct ManagedPartnerAdsFundingSourceDetails: Sendable {
@@ -41,7 +41,7 @@ extension Meta.Graph.Path.BusinessStep.ManagedPartnerAdsFundingSourceDetails {
     public func get(yearQuarter: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.business.managedPartnerAdsFundingSourceDetails.get(
             businessId: self.businessId,
-            MetaGraphContracts2.Business.ManagedPartnerAdsFundingSourceDetails.Request.GetQuery(yearQuarter: yearQuarter)
+            MetaGraphContracts3.Business.ManagedPartnerAdsFundingSourceDetails.Request.GetQuery(yearQuarter: yearQuarter)
         )
     }
 }

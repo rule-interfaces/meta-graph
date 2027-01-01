@@ -24,11 +24,11 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path.ProductCatalog {
-    public struct CheckBatchRequestStatus: Sendable {
+    public struct AssignedUsers: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path.ProductCatalog {
-    public var checkBatchRequestStatus: Meta.Graph.Path.ProductCatalog.CheckBatchRequestStatus { .init(contract: contract) }
+    public var assignedUsers: Meta.Graph.Path.ProductCatalog.AssignedUsers { .init(contract: contract) }
 }

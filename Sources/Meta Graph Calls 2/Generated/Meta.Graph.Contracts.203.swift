@@ -21,39 +21,25 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path.Instagram.InstagramBusinessAsset {
-    public struct Agencies: Sendable {
+extension Meta.Graph.Path.Instagram {
+    public struct InstagramBusinessAsset: Sendable {
         package let contract: MetaGraphContracts.API
         package let instagramBusinessAssetId: String
     }
 }
 
-extension Meta.Graph.Path.Instagram.InstagramBusinessAsset {
-    public var agencies: Meta.Graph.Path.Instagram.InstagramBusinessAsset.Agencies { .init(contract: contract, instagramBusinessAssetId: instagramBusinessAssetId) }
+extension Meta.Graph.Path.Instagram {
+    public func instagramBusinessAsset(_ instagramBusinessAssetId: String) -> Meta.Graph.Path.Instagram.InstagramBusinessAsset {
+        .init(contract: contract, instagramBusinessAssetId: instagramBusinessAssetId)
+    }
 }
 
-extension Meta.Graph.Path.Instagram.InstagramBusinessAsset.Agencies {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.instagram.businessAsset.agencies.get(instagramBusinessAssetId: self.instagramBusinessAssetId) }
-
-    public func create(
-        business: String,
-        permittedTasks: [MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request.Create.PermittedTasks]
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.InstagramBusinessAsset {
-        try await self.contract.instagram.businessAsset.agencies.create(
-            instagramBusinessAssetId: self.instagramBusinessAssetId,
-            MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request.Create(business: business, permittedTasks: permittedTasks)
-        )
-    }
-
-    public func delete(business: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.instagram.businessAsset.agencies.delete(
-            instagramBusinessAssetId: self.instagramBusinessAssetId,
-            MetaGraphContracts7.Instagram.BusinessAsset.Agencies.Request.DeleteQuery(business: business)
-        )
+extension Meta.Graph.Path.Instagram.InstagramBusinessAsset {
+    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.InstagramBusinessAsset {
+        try await self.contract.instagram.businessAsset.get(instagramBusinessAssetId: self.instagramBusinessAssetId)
     }
 }

@@ -21,39 +21,20 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ReachFrequencySpecForm: Hashable, Sendable, Form.Coded {
-        public var countries: [String]?
-        public var defaultCreationData: [String: String]?
-        public var globalIoMaxCampaignDuration: Int64?
-        public var maxCampaignDuration: [String: String]?
-        public var maxDaysToFinish: [String: String]?
-        public var maxPauseWithoutPredictionRerun: [String: String]?
-        public var minCampaignDuration: [String: String]?
-        public var minReachLimits: [String: String]?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AdAssetFeedSpecCaption: Hashable, Sendable, JSON.Coded {
+        public var adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]?
+        public var text: String?
+        public var urlTags: String?
 
-        public init(
-            countries: [String]? = nil,
-            defaultCreationData: [String: String]? = nil,
-            globalIoMaxCampaignDuration: Int64? = nil,
-            maxCampaignDuration: [String: String]? = nil,
-            maxDaysToFinish: [String: String]? = nil,
-            maxPauseWithoutPredictionRerun: [String: String]? = nil,
-            minCampaignDuration: [String: String]? = nil,
-            minReachLimits: [String: String]? = nil
-        ) {
-            self.countries = countries
-            self.defaultCreationData = defaultCreationData
-            self.globalIoMaxCampaignDuration = globalIoMaxCampaignDuration
-            self.maxCampaignDuration = maxCampaignDuration
-            self.maxDaysToFinish = maxDaysToFinish
-            self.maxPauseWithoutPredictionRerun = maxPauseWithoutPredictionRerun
-            self.minCampaignDuration = minCampaignDuration
-            self.minReachLimits = minReachLimits
+        public init(adlabels: [Meta.Graph.AdAssetFeedSpecAssetLabel]? = nil, text: String? = nil, urlTags: String? = nil) {
+            self.adlabels = adlabels
+            self.text = text
+            self.urlTags = urlTags
         }
     }
 }

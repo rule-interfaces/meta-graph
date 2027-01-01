@@ -23,22 +23,22 @@
 
 public import Meta_Graph_Calls_1
 
-extension Meta.Graph.Path.Image {
-    public struct Copyright: Sendable {
+extension Meta.Graph.Path {
+    public struct IgbcAdsPermission: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Image {
-    public var copyright: Meta.Graph.Path.Image.Copyright { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var igbcAdsPermission: Meta.Graph.Path.IgbcAdsPermission { .init(contract: contract) }
 }
 
-extension Meta.Graph.Path.Image.Copyright {
-    public struct Dispute: Sendable {
+extension Meta.Graph.Path {
+    public struct Image: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
-extension Meta.Graph.Path.Image.Copyright {
-    public var dispute: Meta.Graph.Path.Image.Copyright.Dispute { .init(contract: contract) }
+extension Meta.Graph.Path {
+    public var image: Meta.Graph.Path.Image { .init(contract: contract) }
 }

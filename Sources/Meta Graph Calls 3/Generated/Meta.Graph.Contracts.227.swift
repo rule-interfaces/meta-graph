@@ -21,9 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_4
+public import Meta_Graph_Contracts_5
 public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ApplicationStep {
@@ -41,13 +42,13 @@ extension Meta.Graph.Path.ApplicationStep.Permissions {
     public func get(
         androidKeyHash: String? = nil,
         iosBundleId: String? = nil,
-        permission: [Meta.Graph.PermissionForm]? = nil,
+        permission: JSON.Text<[Meta.Graph.Permission]>? = nil,
         proxiedAppId: Int64? = nil,
-        status: [MetaGraphContracts4.Application.Permissions.Request.GetQuery.Status]? = nil
+        status: JSON.Text<[MetaGraphContracts5.Application.Permissions.Request.GetQuery.Status]>? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.permissions.get(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.Permissions.Request.GetQuery(androidKeyHash: androidKeyHash, iosBundleId: iosBundleId, permission: permission, proxiedAppId: proxiedAppId, status: status)
+            MetaGraphContracts5.Application.Permissions.Request.GetQuery(androidKeyHash: androidKeyHash, iosBundleId: iosBundleId, permission: permission, proxiedAppId: proxiedAppId, status: status)
         )
     }
 }

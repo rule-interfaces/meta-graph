@@ -31,118 +31,40 @@ import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VideoReels: VideoReels.Interface, Sendable {
+    public struct PendingUsers: PendingUsers.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.VideoReels.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
-            func create(pageId: String, _ request: MetaGraphContracts3.Page.VideoReels.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.ReelStep
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.PendingUsers.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.VideoReels: HTTP.Interface {}
+extension MetaGraphContracts3.Business.PendingUsers: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.VideoReels.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.PendingUsers.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "video_reels"
-        HTTP.Query.form(MetaGraphContracts3.Page.VideoReels.Request.GetQuery.self)
+        \.businessId
+        "pending_users"
+        HTTP.Query.form(MetaGraphContracts3.Business.PendingUsers.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.VideoReels.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.pageId
-        "video_reels"
-        HTTP.Body.form(MetaGraphContracts3.Page.VideoReels.Request.Create.self)
-    }
-}
-
-extension MetaGraphContracts3.Page.VideoReels {
+extension MetaGraphContracts3.Business.PendingUsers {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.VideoReels.Request {
+extension MetaGraphContracts3.Business.PendingUsers.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var since: String?
-        public var until: String?
+        public var email: String?
 
-        public init(since: String? = nil, until: String? = nil) {
-            self.since = since
-            self.until = until
+        public init(email: String? = nil) {
+            self.email = email
         }
-    }
-}
-
-extension MetaGraphContracts3.Page.VideoReels.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Create: Hashable, Sendable, Form.Coded {
-        public var uploadPhase: MetaGraphContracts3.Page.VideoReels.Request.Create.UploadPhase
-        public var description: String?
-        public var feedTargeting: [String: String]?
-        public var isAiGenerated: Bool?
-        public var place: String?
-        public var scheduledPublishTime: String?
-        public var targeting: [String: String]?
-        public var title: String?
-        public var videoId: String?
-        public var videoState: MetaGraphContracts3.Page.VideoReels.Request.Create.VideoState?
-
-        public init(
-            uploadPhase: MetaGraphContracts3.Page.VideoReels.Request.Create.UploadPhase,
-            description: String? = nil,
-            feedTargeting: [String: String]? = nil,
-            isAiGenerated: Bool? = nil,
-            place: String? = nil,
-            scheduledPublishTime: String? = nil,
-            targeting: [String: String]? = nil,
-            title: String? = nil,
-            videoId: String? = nil,
-            videoState: MetaGraphContracts3.Page.VideoReels.Request.Create.VideoState? = nil
-        ) {
-            self.uploadPhase = uploadPhase
-            self.description = description
-            self.feedTargeting = feedTargeting
-            self.isAiGenerated = isAiGenerated
-            self.place = place
-            self.scheduledPublishTime = scheduledPublishTime
-            self.targeting = targeting
-            self.title = title
-            self.videoId = videoId
-            self.videoState = videoState
-        }
-    }
-}
-
-extension MetaGraphContracts3.Page.VideoReels.Request.Create.UploadPhase {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.VideoReels.Request.Create.VideoState {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts3.Page.VideoReels.Request.Create {
-    public enum UploadPhase: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case finish
-        case start
-    }
-}
-
-extension MetaGraphContracts3.Page.VideoReels.Request.Create {
-    public enum VideoState: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case draft = "DRAFT"
-        case published = "PUBLISHED"
-        case scheduled = "SCHEDULED"
     }
 }

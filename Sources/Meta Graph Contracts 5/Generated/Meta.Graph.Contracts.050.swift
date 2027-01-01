@@ -21,31 +21,67 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Types
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts5.Catalog.SubscribedApps {
+extension MetaGraphContracts5.Ads.Subscription {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SubscribedApps: SubscribedApps.Interface, Sendable {
+    public struct Subscriptions: Subscriptions.Interface, Sendable {
         public protocol Interface {
-            func delete(catalogSubscribedAppsId: String) async throws(Meta.Graph.Failure) -> JSON
+            func delete(adsSubscriptionId: String, dynamic: String) async throws(Meta.Graph.Failure) -> Meta.Graph.AdsSubscriptionDelete
+            func get(adsSubscriptionId: String, _ query: MetaGraphContracts5.Ads.Subscription.Subscriptions.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Catalog.SubscribedApps.SubscribedApps: HTTP.Interface {}
+extension MetaGraphContracts5.Ads.Subscription.Subscriptions: HTTP.Interface {}
 
-extension MetaGraphContracts5.Catalog.SubscribedApps.SubscribedApps.Delete: HTTP.Operation {
+extension MetaGraphContracts5.Ads.Subscription.Subscriptions.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
         "v27.0"
-        \.catalogSubscribedAppsId
-        "subscribed_apps"
+        \.adsSubscriptionId
+        "subscriptions"
+        \.dynamic
+    }
+}
+
+extension MetaGraphContracts5.Ads.Subscription.Subscriptions.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.adsSubscriptionId
+        "subscriptions"
+        HTTP.Query.form(MetaGraphContracts5.Ads.Subscription.Subscriptions.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts5.Ads.Subscription.Subscriptions {
+    public enum Request {}
+}
+
+extension MetaGraphContracts5.Ads.Subscription.Subscriptions.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var limit: Int64?
+
+        public init(after: String? = nil, before: String? = nil, limit: Int64? = nil) {
+            self.after = after
+            self.before = before
+            self.limit = limit
+        }
     }
 }

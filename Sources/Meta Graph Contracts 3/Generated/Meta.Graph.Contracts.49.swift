@@ -32,72 +32,62 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct NotificationMessageTokens: NotificationMessageTokens.Interface, Sendable {
+    public struct InitiatedAudienceSharingRequests: InitiatedAudienceSharingRequests.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String, _ query: MetaGraphContracts3.Page.NotificationMessageTokens.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String, _ query: MetaGraphContracts3.Business.InitiatedAudienceSharingRequests.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.NotificationMessageTokens: HTTP.Interface {}
+extension MetaGraphContracts3.Business.InitiatedAudienceSharingRequests: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.NotificationMessageTokens.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.InitiatedAudienceSharingRequests.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "notification_message_tokens"
-        HTTP.Query.form(MetaGraphContracts3.Page.NotificationMessageTokens.Request.GetQuery.self)
+        \.businessId
+        "initiated_audience_sharing_requests"
+        HTTP.Query.form(MetaGraphContracts3.Business.InitiatedAudienceSharingRequests.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts3.Page.NotificationMessageTokens {
+extension MetaGraphContracts3.Business.InitiatedAudienceSharingRequests {
     public enum Request {}
 }
 
-extension MetaGraphContracts3.Page.NotificationMessageTokens.Request {
+extension MetaGraphContracts3.Business.InitiatedAudienceSharingRequests.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var customAudienceIds: [String]?
-        public var doNotReturnDuplicates: Bool?
-        public var isPreviouslyMessaged: Bool?
-        public var optInSource: [MetaGraphContracts3.Page.NotificationMessageTokens.Request.GetQuery.OptInSource]?
-        public var since: String?
-        public var subscriberTagIds: [String]?
-        public var until: String?
+        public var recipientId: String?
+        public var requestStatus: MetaGraphContracts3.Business.InitiatedAudienceSharingRequests.Request.GetQuery.RequestStatus?
 
-        public init(
-            customAudienceIds: [String]? = nil,
-            doNotReturnDuplicates: Bool? = nil,
-            isPreviouslyMessaged: Bool? = nil,
-            optInSource: [MetaGraphContracts3.Page.NotificationMessageTokens.Request.GetQuery.OptInSource]? = nil,
-            since: String? = nil,
-            subscriberTagIds: [String]? = nil,
-            until: String? = nil
-        ) {
-            self.customAudienceIds = customAudienceIds
-            self.doNotReturnDuplicates = doNotReturnDuplicates
-            self.isPreviouslyMessaged = isPreviouslyMessaged
-            self.optInSource = optInSource
-            self.since = since
-            self.subscriberTagIds = subscriberTagIds
-            self.until = until
+        public init(recipientId: String? = nil, requestStatus: MetaGraphContracts3.Business.InitiatedAudienceSharingRequests.Request.GetQuery.RequestStatus? = nil) {
+            self.recipientId = recipientId
+            self.requestStatus = requestStatus
         }
     }
 }
 
-extension MetaGraphContracts3.Page.NotificationMessageTokens.Request.GetQuery.OptInSource {
+extension MetaGraphContracts3.Business.InitiatedAudienceSharingRequests.Request.GetQuery.RequestStatus {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts3.Page.NotificationMessageTokens.Request.GetQuery {
-    public enum OptInSource: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case commentAutomation = "COMMENT_AUTOMATION"
-        case ctm = "CTM"
-        case replyAutomation = "REPLY_AUTOMATION"
-        case subscriberList = "SUBSCRIBER_LIST"
+extension MetaGraphContracts3.Business.InitiatedAudienceSharingRequests.Request.GetQuery {
+    public enum RequestStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case approve = "APPROVE"
+        case canceled = "CANCELED"
+        case decline = "DECLINE"
+        case expired = "EXPIRED"
+        case inProgress = "IN_PROGRESS"
+        case mmaDirectAssetsApproved = "MMA_DIRECT_ASSETS_APPROVED"
+        case mmaDirectAssetsDeclined = "MMA_DIRECT_ASSETS_DECLINED"
+        case mmaDirectAssetsExpired = "MMA_DIRECT_ASSETS_EXPIRED"
+        case mmaDirectAssetsPending = "MMA_DIRECT_ASSETS_PENDING"
+        case pending = "PENDING"
+        case pendingEmailVerification = "PENDING_EMAIL_VERIFICATION"
+        case pendingIntegrityReview = "PENDING_INTEGRITY_REVIEW"
     }
 }

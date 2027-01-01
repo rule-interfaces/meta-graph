@@ -32,70 +32,52 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts5.Custom.Audience {
+extension MetaGraphContracts5.Application {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Users: Users.Interface, Sendable {
+    public struct MonetizedDigitalStoreObjects: MonetizedDigitalStoreObjects.Interface, Sendable {
         public protocol Interface {
-            func create(customAudienceId: String, _ request: MetaGraphContracts5.Custom.Audience.Users.Request.Create) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomAudience
-            func delete(customAudienceId: String, _ query: MetaGraphContracts5.Custom.Audience.Users.Request.DeleteQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(applicationId: String) async throws(Meta.Graph.Failure) -> JSON
+            func create(applicationId: String, _ request: MetaGraphContracts5.Application.MonetizedDigitalStoreObjects.Request.Create) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.Custom.Audience.Users: HTTP.Interface {}
+extension MetaGraphContracts5.Application.MonetizedDigitalStoreObjects: HTTP.Interface {}
 
-extension MetaGraphContracts5.Custom.Audience.Users.Create: HTTP.Operation {
+extension MetaGraphContracts5.Application.MonetizedDigitalStoreObjects.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.applicationId
+        "monetized_digital_store_objects"
+    }
+}
+
+extension MetaGraphContracts5.Application.MonetizedDigitalStoreObjects.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.customAudienceId
-        "users"
-        HTTP.Body.form(MetaGraphContracts5.Custom.Audience.Users.Request.Create.self)
+        \.applicationId
+        "monetized_digital_store_objects"
+        HTTP.Body.form(MetaGraphContracts5.Application.MonetizedDigitalStoreObjects.Request.Create.self)
     }
 }
 
-extension MetaGraphContracts5.Custom.Audience.Users.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.customAudienceId
-        "users"
-        HTTP.Query.form(MetaGraphContracts5.Custom.Audience.Users.Request.DeleteQuery.self)
-    }
-}
-
-extension MetaGraphContracts5.Custom.Audience.Users {
+extension MetaGraphContracts5.Application.MonetizedDigitalStoreObjects {
     public enum Request {}
 }
 
-extension MetaGraphContracts5.Custom.Audience.Users.Request {
+extension MetaGraphContracts5.Application.MonetizedDigitalStoreObjects.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct Create: Hashable, Sendable, Form.Coded {
-        public var namespace: String?
-        public var payload: [String: String]?
-        public var session: [String: String]?
+        public var contentId: String
+        public var store: String
 
-        public init(namespace: String? = nil, payload: [String: String]? = nil, session: [String: String]? = nil) {
-            self.namespace = namespace
-            self.payload = payload
-            self.session = session
-        }
-    }
-}
-
-extension MetaGraphContracts5.Custom.Audience.Users.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var namespace: String?
-        public var payload: [String: String]?
-        public var session: [String: String]?
-
-        public init(namespace: String? = nil, payload: [String: String]? = nil, session: [String: String]? = nil) {
-            self.namespace = namespace
-            self.payload = payload
-            self.session = session
+        public init(contentId: String, store: String) {
+            self.contentId = contentId
+            self.store = store
         }
     }
 }

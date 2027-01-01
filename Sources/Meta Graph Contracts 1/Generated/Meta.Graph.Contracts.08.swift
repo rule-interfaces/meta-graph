@@ -22,6 +22,7 @@
 //
 
 public import Form
+public import Form_JSON
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
@@ -61,10 +62,10 @@ extension MetaGraphContracts1.Ad.Account.Adcreativesbylabels {
 extension MetaGraphContracts1.Ad.Account.Adcreativesbylabels.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var adLabelIds: [String]
+        public var adLabelIds: JSON.Text<[String]>
         public var `operator`: MetaGraphContracts1.Ad.Account.Adcreativesbylabels.Request.GetQuery.Operator?
 
-        public init(adLabelIds: [String], operator: MetaGraphContracts1.Ad.Account.Adcreativesbylabels.Request.GetQuery.Operator? = nil) {
+        public init(adLabelIds: JSON.Text<[String]>, operator: MetaGraphContracts1.Ad.Account.Adcreativesbylabels.Request.GetQuery.Operator? = nil) {
             self.adLabelIds = adLabelIds
             self.`operator` = `operator`
         }

@@ -24,21 +24,21 @@
 public import Meta_Graph_Calls_1
 
 extension Meta.Graph.Path {
-    public struct CalibratorExistingRule: Sendable {
+    public struct CrmAddress: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var calibratorExistingRule: Meta.Graph.Path.CalibratorExistingRule { .init(contract: contract) }
+    public var crmAddress: Meta.Graph.Path.CrmAddress { .init(contract: contract) }
 }
 
 extension Meta.Graph.Path {
-    public struct CallAdsPhoneData: Sendable {
+    public struct CtxPartnerAppWelcomeMessageFlow: Sendable {
         package let contract: MetaGraphContracts.API
     }
 }
 
 extension Meta.Graph.Path {
-    public var callAdsPhoneData: Meta.Graph.Path.CallAdsPhoneData { .init(contract: contract) }
+    public var ctxPartnerAppWelcomeMessageFlow: Meta.Graph.Path.CtxPartnerAppWelcomeMessageFlow { .init(contract: contract) }
 }

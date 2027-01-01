@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Live.Video {
+extension MetaGraphContracts7.Group {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct CrosspostSharedPages: CrosspostSharedPages.Interface, Sendable {
+    public struct Events: Events.Interface, Sendable {
         public protocol Interface {
-            func get(liveVideoId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(groupId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Live.Video.CrosspostSharedPages: HTTP.Interface {}
+extension MetaGraphContracts7.Group.Events: HTTP.Interface {}
 
-extension MetaGraphContracts7.Live.Video.CrosspostSharedPages.Get: HTTP.Operation {
+extension MetaGraphContracts7.Group.Events.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.liveVideoId
-        "crosspost_shared_pages"
+        \.groupId
+        "events"
     }
 }

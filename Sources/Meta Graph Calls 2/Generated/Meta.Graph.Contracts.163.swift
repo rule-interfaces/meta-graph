@@ -21,40 +21,28 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_6
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_7
 
 extension Meta.Graph.Path.Ig {
-    public struct IgUpcomingEvent: Sendable {
+    public struct IgRefreshAccessTokenForIgOnlyApi: Sendable {
         package let contract: MetaGraphContracts.API
-        package let igUpcomingEventId: String
+        package let igRefreshAccessTokenForIgOnlyApiId: String
     }
 }
 
 extension Meta.Graph.Path.Ig {
-    public func igUpcomingEvent(_ igUpcomingEventId: String) -> Meta.Graph.Path.Ig.IgUpcomingEvent { .init(contract: contract, igUpcomingEventId: igUpcomingEventId) }
+    public func igRefreshAccessTokenForIgOnlyApi(_ igRefreshAccessTokenForIgOnlyApiId: String) -> Meta.Graph.Path.Ig.IgRefreshAccessTokenForIgOnlyApi {
+        .init(contract: contract, igRefreshAccessTokenForIgOnlyApiId: igRefreshAccessTokenForIgOnlyApiId)
+    }
 }
 
-extension Meta.Graph.Path.Ig.IgUpcomingEvent {
-    public func get() async throws(Meta.Graph.Failure) -> Meta.Graph.IGUpcomingEvent { try await self.contract.ig.upcomingEvent.get(igUpcomingEventId: self.igUpcomingEventId) }
-
-    public func update(
-        startTime: String,
-        title: String,
-        endTime: String? = nil,
-        notificationSubtypes: [MetaGraphContracts6.Ig.UpcomingEvent.Request.Update.NotificationSubtypes]? = nil,
-        notificationTargetTime: MetaGraphContracts6.Ig.UpcomingEvent.Request.Update.NotificationTargetTime? = nil
-    ) async throws(Meta.Graph.Failure) -> Meta.Graph.IGUpcomingEvent {
-        try await self.contract.ig.upcomingEvent.update(
-            igUpcomingEventId: self.igUpcomingEventId,
-            MetaGraphContracts6.Ig.UpcomingEvent.Request.Update(
-                startTime: startTime,
-                title: title,
-                endTime: endTime,
-                notificationSubtypes: notificationSubtypes,
-                notificationTargetTime: notificationTargetTime
-            )
+extension Meta.Graph.Path.Ig.IgRefreshAccessTokenForIgOnlyApi {
+    public func get(accessToken: String, grantType: String) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.ig.refreshAccessTokenForIgOnlyApi.get(
+            igRefreshAccessTokenForIgOnlyApiId: self.igRefreshAccessTokenForIgOnlyApiId,
+            MetaGraphContracts7.Ig.RefreshAccessTokenForIgOnlyApi.Request.GetQuery(accessToken: accessToken, grantType: grantType)
         )
     }
 }

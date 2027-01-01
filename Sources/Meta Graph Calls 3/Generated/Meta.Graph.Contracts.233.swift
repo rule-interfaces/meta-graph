@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_4
+import Meta_Graph_Contracts_5
 
 extension Meta.Graph.Path.ApplicationStep {
     public struct SgwInstallDeferralLink: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.ApplicationStep.SgwInstallDeferralLink {
     public func get(datasetId: Int64, clientIp: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.application.sgwInstallDeferralLink.get(
             applicationId: self.applicationId,
-            MetaGraphContracts4.Application.SgwInstallDeferralLink.Request.GetQuery(datasetId: datasetId, clientIp: clientIp)
+            MetaGraphContracts5.Application.SgwInstallDeferralLink.Request.GetQuery(datasetId: datasetId, clientIp: clientIp)
         )
     }
 }

@@ -26,11 +26,98 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OfflineConversionDataSetUsage: Hashable, Sendable, JSON.Coded {
-        public var numLiftStudies: Int64?
+    public struct AdRecommendation: Hashable, Sendable, JSON.Coded {
+        public var blameField: String?
+        public var code: Int64?
+        public var confidence: Meta.Graph.AdRecommendation.Confidence?
+        public var importance: Meta.Graph.AdRecommendation.Importance?
+        public var message: String?
+        public var recommendationData: Meta.Graph.AdRecommendationData?
+        public var title: String?
+        public var value: String?
 
-        public init(numLiftStudies: Int64? = nil) {
-            self.numLiftStudies = numLiftStudies
+        public init(
+            blameField: String? = nil,
+            code: Int64? = nil,
+            confidence: Meta.Graph.AdRecommendation.Confidence? = nil,
+            importance: Meta.Graph.AdRecommendation.Importance? = nil,
+            message: String? = nil,
+            recommendationData: Meta.Graph.AdRecommendationData? = nil,
+            title: String? = nil,
+            value: String? = nil
+        ) {
+            self.blameField = blameField
+            self.code = code
+            self.confidence = confidence
+            self.importance = importance
+            self.message = message
+            self.recommendationData = recommendationData
+            self.title = title
+            self.value = value
         }
+    }
+}
+
+extension Meta.Graph.AdRecommendation.Confidence {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "HIGH": .high
+            case "LOW": .low
+            case "MEDIUM": .medium
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .high: "HIGH"
+        case .low: "LOW"
+        case .medium: "MEDIUM"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.AdRecommendation.Importance {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "HIGH": .high
+            case "LOW": .low
+            case "MEDIUM": .medium
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .high: "HIGH"
+        case .low: "LOW"
+        case .medium: "MEDIUM"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Meta.Graph.AdRecommendation {
+    public enum Confidence: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case high
+        case low
+        case medium
+        case other(String)
+    }
+}
+
+extension Meta.Graph.AdRecommendation {
+    public enum Importance: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case high
+        case low
+        case medium
+        case other(String)
     }
 }

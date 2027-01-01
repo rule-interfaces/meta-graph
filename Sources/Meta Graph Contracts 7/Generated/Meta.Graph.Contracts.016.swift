@@ -26,36 +26,25 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7 {
+extension MetaGraphContracts7.Franchise.Program {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Lead: Lead.Interface, Sendable {
+    public struct Member: Member.Interface, Sendable {
         public protocol Interface {
-            var gen: MetaGraphContracts7.Lead.Gen { get }
-            func get(leadId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Lead
-            func delete(leadId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(franchiseProgramMemberId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.FranchiseProgramMember
         }
     }
 }
 
-extension MetaGraphContracts7.Lead: HTTP.Interface {}
+extension MetaGraphContracts7.Franchise.Program.Member: HTTP.Interface {}
 
-extension MetaGraphContracts7.Lead.Get: HTTP.Operation {
+extension MetaGraphContracts7.Franchise.Program.Member.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.leadId
-    }
-}
-
-extension MetaGraphContracts7.Lead.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.leadId
+        \.franchiseProgramMemberId
     }
 }

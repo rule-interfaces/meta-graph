@@ -21,33 +21,63 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductCatalog.Professional {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Services: Services.Interface, Sendable {
+    public struct SharedAccounts: SharedAccounts.Interface, Sendable {
         public protocol Interface {
-            var item: MetaGraphContracts8.ProductCatalog.Professional.Services.Item { get }
-            func professionalServices(productCatalogProfessionalServicesId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogProfessionalServicesPost
+            func get(offlineConversionDataSetId: String, _ query: MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductCatalog.Professional.Services: HTTP.Interface {}
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductCatalog.Professional.Services.ProfessionalServices: HTTP.Operation {
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
+        .get
         "v27.0"
-        \.productCatalogProfessionalServicesId
-        "professional_services"
+        \.offlineConversionDataSetId
+        "shared_accounts"
+        HTTP.Query.form(MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts {
+    public enum Request {}
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var actionSource: MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery.ActionSource
+        public var business: String
+
+        public init(actionSource: MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery.ActionSource, business: String) {
+            self.actionSource = actionSource
+            self.business = business
+        }
+    }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery.ActionSource {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts8.Offline.Conversion.Data.Set.SharedAccounts.Request.GetQuery {
+    public enum ActionSource: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case physicalStore = "PHYSICAL_STORE"
+        case website = "WEBSITE"
     }
 }

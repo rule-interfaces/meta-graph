@@ -32,81 +32,127 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set {
+extension MetaGraphContracts7.Ig {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Uploads: Uploads.Interface, Sendable {
+    public struct Media: Media.Interface, Sendable {
         public protocol Interface {
-            var uploads: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Uploads { get }
-            func get(offlineConversionDataSetId: String, _ query: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            var boostAdsList: MetaGraphContracts7.Ig.Media.BoostAdsList { get }
+            var brandedContentPartnerPromote: MetaGraphContracts7.Ig.Media.BrandedContentPartnerPromote { get }
+            var children: MetaGraphContracts7.Ig.Media.Children { get }
+            var collaborators: MetaGraphContracts7.Ig.Media.Collaborators { get }
+            var comments: MetaGraphContracts7.Ig.Media.Comments { get }
+            var insights: MetaGraphContracts7.Ig.Media.Insights { get }
+            var partnershipAdCode: MetaGraphContracts7.Ig.Media.PartnershipAdCode { get }
+            var productTags: MetaGraphContracts7.Ig.Media.ProductTags { get }
+            var boostEligibilityInfo: MetaGraphContracts7.Ig.Media.BoostEligibilityInfo { get }
+            var forIgOnlyApi: MetaGraphContracts7.Ig.Media.ForIgOnlyApi { get }
+            func get(igMediaId: String, _ query: MetaGraphContracts7.Ig.Media.Request.GetQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.IGMedia
+            func update(igMediaId: String, _ request: MetaGraphContracts7.Ig.Media.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.IGMedia
+            func delete(igMediaId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads: HTTP.Interface {}
+extension MetaGraphContracts7.Ig.Media: HTTP.Interface {}
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Get: HTTP.Operation {
+extension MetaGraphContracts7.Ig.Media.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.offlineConversionDataSetId
-        "uploads"
-        HTTP.Query.form(MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.self)
+        \.igMediaId
+        HTTP.Query.form(MetaGraphContracts7.Ig.Media.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads {
+extension MetaGraphContracts7.Ig.Media.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v27.0"
+        \.igMediaId
+        HTTP.Body.form(MetaGraphContracts7.Ig.Media.Request.Update.self)
+    }
+}
+
+extension MetaGraphContracts7.Ig.Media.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.igMediaId
+    }
+}
+
+extension MetaGraphContracts7.Ig.Media {
     public enum Request {}
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request {
+extension MetaGraphContracts7.Ig.Media.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var endTime: String?
-        public var order: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.Order?
-        public var sortBy: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.SortBy?
-        public var startTime: String?
-        public var uploadTag: String?
+        public var adAccountId: Int64?
+        public var boostableMediaCallsite: MetaGraphContracts7.Ig.Media.Request.GetQuery.BoostableMediaCallsite?
+        public var businessId: String?
+        public var primaryFbPageId: String?
+        public var primaryIgUserId: String?
+        public var secondaryFbPageId: String?
+        public var secondaryIgUserId: String?
+        public var fields: Meta.Graph.Joined<String>?
 
         public init(
-            endTime: String? = nil,
-            order: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.Order? = nil,
-            sortBy: MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.SortBy? = nil,
-            startTime: String? = nil,
-            uploadTag: String? = nil
+            adAccountId: Int64? = nil,
+            boostableMediaCallsite: MetaGraphContracts7.Ig.Media.Request.GetQuery.BoostableMediaCallsite? = nil,
+            businessId: String? = nil,
+            primaryFbPageId: String? = nil,
+            primaryIgUserId: String? = nil,
+            secondaryFbPageId: String? = nil,
+            secondaryIgUserId: String? = nil,
+            fields: Meta.Graph.Joined<String>? = nil
         ) {
-            self.endTime = endTime
-            self.order = order
-            self.sortBy = sortBy
-            self.startTime = startTime
-            self.uploadTag = uploadTag
+            self.adAccountId = adAccountId
+            self.boostableMediaCallsite = boostableMediaCallsite
+            self.businessId = businessId
+            self.primaryFbPageId = primaryFbPageId
+            self.primaryIgUserId = primaryIgUserId
+            self.secondaryFbPageId = secondaryFbPageId
+            self.secondaryIgUserId = secondaryIgUserId
+            self.fields = fields
         }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.Order {
-    public var description: String { rawValue }
-}
+extension MetaGraphContracts7.Ig.Media.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var commentEnabled: Bool?
+        public var status: MetaGraphContracts7.Ig.Media.Request.Update.Status?
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery.SortBy {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery {
-    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case ascending = "ASCENDING"
-        case descending = "DESCENDING"
+        public init(commentEnabled: Bool? = nil, status: MetaGraphContracts7.Ig.Media.Request.Update.Status? = nil) {
+            self.commentEnabled = commentEnabled
+            self.status = status
+        }
     }
 }
 
-extension MetaGraphContracts7.Offline.Conversion.Data.Set.Uploads.Request.GetQuery {
-    public enum SortBy: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case apiCalls = "API_CALLS"
-        case creationTime = "CREATION_TIME"
-        case eventTimeMax = "EVENT_TIME_MAX"
-        case eventTimeMin = "EVENT_TIME_MIN"
-        case firstUploadTime = "FIRST_UPLOAD_TIME"
-        case isExcludedForLift = "IS_EXCLUDED_FOR_LIFT"
-        case lastUploadTime = "LAST_UPLOAD_TIME"
+extension MetaGraphContracts7.Ig.Media.Request.GetQuery.BoostableMediaCallsite {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts7.Ig.Media.Request.GetQuery {
+    public enum BoostableMediaCallsite: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case adsManagerL1EditorDynamicAdsWithExistingPost = "ADS_MANAGER_L1_EDITOR_DYNAMIC_ADS_WITH_EXISTING_POST"
+        case paHubCatalogIngestionCreatorAsset = "PA_HUB_CATALOG_INGESTION_CREATOR_ASSET"
+    }
+}
+
+extension MetaGraphContracts7.Ig.Media.Request.Update.Status {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts7.Ig.Media.Request.Update {
+    public enum Status: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case ended = "ENDED"
+        case started = "STARTED"
     }
 }

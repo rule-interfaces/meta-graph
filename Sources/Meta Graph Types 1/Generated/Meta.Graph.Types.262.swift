@@ -26,19 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PagePaymentOptions: Hashable, Sendable, JSON.Coded {
-        public var amex: Int64?
-        public var cashOnly: Int64?
-        public var discover: Int64?
-        public var mastercard: Int64?
-        public var visa: Int64?
+    public struct AndroidAppLink: Hashable, Sendable, JSON.Coded {
+        public var appName: String?
+        public var `class`: String?
+        public var package: String?
+        public var url: String?
 
-        public init(amex: Int64? = nil, cashOnly: Int64? = nil, discover: Int64? = nil, mastercard: Int64? = nil, visa: Int64? = nil) {
-            self.amex = amex
-            self.cashOnly = cashOnly
-            self.discover = discover
-            self.mastercard = mastercard
-            self.visa = visa
+        public init(appName: String? = nil, class: String? = nil, package: String? = nil, url: String? = nil) {
+            self.appName = appName
+            self.`class` = `class`
+            self.package = package
+            self.url = url
         }
     }
 }

@@ -21,9 +21,11 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form_JSON
 public import JSON
 public import Meta_Graph_Contracts_1
-import Meta_Graph_Contracts_11
+import Meta_Graph_Contracts_12
+import Meta_Graph_Contracts_13
 
 extension Meta.Graph.Path.Ad.AdAccount {
     public struct Ads: Sendable {
@@ -39,8 +41,8 @@ extension Meta.Graph.Path.Ad.AdAccount {
 extension Meta.Graph.Path.Ad.AdAccount.Ads {
     public func get(
         datePreset: MetaGraphContracts1.Ad.Account.Ads.Request.GetQuery.DatePreset? = nil,
-        effectiveStatus: [String]? = nil,
-        timeRange: [String: String]? = nil,
+        effectiveStatus: JSON.Text<[String]>? = nil,
+        timeRange: JSON.Text<JSON>? = nil,
         updatedSince: Int64? = nil
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.ad.account.ads.get(
@@ -50,30 +52,30 @@ extension Meta.Graph.Path.Ad.AdAccount.Ads {
     }
 
     public func create(
-        creative: Meta.Graph.Looped<Meta.Graph.AdCreativeForm>,
+        creative: Meta.Graph.Encoded<Meta.Graph.AdCreative>,
         name: String,
         adScheduleEndTime: String? = nil,
         adScheduleStartTime: String? = nil,
-        adlabels: [[String: String]]? = nil,
+        adlabels: Meta.Graph.Encoded<[JSON]>? = nil,
         adsetId: Int64? = nil,
-        adsetSpec: Meta.Graph.Looped<Meta.Graph.AdSetForm>? = nil,
+        adsetSpec: Meta.Graph.Encoded<Meta.Graph.AdSet>? = nil,
         audienceId: String? = nil,
         bidAmount: Int64? = nil,
         conversionDomain: String? = nil,
-        creativeAssetGroupsSpec: [String: String]? = nil,
-        creativeAudiencePairingPersona: [String: String]? = nil,
-        creativeAutomationSpec: [String: String]? = nil,
-        datasetSplitSpecs: [[String: String]]? = nil,
+        creativeAssetGroupsSpec: Meta.Graph.Encoded<JSON>? = nil,
+        creativeAudiencePairingPersona: Meta.Graph.Encoded<JSON>? = nil,
+        creativeAutomationSpec: Meta.Graph.Encoded<JSON>? = nil,
+        datasetSplitSpecs: Meta.Graph.Encoded<[JSON]>? = nil,
         dateFormat: String? = nil,
         displaySequence: Int64? = nil,
         draftAdgroupId: String? = nil,
         engagementAudience: Bool? = nil,
-        executionOptions: [MetaGraphContracts1.Ad.Account.Ads.Request.Create.ExecutionOptions]? = nil,
+        executionOptions: Meta.Graph.Encoded<[MetaGraphContracts1.Ad.Account.Ads.Request.Create.ExecutionOptions]>? = nil,
         includeDemolinkHashes: Bool? = nil,
         priority: Int64? = nil,
         sourceAdId: String? = nil,
         status: MetaGraphContracts1.Ad.Account.Ads.Request.Create.Status? = nil,
-        trackingSpecs: [String: String]? = nil
+        trackingSpecs: Meta.Graph.Encoded<JSON>? = nil
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.Ad {
         try await self.contract.ad.account.ads.create(
             adAccountId: self.adAccountId,

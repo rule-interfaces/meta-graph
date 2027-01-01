@@ -21,16 +21,42 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdCreativeInstagramBrandedContentForm: Hashable, Sendable, Form.Coded {
-        public var sponsorId: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProductItemLocalInfo: Hashable, Sendable, JSON.Coded {
+        public var availabilityCircleOrigin: Meta.Graph.ProductItemLocalInfoLatLongShape?
+        public var availabilityCircleRadius: Double?
+        public var availabilityCircleRadiusUnit: String?
+        public var availabilityPolygonCoordinates: [Meta.Graph.ProductItemLocalInfoLatLongShape]?
+        public var availabilityPostalCodes: [String]?
+        public var availabilitySource: String?
+        public var id: String?
+        public var inferredCircleOrigin: Meta.Graph.ProductItemLocalInfoLatLongShape?
+        public var inferredCircleRadius: Double?
 
-        public init(sponsorId: String? = nil) {
-            self.sponsorId = sponsorId
+        public init(
+            availabilityCircleOrigin: Meta.Graph.ProductItemLocalInfoLatLongShape? = nil,
+            availabilityCircleRadius: Double? = nil,
+            availabilityCircleRadiusUnit: String? = nil,
+            availabilityPolygonCoordinates: [Meta.Graph.ProductItemLocalInfoLatLongShape]? = nil,
+            availabilityPostalCodes: [String]? = nil,
+            availabilitySource: String? = nil,
+            id: String? = nil,
+            inferredCircleOrigin: Meta.Graph.ProductItemLocalInfoLatLongShape? = nil,
+            inferredCircleRadius: Double? = nil
+        ) {
+            self.availabilityCircleOrigin = availabilityCircleOrigin
+            self.availabilityCircleRadius = availabilityCircleRadius
+            self.availabilityCircleRadiusUnit = availabilityCircleRadiusUnit
+            self.availabilityPolygonCoordinates = availabilityPolygonCoordinates
+            self.availabilityPostalCodes = availabilityPostalCodes
+            self.availabilitySource = availabilitySource
+            self.id = id
+            self.inferredCircleOrigin = inferredCircleOrigin
+            self.inferredCircleRadius = inferredCircleRadius
         }
     }
 }

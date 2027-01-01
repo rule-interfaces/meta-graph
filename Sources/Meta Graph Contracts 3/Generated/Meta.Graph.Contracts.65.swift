@@ -29,23 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts3.Page {
+extension MetaGraphContracts3.Business {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct StoreLocations: StoreLocations.Interface, Sendable {
+    public struct OwnedWhatsappBusinessAccounts: OwnedWhatsappBusinessAccounts.Interface, Sendable {
         public protocol Interface {
-            func get(pageId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts3.Page.StoreLocations: HTTP.Interface {}
+extension MetaGraphContracts3.Business.OwnedWhatsappBusinessAccounts: HTTP.Interface {}
 
-extension MetaGraphContracts3.Page.StoreLocations.Get: HTTP.Operation {
+extension MetaGraphContracts3.Business.OwnedWhatsappBusinessAccounts.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        "store_locations"
+        \.businessId
+        "owned_whatsapp_business_accounts"
     }
 }

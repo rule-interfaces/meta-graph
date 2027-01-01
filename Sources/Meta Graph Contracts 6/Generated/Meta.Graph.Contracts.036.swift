@@ -23,29 +23,21 @@
 
 public import HTTP
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
-import IETF_RFC_9110
 public import Interface
-public import JSON
-public import Meta_Graph_Types
 
-extension MetaGraphContracts6.Hotel {
+extension MetaGraphContracts6 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct VideosMetadata: VideosMetadata.Interface, Sendable {
+    public struct Cpas: Cpas.Interface, Sendable {
         public protocol Interface {
-            func get(hotelId: String) async throws(Meta.Graph.Failure) -> JSON
+            var adCreationTemplate: MetaGraphContracts6.Cpas.AdCreationTemplate { get }
+            var advertiserPartnershipRecommendation: MetaGraphContracts6.Cpas.AdvertiserPartnershipRecommendation { get }
+            var businessSetupConfig: MetaGraphContracts6.Cpas.BusinessSetupConfig { get }
+            var collaborationRequest: MetaGraphContracts6.Cpas.CollaborationRequest { get }
+            var lsbImageBank: MetaGraphContracts6.Cpas.LsbImageBank { get }
+            var merchantConfig: MetaGraphContracts6.Cpas.MerchantConfig { get }
+            var parentCatalogSettings: MetaGraphContracts6.Cpas.ParentCatalogSettings { get }
         }
     }
 }
 
-extension MetaGraphContracts6.Hotel.VideosMetadata: HTTP.Interface {}
-
-extension MetaGraphContracts6.Hotel.VideosMetadata.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v27.0"
-        \.hotelId
-        "videos_metadata"
-    }
-}
+extension MetaGraphContracts6.Cpas: HTTP.Interface {}

@@ -26,29 +26,39 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8.ProductFeed.Upload {
+extension MetaGraphContracts8 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Error: MetaGraphContracts8.ProductFeed.Upload.Error.Interface, Sendable {
+    public struct Photo: Photo.Interface, Sendable {
         public protocol Interface {
-            var samples: MetaGraphContracts8.ProductFeed.Upload.Error.Samples { get }
-            var suggestedRules: MetaGraphContracts8.ProductFeed.Upload.Error.SuggestedRules { get }
-            var sample: MetaGraphContracts8.ProductFeed.Upload.Error.Sample { get }
-            func list(productFeedUploadErrorId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeedUploadError
+            var comments: MetaGraphContracts8.Photo.Comments { get }
+            var insights: MetaGraphContracts8.Photo.Insights { get }
+            var likes: MetaGraphContracts8.Photo.Likes { get }
+            var sponsorTags: MetaGraphContracts8.Photo.SponsorTags { get }
+            func get(photoId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Photo
+            func delete(photoId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error: HTTP.Interface {}
+extension MetaGraphContracts8.Photo: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Upload.Error.List: HTTP.Operation {
+extension MetaGraphContracts8.Photo.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedUploadErrorId
+        \.photoId
+    }
+}
+
+extension MetaGraphContracts8.Photo.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "v27.0"
+        \.photoId
     }
 }

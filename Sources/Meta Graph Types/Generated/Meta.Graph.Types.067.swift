@@ -24,87 +24,55 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LeadgenForm: Hashable, Sendable, JSON.Coded {
-        public var allowOrganicLead: Bool?
-        public var blockDisplayForNonTargetedViewer: Bool?
-        public var contextCard: Meta.Graph.LeadGenContextCard?
-        public var createdTime: String?
-        public var creator: Meta.Graph.User?
-        public var expiredLeadsCount: Int64?
-        public var followUpActionText: String?
-        public var followUpActionUrl: String?
+    public struct CommerceMerchantSettings: Hashable, Sendable, JSON.Coded {
+        public var checkoutConfig: String?
+        public var contactEmail: String?
+        public var displayName: String?
+        public var facebookChannel: JSON?
         public var id: String?
-        public var isOptimizedForQuality: Bool?
-        public var leadsCount: Int64?
-        public var legalContent: Meta.Graph.LeadGenLegalContent?
-        public var locale: String?
-        public var name: String?
-        public var organicLeadsCount: Int64?
-        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
-        public var pageId: String?
-        public var phoneOtpVerificationType: String?
-        public var privacyPolicyUrl: String?
-        public var questionPageCustomHeadline: String?
-        public var questions: [Meta.Graph.LeadGenQuestion]?
-        public var status: String?
-        public var thankYouPage: Meta.Graph.LeadGenThankYouPage?
-        public var trackingParameters: [[String: String]]?
+        public var instagramChannel: JSON?
+        public var koreaFtcListing: String?
+        public var merchantPage: Meta.Graph.Profile?
+        public var merchantStatus: String?
+        public var offsiteIabCheckoutEnabledCountries: [String]?
+        public var paymentProvider: String?
+        public var privacyPolicyLocalized: String?
+        public var shopsAdsSetup: JSON?
+        public var terms: String?
 
-        @inline(never)
         public init(
-            allowOrganicLead: Bool? = nil,
-            blockDisplayForNonTargetedViewer: Bool? = nil,
-            contextCard: Meta.Graph.LeadGenContextCard? = nil,
-            createdTime: String? = nil,
-            creator: Meta.Graph.User? = nil,
-            expiredLeadsCount: Int64? = nil,
-            followUpActionText: String? = nil,
-            followUpActionUrl: String? = nil,
+            checkoutConfig: String? = nil,
+            contactEmail: String? = nil,
+            displayName: String? = nil,
+            facebookChannel: JSON? = nil,
             id: String? = nil,
-            isOptimizedForQuality: Bool? = nil,
-            leadsCount: Int64? = nil,
-            legalContent: Meta.Graph.LeadGenLegalContent? = nil,
-            locale: String? = nil,
-            name: String? = nil,
-            organicLeadsCount: Int64? = nil,
-            page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil,
-            pageId: String? = nil,
-            phoneOtpVerificationType: String? = nil,
-            privacyPolicyUrl: String? = nil,
-            questionPageCustomHeadline: String? = nil,
-            questions: [Meta.Graph.LeadGenQuestion]? = nil,
-            status: String? = nil,
-            thankYouPage: Meta.Graph.LeadGenThankYouPage? = nil,
-            trackingParameters: [[String: String]]? = nil
+            instagramChannel: JSON? = nil,
+            koreaFtcListing: String? = nil,
+            merchantPage: Meta.Graph.Profile? = nil,
+            merchantStatus: String? = nil,
+            offsiteIabCheckoutEnabledCountries: [String]? = nil,
+            paymentProvider: String? = nil,
+            privacyPolicyLocalized: String? = nil,
+            shopsAdsSetup: JSON? = nil,
+            terms: String? = nil
         ) {
-            self.allowOrganicLead = allowOrganicLead
-            self.blockDisplayForNonTargetedViewer = blockDisplayForNonTargetedViewer
-            self.contextCard = contextCard
-            self.createdTime = createdTime
-            self.creator = creator
-            self.expiredLeadsCount = expiredLeadsCount
-            self.followUpActionText = followUpActionText
-            self.followUpActionUrl = followUpActionUrl
+            self.checkoutConfig = checkoutConfig
+            self.contactEmail = contactEmail
+            self.displayName = displayName
+            self.facebookChannel = facebookChannel
             self.id = id
-            self.isOptimizedForQuality = isOptimizedForQuality
-            self.leadsCount = leadsCount
-            self.legalContent = legalContent
-            self.locale = locale
-            self.name = name
-            self.organicLeadsCount = organicLeadsCount
-            self.page = page
-            self.pageId = pageId
-            self.phoneOtpVerificationType = phoneOtpVerificationType
-            self.privacyPolicyUrl = privacyPolicyUrl
-            self.questionPageCustomHeadline = questionPageCustomHeadline
-            self.questions = questions
-            self.status = status
-            self.thankYouPage = thankYouPage
-            self.trackingParameters = trackingParameters
+            self.instagramChannel = instagramChannel
+            self.koreaFtcListing = koreaFtcListing
+            self.merchantPage = merchantPage
+            self.merchantStatus = merchantStatus
+            self.offsiteIabCheckoutEnabledCountries = offsiteIabCheckoutEnabledCountries
+            self.paymentProvider = paymentProvider
+            self.privacyPolicyLocalized = privacyPolicyLocalized
+            self.shopsAdsSetup = shopsAdsSetup
+            self.terms = terms
         }
     }
 }

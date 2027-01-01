@@ -21,33 +21,45 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct AdAssetFeedAdditionalDataForm: Hashable, Sendable, Form.Coded {
-        public var automatedProductTags: Bool?
-        public var brandPageId: String?
-        public var isClickToMessage: Bool?
-        public var multiShareEndCard: Bool?
-        public var pageWelcomeMessage: String?
-        public var partnerAppWelcomeMessageFlowId: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct LiveVideoAdBreakConfig: Hashable, Sendable, JSON.Coded {
+        public var defaultAdBreakDuration: Int64?
+        public var failureReasonPollingInterval: Int64?
+        public var firstBreakEligibleSecs: Int64?
+        public var guideUrl: String?
+        public var isEligibleToOnboard: Bool?
+        public var isEnabled: Bool?
+        public var onboardingUrl: String?
+        public var preparingDuration: Int64?
+        public var timeBetweenAdBreaksSecs: Int64?
+        public var viewerCountThreshold: Int64?
 
         public init(
-            automatedProductTags: Bool? = nil,
-            brandPageId: String? = nil,
-            isClickToMessage: Bool? = nil,
-            multiShareEndCard: Bool? = nil,
-            pageWelcomeMessage: String? = nil,
-            partnerAppWelcomeMessageFlowId: String? = nil
+            defaultAdBreakDuration: Int64? = nil,
+            failureReasonPollingInterval: Int64? = nil,
+            firstBreakEligibleSecs: Int64? = nil,
+            guideUrl: String? = nil,
+            isEligibleToOnboard: Bool? = nil,
+            isEnabled: Bool? = nil,
+            onboardingUrl: String? = nil,
+            preparingDuration: Int64? = nil,
+            timeBetweenAdBreaksSecs: Int64? = nil,
+            viewerCountThreshold: Int64? = nil
         ) {
-            self.automatedProductTags = automatedProductTags
-            self.brandPageId = brandPageId
-            self.isClickToMessage = isClickToMessage
-            self.multiShareEndCard = multiShareEndCard
-            self.pageWelcomeMessage = pageWelcomeMessage
-            self.partnerAppWelcomeMessageFlowId = partnerAppWelcomeMessageFlowId
+            self.defaultAdBreakDuration = defaultAdBreakDuration
+            self.failureReasonPollingInterval = failureReasonPollingInterval
+            self.firstBreakEligibleSecs = firstBreakEligibleSecs
+            self.guideUrl = guideUrl
+            self.isEligibleToOnboard = isEligibleToOnboard
+            self.isEnabled = isEnabled
+            self.onboardingUrl = onboardingUrl
+            self.preparingDuration = preparingDuration
+            self.timeBetweenAdBreaksSecs = timeBetweenAdBreaksSecs
+            self.viewerCountThreshold = viewerCountThreshold
         }
     }
 }

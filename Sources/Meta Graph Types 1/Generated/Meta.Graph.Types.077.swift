@@ -26,13 +26,64 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IGUserMessengerProfile: Hashable, Sendable, JSON.Coded {
-        public var iceBreakers: [JSON]?
-        public var persistentMenu: [JSON]?
+    public struct EventTicketTier: Hashable, Sendable, JSON.Coded {
+        public var currency: String?
+        public var description: String?
+        public var endSalesTime: String?
+        public var endShowTime: String?
+        public var feeSettings: String?
+        public var id: String?
+        public var maximumQuantity: Int64?
+        public var metadata: String?
+        public var minimumQuantity: Int64?
+        public var name: String?
+        public var price: Int64?
+        public var priority: Int64?
+        public var retailerId: String?
+        public var seatingMapImageUrl: String?
+        public var startSalesTime: String?
+        public var startShowTime: String?
+        public var status: String?
+        public var totalQuantity: Int64?
 
-        public init(iceBreakers: [JSON]? = nil, persistentMenu: [JSON]? = nil) {
-            self.iceBreakers = iceBreakers
-            self.persistentMenu = persistentMenu
+        public init(
+            currency: String? = nil,
+            description: String? = nil,
+            endSalesTime: String? = nil,
+            endShowTime: String? = nil,
+            feeSettings: String? = nil,
+            id: String? = nil,
+            maximumQuantity: Int64? = nil,
+            metadata: String? = nil,
+            minimumQuantity: Int64? = nil,
+            name: String? = nil,
+            price: Int64? = nil,
+            priority: Int64? = nil,
+            retailerId: String? = nil,
+            seatingMapImageUrl: String? = nil,
+            startSalesTime: String? = nil,
+            startShowTime: String? = nil,
+            status: String? = nil,
+            totalQuantity: Int64? = nil
+        ) {
+            self.currency = currency
+            self.description = description
+            self.endSalesTime = endSalesTime
+            self.endShowTime = endShowTime
+            self.feeSettings = feeSettings
+            self.id = id
+            self.maximumQuantity = maximumQuantity
+            self.metadata = metadata
+            self.minimumQuantity = minimumQuantity
+            self.name = name
+            self.price = price
+            self.priority = priority
+            self.retailerId = retailerId
+            self.seatingMapImageUrl = seatingMapImageUrl
+            self.startSalesTime = startSalesTime
+            self.startShowTime = startShowTime
+            self.status = status
+            self.totalQuantity = totalQuantity
         }
     }
 }

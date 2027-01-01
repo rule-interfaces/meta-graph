@@ -23,19 +23,24 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_7
+import Meta_Graph_Contracts_8
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public struct Agencies: Sendable {
+    public struct Adaccounts: Sendable {
         package let contract: MetaGraphContracts.API
         package let offlineConversionDataSetId: String
     }
 }
 
 extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet {
-    public var agencies: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Agencies { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
+    public var adaccounts: Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Adaccounts { .init(contract: contract, offlineConversionDataSetId: offlineConversionDataSetId) }
 }
 
-extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Agencies {
-    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.offline.conversion.data.set.agencies.get(offlineConversionDataSetId: self.offlineConversionDataSetId) }
+extension Meta.Graph.Path.Offline.Conversion.Data.OfflineConversionDataSet.Adaccounts {
+    public func get(business: String) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.offline.conversion.data.set.adaccounts.get(
+            offlineConversionDataSetId: self.offlineConversionDataSetId,
+            MetaGraphContracts8.Offline.Conversion.Data.Set.Adaccounts.Request.GetQuery(business: business)
+        )
+    }
 }

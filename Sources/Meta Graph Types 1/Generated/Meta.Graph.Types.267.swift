@@ -26,17 +26,34 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProductSetMetadata: Hashable, Sendable, JSON.Coded {
-        public var coverImageUrl: String?
-        public var description: String?
-        public var externalUrl: String?
-        public var integrityReviewStatus: String?
+    public struct CatalogItemAppLinks: Hashable, Sendable, JSON.Coded {
+        public var android: [Meta.Graph.AndroidAppLink]?
+        public var ios: [Meta.Graph.IosAppLink]?
+        public var ipad: [Meta.Graph.IosAppLink]?
+        public var iphone: [Meta.Graph.IosAppLink]?
+        public var web: Meta.Graph.WebAppLink?
+        public var windows: [Meta.Graph.WindowsAppLink]?
+        public var windowsPhone: [Meta.Graph.WindowsPhoneAppLink]?
+        public var windowsUniversal: [Meta.Graph.WindowsAppLink]?
 
-        public init(coverImageUrl: String? = nil, description: String? = nil, externalUrl: String? = nil, integrityReviewStatus: String? = nil) {
-            self.coverImageUrl = coverImageUrl
-            self.description = description
-            self.externalUrl = externalUrl
-            self.integrityReviewStatus = integrityReviewStatus
+        public init(
+            android: [Meta.Graph.AndroidAppLink]? = nil,
+            ios: [Meta.Graph.IosAppLink]? = nil,
+            ipad: [Meta.Graph.IosAppLink]? = nil,
+            iphone: [Meta.Graph.IosAppLink]? = nil,
+            web: Meta.Graph.WebAppLink? = nil,
+            windows: [Meta.Graph.WindowsAppLink]? = nil,
+            windowsPhone: [Meta.Graph.WindowsPhoneAppLink]? = nil,
+            windowsUniversal: [Meta.Graph.WindowsAppLink]? = nil
+        ) {
+            self.android = android
+            self.ios = ios
+            self.ipad = ipad
+            self.iphone = iphone
+            self.web = web
+            self.windows = windows
+            self.windowsPhone = windowsPhone
+            self.windowsUniversal = windowsUniversal
         }
     }
 }

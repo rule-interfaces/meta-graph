@@ -23,7 +23,7 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-public import Meta_Graph_Contracts_10
+public import Meta_Graph_Contracts_11
 
 extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount {
     public struct Flows: Sendable {
@@ -40,7 +40,7 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.Flows {
     public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.whats.app.business.account.flows.get(whatsAppBusinessAccountId: self.whatsAppBusinessAccountId) }
 
     public func create(
-        categories: [MetaGraphContracts10.Whats.App.Business.Account.Flows.Request.Create.Categories],
+        categories: Meta.Graph.Encoded<[MetaGraphContracts11.Whats.App.Business.Account.Flows.Request.Create.Categories]>,
         name: String,
         cloneFlowId: String? = nil,
         endpointUri: String? = nil,
@@ -49,7 +49,7 @@ extension Meta.Graph.Path.Whats.App.Business.WhatsAppBusinessAccount.Flows {
     ) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.whats.app.business.account.flows.create(
             whatsAppBusinessAccountId: self.whatsAppBusinessAccountId,
-            MetaGraphContracts10.Whats.App.Business.Account.Flows.Request.Create(
+            MetaGraphContracts11.Whats.App.Business.Account.Flows.Request.Create(
                 categories: categories,
                 name: name,
                 cloneFlowId: cloneFlowId,

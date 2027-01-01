@@ -21,17 +21,42 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
+import Meta_Graph_Contracts_9
 
-extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogEventStats: Sendable {
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogDiagnostics {
+    public struct Diagnostics: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogEventStatsId: String
+        package let productCatalogDiagnosticsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogEventStats(_ productCatalogEventStatsId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogEventStats {
-        .init(contract: contract, productCatalogEventStatsId: productCatalogEventStatsId)
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogDiagnostics {
+    public var diagnostics: Meta.Graph.Path.ProductCatalog.ProductCatalogDiagnostics.Diagnostics { .init(contract: contract, productCatalogDiagnosticsId: productCatalogDiagnosticsId) }
+}
+
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogDiagnostics.Diagnostics {
+    public func get(
+        affectedChannels: String? = nil,
+        affectedEntities: String? = nil,
+        affectedFeatures: String? = nil,
+        fields: String? = nil,
+        severities: String? = nil,
+        summary: String? = nil,
+        types: String? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.productCatalog.diagnostics.diagnostics.get(
+            productCatalogDiagnosticsId: self.productCatalogDiagnosticsId,
+            MetaGraphContracts9.ProductCatalog.Diagnostics.Diagnostics.Request.GetQuery(
+                affectedChannels: affectedChannels,
+                affectedEntities: affectedEntities,
+                affectedFeatures: affectedFeatures,
+                fields: fields,
+                severities: severities,
+                summary: summary,
+                types: types
+            )
+        )
     }
 }

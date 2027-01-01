@@ -23,21 +23,22 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public struct LiveMedia: Sendable {
+    public struct InstagramBackedThreadsUser: Sendable {
         package let contract: MetaGraphContracts.API
         package let igUserId: String
     }
 }
 
 extension Meta.Graph.Path.Ig.IgUser {
-    public var liveMedia: Meta.Graph.Path.Ig.IgUser.LiveMedia { .init(contract: contract, igUserId: igUserId) }
+    public var instagramBackedThreadsUser: Meta.Graph.Path.Ig.IgUser.InstagramBackedThreadsUser { .init(contract: contract, igUserId: igUserId) }
 }
 
-extension Meta.Graph.Path.Ig.IgUser.LiveMedia {
-    public func get(since: String? = nil, until: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.user.liveMedia.get(igUserId: self.igUserId, MetaGraphContracts6.Ig.User.LiveMedia.Request.GetQuery(since: since, until: until))
-    }
+extension Meta.Graph.Path.Ig.IgUser.InstagramBackedThreadsUser {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.user.instagramBackedThreadsUser.get(igUserId: self.igUserId) }
+
+    public func create() async throws(Meta.Graph.Failure) -> Meta.Graph.ThreadsUser { try await self.contract.ig.user.instagramBackedThreadsUser.create(igUserId: self.igUserId) }
 }

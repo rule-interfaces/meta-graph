@@ -26,26 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
 
-extension MetaGraphContracts5 {
+extension MetaGraphContracts5.Page.Post {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct EducationExperience: EducationExperience.Interface, Sendable {
+    public struct Attachments: Attachments.Interface, Sendable {
         public protocol Interface {
-            func get(educationExperienceId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.EducationExperience
+            func get(pagePostId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts5.EducationExperience: HTTP.Interface {}
+extension MetaGraphContracts5.Page.Post.Attachments: HTTP.Interface {}
 
-extension MetaGraphContracts5.EducationExperience.Get: HTTP.Operation {
+extension MetaGraphContracts5.Page.Post.Attachments.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.educationExperienceId
+        \.pagePostId
+        "attachments"
     }
 }

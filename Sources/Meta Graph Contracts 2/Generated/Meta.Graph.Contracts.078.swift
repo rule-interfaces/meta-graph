@@ -21,7 +21,10 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -29,23 +32,79 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts2.Business {
+extension MetaGraphContracts2.Ad.Set {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ThirdPartyMeasurementReportDataset: ThirdPartyMeasurementReportDataset.Interface, Sendable {
+    public struct Activities: Activities.Interface, Sendable {
         public protocol Interface {
-            func get(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func get(adSetId: String, _ query: MetaGraphContracts2.Ad.Set.Activities.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts2.Business.ThirdPartyMeasurementReportDataset: HTTP.Interface {}
+extension MetaGraphContracts2.Ad.Set.Activities: HTTP.Interface {}
 
-extension MetaGraphContracts2.Business.ThirdPartyMeasurementReportDataset.Get: HTTP.Operation {
+extension MetaGraphContracts2.Ad.Set.Activities.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.businessId
-        "third_party_measurement_report_dataset"
+        \.adSetId
+        "activities"
+        HTTP.Query.form(MetaGraphContracts2.Ad.Set.Activities.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts2.Ad.Set.Activities {
+    public enum Request {}
+}
+
+extension MetaGraphContracts2.Ad.Set.Activities.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var businessId: String?
+        public var category: MetaGraphContracts2.Ad.Set.Activities.Request.GetQuery.Category?
+        public var limit: Int64?
+        public var since: String?
+        public var uid: Int64?
+        public var until: String?
+
+        public init(
+            after: String? = nil,
+            businessId: String? = nil,
+            category: MetaGraphContracts2.Ad.Set.Activities.Request.GetQuery.Category? = nil,
+            limit: Int64? = nil,
+            since: String? = nil,
+            uid: Int64? = nil,
+            until: String? = nil
+        ) {
+            self.after = after
+            self.businessId = businessId
+            self.category = category
+            self.limit = limit
+            self.since = since
+            self.uid = uid
+            self.until = until
+        }
+    }
+}
+
+extension MetaGraphContracts2.Ad.Set.Activities.Request.GetQuery.Category {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts2.Ad.Set.Activities.Request.GetQuery {
+    public enum Category: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case account = "ACCOUNT"
+        case ad = "AD"
+        case adKeywords = "AD_KEYWORDS"
+        case adSet = "AD_SET"
+        case audience = "AUDIENCE"
+        case bid = "BID"
+        case budget = "BUDGET"
+        case campaign = "CAMPAIGN"
+        case date = "DATE"
+        case status = "STATUS"
+        case targeting = "TARGETING"
     }
 }

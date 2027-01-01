@@ -22,8 +22,8 @@
 //
 
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_9
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_10
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.ProductItem {
     public struct ProductItemLocalInfo: Sendable {

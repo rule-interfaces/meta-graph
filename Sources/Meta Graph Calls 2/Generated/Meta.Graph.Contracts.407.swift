@@ -21,28 +21,26 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
-public import Meta_Graph_Types_1
+import Meta_Graph_Contracts_9
 
-extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogExternalEventSources: Sendable {
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogEventStats {
+    public struct EventStats: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogExternalEventSourcesId: String
+        package let productCatalogEventStatsId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogExternalEventSources(_ productCatalogExternalEventSourcesId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogExternalEventSources {
-        .init(contract: contract, productCatalogExternalEventSourcesId: productCatalogExternalEventSourcesId)
-    }
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogEventStats {
+    public var eventStats: Meta.Graph.Path.ProductCatalog.ProductCatalogEventStats.EventStats { .init(contract: contract, productCatalogEventStatsId: productCatalogEventStatsId) }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogExternalEventSources {
-    public func externalEventSources(externalEventSources: String? = nil, fields: String? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogExternalEventSourcesPost {
-        try await self.contract.productCatalog.externalEventSources.externalEventSources(
-            productCatalogExternalEventSourcesId: self.productCatalogExternalEventSourcesId,
-            MetaGraphContracts8.ProductCatalog.ExternalEventSources.Request.ExternalEventSources(externalEventSources: externalEventSources, fields: fields)
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogEventStats.EventStats {
+    public func get(breakdowns: String? = nil, datePreset: String? = nil, fields: String? = nil, summary: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.productCatalog.eventStats.eventStats.get(
+            productCatalogEventStatsId: self.productCatalogEventStatsId,
+            MetaGraphContracts9.ProductCatalog.EventStats.EventStats.Request.GetQuery(breakdowns: breakdowns, datePreset: datePreset, fields: fields, summary: summary)
         )
     }
 }

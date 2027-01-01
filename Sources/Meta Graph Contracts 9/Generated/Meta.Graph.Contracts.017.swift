@@ -32,42 +32,45 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts9.ProductSet {
+extension MetaGraphContracts9.ProductCatalog.EventStats {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Flights: Flights.Interface, Sendable {
+    public struct EventStats: EventStats.Interface, Sendable {
         public protocol Interface {
-            var flights: MetaGraphContracts9.ProductSet.Flights.Flights { get }
-            func get(productSetId: String, _ query: MetaGraphContracts9.ProductSet.Flights.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(productCatalogEventStatsId: String, _ query: MetaGraphContracts9.ProductCatalog.EventStats.EventStats.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.ProductSet.Flights: HTTP.Interface {}
+extension MetaGraphContracts9.ProductCatalog.EventStats.EventStats: HTTP.Interface {}
 
-extension MetaGraphContracts9.ProductSet.Flights.Get: HTTP.Operation {
+extension MetaGraphContracts9.ProductCatalog.EventStats.EventStats.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productSetId
-        "flights"
-        HTTP.Query.form(MetaGraphContracts9.ProductSet.Flights.Request.GetQuery.self)
+        \.productCatalogEventStatsId
+        "event_stats"
+        HTTP.Query.form(MetaGraphContracts9.ProductCatalog.EventStats.EventStats.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts9.ProductSet.Flights {
+extension MetaGraphContracts9.ProductCatalog.EventStats.EventStats {
     public enum Request {}
 }
 
-extension MetaGraphContracts9.ProductSet.Flights.Request {
+extension MetaGraphContracts9.ProductCatalog.EventStats.EventStats.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var bulkPagination: Bool?
-        public var filter: [String: String]?
+        public var breakdowns: String?
+        public var datePreset: String?
+        public var fields: String?
+        public var summary: String?
 
-        public init(bulkPagination: Bool? = nil, filter: [String: String]? = nil) {
-            self.bulkPagination = bulkPagination
-            self.filter = filter
+        public init(breakdowns: String? = nil, datePreset: String? = nil, fields: String? = nil, summary: String? = nil) {
+            self.breakdowns = breakdowns
+            self.datePreset = datePreset
+            self.fields = fields
+            self.summary = summary
         }
     }
 }

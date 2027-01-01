@@ -23,26 +23,24 @@
 
 public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_6
+import Meta_Graph_Contracts_7
+public import Meta_Graph_Types_1
 
-extension Meta.Graph.Path.Ig {
-    public struct IgRefreshAccessTokenForIgOnlyApi: Sendable {
+extension Meta.Graph.Path.Ig.IgMedia {
+    public struct ProductTags: Sendable {
         package let contract: MetaGraphContracts.API
-        package let igRefreshAccessTokenForIgOnlyApiId: String
+        package let igMediaId: String
     }
 }
 
-extension Meta.Graph.Path.Ig {
-    public func igRefreshAccessTokenForIgOnlyApi(_ igRefreshAccessTokenForIgOnlyApiId: String) -> Meta.Graph.Path.Ig.IgRefreshAccessTokenForIgOnlyApi {
-        .init(contract: contract, igRefreshAccessTokenForIgOnlyApiId: igRefreshAccessTokenForIgOnlyApiId)
-    }
+extension Meta.Graph.Path.Ig.IgMedia {
+    public var productTags: Meta.Graph.Path.Ig.IgMedia.ProductTags { .init(contract: contract, igMediaId: igMediaId) }
 }
 
-extension Meta.Graph.Path.Ig.IgRefreshAccessTokenForIgOnlyApi {
-    public func get(accessToken: String, grantType: String) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ig.refreshAccessTokenForIgOnlyApi.get(
-            igRefreshAccessTokenForIgOnlyApiId: self.igRefreshAccessTokenForIgOnlyApiId,
-            MetaGraphContracts6.Ig.RefreshAccessTokenForIgOnlyApi.Request.GetQuery(accessToken: accessToken, grantType: grantType)
-        )
+extension Meta.Graph.Path.Ig.IgMedia.ProductTags {
+    public func get() async throws(Meta.Graph.Failure) -> JSON { try await self.contract.ig.media.productTags.get(igMediaId: self.igMediaId) }
+
+    public func create(updatedTags: Meta.Graph.Encoded<[JSON]>, childIndex: Int64? = nil) async throws(Meta.Graph.Failure) -> Meta.Graph.ShadowIGMediaProductTags {
+        try await self.contract.ig.media.productTags.create(igMediaId: self.igMediaId, MetaGraphContracts7.Ig.Media.ProductTags.Request.Create(updatedTags: updatedTags, childIndex: childIndex))
     }
 }

@@ -29,173 +29,55 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
+import JSON
 public import Meta_Graph_Types
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
-extension MetaGraphContracts8 {
+extension MetaGraphContracts8.Place {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductFeed: ProductFeed.Interface, Sendable {
+    public struct Topic: Topic.Interface, Sendable {
         public protocol Interface {
-            var automotiveModels: MetaGraphContracts8.ProductFeed.AutomotiveModels { get }
-            var destinations: MetaGraphContracts8.ProductFeed.Destinations { get }
-            var flights: MetaGraphContracts8.ProductFeed.Flights { get }
-            var homeListings: MetaGraphContracts8.ProductFeed.HomeListings { get }
-            var hotels: MetaGraphContracts8.ProductFeed.Hotels { get }
-            var products: MetaGraphContracts8.ProductFeed.Products { get }
-            var rules: MetaGraphContracts8.ProductFeed.Rules { get }
-            var uploadSchedules: MetaGraphContracts8.ProductFeed.UploadSchedules { get }
-            var uploads: MetaGraphContracts8.ProductFeed.Uploads { get }
-            var vehicleOffers: MetaGraphContracts8.ProductFeed.VehicleOffers { get }
-            var vehicles: MetaGraphContracts8.ProductFeed.Vehicles { get }
-            var activities: MetaGraphContracts8.ProductFeed.Activities { get }
-            var appsAndSoftware: MetaGraphContracts8.ProductFeed.AppsAndSoftware { get }
-            var articlesAndPublications: MetaGraphContracts8.ProductFeed.ArticlesAndPublications { get }
-            var mediaTitles: MetaGraphContracts8.ProductFeed.MediaTitles { get }
-            var professionalServices: MetaGraphContracts8.ProductFeed.ProfessionalServices { get }
-            var rule: MetaGraphContracts8.ProductFeed.Rule { get }
-            var schedule: MetaGraphContracts8.ProductFeed.Schedule { get }
-            var upload: MetaGraphContracts8.ProductFeed.Upload { get }
-            func get(productFeedId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeed
-            func update(productFeedId: String, _ request: MetaGraphContracts8.ProductFeed.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.ProductFeed
-            func delete(productFeedId: String) async throws(Meta.Graph.Failure) -> JSON
-            func supplementaryFeedAssocs(productFeedId: String, _ request: MetaGraphContracts8.ProductFeed.Request.SupplementaryFeedAssocs) async throws(Meta.Graph.Failure) -> JSON
+            func get(placeTopicId: String, _ query: MetaGraphContracts8.Place.Topic.Request.GetQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.PlaceTopic
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed: HTTP.Interface {}
+extension MetaGraphContracts8.Place.Topic: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.Get: HTTP.Operation {
+extension MetaGraphContracts8.Place.Topic.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedId
+        \.placeTopicId
+        HTTP.Query.form(MetaGraphContracts8.Place.Topic.Request.GetQuery.self)
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productFeedId
-        HTTP.Body.form(MetaGraphContracts8.ProductFeed.Request.Update.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Delete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v27.0"
-        \.productFeedId
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.SupplementaryFeedAssocs: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.productFeedId
-        "supplementary_feed_assocs"
-        HTTP.Body.form(MetaGraphContracts8.ProductFeed.Request.SupplementaryFeedAssocs.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed {
+extension MetaGraphContracts8.Place.Topic {
     public enum Request {}
 }
 
-extension MetaGraphContracts8.ProductFeed.Request {
+extension MetaGraphContracts8.Place.Topic.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var defaultCurrency: String?
-        public var deletionEnabled: Bool?
-        public var delimiter: MetaGraphContracts8.ProductFeed.Request.Update.Delimiter?
-        public var encoding: MetaGraphContracts8.ProductFeed.Request.Update.Encoding?
-        public var migratedFromFeedId: String?
-        public var name: String?
-        public var quotedFieldsMode: MetaGraphContracts8.ProductFeed.Request.Update.QuotedFieldsMode?
-        public var schedule: String?
-        public var updateSchedule: String?
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var iconSize: MetaGraphContracts8.Place.Topic.Request.GetQuery.IconSize?
 
-        public init(
-            defaultCurrency: String? = nil,
-            deletionEnabled: Bool? = nil,
-            delimiter: MetaGraphContracts8.ProductFeed.Request.Update.Delimiter? = nil,
-            encoding: MetaGraphContracts8.ProductFeed.Request.Update.Encoding? = nil,
-            migratedFromFeedId: String? = nil,
-            name: String? = nil,
-            quotedFieldsMode: MetaGraphContracts8.ProductFeed.Request.Update.QuotedFieldsMode? = nil,
-            schedule: String? = nil,
-            updateSchedule: String? = nil
-        ) {
-            self.defaultCurrency = defaultCurrency
-            self.deletionEnabled = deletionEnabled
-            self.delimiter = delimiter
-            self.encoding = encoding
-            self.migratedFromFeedId = migratedFromFeedId
-            self.name = name
-            self.quotedFieldsMode = quotedFieldsMode
-            self.schedule = schedule
-            self.updateSchedule = updateSchedule
+        public init(iconSize: MetaGraphContracts8.Place.Topic.Request.GetQuery.IconSize? = nil) {
+            self.iconSize = iconSize
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct SupplementaryFeedAssocs: Hashable, Sendable, Form.Coded {
-        public var assocData: [[String: String]]
-
-        public init(assocData: [[String: String]]) {
-            self.assocData = assocData
-        }
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Request.Update.Delimiter {
+extension MetaGraphContracts8.Place.Topic.Request.GetQuery.IconSize {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts8.ProductFeed.Request.Update.Encoding {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductFeed.Request.Update.QuotedFieldsMode {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts8.ProductFeed.Request.Update {
-    public enum Delimiter: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case autodetect = "AUTODETECT"
-        case bar = "BAR"
-        case comma = "COMMA"
-        case semicolon = "SEMICOLON"
-        case tab = "TAB"
-        case tilde = "TILDE"
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Request.Update {
-    public enum Encoding: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case autodetect = "AUTODETECT"
-        case latin1 = "LATIN1"
-        case utf16be = "UTF16BE"
-        case utf16le = "UTF16LE"
-        case utf32be = "UTF32BE"
-        case utf32le = "UTF32LE"
-        case utf8 = "UTF8"
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.Request.Update {
-    public enum QuotedFieldsMode: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case autodetect
-        case off
-        case on
+extension MetaGraphContracts8.Place.Topic.Request.GetQuery {
+    public enum IconSize: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case _24 = "24"
+        case _36 = "36"
+        case _48 = "48"
+        case _72 = "72"
     }
 }

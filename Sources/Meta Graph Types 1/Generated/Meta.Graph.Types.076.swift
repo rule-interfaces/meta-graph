@@ -26,28 +26,30 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct IGBCAdsPermission: Hashable, Sendable, JSON.Coded {
+    public struct EventRegistrationSetting: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var permissionType: String?
-        public var status: String?
+        public var questions: String?
+        public var targetType: String?
+        public var ticketTierIds: [String]?
 
-        public init(id: String? = nil, permissionType: String? = nil, status: String? = nil) {
+        public init(id: String? = nil, questions: String? = nil, targetType: String? = nil, ticketTierIds: [String]? = nil) {
             self.id = id
-            self.permissionType = permissionType
-            self.status = status
+            self.questions = questions
+            self.targetType = targetType
+            self.ticketTierIds = ticketTierIds
         }
     }
 }
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Dataset: Hashable, Sendable, JSON.Coded {
+    public struct EventTicketSetting: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var name: String?
+        public var ticketDeliveryType: String?
 
-        public init(id: String? = nil, name: String? = nil) {
+        public init(id: String? = nil, ticketDeliveryType: String? = nil) {
             self.id = id
-            self.name = name
+            self.ticketDeliveryType = ticketDeliveryType
         }
     }
 }

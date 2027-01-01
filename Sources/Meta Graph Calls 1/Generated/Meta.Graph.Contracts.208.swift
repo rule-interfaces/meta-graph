@@ -22,8 +22,9 @@
 //
 
 public import JSON
-public import Meta_Graph_Contracts_11
-public import Meta_Graph_Types_2
+import Meta_Graph_Contracts_13
+public import Meta_Graph_Contracts_2
+public import Meta_Graph_Types_1
 
 extension Meta.Graph.Path.Ad.AdSet {
     public struct BudgetSchedules: Sendable {
@@ -38,18 +39,18 @@ extension Meta.Graph.Path.Ad.AdSet {
 
 extension Meta.Graph.Path.Ad.AdSet.BudgetSchedules {
     public func get(timeStart: String? = nil, timeStop: String? = nil) async throws(Meta.Graph.Failure) -> JSON {
-        try await self.contract.ad.set.budgetSchedules.get(adSetId: self.adSetId, MetaGraphContracts11.Ad.Set.BudgetSchedules.Request.GetQuery(timeStart: timeStart, timeStop: timeStop))
+        try await self.contract.ad.set.budgetSchedules.get(adSetId: self.adSetId, MetaGraphContracts2.Ad.Set.BudgetSchedules.Request.GetQuery(timeStart: timeStart, timeStop: timeStop))
     }
 
     public func create(
         budgetValue: Int64,
-        budgetValueType: MetaGraphContracts11.Ad.Set.BudgetSchedules.Request.Create.BudgetValueType,
+        budgetValueType: MetaGraphContracts2.Ad.Set.BudgetSchedules.Request.Create.BudgetValueType,
         timeEnd: Int64,
         timeStart: Int64
     ) async throws(Meta.Graph.Failure) -> Meta.Graph.HighDemandPeriod {
         try await self.contract.ad.set.budgetSchedules.create(
             adSetId: self.adSetId,
-            MetaGraphContracts11.Ad.Set.BudgetSchedules.Request.Create(budgetValue: budgetValue, budgetValueType: budgetValueType, timeEnd: timeEnd, timeStart: timeStart)
+            MetaGraphContracts2.Ad.Set.BudgetSchedules.Request.Create(budgetValue: budgetValue, budgetValueType: budgetValueType, timeEnd: timeEnd, timeStart: timeStart)
         )
     }
 }

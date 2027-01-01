@@ -26,91 +26,31 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AppEventConfig: Hashable, Sendable, JSON.Coded {
-        public var breakdownsConfig: [JSON]?
-        public var builtinFieldsConfig: [JSON]?
-        public var deprecatedEventsConfig: [JSON]?
-        public var eventsConfig: [JSON]?
+    public struct AdsMcmeConversion: Hashable, Sendable, JSON.Coded {
+        public var creationTime: String?
+        public var description: String?
         public var id: String?
-        public var iosPurchaseValidationSecret: String?
-        public var isAnyRoleAbleToSeeRestrictedInsights: Bool?
-        public var isImplicitPurchaseLoggingOnAndroidSupported: Bool?
-        public var isImplicitPurchaseLoggingOnIosSupported: Bool?
-        public var isTrackAndroidAppUninstallSupported: Bool?
-        public var isTrackIosAppUninstallSupported: Bool?
-        public var journeyBackfillStatus: String?
-        public var journeyConversionEvents: [String]?
-        public var journeyEnabled: Bool?
-        public var journeyTimeout: String?
-        public var latestSdkVersions: [String: String]?
-        public var logAndroidImplicitPurchaseEvents: Bool?
-        public var logAutomaticAnalyticsEvents: Bool?
-        public var logImplicitPurchaseEvents: Bool?
-        public var prevJourneyConversionEvents: [String]?
-        public var queryApproximationAccuracyLevel: String?
-        public var queryCurrency: String?
-        public var queryTimezone: String?
-        public var recentEventsUpdateTime: String?
-        public var sessionTimeoutInterval: Int64?
-        public var trackAndroidAppUninstall: Bool?
-        public var trackIosAppUninstall: Bool?
+        public var isArchived: Bool?
+        public var mcmeConversionType: String?
+        public var name: String?
+        public var omnichannelObjectId: String?
 
         public init(
-            breakdownsConfig: [JSON]? = nil,
-            builtinFieldsConfig: [JSON]? = nil,
-            deprecatedEventsConfig: [JSON]? = nil,
-            eventsConfig: [JSON]? = nil,
+            creationTime: String? = nil,
+            description: String? = nil,
             id: String? = nil,
-            iosPurchaseValidationSecret: String? = nil,
-            isAnyRoleAbleToSeeRestrictedInsights: Bool? = nil,
-            isImplicitPurchaseLoggingOnAndroidSupported: Bool? = nil,
-            isImplicitPurchaseLoggingOnIosSupported: Bool? = nil,
-            isTrackAndroidAppUninstallSupported: Bool? = nil,
-            isTrackIosAppUninstallSupported: Bool? = nil,
-            journeyBackfillStatus: String? = nil,
-            journeyConversionEvents: [String]? = nil,
-            journeyEnabled: Bool? = nil,
-            journeyTimeout: String? = nil,
-            latestSdkVersions: [String: String]? = nil,
-            logAndroidImplicitPurchaseEvents: Bool? = nil,
-            logAutomaticAnalyticsEvents: Bool? = nil,
-            logImplicitPurchaseEvents: Bool? = nil,
-            prevJourneyConversionEvents: [String]? = nil,
-            queryApproximationAccuracyLevel: String? = nil,
-            queryCurrency: String? = nil,
-            queryTimezone: String? = nil,
-            recentEventsUpdateTime: String? = nil,
-            sessionTimeoutInterval: Int64? = nil,
-            trackAndroidAppUninstall: Bool? = nil,
-            trackIosAppUninstall: Bool? = nil
+            isArchived: Bool? = nil,
+            mcmeConversionType: String? = nil,
+            name: String? = nil,
+            omnichannelObjectId: String? = nil
         ) {
-            self.breakdownsConfig = breakdownsConfig
-            self.builtinFieldsConfig = builtinFieldsConfig
-            self.deprecatedEventsConfig = deprecatedEventsConfig
-            self.eventsConfig = eventsConfig
+            self.creationTime = creationTime
+            self.description = description
             self.id = id
-            self.iosPurchaseValidationSecret = iosPurchaseValidationSecret
-            self.isAnyRoleAbleToSeeRestrictedInsights = isAnyRoleAbleToSeeRestrictedInsights
-            self.isImplicitPurchaseLoggingOnAndroidSupported = isImplicitPurchaseLoggingOnAndroidSupported
-            self.isImplicitPurchaseLoggingOnIosSupported = isImplicitPurchaseLoggingOnIosSupported
-            self.isTrackAndroidAppUninstallSupported = isTrackAndroidAppUninstallSupported
-            self.isTrackIosAppUninstallSupported = isTrackIosAppUninstallSupported
-            self.journeyBackfillStatus = journeyBackfillStatus
-            self.journeyConversionEvents = journeyConversionEvents
-            self.journeyEnabled = journeyEnabled
-            self.journeyTimeout = journeyTimeout
-            self.latestSdkVersions = latestSdkVersions
-            self.logAndroidImplicitPurchaseEvents = logAndroidImplicitPurchaseEvents
-            self.logAutomaticAnalyticsEvents = logAutomaticAnalyticsEvents
-            self.logImplicitPurchaseEvents = logImplicitPurchaseEvents
-            self.prevJourneyConversionEvents = prevJourneyConversionEvents
-            self.queryApproximationAccuracyLevel = queryApproximationAccuracyLevel
-            self.queryCurrency = queryCurrency
-            self.queryTimezone = queryTimezone
-            self.recentEventsUpdateTime = recentEventsUpdateTime
-            self.sessionTimeoutInterval = sessionTimeoutInterval
-            self.trackAndroidAppUninstall = trackAndroidAppUninstall
-            self.trackIosAppUninstall = trackIosAppUninstall
+            self.isArchived = isArchived
+            self.mcmeConversionType = mcmeConversionType
+            self.name = name
+            self.omnichannelObjectId = omnichannelObjectId
         }
     }
 }

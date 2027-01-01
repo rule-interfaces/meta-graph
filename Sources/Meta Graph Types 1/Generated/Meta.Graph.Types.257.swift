@@ -26,25 +26,17 @@ public import JSON_Macros
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CopyrightAttributionInsights: Hashable, Sendable, JSON.Coded {
-        public var l7AttributionPageView: Int64?
-        public var l7AttributionPageViewDelta: Double?
-        public var l7AttributionVideoView: Int64?
-        public var l7AttributionVideoViewDelta: Double?
-        public var metricsEndingDate: String?
+    public struct TargetingGeoLocationMarket: Hashable, Sendable, JSON.Coded {
+        public var country: String?
+        public var key: String?
+        public var marketType: String?
+        public var name: String?
 
-        public init(
-            l7AttributionPageView: Int64? = nil,
-            l7AttributionPageViewDelta: Double? = nil,
-            l7AttributionVideoView: Int64? = nil,
-            l7AttributionVideoViewDelta: Double? = nil,
-            metricsEndingDate: String? = nil
-        ) {
-            self.l7AttributionPageView = l7AttributionPageView
-            self.l7AttributionPageViewDelta = l7AttributionPageViewDelta
-            self.l7AttributionVideoView = l7AttributionVideoView
-            self.l7AttributionVideoViewDelta = l7AttributionVideoViewDelta
-            self.metricsEndingDate = metricsEndingDate
+        public init(country: String? = nil, key: String? = nil, marketType: String? = nil, name: String? = nil) {
+            self.country = country
+            self.key = key
+            self.marketType = marketType
+            self.name = name
         }
     }
 }

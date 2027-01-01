@@ -24,17 +24,55 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PageLeadsAccessConfig: Hashable, Sendable, JSON.Coded {
+    public struct FBImageCopyrightMatch: Hashable, Sendable, JSON.Coded {
+        public var addedToDashboardTime: String?
+        public var appliedActions: [[String: JSON]]?
+        public var auditLog: [JSON]?
+        public var availableUiActions: [String]?
+        public var expirationDays: Int64?
+        public var genericMatchData: [JSON]?
         public var id: String?
-        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
+        public var isBusinessPageMatch: Bool?
+        public var lastModifiedTime: String?
+        public var matchData: [JSON]?
+        public var matchStatus: String?
+        public var ownershipCountries: Meta.Graph.VideoCopyrightGeoGate?
+        public var referenceOwner: Meta.Graph.Profile?
+        public var timeToAppeal: Int64?
 
-        public init(id: String? = nil, page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil) {
+        public init(
+            addedToDashboardTime: String? = nil,
+            appliedActions: [[String: JSON]]? = nil,
+            auditLog: [JSON]? = nil,
+            availableUiActions: [String]? = nil,
+            expirationDays: Int64? = nil,
+            genericMatchData: [JSON]? = nil,
+            id: String? = nil,
+            isBusinessPageMatch: Bool? = nil,
+            lastModifiedTime: String? = nil,
+            matchData: [JSON]? = nil,
+            matchStatus: String? = nil,
+            ownershipCountries: Meta.Graph.VideoCopyrightGeoGate? = nil,
+            referenceOwner: Meta.Graph.Profile? = nil,
+            timeToAppeal: Int64? = nil
+        ) {
+            self.addedToDashboardTime = addedToDashboardTime
+            self.appliedActions = appliedActions
+            self.auditLog = auditLog
+            self.availableUiActions = availableUiActions
+            self.expirationDays = expirationDays
+            self.genericMatchData = genericMatchData
             self.id = id
-            self.page = page
+            self.isBusinessPageMatch = isBusinessPageMatch
+            self.lastModifiedTime = lastModifiedTime
+            self.matchData = matchData
+            self.matchStatus = matchStatus
+            self.ownershipCountries = ownershipCountries
+            self.referenceOwner = referenceOwner
+            self.timeToAppeal = timeToAppeal
         }
     }
 }

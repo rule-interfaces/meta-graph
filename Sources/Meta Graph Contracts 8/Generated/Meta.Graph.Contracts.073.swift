@@ -21,10 +21,7 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -32,42 +29,23 @@ public import Interface
 public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts8.ProductFeed {
+extension MetaGraphContracts8.Offline.ProductItem {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct HomeListings: HomeListings.Interface, Sendable {
+    public struct ChannelsToIntegrityStatus: ChannelsToIntegrityStatus.Interface, Sendable {
         public protocol Interface {
-            var homeListings: MetaGraphContracts8.ProductFeed.HomeListings.HomeListings { get }
-            func get(productFeedId: String, _ query: MetaGraphContracts8.ProductFeed.HomeListings.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
+            func get(offlineProductItemId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts8.ProductFeed.HomeListings: HTTP.Interface {}
+extension MetaGraphContracts8.Offline.ProductItem.ChannelsToIntegrityStatus: HTTP.Interface {}
 
-extension MetaGraphContracts8.ProductFeed.HomeListings.Get: HTTP.Operation {
+extension MetaGraphContracts8.Offline.ProductItem.ChannelsToIntegrityStatus.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.productFeedId
-        "home_listings"
-        HTTP.Query.form(MetaGraphContracts8.ProductFeed.HomeListings.Request.GetQuery.self)
-    }
-}
-
-extension MetaGraphContracts8.ProductFeed.HomeListings {
-    public enum Request {}
-}
-
-extension MetaGraphContracts8.ProductFeed.HomeListings.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var bulkPagination: Bool?
-        public var filter: [String: String]?
-
-        public init(bulkPagination: Bool? = nil, filter: [String: String]? = nil) {
-            self.bulkPagination = bulkPagination
-            self.filter = filter
-        }
+        \.offlineProductItemId
+        "channels_to_integrity_status"
     }
 }

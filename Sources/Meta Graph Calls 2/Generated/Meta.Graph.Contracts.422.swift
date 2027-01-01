@@ -21,25 +21,42 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import JSON
 public import Meta_Graph_Calls_1
-import Meta_Graph_Contracts_8
-public import Meta_Graph_Types_1
+public import Meta_Graph_Contracts_9
 
-extension Meta.Graph.Path.ProductCatalog {
-    public struct ProductCatalogActivities: Sendable {
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogVehicles {
+    public struct Vehicles: Sendable {
         package let contract: MetaGraphContracts.API
-        package let productCatalogActivitiesId: String
+        package let productCatalogVehiclesId: String
     }
 }
 
-extension Meta.Graph.Path.ProductCatalog {
-    public func productCatalogActivities(_ productCatalogActivitiesId: String) -> Meta.Graph.Path.ProductCatalog.ProductCatalogActivities {
-        .init(contract: contract, productCatalogActivitiesId: productCatalogActivitiesId)
-    }
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogVehicles {
+    public var vehicles: Meta.Graph.Path.ProductCatalog.ProductCatalogVehicles.Vehicles { .init(contract: contract, productCatalogVehiclesId: productCatalogVehiclesId) }
 }
 
-extension Meta.Graph.Path.ProductCatalog.ProductCatalogActivities {
-    public func activities() async throws(Meta.Graph.Failure) -> Meta.Graph.ProductCatalogActivitiesPost {
-        try await self.contract.productCatalog.activities.activities(productCatalogActivitiesId: self.productCatalogActivitiesId)
+extension Meta.Graph.Path.ProductCatalog.ProductCatalogVehicles.Vehicles {
+    public func get(
+        after: String? = nil,
+        before: String? = nil,
+        displayFormat: MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles.Request.GetQuery.DisplayFormat? = nil,
+        fields: String? = nil,
+        filter: String? = nil,
+        limit: Int64? = nil,
+        summary: Bool? = nil
+    ) async throws(Meta.Graph.Failure) -> JSON {
+        try await self.contract.productCatalog.vehicles.vehicles.get(
+            productCatalogVehiclesId: self.productCatalogVehiclesId,
+            MetaGraphContracts9.ProductCatalog.Vehicles.Vehicles.Request.GetQuery(
+                after: after,
+                before: before,
+                displayFormat: displayFormat,
+                fields: fields,
+                filter: filter,
+                limit: limit,
+                summary: summary
+            )
+        )
     }
 }

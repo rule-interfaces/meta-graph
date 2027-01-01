@@ -26,25 +26,26 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
 public import Meta_Graph_Types
 
-extension MetaGraphContracts7.Lead.Gen {
+extension MetaGraphContracts7.Flight {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct DirectCrmIntegrationConfig: DirectCrmIntegrationConfig.Interface, Sendable {
+    public struct VideosMetadata: VideosMetadata.Interface, Sendable {
         public protocol Interface {
-            func get(leadGenDirectCrmIntegrationConfigId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.LeadGenDirectCRMIntegrationConfig
+            func get(flightId: String) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts7.Lead.Gen.DirectCrmIntegrationConfig: HTTP.Interface {}
+extension MetaGraphContracts7.Flight.VideosMetadata: HTTP.Interface {}
 
-extension MetaGraphContracts7.Lead.Gen.DirectCrmIntegrationConfig.Get: HTTP.Operation {
+extension MetaGraphContracts7.Flight.VideosMetadata.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.leadGenDirectCrmIntegrationConfigId
+        \.flightId
+        "videos_metadata"
     }
 }

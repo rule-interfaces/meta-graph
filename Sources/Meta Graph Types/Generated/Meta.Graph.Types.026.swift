@@ -24,60 +24,68 @@
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AudioCopyright: Hashable, Sendable, JSON.Coded {
-        public var audioAsset: Meta.Graph.AudioAsset?
-        public var creationTime: String?
-        public var displayedMatchesCount: Int64?
+    public struct AdSavedReport: Hashable, Sendable, JSON.Coded {
+        public var appOwner: Meta.Graph.Application?
+        public var breakdowns: [String]?
+        public var builtinColumnSet: String?
+        public var creationSource: String?
+        public var dateInterval: JSON?
+        public var datePreset: String?
+        public var formatVersion: Int64?
         public var id: String?
-        public var inConflict: Bool?
-        public var isrc: String?
-        public var matchRule: Meta.Graph.VideoCopyrightRule?
-        public var ownershipCountries: [String]?
-        public var ownershipDetails: [[String: JSON]]?
-        public var referenceFileStatus: String?
-        public var ridgeMonitoringStatus: String?
-        public var tags: [String]?
-        public var updateTime: String?
-        public var whitelistedFbUsers: [JSON]?
-        public var whitelistedIgUsers: [String]?
+        public var insightsSection: JSON?
+        public var isSharedUnread: Bool?
+        public var level: String?
+        public var name: String?
+        public var normalizedFilter: [JSON]?
+        public var sort: [JSON]?
+        public var userAttributionWindows: [String]?
+        public var userColumns: [String]?
+        public var userFilter: [JSON]?
+        public var userOwner: Meta.Graph.User?
 
         @inline(never)
         public init(
-            audioAsset: Meta.Graph.AudioAsset? = nil,
-            creationTime: String? = nil,
-            displayedMatchesCount: Int64? = nil,
+            appOwner: Meta.Graph.Application? = nil,
+            breakdowns: [String]? = nil,
+            builtinColumnSet: String? = nil,
+            creationSource: String? = nil,
+            dateInterval: JSON? = nil,
+            datePreset: String? = nil,
+            formatVersion: Int64? = nil,
             id: String? = nil,
-            inConflict: Bool? = nil,
-            isrc: String? = nil,
-            matchRule: Meta.Graph.VideoCopyrightRule? = nil,
-            ownershipCountries: [String]? = nil,
-            ownershipDetails: [[String: JSON]]? = nil,
-            referenceFileStatus: String? = nil,
-            ridgeMonitoringStatus: String? = nil,
-            tags: [String]? = nil,
-            updateTime: String? = nil,
-            whitelistedFbUsers: [JSON]? = nil,
-            whitelistedIgUsers: [String]? = nil
+            insightsSection: JSON? = nil,
+            isSharedUnread: Bool? = nil,
+            level: String? = nil,
+            name: String? = nil,
+            normalizedFilter: [JSON]? = nil,
+            sort: [JSON]? = nil,
+            userAttributionWindows: [String]? = nil,
+            userColumns: [String]? = nil,
+            userFilter: [JSON]? = nil,
+            userOwner: Meta.Graph.User? = nil
         ) {
-            self.audioAsset = audioAsset
-            self.creationTime = creationTime
-            self.displayedMatchesCount = displayedMatchesCount
+            self.appOwner = appOwner
+            self.breakdowns = breakdowns
+            self.builtinColumnSet = builtinColumnSet
+            self.creationSource = creationSource
+            self.dateInterval = dateInterval
+            self.datePreset = datePreset
+            self.formatVersion = formatVersion
             self.id = id
-            self.inConflict = inConflict
-            self.isrc = isrc
-            self.matchRule = matchRule
-            self.ownershipCountries = ownershipCountries
-            self.ownershipDetails = ownershipDetails
-            self.referenceFileStatus = referenceFileStatus
-            self.ridgeMonitoringStatus = ridgeMonitoringStatus
-            self.tags = tags
-            self.updateTime = updateTime
-            self.whitelistedFbUsers = whitelistedFbUsers
-            self.whitelistedIgUsers = whitelistedIgUsers
+            self.insightsSection = insightsSection
+            self.isSharedUnread = isSharedUnread
+            self.level = level
+            self.name = name
+            self.normalizedFilter = normalizedFilter
+            self.sort = sort
+            self.userAttributionWindows = userAttributionWindows
+            self.userColumns = userColumns
+            self.userFilter = userFilter
+            self.userOwner = userOwner
         }
     }
 }

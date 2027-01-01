@@ -21,17 +21,76 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
 public import Interface
+public import JSON
+public import Meta_Graph_Types
 
-extension MetaGraphContracts9 {
+extension MetaGraphContracts9.ProductFeed.MediaTitles {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Third: Third.Interface, Sendable {
+    public struct MediaTitles: MediaTitles.Interface, Sendable {
         public protocol Interface {
-            var party: MetaGraphContracts9.Third.Party { get }
+            func get(productFeedMediaTitlesId: String, _ query: MetaGraphContracts9.ProductFeed.MediaTitles.MediaTitles.Request.GetQuery) async throws(Meta.Graph.Failure) -> JSON
         }
     }
 }
 
-extension MetaGraphContracts9.Third: HTTP.Interface {}
+extension MetaGraphContracts9.ProductFeed.MediaTitles.MediaTitles: HTTP.Interface {}
+
+extension MetaGraphContracts9.ProductFeed.MediaTitles.MediaTitles.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "v27.0"
+        \.productFeedMediaTitlesId
+        "media_titles"
+        HTTP.Query.form(MetaGraphContracts9.ProductFeed.MediaTitles.MediaTitles.Request.GetQuery.self)
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.MediaTitles.MediaTitles {
+    public enum Request {}
+}
+
+extension MetaGraphContracts9.ProductFeed.MediaTitles.MediaTitles.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var after: String?
+        public var before: String?
+        public var displayFormat: MetaGraphContracts9.ProductFeed.MediaTitles.MediaTitles.Request.GetQuery.DisplayFormat?
+        public var limit: Int64?
+        public var summary: Bool?
+
+        public init(
+            after: String? = nil,
+            before: String? = nil,
+            displayFormat: MetaGraphContracts9.ProductFeed.MediaTitles.MediaTitles.Request.GetQuery.DisplayFormat? = nil,
+            limit: Int64? = nil,
+            summary: Bool? = nil
+        ) {
+            self.after = after
+            self.before = before
+            self.displayFormat = displayFormat
+            self.limit = limit
+            self.summary = summary
+        }
+    }
+}
+
+extension MetaGraphContracts9.ProductFeed.MediaTitles.MediaTitles.Request.GetQuery.DisplayFormat {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts9.ProductFeed.MediaTitles.MediaTitles.Request.GetQuery {
+    public enum DisplayFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case carouselAd = "CAROUSEL_AD"
+        case shopsPdp = "SHOPS_PDP"
+        case singleAd = "SINGLE_AD"
+    }
+}

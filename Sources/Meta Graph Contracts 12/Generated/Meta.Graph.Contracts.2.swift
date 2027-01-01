@@ -21,1758 +21,2244 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
+import Coder_Macros
 public import Form
 public import Form_Macros
 public import HTTP
+public import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import HTTP_Router_Multipart
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import Meta_Graph_Contracts_3
 public import Meta_Graph_Contracts_4
-public import Meta_Graph_Types_2
+public import Meta_Graph_Types_1
 
 extension MetaGraphContracts12 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Page: Page.Interface, Sendable {
+    public struct Business: Business.Interface, Sendable {
         public protocol Interface {
-            var abTests: MetaGraphContracts3.Page.AbTests { get }
-            var adsEligibility: MetaGraphContracts3.Page.AdsEligibility { get }
-            var adsPosts: MetaGraphContracts3.Page.AdsPosts { get }
-            var agencies: MetaGraphContracts3.Page.Agencies { get }
-            var albums: MetaGraphContracts3.Page.Albums { get }
-            var arExperience: MetaGraphContracts3.Page.ArExperience { get }
-            var assignedUsers: MetaGraphContracts3.Page.AssignedUsers { get }
-            var blocked: MetaGraphContracts3.Page.Blocked { get }
-            var businessprojects: MetaGraphContracts3.Page.Businessprojects { get }
-            var callToActions: MetaGraphContracts3.Page.CallToActions { get }
-            var canvasElements: MetaGraphContracts3.Page.CanvasElements { get }
-            var canvases: MetaGraphContracts3.Page.Canvases { get }
-            var chatPlugin: MetaGraphContracts3.Page.ChatPlugin { get }
-            var commerceMerchantSettings: MetaGraphContracts3.Page.CommerceMerchantSettings { get }
-            var conversations: MetaGraphContracts3.Page.Conversations { get }
-            var crosspostWhitelistedPages: MetaGraphContracts3.Page.CrosspostWhitelistedPages { get }
-            var ctxOptimizationEligibility: MetaGraphContracts3.Page.CtxOptimizationEligibility { get }
-            var customLabels: MetaGraphContracts3.Page.CustomLabels { get }
-            var customUserSettings: MetaGraphContracts3.Page.CustomUserSettings { get }
-            var dataset: MetaGraphContracts3.Page.Dataset { get }
-            var events: MetaGraphContracts3.Page.Events { get }
-            var fantasyGames: MetaGraphContracts3.Page.FantasyGames { get }
-            var feed: MetaGraphContracts3.Page.Feed { get }
-            var globalBrandChildren: MetaGraphContracts3.Page.GlobalBrandChildren { get }
-            var imageCopyrights: MetaGraphContracts3.Page.ImageCopyrights { get }
-            var indexedVideos: MetaGraphContracts3.Page.IndexedVideos { get }
-            var insights: MetaGraphContracts3.Page.Insights { get }
-            var instagramAccounts: MetaGraphContracts3.Page.InstagramAccounts { get }
-            var leadgenForms: MetaGraphContracts3.Page.LeadgenForms { get }
-            var likes: MetaGraphContracts3.Page.Likes { get }
-            var liveVideos: MetaGraphContracts3.Page.LiveVideos { get }
-            var locations: MetaGraphContracts3.Page.Locations { get }
-            var mediaFingerprints: MetaGraphContracts3.Page.MediaFingerprints { get }
-            var messageTemplates: MetaGraphContracts3.Page.MessageTemplates { get }
-            var messagingFeatureReview: MetaGraphContracts3.Page.MessagingFeatureReview { get }
-            var messengerCallPermissions: MetaGraphContracts3.Page.MessengerCallPermissions { get }
-            var messengerCallSettings: MetaGraphContracts3.Page.MessengerCallSettings { get }
-            var messengerLeadForms: MetaGraphContracts3.Page.MessengerLeadForms { get }
-            var messengerProfile: MetaGraphContracts3.Page.MessengerProfile { get }
-            var notificationMessageTokens: MetaGraphContracts3.Page.NotificationMessageTokens { get }
-            var pageBackedInstagramAccounts: MetaGraphContracts3.Page.PageBackedInstagramAccounts { get }
-            var personas: MetaGraphContracts3.Page.Personas { get }
-            var photos: MetaGraphContracts3.Page.Photos { get }
-            var picture: MetaGraphContracts3.Page.Picture { get }
-            var posts: MetaGraphContracts3.Page.Posts { get }
-            var productCatalogs: MetaGraphContracts3.Page.ProductCatalogs { get }
-            var publishedPosts: MetaGraphContracts3.Page.PublishedPosts { get }
-            var ratings: MetaGraphContracts3.Page.Ratings { get }
-            var roles: MetaGraphContracts3.Page.Roles { get }
-            var rtbDynamicPosts: MetaGraphContracts3.Page.RtbDynamicPosts { get }
-            var scheduledPosts: MetaGraphContracts3.Page.ScheduledPosts { get }
-            var settings: MetaGraphContracts3.Page.Settings { get }
-            var shopSetupStatus: MetaGraphContracts3.Page.ShopSetupStatus { get }
-            var spaceParticipants: MetaGraphContracts3.Page.SpaceParticipants { get }
-            var storeLocations: MetaGraphContracts3.Page.StoreLocations { get }
-            var stories: MetaGraphContracts3.Page.Stories { get }
-            var subscribedApps: MetaGraphContracts3.Page.SubscribedApps { get }
-            var tabs: MetaGraphContracts3.Page.Tabs { get }
-            var tagged: MetaGraphContracts3.Page.Tagged { get }
-            var threadOwner: MetaGraphContracts3.Page.ThreadOwner { get }
-            var threads: MetaGraphContracts3.Page.Threads { get }
-            var videoCopyrightRules: MetaGraphContracts3.Page.VideoCopyrightRules { get }
-            var videoLists: MetaGraphContracts3.Page.VideoLists { get }
-            var videoReels: MetaGraphContracts3.Page.VideoReels { get }
-            var videos: MetaGraphContracts3.Page.Videos { get }
-            var visitorPosts: MetaGraphContracts3.Page.VisitorPosts { get }
-            var welcomeMessageFlows: MetaGraphContracts3.Page.WelcomeMessageFlows { get }
-            var callToAction: MetaGraphContracts3.Page.CallToAction { get }
-            var insightsAsyncExportRun: MetaGraphContracts3.Page.InsightsAsyncExportRun { get }
-            var leadsAccessConfig: MetaGraphContracts3.Page.LeadsAccessConfig { get }
-            var ownedProductCatalog: MetaGraphContracts3.Page.OwnedProductCatalog { get }
-            var post: MetaGraphContracts3.Page.Post { get }
-            var upcomingChange: MetaGraphContracts4.Page.UpcomingChange { get }
-            var userMessageThreadLabel: MetaGraphContracts4.Page.UserMessageThreadLabel { get }
-            func get(pageId: String, _ query: MetaGraphContracts12.Page.Request.GetQuery) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func update(pageId: String, _ request: MetaGraphContracts12.Page.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func businessMessagingFeatureStatus(pageId: String, _ request: MetaGraphContracts12.Page.Request.BusinessMessagingFeatureStatus) async throws(Meta.Graph.Failure) -> JSON
-            func callMetrics(pageId: String, _ request: MetaGraphContracts12.Page.Request.CallMetrics) async throws(Meta.Graph.Failure) -> JSON
-            func calls(pageId: String, _ request: MetaGraphContracts12.Page.Request.Calls) async throws(Meta.Graph.Failure) -> JSON
-            func copyrightManualClaims(pageId: String, _ request: MetaGraphContracts12.Page.Request.CopyrightManualClaims) async throws(Meta.Graph.Failure) -> Meta.Graph.VideoCopyrightMatch
-            func extendThreadControl(pageId: String, _ request: MetaGraphContracts12.Page.Request.ExtendThreadControl) async throws(Meta.Graph.Failure) -> JSON
-            func messageAttachments(pageId: String, _ request: MetaGraphContracts12.Page.Request.MessageAttachments) async throws(Meta.Graph.Failure) -> JSON
-            func messages(pageId: String, _ request: MetaGraphContracts12.Page.Request.Messages) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func moderateConversations(pageId: String, _ request: MetaGraphContracts12.Page.Request.ModerateConversations) async throws(Meta.Graph.Failure) -> JSON
-            func nlpConfigs(pageId: String, _ request: MetaGraphContracts12.Page.Request.NlpConfigs) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func notificationMessagesDevSupport(pageId: String, _ request: MetaGraphContracts12.Page.Request.NotificationMessagesDevSupport) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func pageBackedThreadsAccounts(pageId: String) async throws(Meta.Graph.Failure) -> JSON
-            func pageWhatsappNumberVerification(pageId: String, _ request: MetaGraphContracts12.Page.Request.PageWhatsappNumberVerification) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func passThreadControl(pageId: String, _ request: MetaGraphContracts12.Page.Request.PassThreadControl) async throws(Meta.Graph.Failure) -> JSON
-            func photoStories(pageId: String, _ request: MetaGraphContracts12.Page.Request.PhotoStories) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func releaseThreadControl(pageId: String, _ request: MetaGraphContracts12.Page.Request.ReleaseThreadControl) async throws(Meta.Graph.Failure) -> JSON
-            func requestThreadControl(pageId: String, _ request: MetaGraphContracts12.Page.Request.RequestThreadControl) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func scheduledLiveVideo(pageId: String, _ request: MetaGraphContracts12.Page.Request.ScheduledLiveVideo) async throws(Meta.Graph.Failure) -> JSON
-            func takeThreadControl(pageId: String, _ request: MetaGraphContracts12.Page.Request.TakeThreadControl) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func unlinkAccounts(pageId: String, _ request: MetaGraphContracts12.Page.Request.UnlinkAccounts) async throws(Meta.Graph.Failure) -> Meta.Graph.Page
-            func videoCopyrights(pageId: String, _ request: MetaGraphContracts12.Page.Request.VideoCopyrights) async throws(Meta.Graph.Failure) -> Meta.Graph.VideoCopyright
-            func videoStories(pageId: String, _ request: MetaGraphContracts12.Page.Request.VideoStories) async throws(Meta.Graph.Failure) -> JSON
+            var adAccountInfos: MetaGraphContracts3.Business.AdAccountInfos { get }
+            var adAccounts: MetaGraphContracts3.Business.AdAccounts { get }
+            var adCustomDerivedMetrics: MetaGraphContracts3.Business.AdCustomDerivedMetrics { get }
+            var adStudies: MetaGraphContracts3.Business.AdStudies { get }
+            var adnetworkanalytics: MetaGraphContracts3.Business.Adnetworkanalytics { get }
+            var adnetworkanalyticsResults: MetaGraphContracts3.Business.AdnetworkanalyticsResults { get }
+            var adsDataset: MetaGraphContracts3.Business.AdsDataset { get }
+            var adsReportingMmmReports: MetaGraphContracts3.Business.AdsReportingMmmReports { get }
+            var adsReportingMmmSchedulers: MetaGraphContracts3.Business.AdsReportingMmmSchedulers { get }
+            var adspixels: MetaGraphContracts3.Business.Adspixels { get }
+            var agencies: MetaGraphContracts3.Business.Agencies { get }
+            var anPlacements: MetaGraphContracts3.Business.AnPlacements { get }
+            var businessAssetGroups: MetaGraphContracts3.Business.BusinessAssetGroups { get }
+            var businessInvoices: MetaGraphContracts3.Business.BusinessInvoices { get }
+            var businessUsers: MetaGraphContracts3.Business.BusinessUsers { get }
+            var businessprojects: MetaGraphContracts3.Business.Businessprojects { get }
+            var clientAdAccounts: MetaGraphContracts3.Business.ClientAdAccounts { get }
+            var clientApps: MetaGraphContracts3.Business.ClientApps { get }
+            var clientInstagramAssets: MetaGraphContracts3.Business.ClientInstagramAssets { get }
+            var clientOffsiteSignalContainerBusinessObjects: MetaGraphContracts3.Business.ClientOffsiteSignalContainerBusinessObjects { get }
+            var clientPages: MetaGraphContracts3.Business.ClientPages { get }
+            var clientPixels: MetaGraphContracts3.Business.ClientPixels { get }
+            var clientProductCatalogs: MetaGraphContracts3.Business.ClientProductCatalogs { get }
+            var clientWhatsappBusinessAccounts: MetaGraphContracts3.Business.ClientWhatsappBusinessAccounts { get }
+            var clients: MetaGraphContracts3.Business.Clients { get }
+            var collaborativeAdsCollaborationRequests: MetaGraphContracts3.Business.CollaborativeAdsCollaborationRequests { get }
+            var collaborativeAdsSuggestedPartners: MetaGraphContracts3.Business.CollaborativeAdsSuggestedPartners { get }
+            var commerceMerchantSettings: MetaGraphContracts3.Business.CommerceMerchantSettings { get }
+            var cpasBusinessSetupConfig: MetaGraphContracts3.Business.CpasBusinessSetupConfig { get }
+            var cpasMerchantConfig: MetaGraphContracts3.Business.CpasMerchantConfig { get }
+            var creditcards: MetaGraphContracts3.Business.Creditcards { get }
+            var eventSourceGroups: MetaGraphContracts3.Business.EventSourceGroups { get }
+            var extendedcreditapplications: MetaGraphContracts3.Business.Extendedcreditapplications { get }
+            var extendedcredits: MetaGraphContracts3.Business.Extendedcredits { get }
+            var initiatedAudienceSharingRequests: MetaGraphContracts3.Business.InitiatedAudienceSharingRequests { get }
+            var instagramAccounts: MetaGraphContracts3.Business.InstagramAccounts { get }
+            var instagramBusinessAccounts: MetaGraphContracts3.Business.InstagramBusinessAccounts { get }
+            var managedBusinesses: MetaGraphContracts3.Business.ManagedBusinesses { get }
+            var managedPartnerAdsFundingSourceDetails: MetaGraphContracts3.Business.ManagedPartnerAdsFundingSourceDetails { get }
+            var managedPartnerBusinesses: MetaGraphContracts3.Business.ManagedPartnerBusinesses { get }
+            var openbridgeConfigurations: MetaGraphContracts3.Business.OpenbridgeConfigurations { get }
+            var ownedAdAccounts: MetaGraphContracts3.Business.OwnedAdAccounts { get }
+            var ownedApps: MetaGraphContracts3.Business.OwnedApps { get }
+            var ownedBusinesses: MetaGraphContracts3.Business.OwnedBusinesses { get }
+            var ownedInstagramAccounts: MetaGraphContracts3.Business.OwnedInstagramAccounts { get }
+            var ownedInstagramAssets: MetaGraphContracts3.Business.OwnedInstagramAssets { get }
+            var ownedOffsiteSignalContainerBusinessObjects: MetaGraphContracts3.Business.OwnedOffsiteSignalContainerBusinessObjects { get }
+            var ownedPages: MetaGraphContracts3.Business.OwnedPages { get }
+            var ownedPixels: MetaGraphContracts3.Business.OwnedPixels { get }
+            var ownedProductCatalogs: MetaGraphContracts3.Business.OwnedProductCatalogs { get }
+            var ownedWhatsappBusinessAccounts: MetaGraphContracts3.Business.OwnedWhatsappBusinessAccounts { get }
+            var pages: MetaGraphContracts3.Business.Pages { get }
+            var partnerAccountLinking: MetaGraphContracts3.Business.PartnerAccountLinking { get }
+            var pendingClientAdAccounts: MetaGraphContracts3.Business.PendingClientAdAccounts { get }
+            var pendingClientApps: MetaGraphContracts3.Business.PendingClientApps { get }
+            var pendingClientPages: MetaGraphContracts3.Business.PendingClientPages { get }
+            var pendingOwnedAdAccounts: MetaGraphContracts3.Business.PendingOwnedAdAccounts { get }
+            var pendingOwnedPages: MetaGraphContracts3.Business.PendingOwnedPages { get }
+            var pendingSharedOffsiteSignalContainerBusinessObjects: MetaGraphContracts3.Business.PendingSharedOffsiteSignalContainerBusinessObjects { get }
+            var pendingUsers: MetaGraphContracts3.Business.PendingUsers { get }
+            var picture: MetaGraphContracts3.Business.Picture { get }
+            var preverifiedNumbers: MetaGraphContracts3.Business.PreverifiedNumbers { get }
+            var receivedAudienceSharingRequests: MetaGraphContracts3.Business.ReceivedAudienceSharingRequests { get }
+            var resellerGuidances: MetaGraphContracts3.Business.ResellerGuidances { get }
+            var selfCertifiedWhatsappBusinessSubmissions: MetaGraphContracts3.Business.SelfCertifiedWhatsappBusinessSubmissions { get }
+            var sharePreverifiedNumbers: MetaGraphContracts3.Business.SharePreverifiedNumbers { get }
+            var systemUsers: MetaGraphContracts3.Business.SystemUsers { get }
+            var thirdPartyMeasurementReportDataset: MetaGraphContracts3.Business.ThirdPartyMeasurementReportDataset { get }
+            var agreement: MetaGraphContracts3.Business.Agreement { get }
+            var asset: MetaGraphContracts3.Business.Asset { get }
+            var catalogAdvertiserInsights: MetaGraphContracts3.Business.CatalogAdvertiserInsights { get }
+            var creativeFolder: MetaGraphContracts3.Business.CreativeFolder { get }
+            var franchiseConfig: MetaGraphContracts4.Business.FranchiseConfig { get }
+            var image: MetaGraphContracts4.Business.Image { get }
+            var objectTransferOwnershipAgreement: MetaGraphContracts4.Business.ObjectTransferOwnershipAgreement { get }
+            var owned: MetaGraphContracts4.Business.Owned { get }
+            var project: MetaGraphContracts4.Business.Project { get }
+            var recommendations: MetaGraphContracts4.Business.Recommendations { get }
+            var requestNode: MetaGraphContracts4.Business.RequestNode { get }
+            var roleRequest: MetaGraphContracts4.Business.RoleRequest { get }
+            var tag: MetaGraphContracts4.Business.Tag { get }
+            var user: MetaGraphContracts4.Business.User { get }
+            var video: MetaGraphContracts4.Business.Video { get }
+            func get(businessId: String) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func update(businessId: String, _ request: MetaGraphContracts12.Business.Request.Update) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func accessToken(businessId: String, _ request: MetaGraphContracts12.Business.Request.AccessToken) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func adReviewRequests(businessId: String, _ request: MetaGraphContracts12.Business.Request.AdReviewRequests) async throws(Meta.Graph.Failure) -> JSON
+            func adaccount(businessId: String, _ request: MetaGraphContracts12.Business.Request.Adaccount) async throws(Meta.Graph.Failure) -> Meta.Graph.AdAccount
+            func addPhoneNumbers(businessId: String, _ request: MetaGraphContracts12.Business.Request.AddPhoneNumbers) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func adnetworkApplications(businessId: String, _ request: MetaGraphContracts12.Business.Request.AdnetworkApplications) async throws(Meta.Graph.Failure) -> Meta.Graph.Application
+            func blockListDrafts(businessId: String, _ request: MetaGraphContracts12.Business.Request.BlockListDrafts) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func bmReviewRequests(businessId: String, _ request: MetaGraphContracts12.Business.Request.BmReviewRequests) async throws(Meta.Graph.Failure) -> JSON
+            func claimCustomConversions(businessId: String, _ request: MetaGraphContracts12.Business.Request.ClaimCustomConversions) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomConversion
+            func creativeFolders(businessId: String, _ request: MetaGraphContracts12.Business.Request.CreativeFolders) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessCreativeFolder
+            func customconversions(businessId: String, _ request: MetaGraphContracts12.Business.Request.Customconversions) async throws(Meta.Graph.Failure) -> Meta.Graph.CustomConversion
+            func images(businessId: String, _ request: MetaGraphContracts12.Business.Request.Images) async throws(Meta.Graph.Failure) -> Meta.Graph.BusinessImage
+            func managedPartnerBusinessSetup(businessId: String, _ request: MetaGraphContracts12.Business.Request.ManagedPartnerBusinessSetup) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func onboardPartnersToMmLite(businessId: String, _ request: MetaGraphContracts12.Business.Request.OnboardPartnersToMmLite) async throws(Meta.Graph.Failure) -> JSON
+            func partnerPremiumOptions(businessId: String, _ request: MetaGraphContracts12.Business.Request.PartnerPremiumOptions) async throws(Meta.Graph.Failure) -> JSON
+            func pixelTos(businessId: String) async throws(Meta.Graph.Failure) -> JSON
+            func selfCertifyWhatsappBusiness(businessId: String, _ request: MetaGraphContracts12.Business.Request.SelfCertifyWhatsappBusiness) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func systemUserAccessTokens(businessId: String, _ request: MetaGraphContracts12.Business.Request.SystemUserAccessTokens) async throws(Meta.Graph.Failure) -> Meta.Graph.Business
+            func videos(businessId: String, _ request: MetaGraphContracts12.Business.Request.Videos) async throws(Meta.Graph.Failure) -> Meta.Graph.AdVideo
         }
     }
 }
 
-extension MetaGraphContracts12.Page: HTTP.Interface {}
+extension MetaGraphContracts12.Business: HTTP.Interface {}
 
-extension MetaGraphContracts12.Page.Get: HTTP.Operation {
+extension MetaGraphContracts12.Business.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
         "v27.0"
-        \.pageId
-        HTTP.Query.form(MetaGraphContracts12.Page.Request.GetQuery.self)
+        \.businessId
     }
 }
 
-extension MetaGraphContracts12.Page.Update: HTTP.Operation {
+extension MetaGraphContracts12.Business.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.Update.self)
+        \.businessId
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.Update.self)
     }
 }
 
-extension MetaGraphContracts12.Page.BusinessMessagingFeatureStatus: HTTP.Operation {
+extension MetaGraphContracts12.Business.AccessToken: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "business_messaging_feature_status"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.BusinessMessagingFeatureStatus.self)
+        \.businessId
+        "access_token"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.AccessToken.self)
     }
 }
 
-extension MetaGraphContracts12.Page.CallMetrics: HTTP.Operation {
+extension MetaGraphContracts12.Business.AdReviewRequests: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "call_metrics"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.CallMetrics.self)
+        \.businessId
+        "ad_review_requests"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.AdReviewRequests.self)
     }
 }
 
-extension MetaGraphContracts12.Page.Calls: HTTP.Operation {
+extension MetaGraphContracts12.Business.Adaccount: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "calls"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.Calls.self)
+        \.businessId
+        "adaccount"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.Adaccount.self)
     }
 }
 
-extension MetaGraphContracts12.Page.CopyrightManualClaims: HTTP.Operation {
+extension MetaGraphContracts12.Business.AddPhoneNumbers: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "copyright_manual_claims"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.CopyrightManualClaims.self)
+        \.businessId
+        "add_phone_numbers"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.AddPhoneNumbers.self)
     }
 }
 
-extension MetaGraphContracts12.Page.ExtendThreadControl: HTTP.Operation {
+extension MetaGraphContracts12.Business.AdnetworkApplications: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "extend_thread_control"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.ExtendThreadControl.self)
+        \.businessId
+        "adnetwork_applications"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.AdnetworkApplications.self)
     }
 }
 
-extension MetaGraphContracts12.Page.MessageAttachments: HTTP.Operation {
+extension MetaGraphContracts12.Business.BlockListDrafts: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "message_attachments"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.MessageAttachments.self)
+        \.businessId
+        "block_list_drafts"
+        HTTP.Body.multipart(MetaGraphContracts12.Business.Request.BlockListDrafts.self)
     }
 }
 
-extension MetaGraphContracts12.Page.Messages: HTTP.Operation {
+extension MetaGraphContracts12.Business.BmReviewRequests: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "messages"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.Messages.self)
+        \.businessId
+        "bm_review_requests"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.BmReviewRequests.self)
     }
 }
 
-extension MetaGraphContracts12.Page.ModerateConversations: HTTP.Operation {
+extension MetaGraphContracts12.Business.ClaimCustomConversions: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "moderate_conversations"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.ModerateConversations.self)
+        \.businessId
+        "claim_custom_conversions"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.ClaimCustomConversions.self)
     }
 }
 
-extension MetaGraphContracts12.Page.NlpConfigs: HTTP.Operation {
+extension MetaGraphContracts12.Business.CreativeFolders: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "nlp_configs"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.NlpConfigs.self)
+        \.businessId
+        "creative_folders"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.CreativeFolders.self)
     }
 }
 
-extension MetaGraphContracts12.Page.NotificationMessagesDevSupport: HTTP.Operation {
+extension MetaGraphContracts12.Business.Customconversions: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "notification_messages_dev_support"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.NotificationMessagesDevSupport.self)
+        \.businessId
+        "customconversions"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.Customconversions.self)
     }
 }
 
-extension MetaGraphContracts12.Page.PageBackedThreadsAccounts: HTTP.Operation {
+extension MetaGraphContracts12.Business.Images: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "page_backed_threads_accounts"
+        \.businessId
+        "images"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.Images.self)
     }
 }
 
-extension MetaGraphContracts12.Page.PageWhatsappNumberVerification: HTTP.Operation {
+extension MetaGraphContracts12.Business.ManagedPartnerBusinessSetup: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "page_whatsapp_number_verification"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.PageWhatsappNumberVerification.self)
+        \.businessId
+        "managed_partner_business_setup"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.ManagedPartnerBusinessSetup.self)
     }
 }
 
-extension MetaGraphContracts12.Page.PassThreadControl: HTTP.Operation {
+extension MetaGraphContracts12.Business.OnboardPartnersToMmLite: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "pass_thread_control"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.PassThreadControl.self)
+        \.businessId
+        "onboard_partners_to_mm_lite"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.OnboardPartnersToMmLite.self)
     }
 }
 
-extension MetaGraphContracts12.Page.PhotoStories: HTTP.Operation {
+extension MetaGraphContracts12.Business.PartnerPremiumOptions: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "photo_stories"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.PhotoStories.self)
+        \.businessId
+        "partner_premium_options"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.PartnerPremiumOptions.self)
     }
 }
 
-extension MetaGraphContracts12.Page.ReleaseThreadControl: HTTP.Operation {
+extension MetaGraphContracts12.Business.PixelTos: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "release_thread_control"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.ReleaseThreadControl.self)
+        \.businessId
+        "pixel_tos"
     }
 }
 
-extension MetaGraphContracts12.Page.RequestThreadControl: HTTP.Operation {
+extension MetaGraphContracts12.Business.SelfCertifyWhatsappBusiness: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "request_thread_control"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.RequestThreadControl.self)
+        \.businessId
+        "self_certify_whatsapp_business"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.SelfCertifyWhatsappBusiness.self)
     }
 }
 
-extension MetaGraphContracts12.Page.ScheduledLiveVideo: HTTP.Operation {
+extension MetaGraphContracts12.Business.SystemUserAccessTokens: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "scheduled_live_video"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.ScheduledLiveVideo.self)
+        \.businessId
+        "system_user_access_tokens"
+        HTTP.Body.form(MetaGraphContracts12.Business.Request.SystemUserAccessTokens.self)
     }
 }
 
-extension MetaGraphContracts12.Page.TakeThreadControl: HTTP.Operation {
+extension MetaGraphContracts12.Business.Videos: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v27.0"
-        \.pageId
-        "take_thread_control"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.TakeThreadControl.self)
+        \.businessId
+        "videos"
+        HTTP.Body.multipart(MetaGraphContracts12.Business.Request.Videos.self)
     }
 }
 
-extension MetaGraphContracts12.Page.UnlinkAccounts: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.pageId
-        "unlink_accounts"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.UnlinkAccounts.self)
-    }
-}
-
-extension MetaGraphContracts12.Page.VideoCopyrights: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.pageId
-        "video_copyrights"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.VideoCopyrights.self)
-    }
-}
-
-extension MetaGraphContracts12.Page.VideoStories: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "v27.0"
-        \.pageId
-        "video_stories"
-        HTTP.Body.form(MetaGraphContracts12.Page.Request.VideoStories.self)
-    }
-}
-
-extension MetaGraphContracts12.Page {
+extension MetaGraphContracts12.Business {
     public enum Request {}
 }
 
-extension MetaGraphContracts12.Page.Request {
+extension MetaGraphContracts12.Business.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var accountLinkingToken: String?
-        public var fields: Meta.Graph.Joined<String>?
+    public struct Update: Hashable, Sendable, Form.Coded {
+        public var entryPoint: String?
+        public var name: String?
+        public var primaryPage: String?
+        public var timezoneId: Int64?
+        public var twoFactorType: MetaGraphContracts12.Business.Request.Update.TwoFactorType?
+        public var vertical: MetaGraphContracts12.Business.Request.Update.Vertical?
 
-        public init(accountLinkingToken: String? = nil, fields: Meta.Graph.Joined<String>? = nil) {
-            self.accountLinkingToken = accountLinkingToken
-            self.fields = fields
+        public init(
+            entryPoint: String? = nil,
+            name: String? = nil,
+            primaryPage: String? = nil,
+            timezoneId: Int64? = nil,
+            twoFactorType: MetaGraphContracts12.Business.Request.Update.TwoFactorType? = nil,
+            vertical: MetaGraphContracts12.Business.Request.Update.Vertical? = nil
+        ) {
+            self.entryPoint = entryPoint
+            self.name = name
+            self.primaryPage = primaryPage
+            self.timezoneId = timezoneId
+            self.twoFactorType = twoFactorType
+            self.vertical = vertical
         }
     }
 }
 
-extension MetaGraphContracts12.Page.Request {
+extension MetaGraphContracts12.Business.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct Update: Hashable, Sendable, Form.Coded {
-        public var about: String?
-        public var acceptCrosspostingHandshake: [[String: String]]?
-        public var allowSphericalPhoto: Bool?
-        public var attire: MetaGraphContracts12.Page.Request.Update.Attire?
-        public var beginCrosspostingHandshake: [[String: String]]?
-        public var bio: String?
-        public var caption: String?
-        public var categoryList: [String]?
-        public var companyOverview: String?
-        public var contactAddress: [String: String]?
-        public var cover: String?
-        public var culinaryTeam: String?
-        public var deliveryAndPickupOptionInfo: [String]?
+    public struct AccessToken: Hashable, Sendable, Form.Coded {
+        public var appId: String
+        public var scope: Meta.Graph.Encoded<[Meta.Graph.Permission]>
+        public var fbeExternalBusinessId: String?
+        public var systemUserName: String?
+
+        public init(appId: String, scope: Meta.Graph.Encoded<[Meta.Graph.Permission]>, fbeExternalBusinessId: String? = nil, systemUserName: String? = nil) {
+            self.appId = appId
+            self.scope = scope
+            self.fbeExternalBusinessId = fbeExternalBusinessId
+            self.systemUserName = systemUserName
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AdReviewRequests: Hashable, Sendable, Form.Coded {
+        public var adAccountIds: Meta.Graph.Encoded<[String]>?
+
+        public init(adAccountIds: Meta.Graph.Encoded<[String]>? = nil) {
+            self.adAccountIds = adAccountIds
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Adaccount: Hashable, Sendable, Form.Coded {
+        public var currency: String
+        public var endAdvertiser: Meta.Graph.Encoded<JSON>
+        public var mediaAgency: String
+        public var name: String
+        public var partner: String
+        public var timezoneId: Int64
+        public var adAccountCreatedFromBmFlag: Bool?
+        public var fundingId: String?
+        public var invoice: Bool?
+        public var invoiceGroupId: String?
+        public var invoicingEmails: Meta.Graph.Encoded<[String]>?
+        public var io: Bool?
+        public var poNumber: String?
+
+        public init(
+            currency: String,
+            endAdvertiser: Meta.Graph.Encoded<JSON>,
+            mediaAgency: String,
+            name: String,
+            partner: String,
+            timezoneId: Int64,
+            adAccountCreatedFromBmFlag: Bool? = nil,
+            fundingId: String? = nil,
+            invoice: Bool? = nil,
+            invoiceGroupId: String? = nil,
+            invoicingEmails: Meta.Graph.Encoded<[String]>? = nil,
+            io: Bool? = nil,
+            poNumber: String? = nil
+        ) {
+            self.currency = currency
+            self.endAdvertiser = endAdvertiser
+            self.mediaAgency = mediaAgency
+            self.name = name
+            self.partner = partner
+            self.timezoneId = timezoneId
+            self.adAccountCreatedFromBmFlag = adAccountCreatedFromBmFlag
+            self.fundingId = fundingId
+            self.invoice = invoice
+            self.invoiceGroupId = invoiceGroupId
+            self.invoicingEmails = invoicingEmails
+            self.io = io
+            self.poNumber = poNumber
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AddPhoneNumbers: Hashable, Sendable, Form.Coded {
+        public var phoneNumber: String
+
+        public init(phoneNumber: String) {
+            self.phoneNumber = phoneNumber
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct AdnetworkApplications: Hashable, Sendable, Form.Coded {
+        public var name: String
+
+        public init(name: String) {
+            self.name = name
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    public struct BlockListDrafts: Hashable, Sendable, HTTP.Body.Multipart.Upload {
+        public var publisherUrlsFile: HTTP.Body.Multipart.File
+
+        public init(publisherUrlsFile: HTTP.Body.Multipart.File) {
+            self.publisherUrlsFile = publisherUrlsFile
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct BmReviewRequests: Hashable, Sendable, Form.Coded {
+        public var businessManagerIds: Meta.Graph.Encoded<[String]>
+
+        public init(businessManagerIds: Meta.Graph.Encoded<[String]>) {
+            self.businessManagerIds = businessManagerIds
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ClaimCustomConversions: Hashable, Sendable, Form.Coded {
+        public var customConversionId: String
+
+        public init(customConversionId: String) {
+            self.customConversionId = customConversionId
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreativeFolders: Hashable, Sendable, Form.Coded {
+        public var name: String
         public var description: String?
-        public var differentlyOpenOfferings: [String: String]?
-        public var directedBy: String?
-        public var displayedMessageResponseTime: String?
-        public var emails: [String]?
-        public var focusX: Double?
-        public var focusY: Double?
-        public var foodStyles: [MetaGraphContracts12.Page.Request.Update.FoodStyles]?
-        public var genAiProvenanceType: MetaGraphContracts12.Page.Request.Update.GenAiProvenanceType?
-        public var generalInfo: String?
-        public var generalManager: String?
-        public var genre: String?
-        public var hours: [String: String]?
-        public var ignoreCoordinateWarnings: Bool?
-        public var impressum: String?
+        public var parentFolderId: String?
+
+        public init(name: String, description: String? = nil, parentFolderId: String? = nil) {
+            self.name = name
+            self.description = description
+            self.parentFolderId = parentFolderId
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Customconversions: Hashable, Sendable, Form.Coded {
+        public var customEventType: MetaGraphContracts12.Business.Request.Customconversions.CustomEventType
+        public var name: String
+        public var actionSourceType: MetaGraphContracts12.Business.Request.Customconversions.ActionSourceType?
+        public var advancedRule: String?
+        public var defaultConversionValue: Double?
+        public var description: String?
+        public var eventSourceId: String?
+        public var rule: String?
+
+        public init(
+            customEventType: MetaGraphContracts12.Business.Request.Customconversions.CustomEventType,
+            name: String,
+            actionSourceType: MetaGraphContracts12.Business.Request.Customconversions.ActionSourceType? = nil,
+            advancedRule: String? = nil,
+            defaultConversionValue: Double? = nil,
+            description: String? = nil,
+            eventSourceId: String? = nil,
+            rule: String? = nil
+        ) {
+            self.customEventType = customEventType
+            self.name = name
+            self.actionSourceType = actionSourceType
+            self.advancedRule = advancedRule
+            self.defaultConversionValue = defaultConversionValue
+            self.description = description
+            self.eventSourceId = eventSourceId
+            self.rule = rule
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Images: Hashable, Sendable, Form.Coded {
+        public var creativeFolderId: String
+        public var adPlacementsValidationOnly: Bool?
+        public var bytes: String?
+        public var name: String?
+        public var validationAdPlacements: Meta.Graph.Encoded<[MetaGraphContracts12.Business.Request.Images.ValidationAdPlacements]>?
+
+        public init(
+            creativeFolderId: String,
+            adPlacementsValidationOnly: Bool? = nil,
+            bytes: String? = nil,
+            name: String? = nil,
+            validationAdPlacements: Meta.Graph.Encoded<[MetaGraphContracts12.Business.Request.Images.ValidationAdPlacements]>? = nil
+        ) {
+            self.creativeFolderId = creativeFolderId
+            self.adPlacementsValidationOnly = adPlacementsValidationOnly
+            self.bytes = bytes
+            self.name = name
+            self.validationAdPlacements = validationAdPlacements
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ManagedPartnerBusinessSetup: Hashable, Sendable, Form.Coded {
+        public var activeAdAccountId: String?
+        public var activePageId: Int64?
+        public var partnerFacebookPageUrl: String?
+        public var partnerRegistrationCountries: Meta.Graph.Encoded<[String]>?
+        public var sellerEmailAddress: String?
+        public var sellerExternalWebsiteUrl: String?
+        public var template: Meta.Graph.Encoded<[JSON]>?
+
+        public init(
+            activeAdAccountId: String? = nil,
+            activePageId: Int64? = nil,
+            partnerFacebookPageUrl: String? = nil,
+            partnerRegistrationCountries: Meta.Graph.Encoded<[String]>? = nil,
+            sellerEmailAddress: String? = nil,
+            sellerExternalWebsiteUrl: String? = nil,
+            template: Meta.Graph.Encoded<[JSON]>? = nil
+        ) {
+            self.activeAdAccountId = activeAdAccountId
+            self.activePageId = activePageId
+            self.partnerFacebookPageUrl = partnerFacebookPageUrl
+            self.partnerRegistrationCountries = partnerRegistrationCountries
+            self.sellerEmailAddress = sellerEmailAddress
+            self.sellerExternalWebsiteUrl = sellerExternalWebsiteUrl
+            self.template = template
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct OnboardPartnersToMmLite: Hashable, Sendable, Form.Coded {
+        public var solutionId: String?
+
+        public init(solutionId: String? = nil) {
+            self.solutionId = solutionId
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PartnerPremiumOptions: Hashable, Sendable, Form.Coded {
+        public var enableBasketInsight: Bool
+        public var enableExtendedAudienceRetargeting: Bool
+        public var partnerBusinessId: String
+        public var retailerCustomAudienceConfig: Meta.Graph.Encoded<JSON>
+        public var catalogSegmentId: String?
+        public var vendorId: String?
+
+        public init(
+            enableBasketInsight: Bool,
+            enableExtendedAudienceRetargeting: Bool,
+            partnerBusinessId: String,
+            retailerCustomAudienceConfig: Meta.Graph.Encoded<JSON>,
+            catalogSegmentId: String? = nil,
+            vendorId: String? = nil
+        ) {
+            self.enableBasketInsight = enableBasketInsight
+            self.enableExtendedAudienceRetargeting = enableExtendedAudienceRetargeting
+            self.partnerBusinessId = partnerBusinessId
+            self.retailerCustomAudienceConfig = retailerCustomAudienceConfig
+            self.catalogSegmentId = catalogSegmentId
+            self.vendorId = vendorId
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SelfCertifyWhatsappBusiness: Hashable, Sendable, Form.Coded {
+        public var businessDocuments: [String]
+        public var endBusinessId: String
+        public var averageMonthlyRevenueSpendWithPartner: Meta.Graph.Encoded<JSON>?
+        public var businessVertical: MetaGraphContracts12.Business.Request.SelfCertifyWhatsappBusiness.BusinessVertical?
+        public var endBusinessAddress: Meta.Graph.Encoded<JSON>?
+        public var endBusinessLegalName: String?
+        public var endBusinessTradeNames: Meta.Graph.Encoded<[String]>?
+        public var endBusinessWebsite: String?
+        public var numBillingCyclesWithPartner: Int64?
+
+        public init(
+            businessDocuments: [String],
+            endBusinessId: String,
+            averageMonthlyRevenueSpendWithPartner: Meta.Graph.Encoded<JSON>? = nil,
+            businessVertical: MetaGraphContracts12.Business.Request.SelfCertifyWhatsappBusiness.BusinessVertical? = nil,
+            endBusinessAddress: Meta.Graph.Encoded<JSON>? = nil,
+            endBusinessLegalName: String? = nil,
+            endBusinessTradeNames: Meta.Graph.Encoded<[String]>? = nil,
+            endBusinessWebsite: String? = nil,
+            numBillingCyclesWithPartner: Int64? = nil
+        ) {
+            self.businessDocuments = businessDocuments
+            self.endBusinessId = endBusinessId
+            self.averageMonthlyRevenueSpendWithPartner = averageMonthlyRevenueSpendWithPartner
+            self.businessVertical = businessVertical
+            self.endBusinessAddress = endBusinessAddress
+            self.endBusinessLegalName = endBusinessLegalName
+            self.endBusinessTradeNames = endBusinessTradeNames
+            self.endBusinessWebsite = endBusinessWebsite
+            self.numBillingCyclesWithPartner = numBillingCyclesWithPartner
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct SystemUserAccessTokens: Hashable, Sendable, Form.Coded {
+        public var asset: Meta.Graph.Encoded<[Int64]>?
+        public var fetchOnly: Bool?
+        public var scope: Meta.Graph.Encoded<[Meta.Graph.Permission]>?
+        @Named("set_token_expires_in_60_days")
+        public var setTokenExpiresIn60Days: Bool?
+        public var systemUserId: Int64?
+
+        public init(
+            asset: Meta.Graph.Encoded<[Int64]>? = nil,
+            fetchOnly: Bool? = nil,
+            scope: Meta.Graph.Encoded<[Meta.Graph.Permission]>? = nil,
+            setTokenExpiresIn60Days: Bool? = nil,
+            systemUserId: Int64? = nil
+        ) {
+            self.asset = asset
+            self.fetchOnly = fetchOnly
+            self.scope = scope
+            self.setTokenExpiresIn60Days = setTokenExpiresIn60Days
+            self.systemUserId = systemUserId
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business.Request {
+    public struct Videos: Hashable, Sendable, HTTP.Body.Multipart.Upload {
+        public var creativeFolderId: String
+        public var thumb: HTTP.Body.Multipart.File?
+        public var adPlacementsValidationOnly: Bool?
+        public var applicationId: String?
+        public var askedFunFactPromptId: Int64?
+        public var audioStoryWaveAnimationHandle: String?
+        public var chunkSessionId: String?
+        public var composerEntryPicker: String?
+        public var composerEntryPoint: String?
+        public var composerEntryTime: Int64?
+        public var composerSessionEventsLog: String?
+        public var composerSessionId: String?
+        public var composerSourceSurface: String?
+        public var composerType: String?
+        public var containerType: MetaGraphContracts12.Business.Request.Videos.Values.ContainerType?
+        public var contentCategory: MetaGraphContracts12.Business.Request.Videos.Values.ContentCategory?
+        public var creativeTools: String?
+        public var description: String?
+        public var editDescriptionSpec: Meta.Graph.Encoded<JSON>?
+        public var embeddable: Bool?
+        public var endOffset: Int64?
+        public var fbuploaderVideoFileChunk: String?
+        public var fileSize: Int64?
+        public var fileUrl: String?
+        public var fisheyeVideoCropped: Bool?
+        public var formatting: MetaGraphContracts12.Business.Request.Videos.Values.Formatting?
+        public var fov: Int64?
+        public var frontZRotation: Double?
+        public var funFactPromptId: String?
+        public var funFactToasteeId: Int64?
+        public var guide: Meta.Graph.Encoded<[[Int64]]>?
+        public var guideEnabled: Bool?
+        public var initialHeading: Int64?
+        public var initialPitch: Int64?
+        public var instantGameEntryPointData: String?
         public var isAiGenerated: Bool?
-        public var isAlwaysOpen: Bool?
-        public var isPermanentlyClosed: Bool?
-        public var isPublished: Bool?
-        public var isWebhooksSubscribed: Bool?
-        public var location: [String: String]?
-        public var menu: String?
-        public var mission: String?
-        public var noFeedStory: Bool?
-        public var noNotification: Bool?
-        public var offsetX: Int64?
-        public var offsetY: Int64?
-        public var parking: [String: String]?
-        public var paymentOptions: [String: String]?
-        public var phone: String?
-        public var pickupOptions: [MetaGraphContracts12.Page.Request.Update.PickupOptions]?
-        public var plotOutline: String?
-        public var priceRange: String?
-        public var priorityHours: [String: String]?
-        public var publicTransit: String?
-        public var restaurantServices: [String: String]?
-        public var restaurantSpecialties: [String: String]?
-        public var scrape: Bool?
-        public var serviceDetails: String?
-        public var sphericalMetadata: [String: String]?
-        public var startInfo: [String: String]?
-        public var storeLocationDescriptor: String?
-        public var temporaryStatus: MetaGraphContracts12.Page.Request.Update.TemporaryStatus?
-        public var website: String?
-        public var zoomScaleX: Double?
-        public var zoomScaleY: Double?
+        public var isBoostIntended: Bool?
+        public var isGroupLinkingPost: Bool?
+        public var isPartnershipAd: Bool?
+        public var isVoiceClip: Bool?
+        public var locationSourceId: String?
+        public var ogActionTypeId: String?
+        public var ogIconId: String?
+        public var ogObjectId: String?
+        public var ogPhrase: String?
+        public var ogSuggestionMechanism: String?
+        public var originalFov: Int64?
+        public var originalProjectionType: MetaGraphContracts12.Business.Request.Videos.Values.OriginalProjectionType?
+        public var partnershipAdAdCode: String?
+        public var publishEventId: Int64?
+        public var referencedStickerId: String?
+        public var replaceVideoId: String?
+        public var selectedAudioSpec: Meta.Graph.Encoded<JSON>?
+        public var slideshowSpec: Meta.Graph.Encoded<JSON>?
+        public var source: String?
+        public var sourceInstagramMediaId: String?
+        public var spherical: Bool?
+        public var startOffset: Int64?
+        public var swapMode: String?
+        public var textFormatMetadata: String?
+        public var timeSinceOriginalPost: Int64?
+        public var title: String?
+        public var transcodeSettingProperties: String?
+        public var unpublishedContentType: MetaGraphContracts12.Business.Request.Videos.Values.UnpublishedContentType?
+        public var uploadPhase: MetaGraphContracts12.Business.Request.Videos.Values.UploadPhase?
+        public var uploadSessionId: String?
+        public var uploadSettingProperties: String?
+        public var validationAdPlacements: Meta.Graph.Encoded<[MetaGraphContracts12.Business.Request.Videos.Values.ValidationAdPlacements]>?
+        public var videoFileChunk: String?
+        public var videoIdOriginal: String?
+        public var videoStartTimeMs: Int64?
+        public var waterfallId: String?
 
         @inline(never)
         public init(
-            about: String? = nil,
-            acceptCrosspostingHandshake: [[String: String]]? = nil,
-            allowSphericalPhoto: Bool? = nil,
-            attire: MetaGraphContracts12.Page.Request.Update.Attire? = nil,
-            beginCrosspostingHandshake: [[String: String]]? = nil,
-            bio: String? = nil,
-            caption: String? = nil,
-            categoryList: [String]? = nil,
-            companyOverview: String? = nil,
-            contactAddress: [String: String]? = nil,
-            cover: String? = nil,
-            culinaryTeam: String? = nil,
-            deliveryAndPickupOptionInfo: [String]? = nil,
+            creativeFolderId: String,
+            thumb: HTTP.Body.Multipart.File? = nil,
+            adPlacementsValidationOnly: Bool? = nil,
+            applicationId: String? = nil,
+            askedFunFactPromptId: Int64? = nil,
+            audioStoryWaveAnimationHandle: String? = nil,
+            chunkSessionId: String? = nil,
+            composerEntryPicker: String? = nil,
+            composerEntryPoint: String? = nil,
+            composerEntryTime: Int64? = nil,
+            composerSessionEventsLog: String? = nil,
+            composerSessionId: String? = nil,
+            composerSourceSurface: String? = nil,
+            composerType: String? = nil,
+            containerType: MetaGraphContracts12.Business.Request.Videos.Values.ContainerType? = nil,
+            contentCategory: MetaGraphContracts12.Business.Request.Videos.Values.ContentCategory? = nil,
+            creativeTools: String? = nil,
             description: String? = nil,
-            differentlyOpenOfferings: [String: String]? = nil,
-            directedBy: String? = nil,
-            displayedMessageResponseTime: String? = nil,
-            emails: [String]? = nil,
-            focusX: Double? = nil,
-            focusY: Double? = nil,
-            foodStyles: [MetaGraphContracts12.Page.Request.Update.FoodStyles]? = nil,
-            genAiProvenanceType: MetaGraphContracts12.Page.Request.Update.GenAiProvenanceType? = nil,
-            generalInfo: String? = nil,
-            generalManager: String? = nil,
-            genre: String? = nil,
-            hours: [String: String]? = nil,
-            ignoreCoordinateWarnings: Bool? = nil,
-            impressum: String? = nil,
+            editDescriptionSpec: Meta.Graph.Encoded<JSON>? = nil,
+            embeddable: Bool? = nil,
+            endOffset: Int64? = nil,
+            fbuploaderVideoFileChunk: String? = nil,
+            fileSize: Int64? = nil,
+            fileUrl: String? = nil,
+            fisheyeVideoCropped: Bool? = nil,
+            formatting: MetaGraphContracts12.Business.Request.Videos.Values.Formatting? = nil,
+            fov: Int64? = nil,
+            frontZRotation: Double? = nil,
+            funFactPromptId: String? = nil,
+            funFactToasteeId: Int64? = nil,
+            guide: Meta.Graph.Encoded<[[Int64]]>? = nil,
+            guideEnabled: Bool? = nil,
+            initialHeading: Int64? = nil,
+            initialPitch: Int64? = nil,
+            instantGameEntryPointData: String? = nil,
             isAiGenerated: Bool? = nil,
-            isAlwaysOpen: Bool? = nil,
-            isPermanentlyClosed: Bool? = nil,
-            isPublished: Bool? = nil,
-            isWebhooksSubscribed: Bool? = nil,
-            location: [String: String]? = nil,
-            menu: String? = nil,
-            mission: String? = nil,
-            noFeedStory: Bool? = nil,
-            noNotification: Bool? = nil,
-            offsetX: Int64? = nil,
-            offsetY: Int64? = nil,
-            parking: [String: String]? = nil,
-            paymentOptions: [String: String]? = nil,
-            phone: String? = nil,
-            pickupOptions: [MetaGraphContracts12.Page.Request.Update.PickupOptions]? = nil,
-            plotOutline: String? = nil,
-            priceRange: String? = nil,
-            priorityHours: [String: String]? = nil,
-            publicTransit: String? = nil,
-            restaurantServices: [String: String]? = nil,
-            restaurantSpecialties: [String: String]? = nil,
-            scrape: Bool? = nil,
-            serviceDetails: String? = nil,
-            sphericalMetadata: [String: String]? = nil,
-            startInfo: [String: String]? = nil,
-            storeLocationDescriptor: String? = nil,
-            temporaryStatus: MetaGraphContracts12.Page.Request.Update.TemporaryStatus? = nil,
-            website: String? = nil,
-            zoomScaleX: Double? = nil,
-            zoomScaleY: Double? = nil
-        ) {
-            self.about = about
-            self.acceptCrosspostingHandshake = acceptCrosspostingHandshake
-            self.allowSphericalPhoto = allowSphericalPhoto
-            self.attire = attire
-            self.beginCrosspostingHandshake = beginCrosspostingHandshake
-            self.bio = bio
-            self.caption = caption
-            self.categoryList = categoryList
-            self.companyOverview = companyOverview
-            self.contactAddress = contactAddress
-            self.cover = cover
-            self.culinaryTeam = culinaryTeam
-            self.deliveryAndPickupOptionInfo = deliveryAndPickupOptionInfo
-            self.description = description
-            self.differentlyOpenOfferings = differentlyOpenOfferings
-            self.directedBy = directedBy
-            self.displayedMessageResponseTime = displayedMessageResponseTime
-            self.emails = emails
-            self.focusX = focusX
-            self.focusY = focusY
-            self.foodStyles = foodStyles
-            self.genAiProvenanceType = genAiProvenanceType
-            self.generalInfo = generalInfo
-            self.generalManager = generalManager
-            self.genre = genre
-            self.hours = hours
-            self.ignoreCoordinateWarnings = ignoreCoordinateWarnings
-            self.impressum = impressum
-            self.isAiGenerated = isAiGenerated
-            self.isAlwaysOpen = isAlwaysOpen
-            self.isPermanentlyClosed = isPermanentlyClosed
-            self.isPublished = isPublished
-            self.isWebhooksSubscribed = isWebhooksSubscribed
-            self.location = location
-            self.menu = menu
-            self.mission = mission
-            self.noFeedStory = noFeedStory
-            self.noNotification = noNotification
-            self.offsetX = offsetX
-            self.offsetY = offsetY
-            self.parking = parking
-            self.paymentOptions = paymentOptions
-            self.phone = phone
-            self.pickupOptions = pickupOptions
-            self.plotOutline = plotOutline
-            self.priceRange = priceRange
-            self.priorityHours = priorityHours
-            self.publicTransit = publicTransit
-            self.restaurantServices = restaurantServices
-            self.restaurantSpecialties = restaurantSpecialties
-            self.scrape = scrape
-            self.serviceDetails = serviceDetails
-            self.sphericalMetadata = sphericalMetadata
-            self.startInfo = startInfo
-            self.storeLocationDescriptor = storeLocationDescriptor
-            self.temporaryStatus = temporaryStatus
-            self.website = website
-            self.zoomScaleX = zoomScaleX
-            self.zoomScaleY = zoomScaleY
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct BusinessMessagingFeatureStatus: Hashable, Sendable, Form.Coded {
-        public var features: [[String: String]]
-
-        public init(features: [[String: String]]) {
-            self.features = features
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CallMetrics: Hashable, Sendable, Form.Coded {
-        public var audioStats: [String: String]
-        public var callEndedTime: String
-        public var callId: String
-        public var endCallReason: MetaGraphContracts12.Page.Request.CallMetrics.EndCallReason
-        public var firstAudioPacketReceivedTime: String
-        public let platform: MetaGraphContracts12.Page.Request.CallMetrics.Platform
-        public var endCallSubreason: String?
-        public var firstVideoPacketReceivedTime: String?
-        public var videoStats: [String: String]?
-
-        public init(
-            audioStats: [String: String],
-            callEndedTime: String,
-            callId: String,
-            endCallReason: MetaGraphContracts12.Page.Request.CallMetrics.EndCallReason,
-            firstAudioPacketReceivedTime: String,
-            endCallSubreason: String? = nil,
-            firstVideoPacketReceivedTime: String? = nil,
-            videoStats: [String: String]? = nil
-        ) {
-            self.audioStats = audioStats
-            self.callEndedTime = callEndedTime
-            self.callId = callId
-            self.endCallReason = endCallReason
-            self.firstAudioPacketReceivedTime = firstAudioPacketReceivedTime
-            self.endCallSubreason = endCallSubreason
-            self.firstVideoPacketReceivedTime = firstVideoPacketReceivedTime
-            self.videoStats = videoStats
-            self.platform = .messenger
-        }
-
-        private init(
-            audioStats: [String: String],
-            callEndedTime: String,
-            callId: String,
-            endCallReason: MetaGraphContracts12.Page.Request.CallMetrics.EndCallReason,
-            firstAudioPacketReceivedTime: String,
-            platform: MetaGraphContracts12.Page.Request.CallMetrics.Platform,
-            endCallSubreason: String?,
-            firstVideoPacketReceivedTime: String?,
-            videoStats: [String: String]?
-        ) {
-            self.audioStats = audioStats
-            self.callEndedTime = callEndedTime
-            self.callId = callId
-            self.endCallReason = endCallReason
-            self.firstAudioPacketReceivedTime = firstAudioPacketReceivedTime
-            self.platform = platform
-            self.endCallSubreason = endCallSubreason
-            self.firstVideoPacketReceivedTime = firstVideoPacketReceivedTime
-            self.videoStats = videoStats
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Calls: Hashable, Sendable, Form.Coded {
-        public var action: MetaGraphContracts12.Page.Request.Calls.Action
-        public var callId: String?
-        public var fromVersion: Int64?
-        public var platform: MetaGraphContracts12.Page.Request.Calls.Platform?
-        public var session: [String: String]?
-        public var to: String?
-        public var toVersion: Int64?
-        public var tracks: [[String: String]]?
-
-        public init(
-            action: MetaGraphContracts12.Page.Request.Calls.Action,
-            callId: String? = nil,
-            fromVersion: Int64? = nil,
-            platform: MetaGraphContracts12.Page.Request.Calls.Platform? = nil,
-            session: [String: String]? = nil,
-            to: String? = nil,
-            toVersion: Int64? = nil,
-            tracks: [[String: String]]? = nil
-        ) {
-            self.action = action
-            self.callId = callId
-            self.fromVersion = fromVersion
-            self.platform = platform
-            self.session = session
-            self.to = to
-            self.toVersion = toVersion
-            self.tracks = tracks
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CopyrightManualClaims: Hashable, Sendable, Form.Coded {
-        public var matchContentType: MetaGraphContracts12.Page.Request.CopyrightManualClaims.MatchContentType
-        public var matchedAssetId: String
-        public var referenceAssetId: String
-        public var action: MetaGraphContracts12.Page.Request.CopyrightManualClaims.Action?
-        public var actionReason: MetaGraphContracts12.Page.Request.CopyrightManualClaims.ActionReason?
-        public var countries: [String: String]?
-        public var selectedSegments: [[String: String]]?
-
-        public init(
-            matchContentType: MetaGraphContracts12.Page.Request.CopyrightManualClaims.MatchContentType,
-            matchedAssetId: String,
-            referenceAssetId: String,
-            action: MetaGraphContracts12.Page.Request.CopyrightManualClaims.Action? = nil,
-            actionReason: MetaGraphContracts12.Page.Request.CopyrightManualClaims.ActionReason? = nil,
-            countries: [String: String]? = nil,
-            selectedSegments: [[String: String]]? = nil
-        ) {
-            self.matchContentType = matchContentType
-            self.matchedAssetId = matchedAssetId
-            self.referenceAssetId = referenceAssetId
-            self.action = action
-            self.actionReason = actionReason
-            self.countries = countries
-            self.selectedSegments = selectedSegments
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ExtendThreadControl: Hashable, Sendable, Form.Coded {
-        public var recipient: [String: String]
-        public var duration: Int64?
-
-        public init(recipient: [String: String], duration: Int64? = nil) {
-            self.recipient = recipient
-            self.duration = duration
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct MessageAttachments: Hashable, Sendable, Form.Coded {
-        public var message: [String: String]
-        public var platform: MetaGraphContracts12.Page.Request.MessageAttachments.Platform?
-
-        public init(message: [String: String], platform: MetaGraphContracts12.Page.Request.MessageAttachments.Platform? = nil) {
-            self.message = message
-            self.platform = platform
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Messages: Hashable, Sendable, Form.Coded {
-        public var recipient: [String: String]
-        public var folder: String?
-        public var message: [String: String]?
-        public var messagingType: MetaGraphContracts12.Page.Request.Messages.MessagingType?
-        public var notificationType: MetaGraphContracts12.Page.Request.Messages.NotificationType?
-        public var payload: String?
-        public var personaId: String?
-        public var replyTo: [String: String]?
-        public var senderAction: MetaGraphContracts12.Page.Request.Messages.SenderAction?
-        public var suggestionAction: MetaGraphContracts12.Page.Request.Messages.SuggestionAction?
-        public var tag: [String: String]?
-        public var threadControl: [String: String]?
-
-        public init(
-            recipient: [String: String],
-            folder: String? = nil,
-            message: [String: String]? = nil,
-            messagingType: MetaGraphContracts12.Page.Request.Messages.MessagingType? = nil,
-            notificationType: MetaGraphContracts12.Page.Request.Messages.NotificationType? = nil,
-            payload: String? = nil,
-            personaId: String? = nil,
-            replyTo: [String: String]? = nil,
-            senderAction: MetaGraphContracts12.Page.Request.Messages.SenderAction? = nil,
-            suggestionAction: MetaGraphContracts12.Page.Request.Messages.SuggestionAction? = nil,
-            tag: [String: String]? = nil,
-            threadControl: [String: String]? = nil
-        ) {
-            self.recipient = recipient
-            self.folder = folder
-            self.message = message
-            self.messagingType = messagingType
-            self.notificationType = notificationType
-            self.payload = payload
-            self.personaId = personaId
-            self.replyTo = replyTo
-            self.senderAction = senderAction
-            self.suggestionAction = suggestionAction
-            self.tag = tag
-            self.threadControl = threadControl
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ModerateConversations: Hashable, Sendable, Form.Coded {
-        public var actions: [MetaGraphContracts12.Page.Request.ModerateConversations.Actions]
-        public var userIds: [[String: String]]
-
-        public init(actions: [MetaGraphContracts12.Page.Request.ModerateConversations.Actions], userIds: [[String: String]]) {
-            self.actions = actions
-            self.userIds = userIds
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct NlpConfigs: Hashable, Sendable, Form.Coded {
-        public var apiVersion: [String: String]?
-        public var customToken: String?
-        public var model: MetaGraphContracts12.Page.Request.NlpConfigs.Model?
-        public var nBest: Int64?
-        public var nlpEnabled: Bool?
-        public var otherLanguageSupport: [String: String]?
-        public var verbose: Bool?
-
-        public init(
-            apiVersion: [String: String]? = nil,
-            customToken: String? = nil,
-            model: MetaGraphContracts12.Page.Request.NlpConfigs.Model? = nil,
-            nBest: Int64? = nil,
-            nlpEnabled: Bool? = nil,
-            otherLanguageSupport: [String: String]? = nil,
-            verbose: Bool? = nil
-        ) {
-            self.apiVersion = apiVersion
-            self.customToken = customToken
-            self.model = model
-            self.nBest = nBest
-            self.nlpEnabled = nlpEnabled
-            self.otherLanguageSupport = otherLanguageSupport
-            self.verbose = verbose
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct NotificationMessagesDevSupport: Hashable, Sendable, Form.Coded {
-        public let developerAction: MetaGraphContracts12.Page.Request.NotificationMessagesDevSupport.DeveloperAction
-        public var recipient: [String: String]
-
-        public init(recipient: [String: String]) {
-            self.recipient = recipient
-            self.developerAction = .enableFollowupMessage
-        }
-
-        private init(developerAction: MetaGraphContracts12.Page.Request.NotificationMessagesDevSupport.DeveloperAction, recipient: [String: String]) {
-            self.developerAction = developerAction
-            self.recipient = recipient
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PageWhatsappNumberVerification: Hashable, Sendable, Form.Coded {
-        public var whatsappNumber: String
-        public var verificationCode: String?
-
-        public init(whatsappNumber: String, verificationCode: String? = nil) {
-            self.whatsappNumber = whatsappNumber
-            self.verificationCode = verificationCode
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PassThreadControl: Hashable, Sendable, Form.Coded {
-        public var recipient: [String: String]
-        public var metadata: String?
-        public var targetAppId: String?
-
-        public init(recipient: [String: String], metadata: String? = nil, targetAppId: String? = nil) {
-            self.recipient = recipient
-            self.metadata = metadata
-            self.targetAppId = targetAppId
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PhotoStories: Hashable, Sendable, Form.Coded {
-        public var photoId: String?
-
-        public init(photoId: String? = nil) {
-            self.photoId = photoId
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ReleaseThreadControl: Hashable, Sendable, Form.Coded {
-        public var recipient: [String: String]
-
-        public init(recipient: [String: String]) {
-            self.recipient = recipient
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct RequestThreadControl: Hashable, Sendable, Form.Coded {
-        public var recipient: [String: String]
-        public var metadata: String?
-
-        public init(recipient: [String: String], metadata: String? = nil) {
-            self.recipient = recipient
-            self.metadata = metadata
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ScheduledLiveVideo: Hashable, Sendable, Form.Coded {
-        public var startTime: Int64
-        public var state: MetaGraphContracts12.Page.Request.ScheduledLiveVideo.State
-        public var video: String
-        public var endTime: Int64?
-
-        public init(startTime: Int64, state: MetaGraphContracts12.Page.Request.ScheduledLiveVideo.State, video: String, endTime: Int64? = nil) {
-            self.startTime = startTime
-            self.state = state
-            self.video = video
-            self.endTime = endTime
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct TakeThreadControl: Hashable, Sendable, Form.Coded {
-        public var recipient: [String: String]
-        public var metadata: String?
-
-        public init(recipient: [String: String], metadata: String? = nil) {
-            self.recipient = recipient
-            self.metadata = metadata
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct UnlinkAccounts: Hashable, Sendable, Form.Coded {
-        public var psid: String
-
-        public init(psid: String) {
-            self.psid = psid
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct VideoCopyrights: Hashable, Sendable, Form.Coded {
-        public var copyrightContentId: String
-        public var attributionId: String?
-        public var contentCategory: MetaGraphContracts12.Page.Request.VideoCopyrights.ContentCategory?
-        public var excludedOwnershipCountries: [String]?
-        public var excludedOwnershipSegments: [[String: String]]?
-        public var isReferenceDisabled: Bool?
-        public var isReferenceVideo: Bool?
-        public var monitoringType: MetaGraphContracts12.Page.Request.VideoCopyrights.MonitoringType?
-        public var ownershipCountries: [String]?
-        public var ruleId: String?
-        public var tags: [String]?
-        public var whitelistedIds: [String]?
-        public var whitelistedIgUserIds: [String]?
-
-        public init(
-            copyrightContentId: String,
-            attributionId: String? = nil,
-            contentCategory: MetaGraphContracts12.Page.Request.VideoCopyrights.ContentCategory? = nil,
-            excludedOwnershipCountries: [String]? = nil,
-            excludedOwnershipSegments: [[String: String]]? = nil,
-            isReferenceDisabled: Bool? = nil,
-            isReferenceVideo: Bool? = nil,
-            monitoringType: MetaGraphContracts12.Page.Request.VideoCopyrights.MonitoringType? = nil,
-            ownershipCountries: [String]? = nil,
-            ruleId: String? = nil,
-            tags: [String]? = nil,
-            whitelistedIds: [String]? = nil,
-            whitelistedIgUserIds: [String]? = nil
-        ) {
-            self.copyrightContentId = copyrightContentId
-            self.attributionId = attributionId
-            self.contentCategory = contentCategory
-            self.excludedOwnershipCountries = excludedOwnershipCountries
-            self.excludedOwnershipSegments = excludedOwnershipSegments
-            self.isReferenceDisabled = isReferenceDisabled
-            self.isReferenceVideo = isReferenceVideo
-            self.monitoringType = monitoringType
-            self.ownershipCountries = ownershipCountries
-            self.ruleId = ruleId
-            self.tags = tags
-            self.whitelistedIds = whitelistedIds
-            self.whitelistedIgUserIds = whitelistedIgUserIds
-        }
-    }
-}
-
-extension MetaGraphContracts12.Page.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct VideoStories: Hashable, Sendable, Form.Coded {
-        public var uploadPhase: MetaGraphContracts12.Page.Request.VideoStories.UploadPhase
-        public var description: String?
-        public var feedTargeting: [String: String]?
-        public var isAiGenerated: Bool?
-        public var place: String?
-        public var scheduledPublishTime: String?
-        public var targeting: [String: String]?
-        public var title: String?
-        public var videoId: String?
-        public var videoState: MetaGraphContracts12.Page.Request.VideoStories.VideoState?
-
-        public init(
-            uploadPhase: MetaGraphContracts12.Page.Request.VideoStories.UploadPhase,
-            description: String? = nil,
-            feedTargeting: [String: String]? = nil,
-            isAiGenerated: Bool? = nil,
-            place: String? = nil,
-            scheduledPublishTime: String? = nil,
-            targeting: [String: String]? = nil,
+            isBoostIntended: Bool? = nil,
+            isGroupLinkingPost: Bool? = nil,
+            isPartnershipAd: Bool? = nil,
+            isVoiceClip: Bool? = nil,
+            locationSourceId: String? = nil,
+            ogActionTypeId: String? = nil,
+            ogIconId: String? = nil,
+            ogObjectId: String? = nil,
+            ogPhrase: String? = nil,
+            ogSuggestionMechanism: String? = nil,
+            originalFov: Int64? = nil,
+            originalProjectionType: MetaGraphContracts12.Business.Request.Videos.Values.OriginalProjectionType? = nil,
+            partnershipAdAdCode: String? = nil,
+            publishEventId: Int64? = nil,
+            referencedStickerId: String? = nil,
+            replaceVideoId: String? = nil,
+            selectedAudioSpec: Meta.Graph.Encoded<JSON>? = nil,
+            slideshowSpec: Meta.Graph.Encoded<JSON>? = nil,
+            source: String? = nil,
+            sourceInstagramMediaId: String? = nil,
+            spherical: Bool? = nil,
+            startOffset: Int64? = nil,
+            swapMode: String? = nil,
+            textFormatMetadata: String? = nil,
+            timeSinceOriginalPost: Int64? = nil,
             title: String? = nil,
-            videoId: String? = nil,
-            videoState: MetaGraphContracts12.Page.Request.VideoStories.VideoState? = nil
+            transcodeSettingProperties: String? = nil,
+            unpublishedContentType: MetaGraphContracts12.Business.Request.Videos.Values.UnpublishedContentType? = nil,
+            uploadPhase: MetaGraphContracts12.Business.Request.Videos.Values.UploadPhase? = nil,
+            uploadSessionId: String? = nil,
+            uploadSettingProperties: String? = nil,
+            validationAdPlacements: Meta.Graph.Encoded<[MetaGraphContracts12.Business.Request.Videos.Values.ValidationAdPlacements]>? = nil,
+            videoFileChunk: String? = nil,
+            videoIdOriginal: String? = nil,
+            videoStartTimeMs: Int64? = nil,
+            waterfallId: String? = nil
         ) {
-            self.uploadPhase = uploadPhase
+            self.creativeFolderId = creativeFolderId
+            self.thumb = thumb
+            self.adPlacementsValidationOnly = adPlacementsValidationOnly
+            self.applicationId = applicationId
+            self.askedFunFactPromptId = askedFunFactPromptId
+            self.audioStoryWaveAnimationHandle = audioStoryWaveAnimationHandle
+            self.chunkSessionId = chunkSessionId
+            self.composerEntryPicker = composerEntryPicker
+            self.composerEntryPoint = composerEntryPoint
+            self.composerEntryTime = composerEntryTime
+            self.composerSessionEventsLog = composerSessionEventsLog
+            self.composerSessionId = composerSessionId
+            self.composerSourceSurface = composerSourceSurface
+            self.composerType = composerType
+            self.containerType = containerType
+            self.contentCategory = contentCategory
+            self.creativeTools = creativeTools
             self.description = description
-            self.feedTargeting = feedTargeting
+            self.editDescriptionSpec = editDescriptionSpec
+            self.embeddable = embeddable
+            self.endOffset = endOffset
+            self.fbuploaderVideoFileChunk = fbuploaderVideoFileChunk
+            self.fileSize = fileSize
+            self.fileUrl = fileUrl
+            self.fisheyeVideoCropped = fisheyeVideoCropped
+            self.formatting = formatting
+            self.fov = fov
+            self.frontZRotation = frontZRotation
+            self.funFactPromptId = funFactPromptId
+            self.funFactToasteeId = funFactToasteeId
+            self.guide = guide
+            self.guideEnabled = guideEnabled
+            self.initialHeading = initialHeading
+            self.initialPitch = initialPitch
+            self.instantGameEntryPointData = instantGameEntryPointData
             self.isAiGenerated = isAiGenerated
-            self.place = place
-            self.scheduledPublishTime = scheduledPublishTime
-            self.targeting = targeting
+            self.isBoostIntended = isBoostIntended
+            self.isGroupLinkingPost = isGroupLinkingPost
+            self.isPartnershipAd = isPartnershipAd
+            self.isVoiceClip = isVoiceClip
+            self.locationSourceId = locationSourceId
+            self.ogActionTypeId = ogActionTypeId
+            self.ogIconId = ogIconId
+            self.ogObjectId = ogObjectId
+            self.ogPhrase = ogPhrase
+            self.ogSuggestionMechanism = ogSuggestionMechanism
+            self.originalFov = originalFov
+            self.originalProjectionType = originalProjectionType
+            self.partnershipAdAdCode = partnershipAdAdCode
+            self.publishEventId = publishEventId
+            self.referencedStickerId = referencedStickerId
+            self.replaceVideoId = replaceVideoId
+            self.selectedAudioSpec = selectedAudioSpec
+            self.slideshowSpec = slideshowSpec
+            self.source = source
+            self.sourceInstagramMediaId = sourceInstagramMediaId
+            self.spherical = spherical
+            self.startOffset = startOffset
+            self.swapMode = swapMode
+            self.textFormatMetadata = textFormatMetadata
+            self.timeSinceOriginalPost = timeSinceOriginalPost
             self.title = title
-            self.videoId = videoId
-            self.videoState = videoState
+            self.transcodeSettingProperties = transcodeSettingProperties
+            self.unpublishedContentType = unpublishedContentType
+            self.uploadPhase = uploadPhase
+            self.uploadSessionId = uploadSessionId
+            self.uploadSettingProperties = uploadSettingProperties
+            self.validationAdPlacements = validationAdPlacements
+            self.videoFileChunk = videoFileChunk
+            self.videoIdOriginal = videoIdOriginal
+            self.videoStartTimeMs = videoStartTimeMs
+            self.waterfallId = waterfallId
         }
     }
 }
 
-extension MetaGraphContracts12.Page.Request.Update.Attire {
+extension MetaGraphContracts12.Business.Request.Update.TwoFactorType {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts12.Page.Request.Update.FoodStyles {
+extension MetaGraphContracts12.Business.Request.Update.Vertical {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts12.Page.Request.Update.GenAiProvenanceType {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.Update.PickupOptions {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.Update.TemporaryStatus {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.Update {
-    public enum Attire: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case casual = "Casual"
-        case dressy = "Dressy"
-        case unspecified = "Unspecified"
+extension MetaGraphContracts12.Business.Request.Update {
+    public enum TwoFactorType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case adminRequired = "admin_required"
+        case allRequired = "all_required"
+        case none
     }
 }
 
-extension MetaGraphContracts12.Page.Request.Update {
-    public enum FoodStyles: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case afghani = "Afghani"
-        case americanNew = "American (New)"
-        case americanTraditional = "American (Traditional)"
-        case asianFusion = "Asian Fusion"
-        case barbeque = "Barbeque"
-        case brazilian = "Brazilian"
-        case breakfast = "Breakfast"
-        case british = "British"
-        case brunch = "Brunch"
-        case buffets = "Buffets"
-        case burgers = "Burgers"
-        case burmese = "Burmese"
-        case cajunCreole = "Cajun/Creole"
-        case caribbean = "Caribbean"
-        case chinese = "Chinese"
-        case creperies = "Creperies"
-        case cuban = "Cuban"
-        case delis = "Delis"
-        case diners = "Diners"
-        case ethiopian = "Ethiopian"
-        case fastFood = "Fast Food"
-        case filipino = "Filipino"
-        case fondue = "Fondue"
-        case foodStands = "Food Stands"
-        case french = "French"
-        case german = "German"
-        case greekAndMediterranean = "Greek and Mediterranean"
-        case hawaiian = "Hawaiian"
-        case himalayanNepalese = "Himalayan/Nepalese"
-        case hotDogs = "Hot Dogs"
-        case indianPakistani = "Indian/Pakistani"
-        case irish = "Irish"
-        case italian = "Italian"
-        case japanese = "Japanese"
-        case korean = "Korean"
-        case latinAmerican = "Latin American"
-        case mexican = "Mexican"
-        case middleEastern = "Middle Eastern"
-        case moroccan = "Moroccan"
-        case pizza = "Pizza"
-        case russian = "Russian"
-        case sandwiches = "Sandwiches"
-        case seafood = "Seafood"
-        case singaporean = "Singaporean"
-        case soulFood = "Soul Food"
-        case southern = "Southern"
-        case spanishBasque = "Spanish/Basque"
-        case steakhouses = "Steakhouses"
-        case sushiBars = "Sushi Bars"
-        case taiwanese = "Taiwanese"
-        case tapasBars = "Tapas Bars"
-        case texMex = "Tex-Mex"
-        case thai = "Thai"
-        case turkish = "Turkish"
-        case vegan = "Vegan"
-        case vegetarian = "Vegetarian"
-        case vietnamese = "Vietnamese"
-    }
-}
-
-extension MetaGraphContracts12.Page.Request.Update {
-    public enum GenAiProvenanceType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case c2pa = "C2PA"
-        case c2paMetadataEdited = "C2PA_METADATA_EDITED"
-        case explicit = "EXPLICIT"
-        case explicitAiCut = "EXPLICIT_AI_CUT"
-        case explicitAiEdit = "EXPLICIT_AI_EDIT"
-        case explicitAiEditPresetsSheet = "EXPLICIT_AI_EDIT_PRESETS_SHEET"
-        case explicitAiExpander = "EXPLICIT_AI_EXPANDER"
-        case explicitAiRewriteWithMetaAiIntent = "EXPLICIT_AI_REWRITE_WITH_META_AI_INTENT"
-        case explicitAiTransition = "EXPLICIT_AI_TRANSITION"
-        case explicitAiV2vRestyle = "EXPLICIT_AI_V2V_RESTYLE"
-        case explicitAnimate = "EXPLICIT_ANIMATE"
-        case explicitClipgen = "EXPLICIT_CLIPGEN"
-        case explicitCutout = "EXPLICIT_CUTOUT"
-        case explicitDropIn = "EXPLICIT_DROP_IN"
-        case explicitFaceSwap = "EXPLICIT_FACE_SWAP"
-        case explicitImagine = "EXPLICIT_IMAGINE"
-        case explicitImagineMe = "EXPLICIT_IMAGINE_ME"
-        case explicitMagicCut = "EXPLICIT_MAGIC_CUT"
-        case explicitRestyle = "EXPLICIT_RESTYLE"
-        case explicitRestyleEffectsMerge = "EXPLICIT_RESTYLE_EFFECTS_MERGE"
-        case explicitSubjectEffect = "EXPLICIT_SUBJECT_EFFECT"
-        case explicitWardrobe = "EXPLICIT_WARDROBE"
-        case invisibleWatermark = "INVISIBLE_WATERMARK"
-        case iptc = "IPTC"
-        case iptcMetadataEdited = "IPTC_METADATA_EDITED"
-        case none = "NONE"
-        case paigmClassifier = "PAIGM_CLASSIFIER"
-    }
-}
-
-extension MetaGraphContracts12.Page.Request.Update {
-    public enum PickupOptions: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case curbside = "CURBSIDE"
-        case inStore = "IN_STORE"
+extension MetaGraphContracts12.Business.Request.Update {
+    public enum Vertical: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case advertising = "ADVERTISING"
+        case automotive = "AUTOMOTIVE"
+        case consumerPackagedGoods = "CONSUMER_PACKAGED_GOODS"
+        case ecommerce = "ECOMMERCE"
+        case education = "EDUCATION"
+        case energyAndUtilities = "ENERGY_AND_UTILITIES"
+        case entertainmentAndMedia = "ENTERTAINMENT_AND_MEDIA"
+        case financialServices = "FINANCIAL_SERVICES"
+        case gaming = "GAMING"
+        case governmentAndPolitics = "GOVERNMENT_AND_POLITICS"
+        case health = "HEALTH"
+        case luxury = "LUXURY"
+        case marketing = "MARKETING"
+        case nonProfit = "NON_PROFIT"
+        case notSet = "NOT_SET"
+        case organizationsAndAssociations = "ORGANIZATIONS_AND_ASSOCIATIONS"
         case other = "OTHER"
+        case professionalServices = "PROFESSIONAL_SERVICES"
+        case restaurant = "RESTAURANT"
+        case retail = "RETAIL"
+        case technology = "TECHNOLOGY"
+        case telecom = "TELECOM"
+        case travel = "TRAVEL"
     }
 }
 
-extension MetaGraphContracts12.Page.Request.Update {
-    public enum TemporaryStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case differentlyOpen = "DIFFERENTLY_OPEN"
-        case noData = "NO_DATA"
-        case operatingAsUsual = "OPERATING_AS_USUAL"
-        case temporarilyClosed = "TEMPORARILY_CLOSED"
+extension MetaGraphContracts12.Business.Request.BlockListDrafts {
+    public init?(values: Values, files: [String: [HTTP.Body.Multipart.File]]) {
+        guard let publisherUrlsFile = files["publisher_urls_file"]?.first else { return nil }
+        self.init(publisherUrlsFile: publisherUrlsFile)
+    }
+
+    public var values: Values { .init() }
+
+    public var files: [String: [HTTP.Body.Multipart.File]] {
+        var parts: [String: [HTTP.Body.Multipart.File]] = [:]
+        parts["publisher_urls_file"] = [publisherUrlsFile]
+        return parts
     }
 }
 
-extension MetaGraphContracts12.Page.Request.CallMetrics.EndCallReason {
-    public var description: String { rawValue }
-}
+extension MetaGraphContracts12.Business.Request.BlockListDrafts {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
 
-extension MetaGraphContracts12.Page.Request.CallMetrics.Platform {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.CallMetrics {
-    public enum EndCallReason: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case callerNotVisible = "CALLER_NOT_VISIBLE"
-        case callEndAcceptAfterHangUp = "CALL_END_ACCEPT_AFTER_HANG_UP"
-        case cameraPermissionDenied = "CAMERA_PERMISSION_DENIED"
-        case clientError = "CLIENT_ERROR"
-        case clientInterrupted = "CLIENT_INTERRUPTED"
-        case connectionDropped = "CONNECTION_DROPPED"
-        case hangupCall = "HANGUP_CALL"
-        case ignoreCall = "IGNORE_CALL"
-        case inactiveTimeout = "INACTIVE_TIMEOUT"
-        case incomingTimeout = "INCOMING_TIMEOUT"
-        case inAnotherCall = "IN_ANOTHER_CALL"
-        case maxAllowedParticipantsReached = "MAX_ALLOWED_PARTICIPANTS_REACHED"
-        case microphonePermissionDenied = "MICROPHONE_PERMISSION_DENIED"
-        case noAnswerTimeout = "NO_ANSWER_TIMEOUT"
-        case noPermission = "NO_PERMISSION"
-        case removedByParticipant = "REMOVED_BY_PARTICIPANT"
-        case ringMuted = "RING_MUTED"
-        case signalingMessageFailed = "SIGNALING_MESSAGE_FAILED"
-        case unexpectedEndOfCall = "UNEXPECTED_END_OF_CALL"
-        case unknown = "UNKNOWN"
-        case versionUnsupported = "VERSION_UNSUPPORTED"
-        case webrtcError = "WEBRTC_ERROR"
+        public init() {
+        }
     }
 }
 
-extension MetaGraphContracts12.Page.Request.CallMetrics {
-    public enum Platform: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case messenger = "MESSENGER"
+extension MetaGraphContracts12.Business.Request.Customconversions.ActionSourceType {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts12.Business.Request.Customconversions.CustomEventType {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts12.Business.Request.Customconversions {
+    public enum ActionSourceType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case app
+        case businessMessaging = "business_messaging"
+        case chat
+        case email
+        case other
+        case phoneCall = "phone_call"
+        case physicalStore = "physical_store"
+        case systemGenerated = "system_generated"
+        case website
     }
 }
 
-extension MetaGraphContracts12.Page.Request.Calls.Action {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.Calls.Platform {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.Calls {
-    public enum Action: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case accept = "ACCEPT"
-        case connect = "CONNECT"
-        case mediaUpdate = "MEDIA_UPDATE"
-        case reject = "REJECT"
-        case terminate = "TERMINATE"
+extension MetaGraphContracts12.Business.Request.Customconversions {
+    public enum CustomEventType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case addPaymentInfo = "ADD_PAYMENT_INFO"
+        case addToCart = "ADD_TO_CART"
+        case addToWishlist = "ADD_TO_WISHLIST"
+        case completeRegistration = "COMPLETE_REGISTRATION"
+        case contact = "CONTACT"
+        case contentView = "CONTENT_VIEW"
+        case customizeProduct = "CUSTOMIZE_PRODUCT"
+        case donate = "DONATE"
+        case facebookSelected = "FACEBOOK_SELECTED"
+        case findLocation = "FIND_LOCATION"
+        case initiatedCheckout = "INITIATED_CHECKOUT"
+        case lead = "LEAD"
+        case listingInteraction = "LISTING_INTERACTION"
+        case other = "OTHER"
+        case purchase = "PURCHASE"
+        case schedule = "SCHEDULE"
+        case search = "SEARCH"
+        case startTrial = "START_TRIAL"
+        case submitApplication = "SUBMIT_APPLICATION"
+        case subscribe = "SUBSCRIBE"
     }
 }
 
-extension MetaGraphContracts12.Page.Request.Calls {
-    public enum Platform: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case instagram = "INSTAGRAM"
-        case messenger = "MESSENGER"
+extension MetaGraphContracts12.Business.Request.Images.ValidationAdPlacements {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "AUDIENCE_NETWORK_INSTREAM_VIDEO": .audienceNetworkInstreamVideo
+            case "AUDIENCE_NETWORK_INSTREAM_VIDEO_MOBILE": .audienceNetworkInstreamVideoMobile
+            case "AUDIENCE_NETWORK_REWARDED_VIDEO": .audienceNetworkRewardedVideo
+            case "DESKTOP_FEED_STANDARD": .desktopFeedStandard
+            case "FACEBOOK_STORY_MOBILE": .facebookStoryMobile
+            case "FACEBOOK_STORY_STICKER_MOBILE": .facebookStoryStickerMobile
+            case "INSTAGRAM_STANDARD": .instagramStandard
+            case "INSTAGRAM_STORY": .instagramStory
+            case "INSTANT_ARTICLE_STANDARD": .instantArticleStandard
+            case "INSTREAM_BANNER_DESKTOP": .instreamBannerDesktop
+            case "INSTREAM_BANNER_MOBILE": .instreamBannerMobile
+            case "INSTREAM_VIDEO_DESKTOP": .instreamVideoDesktop
+            case "INSTREAM_VIDEO_IMAGE": .instreamVideoImage
+            case "INSTREAM_VIDEO_MOBILE": .instreamVideoMobile
+            case "MESSENGER_MOBILE_STORY_MEDIA": .messengerMobileStoryMedia
+            case "MOBILE_FEED_STANDARD": .mobileFeedStandard
+            case "MOBILE_FULLWIDTH": .mobileFullwidth
+            case "MOBILE_INTERSTITIAL": .mobileInterstitial
+            case "MOBILE_MEDIUM_RECTANGLE": .mobileMediumRectangle
+            case "MOBILE_NATIVE": .mobileNative
+            case "RIGHT_COLUMN_STANDARD": .rightColumnStandard
+            case "SUGGESTED_VIDEO_MOBILE": .suggestedVideoMobile
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .audienceNetworkInstreamVideo: "AUDIENCE_NETWORK_INSTREAM_VIDEO"
+        case .audienceNetworkInstreamVideoMobile: "AUDIENCE_NETWORK_INSTREAM_VIDEO_MOBILE"
+        case .audienceNetworkRewardedVideo: "AUDIENCE_NETWORK_REWARDED_VIDEO"
+        case .desktopFeedStandard: "DESKTOP_FEED_STANDARD"
+        case .facebookStoryMobile: "FACEBOOK_STORY_MOBILE"
+        case .facebookStoryStickerMobile: "FACEBOOK_STORY_STICKER_MOBILE"
+        case .instagramStandard: "INSTAGRAM_STANDARD"
+        case .instagramStory: "INSTAGRAM_STORY"
+        case .instantArticleStandard: "INSTANT_ARTICLE_STANDARD"
+        case .instreamBannerDesktop: "INSTREAM_BANNER_DESKTOP"
+        case .instreamBannerMobile: "INSTREAM_BANNER_MOBILE"
+        case .instreamVideoDesktop: "INSTREAM_VIDEO_DESKTOP"
+        case .instreamVideoImage: "INSTREAM_VIDEO_IMAGE"
+        case .instreamVideoMobile: "INSTREAM_VIDEO_MOBILE"
+        case .messengerMobileStoryMedia: "MESSENGER_MOBILE_STORY_MEDIA"
+        case .mobileFeedStandard: "MOBILE_FEED_STANDARD"
+        case .mobileFullwidth: "MOBILE_FULLWIDTH"
+        case .mobileInterstitial: "MOBILE_INTERSTITIAL"
+        case .mobileMediumRectangle: "MOBILE_MEDIUM_RECTANGLE"
+        case .mobileNative: "MOBILE_NATIVE"
+        case .rightColumnStandard: "RIGHT_COLUMN_STANDARD"
+        case .suggestedVideoMobile: "SUGGESTED_VIDEO_MOBILE"
+        case .other(let value): value
+        }
     }
 }
 
-extension MetaGraphContracts12.Page.Request.CopyrightManualClaims.Action {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.CopyrightManualClaims.ActionReason {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.CopyrightManualClaims.MatchContentType {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.CopyrightManualClaims {
-    public enum Action: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case block = "BLOCK"
-        case claimAdEarnings = "CLAIM_AD_EARNINGS"
-        case manualReview = "MANUAL_REVIEW"
-        case monitor = "MONITOR"
-        case requestTakedown = "REQUEST_TAKEDOWN"
+extension MetaGraphContracts12.Business.Request.Images {
+    public enum ValidationAdPlacements: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case audienceNetworkInstreamVideo
+        case audienceNetworkInstreamVideoMobile
+        case audienceNetworkRewardedVideo
+        case desktopFeedStandard
+        case facebookStoryMobile
+        case facebookStoryStickerMobile
+        case instagramStandard
+        case instagramStory
+        case instantArticleStandard
+        case instreamBannerDesktop
+        case instreamBannerMobile
+        case instreamVideoDesktop
+        case instreamVideoImage
+        case instreamVideoMobile
+        case messengerMobileStoryMedia
+        case mobileFeedStandard
+        case mobileFullwidth
+        case mobileInterstitial
+        case mobileMediumRectangle
+        case mobileNative
+        case rightColumnStandard
+        case suggestedVideoMobile
+        case other(String)
     }
 }
 
-extension MetaGraphContracts12.Page.Request.CopyrightManualClaims {
-    public enum ActionReason: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case article17Preflagging = "ARTICLE_17_PREFLAGGING"
-        case artistObjection = "ARTIST_OBJECTION"
-        case objectionableContent = "OBJECTIONABLE_CONTENT"
-        case premiumMusicVideo = "PREMIUM_MUSIC_VIDEO"
-        case prereleaseContent = "PRERELEASE_CONTENT"
-        case productParameters = "PRODUCT_PARAMETERS"
-        case restrictedContent = "RESTRICTED_CONTENT"
-        case unauthorizedCommercialUse = "UNAUTHORIZED_COMMERCIAL_USE"
-    }
-}
-
-extension MetaGraphContracts12.Page.Request.CopyrightManualClaims {
-    public enum MatchContentType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case audioOnly = "AUDIO_ONLY"
-        case videoAndAudio = "VIDEO_AND_AUDIO"
-        case videoOnly = "VIDEO_ONLY"
-    }
-}
-
-extension MetaGraphContracts12.Page.Request.MessageAttachments.Platform {
+extension MetaGraphContracts12.Business.Request.SelfCertifyWhatsappBusiness.BusinessVertical {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts12.Page.Request.MessageAttachments {
-    public enum Platform: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case instagram = "INSTAGRAM"
-        case messenger = "MESSENGER"
+extension MetaGraphContracts12.Business.Request.SelfCertifyWhatsappBusiness {
+    public enum BusinessVertical: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case adultProductsAndServices = "ADULT_PRODUCTS_AND_SERVICES"
+        case alcoholAndTobacco = "ALCOHOL_AND_TOBACCO"
+        case automotiveDealers = "AUTOMOTIVE_DEALERS"
+        case bodyPartsFluids = "BODY_PARTS_FLUIDS"
+        case businessAndUtility = "BUSINESS_AND_UTILITY"
+        case contentAndApps = "CONTENT_AND_APPS"
+        case creatorsAndCelebrities = "CREATORS_AND_CELEBRITIES"
+        case dating = "DATING"
+        case drugs = "DRUGS"
+        case endangeredSpecies = "ENDANGERED_SPECIES"
+        case firearms = "FIREARMS"
+        case fraudulentMisleadingOffensive = "FRAUDULENT_MISLEADING_OFFENSIVE"
+        case gambling = "GAMBLING"
+        case groceryAndConvenienceStore = "GROCERY_AND_CONVENIENCE_STORE"
+        case hazardousGoodsAndMaterials = "HAZARDOUS_GOODS_AND_MATERIALS"
+        case home = "HOME"
+        case homeAndAutoManufacturing = "HOME_AND_AUTO_MANUFACTURING"
+        case lifestyle = "LIFESTYLE"
+        case liveNonEndangeredSpecies = "LIVE_NON_ENDANGERED_SPECIES"
+        case loansDebtCollectionBailBonds = "LOANS_DEBT_COLLECTION_BAIL_BONDS"
+        case localEvents = "LOCAL_EVENTS"
+        case medicalHealthcare = "MEDICAL_HEALTHCARE"
+        case multilevelMarketing = "MULTILEVEL_MARKETING"
+        case nonProfitAndReligiousOrgs = "NON_PROFIT_AND_RELIGIOUS_ORGS"
+        case professional = "PROFESSIONAL"
+        case realVirtualFakeCurrency = "REAL_VIRTUAL_FAKE_CURRENCY"
+        case restaurants = "RESTAURANTS"
+        case retail = "RETAIL"
+        case transportationAndAccommodation = "TRANSPORTATION_AND_ACCOMMODATION"
     }
 }
 
-extension MetaGraphContracts12.Page.Request.Messages.MessagingType {
+extension MetaGraphContracts12.Business.Request.Videos.Values.ContainerType {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts12.Page.Request.Messages.NotificationType {
+extension MetaGraphContracts12.Business.Request.Videos.Values.ContentCategory {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts12.Page.Request.Messages.SenderAction {
+extension MetaGraphContracts12.Business.Request.Videos.Values.Formatting {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts12.Page.Request.Messages.SuggestionAction {
+extension MetaGraphContracts12.Business.Request.Videos.Values.OriginalProjectionType {
     public var description: String { rawValue }
 }
 
-extension MetaGraphContracts12.Page.Request.Messages {
-    public enum MessagingType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case messageTag = "MESSAGE_TAG"
-        case response = "RESPONSE"
-        case update = "UPDATE"
-        case utility = "UTILITY"
+extension MetaGraphContracts12.Business.Request.Videos.Values.UnpublishedContentType {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts12.Business.Request.Videos.Values.UploadPhase {
+    public var description: String { rawValue }
+}
+
+extension MetaGraphContracts12.Business.Request.Videos.Values.ValidationAdPlacements {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "AUDIENCE_NETWORK_INSTREAM_VIDEO": .audienceNetworkInstreamVideo
+            case "AUDIENCE_NETWORK_INSTREAM_VIDEO_MOBILE": .audienceNetworkInstreamVideoMobile
+            case "AUDIENCE_NETWORK_REWARDED_VIDEO": .audienceNetworkRewardedVideo
+            case "DESKTOP_FEED_STANDARD": .desktopFeedStandard
+            case "FACEBOOK_STORY_MOBILE": .facebookStoryMobile
+            case "FACEBOOK_STORY_STICKER_MOBILE": .facebookStoryStickerMobile
+            case "INSTAGRAM_STANDARD": .instagramStandard
+            case "INSTAGRAM_STORY": .instagramStory
+            case "INSTANT_ARTICLE_STANDARD": .instantArticleStandard
+            case "INSTREAM_BANNER_DESKTOP": .instreamBannerDesktop
+            case "INSTREAM_BANNER_MOBILE": .instreamBannerMobile
+            case "INSTREAM_VIDEO_DESKTOP": .instreamVideoDesktop
+            case "INSTREAM_VIDEO_IMAGE": .instreamVideoImage
+            case "INSTREAM_VIDEO_MOBILE": .instreamVideoMobile
+            case "MESSENGER_MOBILE_STORY_MEDIA": .messengerMobileStoryMedia
+            case "MOBILE_FEED_STANDARD": .mobileFeedStandard
+            case "MOBILE_FULLWIDTH": .mobileFullwidth
+            case "MOBILE_INTERSTITIAL": .mobileInterstitial
+            case "MOBILE_MEDIUM_RECTANGLE": .mobileMediumRectangle
+            case "MOBILE_NATIVE": .mobileNative
+            case "RIGHT_COLUMN_STANDARD": .rightColumnStandard
+            case "SUGGESTED_VIDEO_MOBILE": .suggestedVideoMobile
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .audienceNetworkInstreamVideo: "AUDIENCE_NETWORK_INSTREAM_VIDEO"
+        case .audienceNetworkInstreamVideoMobile: "AUDIENCE_NETWORK_INSTREAM_VIDEO_MOBILE"
+        case .audienceNetworkRewardedVideo: "AUDIENCE_NETWORK_REWARDED_VIDEO"
+        case .desktopFeedStandard: "DESKTOP_FEED_STANDARD"
+        case .facebookStoryMobile: "FACEBOOK_STORY_MOBILE"
+        case .facebookStoryStickerMobile: "FACEBOOK_STORY_STICKER_MOBILE"
+        case .instagramStandard: "INSTAGRAM_STANDARD"
+        case .instagramStory: "INSTAGRAM_STORY"
+        case .instantArticleStandard: "INSTANT_ARTICLE_STANDARD"
+        case .instreamBannerDesktop: "INSTREAM_BANNER_DESKTOP"
+        case .instreamBannerMobile: "INSTREAM_BANNER_MOBILE"
+        case .instreamVideoDesktop: "INSTREAM_VIDEO_DESKTOP"
+        case .instreamVideoImage: "INSTREAM_VIDEO_IMAGE"
+        case .instreamVideoMobile: "INSTREAM_VIDEO_MOBILE"
+        case .messengerMobileStoryMedia: "MESSENGER_MOBILE_STORY_MEDIA"
+        case .mobileFeedStandard: "MOBILE_FEED_STANDARD"
+        case .mobileFullwidth: "MOBILE_FULLWIDTH"
+        case .mobileInterstitial: "MOBILE_INTERSTITIAL"
+        case .mobileMediumRectangle: "MOBILE_MEDIUM_RECTANGLE"
+        case .mobileNative: "MOBILE_NATIVE"
+        case .rightColumnStandard: "RIGHT_COLUMN_STANDARD"
+        case .suggestedVideoMobile: "SUGGESTED_VIDEO_MOBILE"
+        case .other(let value): value
+        }
     }
 }
 
-extension MetaGraphContracts12.Page.Request.Messages {
-    public enum NotificationType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case noPush = "NO_PUSH"
-        case regular = "REGULAR"
-        case silentPush = "SILENT_PUSH"
+extension MetaGraphContracts12.Business.Request.Videos.Values {
+    public enum ContainerType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case acoVideoVariation = "ACO_VIDEO_VARIATION"
+        case adsAiGenerated = "ADS_AI_GENERATED"
+        case adBreakPreview = "AD_BREAK_PREVIEW"
+        case adDerivative = "AD_DERIVATIVE"
+        case adLibraryWatermark = "AD_LIBRARY_WATERMARK"
+        case aiInteractiveEmbodiment = "AI_INTERACTIVE_EMBODIMENT"
+        case albumMultimediaPost = "ALBUM_MULTIMEDIA_POST"
+        case alohaSuperframe = "ALOHA_SUPERFRAME"
+        case appRereviewScreencast = "APP_REREVIEW_SCREENCAST"
+        case appReviewScreencast = "APP_REVIEW_SCREENCAST"
+        case assetManager = "ASSET_MANAGER"
+        case atlasVideo = "ATLAS_VIDEO"
+        case audioBroadcast = "AUDIO_BROADCAST"
+        case audioComment = "AUDIO_COMMENT"
+        case brandPitchSubmission = "BRAND_PITCH_SUBMISSION"
+        case broadcast = "BROADCAST"
+        case canvas = "CANVAS"
+        case cmsMediaManager = "CMS_MEDIA_MANAGER"
+        case containedPostAttachment = "CONTAINED_POST_ATTACHMENT"
+        case containedPostAudioBroadcast = "CONTAINED_POST_AUDIO_BROADCAST"
+        case containedPostCopyrightReferenceBroadcast = "CONTAINED_POST_COPYRIGHT_REFERENCE_BROADCAST"
+        case copyrightReferenceBroadcast = "COPYRIGHT_REFERENCE_BROADCAST"
+        case copyrightReferenceIgXpostVideo = "COPYRIGHT_REFERENCE_IG_XPOST_VIDEO"
+        case copyrightReferenceVideo = "COPYRIGHT_REFERENCE_VIDEO"
+        case creationMlPrecreation = "CREATION_ML_PRECREATION"
+        case creatorFanChallenge = "CREATOR_FAN_CHALLENGE"
+        case creatorStorefrontPersonalizedVideo = "CREATOR_STOREFRONT_PERSONALIZED_VIDEO"
+        case creatorStorefrontPromotionalVideo = "CREATOR_STOREFRONT_PROMOTIONAL_VIDEO"
+        case datagenixVideo = "DATAGENIX_VIDEO"
+        case dcoAdAssetFeed = "DCO_AD_ASSET_FEED"
+        case dcoAutogenVideo = "DCO_AUTOGEN_VIDEO"
+        case dcoTrimmedVideo = "DCO_TRIMMED_VIDEO"
+        case dimSum = "DIM_SUM"
+        case directedPostAttachment = "DIRECTED_POST_ATTACHMENT"
+        case directInbox = "DIRECT_INBOX"
+        case doubleProdExperiment = "DOUBLE_PROD_EXPERIMENT"
+        case dropsShoppingEventPage = "DROPS_SHOPPING_EVENT_PAGE"
+        case dynamicItemVideo = "DYNAMIC_ITEM_VIDEO"
+        case dynamicTemplateVideo = "DYNAMIC_TEMPLATE_VIDEO"
+        case eventCoverVideo = "EVENT_COVER_VIDEO"
+        case eventTour = "EVENT_TOUR"
+        case facecastDvr = "FACECAST_DVR"
+        case fbAvatarAnimatedSatp = "FB_AVATAR_ANIMATED_SATP"
+        case fbCollectibleVideo = "FB_COLLECTIBLE_VIDEO"
+        case fbMsgrStatusMediaElement = "FB_MSGR_STATUS_MEDIA_ELEMENT"
+        case fbQuicksnapVideo = "FB_QUICKSNAP_VIDEO"
+        case fbShorts = "FB_SHORTS"
+        case fbShortsContentRemixable = "FB_SHORTS_CONTENT_REMIXABLE"
+        case fbShortsGroupPost = "FB_SHORTS_GROUP_POST"
+        case fbShortsLinkedProduct = "FB_SHORTS_LINKED_PRODUCT"
+        case fbShortsPmvPost = "FB_SHORTS_PMV_POST"
+        case fbShortsPost = "FB_SHORTS_POST"
+        case fbShortsRemixPost = "FB_SHORTS_REMIX_POST"
+        case fundraiserCoverVideo = "FUNDRAISER_COVER_VIDEO"
+        case gameClip = "GAME_CLIP"
+        case gifToVideo = "GIF_TO_VIDEO"
+        case goodwillAnniversaryDeprecated = "GOODWILL_ANNIVERSARY_DEPRECATED"
+        case goodwillAnniversaryPromotionDeprecated = "GOODWILL_ANNIVERSARY_PROMOTION_DEPRECATED"
+        case goodwillVideoContainedShare = "GOODWILL_VIDEO_CONTAINED_SHARE"
+        case goodwillVideoPromotion = "GOODWILL_VIDEO_PROMOTION"
+        case goodwillVideoShare = "GOODWILL_VIDEO_SHARE"
+        case goodwillVideoTokenRequired = "GOODWILL_VIDEO_TOKEN_REQUIRED"
+        case groupPost = "GROUP_POST"
+        case groupPostReel = "GROUP_POST_REEL"
+        case heuristicClusterVideo = "HEURISTIC_CLUSTER_VIDEO"
+        case highlightClipVideo = "HIGHLIGHT_CLIP_VIDEO"
+        case horizonWorldsTv = "HORIZON_WORLDS_TV"
+        case huddleBroadcast = "HUDDLE_BROADCAST"
+        case igReelsXpv = "IG_REELS_XPV"
+        case inspirationVideo = "INSPIRATION_VIDEO"
+        case instagramVideoCopy = "INSTAGRAM_VIDEO_COPY"
+        case instantApplicationPreview = "INSTANT_APPLICATION_PREVIEW"
+        case instantArticle = "INSTANT_ARTICLE"
+        case issueModule = "ISSUE_MODULE"
+        case learn = "LEARN"
+        case legacy = "LEGACY"
+        case legacyContainedPostBroadcast = "LEGACY_CONTAINED_POST_BROADCAST"
+        case liveAudioRoomBroadcast = "LIVE_AUDIO_ROOM_BROADCAST"
+        case liveClipPreview = "LIVE_CLIP_PREVIEW"
+        case liveClipWorkchat = "LIVE_CLIP_WORKCHAT"
+        case liveCreativeKitVideo = "LIVE_CREATIVE_KIT_VIDEO"
+        case livePhoto = "LIVE_PHOTO"
+        case lookNowDeprecated = "LOOK_NOW_DEPRECATED"
+        case magicClipDeviceUpload = "MAGIC_CLIP_DEVICE_UPLOAD"
+        case marketplaceListingVideo = "MARKETPLACE_LISTING_VIDEO"
+        case marketplacePreRecordedVideo = "MARKETPLACE_PRE_RECORDED_VIDEO"
+        case momentsVideo = "MOMENTS_VIDEO"
+        case musicClip = "MUSIC_CLIP"
+        case musicClipInComment = "MUSIC_CLIP_IN_COMMENT"
+        case musicClipInFbMsgrStatus = "MUSIC_CLIP_IN_FB_MSGR_STATUS"
+        case musicClipInLightweightStatus = "MUSIC_CLIP_IN_LIGHTWEIGHT_STATUS"
+        case musicClipInMaplePost = "MUSIC_CLIP_IN_MAPLE_POST"
+        case musicClipInMsgrNote = "MUSIC_CLIP_IN_MSGR_NOTE"
+        case musicClipInPollOption = "MUSIC_CLIP_IN_POLL_OPTION"
+        case musicClipOnDatingProfile = "MUSIC_CLIP_ON_DATING_PROFILE"
+        case neoAsyncGameVideo = "NEO_ASYNC_GAME_VIDEO"
+        case newContainedPostBroadcast = "NEW_CONTAINED_POST_BROADCAST"
+        case noStory = "NO_STORY"
+        case oculusCreatorPortal = "OCULUS_CREATOR_PORTAL"
+        case oculusVenuesBroadcast = "OCULUS_VENUES_BROADCAST"
+        case originalitySelfAdvocacy = "ORIGINALITY_SELF_ADVOCACY"
+        case pagesCoverVideo = "PAGES_COVER_VIDEO"
+        case pageReviewScreencast = "PAGE_REVIEW_SCREENCAST"
+        case pageSlideshowVideo = "PAGE_SLIDESHOW_VIDEO"
+        case paidContentPreview = "PAID_CONTENT_PREVIEW"
+        case paidContentVideo = "PAID_CONTENT_VIDEO"
+        case paidContentVideoPost = "PAID_CONTENT_VIDEO__POST"
+        case pixelcloud = "PIXELCLOUD"
+        case podcastHighlight = "PODCAST_HIGHLIGHT"
+        case podcastMlPreviewNoNewsfeedStory = "PODCAST_ML_PREVIEW_NO_NEWSFEED_STORY"
+        case podcastRss = "PODCAST_RSS"
+        case podcastRssEphemeral = "PODCAST_RSS_EPHEMERAL"
+        case podcastRssNoNewsfeedStory = "PODCAST_RSS_NO_NEWSFEED_STORY"
+        case podcastVoices = "PODCAST_VOICES"
+        case podcastVoicesNoNewsfeedStory = "PODCAST_VOICES_NO_NEWSFEED_STORY"
+        case premiereSource = "PREMIERE_SOURCE"
+        case premiumMusicVideoClip = "PREMIUM_MUSIC_VIDEO_CLIP"
+        case premiumMusicVideoCroppedClip = "PREMIUM_MUSIC_VIDEO_CROPPED_CLIP"
+        case premiumMusicVideoNoNewsfeedStory = "PREMIUM_MUSIC_VIDEO_NO_NEWSFEED_STORY"
+        case premiumMusicVideoWithNewsfeedStory = "PREMIUM_MUSIC_VIDEO_WITH_NEWSFEED_STORY"
+        case privateGalleryVideo = "PRIVATE_GALLERY_VIDEO"
+        case productVideo = "PRODUCT_VIDEO"
+        case profileCoverVideo = "PROFILE_COVER_VIDEO"
+        case profileIntroCard = "PROFILE_INTRO_CARD"
+        case profileVideo = "PROFILE_VIDEO"
+        case quickClipWorkplacePost = "QUICK_CLIP_WORKPLACE_POST"
+        case quickPromotion = "QUICK_PROMOTION"
+        case showreelNativeDummyVideo = "SHOWREEL_NATIVE_DUMMY_VIDEO"
+        case slideshowAnimoto = "SLIDESHOW_ANIMOTO"
+        case slideshowShakr = "SLIDESHOW_SHAKR"
+        case slideshowVariationVideo = "SLIDESHOW_VARIATION_VIDEO"
+        case soilVideo = "SOIL_VIDEO"
+        case soundPlatformStream = "SOUND_PLATFORM_STREAM"
+        case srtAttachment = "SRT_ATTACHMENT"
+        case storiesVideo = "STORIES_VIDEO"
+        case storyline = "STORYLINE"
+        case storylineWithExternalMusic = "STORYLINE_WITH_EXTERNAL_MUSIC"
+        case storyArchiveVideo = "STORY_ARCHIVE_VIDEO"
+        case storyCardTemplate = "STORY_CARD_TEMPLATE"
+        case streamHighlightsVideo = "STREAM_HIGHLIGHTS_VIDEO"
+        case tarotDigest = "TAROT_DIGEST"
+        case temporary = "TEMPORARY"
+        case temporaryUnlisted = "TEMPORARY_UNLISTED"
+        case tempVideoCopyrightScan = "TEMP_VIDEO_COPYRIGHT_SCAN"
+        case unlisted = "UNLISTED"
+        case unlistedOculus = "UNLISTED_OCULUS"
+        case videoComment = "VIDEO_COMMENT"
+        case videoCompositionVariation = "VIDEO_COMPOSITION_VARIATION"
+        case videoCreativeEditorAutogenAdVideo = "VIDEO_CREATIVE_EDITOR_AUTOGEN_AD_VIDEO"
+        case videoSuperres = "VIDEO_SUPERRES"
+        case vuGeneratedVideo = "VU_GENERATED_VIDEO"
+        case woodhenge = "WOODHENGE"
+        case workKnowledgeVideo = "WORK_KNOWLEDGE_VIDEO"
+        case yourDay = "YOUR_DAY"
     }
 }
 
-extension MetaGraphContracts12.Page.Request.Messages {
-    public enum SenderAction: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case markSeen = "MARK_SEEN"
-        case react = "REACT"
-        case typingOff = "TYPING_OFF"
-        case typingOn = "TYPING_ON"
-        case unreact = "UNREACT"
-    }
-}
-
-extension MetaGraphContracts12.Page.Request.Messages {
-    public enum SuggestionAction: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case accept = "ACCEPT"
-        case dismiss = "DISMISS"
-        case impression = "IMPRESSION"
-    }
-}
-
-extension MetaGraphContracts12.Page.Request.ModerateConversations.Actions {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.ModerateConversations {
-    public enum Actions: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case banUser = "BAN_USER"
-        case blockUser = "BLOCK_USER"
-        case moveToSpam = "MOVE_TO_SPAM"
-        case unbanUser = "UNBAN_USER"
-        case unblockUser = "UNBLOCK_USER"
-    }
-}
-
-extension MetaGraphContracts12.Page.Request.NlpConfigs.Model {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.NlpConfigs {
-    public enum Model: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case arabic = "ARABIC"
-        case chinese = "CHINESE"
-        case croatian = "CROATIAN"
-        case custom = "CUSTOM"
-        case danish = "DANISH"
-        case dutch = "DUTCH"
-        case english = "ENGLISH"
-        case frenchStandard = "FRENCH_STANDARD"
-        case georgian = "GEORGIAN"
-        case germanStandard = "GERMAN_STANDARD"
-        case greek = "GREEK"
-        case hebrew = "HEBREW"
-        case hungarian = "HUNGARIAN"
-        case irish = "IRISH"
-        case italianStandard = "ITALIAN_STANDARD"
-        case korean = "KOREAN"
-        case norwegianBokmal = "NORWEGIAN_BOKMAL"
-        case polish = "POLISH"
-        case portuguese = "PORTUGUESE"
-        case romanian = "ROMANIAN"
-        case spanish = "SPANISH"
-        case swedish = "SWEDISH"
-        case vietnamese = "VIETNAMESE"
-    }
-}
-
-extension MetaGraphContracts12.Page.Request.NotificationMessagesDevSupport.DeveloperAction {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.NotificationMessagesDevSupport {
-    public enum DeveloperAction: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case enableFollowupMessage = "ENABLE_FOLLOWUP_MESSAGE"
-    }
-}
-
-extension MetaGraphContracts12.Page.Request.ScheduledLiveVideo.State {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.ScheduledLiveVideo {
-    public enum State: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case draft = "DRAFT"
-        case published = "PUBLISHED"
-    }
-}
-
-extension MetaGraphContracts12.Page.Request.VideoCopyrights.ContentCategory {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.VideoCopyrights.MonitoringType {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.VideoCopyrights {
+extension MetaGraphContracts12.Business.Request.Videos.Values {
     public enum ContentCategory: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case episode
-        case movie
-        case web
+        case beautyFashion = "BEAUTY_FASHION"
+        case business = "BUSINESS"
+        case carsTrucks = "CARS_TRUCKS"
+        case comedy = "COMEDY"
+        case cuteAnimals = "CUTE_ANIMALS"
+        case entertainment = "ENTERTAINMENT"
+        case family = "FAMILY"
+        case foodHealth = "FOOD_HEALTH"
+        case home = "HOME"
+        case lifestyle = "LIFESTYLE"
+        case music = "MUSIC"
+        case news = "NEWS"
+        case other = "OTHER"
+        case politics = "POLITICS"
+        case science = "SCIENCE"
+        case sports = "SPORTS"
+        case technology = "TECHNOLOGY"
+        case videoGaming = "VIDEO_GAMING"
     }
 }
 
-extension MetaGraphContracts12.Page.Request.VideoCopyrights {
-    public enum MonitoringType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case audioOnly = "AUDIO_ONLY"
-        case videoAndAudio = "VIDEO_AND_AUDIO"
-        case videoOnly = "VIDEO_ONLY"
+extension MetaGraphContracts12.Business.Request.Videos.Values {
+    public enum Formatting: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case markdown = "MARKDOWN"
+        case plaintext = "PLAINTEXT"
     }
 }
 
-extension MetaGraphContracts12.Page.Request.VideoStories.UploadPhase {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.VideoStories.VideoState {
-    public var description: String { rawValue }
-}
-
-extension MetaGraphContracts12.Page.Request.VideoStories {
-    public enum UploadPhase: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case finish = "FINISH"
-        case start = "START"
+extension MetaGraphContracts12.Business.Request.Videos.Values {
+    public enum OriginalProjectionType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case cubemap
+        case equirectangular
+        case halfEquirectangular = "half_equirectangular"
     }
 }
 
-extension MetaGraphContracts12.Page.Request.VideoStories {
-    public enum VideoState: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+extension MetaGraphContracts12.Business.Request.Videos.Values {
+    public enum UnpublishedContentType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case adsPost = "ADS_POST"
         case draft = "DRAFT"
+        case inlineCreated = "INLINE_CREATED"
         case published = "PUBLISHED"
+        case publishPending = "PUBLISH_PENDING"
+        case reviewableBrandedContent = "REVIEWABLE_BRANDED_CONTENT"
         case scheduled = "SCHEDULED"
+        case scheduledRecurring = "SCHEDULED_RECURRING"
     }
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias AbTests = MetaGraphContracts3.Page.AbTests
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias AdsEligibility = MetaGraphContracts3.Page.AdsEligibility
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias AdsPosts = MetaGraphContracts3.Page.AdsPosts
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Agencies = MetaGraphContracts3.Page.Agencies
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Albums = MetaGraphContracts3.Page.Albums
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias ArExperience = MetaGraphContracts3.Page.ArExperience
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias AssignedUsers = MetaGraphContracts3.Page.AssignedUsers
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Blocked = MetaGraphContracts3.Page.Blocked
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Businessprojects = MetaGraphContracts3.Page.Businessprojects
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias CallToActions = MetaGraphContracts3.Page.CallToActions
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias CanvasElements = MetaGraphContracts3.Page.CanvasElements
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Canvases = MetaGraphContracts3.Page.Canvases
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias ChatPlugin = MetaGraphContracts3.Page.ChatPlugin
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias CommerceMerchantSettings = MetaGraphContracts3.Page.CommerceMerchantSettings
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Conversations = MetaGraphContracts3.Page.Conversations
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias CrosspostWhitelistedPages = MetaGraphContracts3.Page.CrosspostWhitelistedPages
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias CtxOptimizationEligibility = MetaGraphContracts3.Page.CtxOptimizationEligibility
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias CustomLabels = MetaGraphContracts3.Page.CustomLabels
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias CustomUserSettings = MetaGraphContracts3.Page.CustomUserSettings
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Dataset = MetaGraphContracts3.Page.Dataset
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Events = MetaGraphContracts3.Page.Events
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias FantasyGames = MetaGraphContracts3.Page.FantasyGames
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Feed = MetaGraphContracts3.Page.Feed
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias GlobalBrandChildren = MetaGraphContracts3.Page.GlobalBrandChildren
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias ImageCopyrights = MetaGraphContracts3.Page.ImageCopyrights
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias IndexedVideos = MetaGraphContracts3.Page.IndexedVideos
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Insights = MetaGraphContracts3.Page.Insights
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias InstagramAccounts = MetaGraphContracts3.Page.InstagramAccounts
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias LeadgenForms = MetaGraphContracts3.Page.LeadgenForms
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Likes = MetaGraphContracts3.Page.Likes
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias LiveVideos = MetaGraphContracts3.Page.LiveVideos
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Locations = MetaGraphContracts3.Page.Locations
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias MediaFingerprints = MetaGraphContracts3.Page.MediaFingerprints
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias MessageTemplates = MetaGraphContracts3.Page.MessageTemplates
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias MessagingFeatureReview = MetaGraphContracts3.Page.MessagingFeatureReview
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias MessengerCallPermissions = MetaGraphContracts3.Page.MessengerCallPermissions
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias MessengerCallSettings = MetaGraphContracts3.Page.MessengerCallSettings
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias MessengerLeadForms = MetaGraphContracts3.Page.MessengerLeadForms
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias MessengerProfile = MetaGraphContracts3.Page.MessengerProfile
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias NotificationMessageTokens = MetaGraphContracts3.Page.NotificationMessageTokens
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias PageBackedInstagramAccounts = MetaGraphContracts3.Page.PageBackedInstagramAccounts
-}
-
-extension MetaGraphContracts12.Page {
-    public typealias Personas = MetaGraphContracts3.Page.Personas
-}
+extension MetaGraphContracts12.Business.Request.Videos.Values {
+    public enum UploadPhase: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case cancel
+        case finish
+        case start
+        case transfer
+    }
+}
+
+extension MetaGraphContracts12.Business.Request.Videos.Values {
+    public enum ValidationAdPlacements: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case audienceNetworkInstreamVideo
+        case audienceNetworkInstreamVideoMobile
+        case audienceNetworkRewardedVideo
+        case desktopFeedStandard
+        case facebookStoryMobile
+        case facebookStoryStickerMobile
+        case instagramStandard
+        case instagramStory
+        case instantArticleStandard
+        case instreamBannerDesktop
+        case instreamBannerMobile
+        case instreamVideoDesktop
+        case instreamVideoImage
+        case instreamVideoMobile
+        case messengerMobileStoryMedia
+        case mobileFeedStandard
+        case mobileFullwidth
+        case mobileInterstitial
+        case mobileMediumRectangle
+        case mobileNative
+        case rightColumnStandard
+        case suggestedVideoMobile
+        case other(String)
+    }
+}
+
+extension MetaGraphContracts12.Business.Request.Videos {
+    public init?(values: Values, files: [String: [HTTP.Body.Multipart.File]]) {
+        self.init(
+            creativeFolderId: values.creativeFolderId,
+            thumb: files["thumb"]?.first,
+            adPlacementsValidationOnly: values.adPlacementsValidationOnly,
+            applicationId: values.applicationId,
+            askedFunFactPromptId: values.askedFunFactPromptId,
+            audioStoryWaveAnimationHandle: values.audioStoryWaveAnimationHandle,
+            chunkSessionId: values.chunkSessionId,
+            composerEntryPicker: values.composerEntryPicker,
+            composerEntryPoint: values.composerEntryPoint,
+            composerEntryTime: values.composerEntryTime,
+            composerSessionEventsLog: values.composerSessionEventsLog,
+            composerSessionId: values.composerSessionId,
+            composerSourceSurface: values.composerSourceSurface,
+            composerType: values.composerType,
+            containerType: values.containerType,
+            contentCategory: values.contentCategory,
+            creativeTools: values.creativeTools,
+            description: values.description,
+            editDescriptionSpec: values.editDescriptionSpec,
+            embeddable: values.embeddable,
+            endOffset: values.endOffset,
+            fbuploaderVideoFileChunk: values.fbuploaderVideoFileChunk,
+            fileSize: values.fileSize,
+            fileUrl: values.fileUrl,
+            fisheyeVideoCropped: values.fisheyeVideoCropped,
+            formatting: values.formatting,
+            fov: values.fov,
+            frontZRotation: values.frontZRotation,
+            funFactPromptId: values.funFactPromptId,
+            funFactToasteeId: values.funFactToasteeId,
+            guide: values.guide,
+            guideEnabled: values.guideEnabled,
+            initialHeading: values.initialHeading,
+            initialPitch: values.initialPitch,
+            instantGameEntryPointData: values.instantGameEntryPointData,
+            isAiGenerated: values.isAiGenerated,
+            isBoostIntended: values.isBoostIntended,
+            isGroupLinkingPost: values.isGroupLinkingPost,
+            isPartnershipAd: values.isPartnershipAd,
+            isVoiceClip: values.isVoiceClip,
+            locationSourceId: values.locationSourceId,
+            ogActionTypeId: values.ogActionTypeId,
+            ogIconId: values.ogIconId,
+            ogObjectId: values.ogObjectId,
+            ogPhrase: values.ogPhrase,
+            ogSuggestionMechanism: values.ogSuggestionMechanism,
+            originalFov: values.originalFov,
+            originalProjectionType: values.originalProjectionType,
+            partnershipAdAdCode: values.partnershipAdAdCode,
+            publishEventId: values.publishEventId,
+            referencedStickerId: values.referencedStickerId,
+            replaceVideoId: values.replaceVideoId,
+            selectedAudioSpec: values.selectedAudioSpec,
+            slideshowSpec: values.slideshowSpec,
+            source: values.source,
+            sourceInstagramMediaId: values.sourceInstagramMediaId,
+            spherical: values.spherical,
+            startOffset: values.startOffset,
+            swapMode: values.swapMode,
+            textFormatMetadata: values.textFormatMetadata,
+            timeSinceOriginalPost: values.timeSinceOriginalPost,
+            title: values.title,
+            transcodeSettingProperties: values.transcodeSettingProperties,
+            unpublishedContentType: values.unpublishedContentType,
+            uploadPhase: values.uploadPhase,
+            uploadSessionId: values.uploadSessionId,
+            uploadSettingProperties: values.uploadSettingProperties,
+            validationAdPlacements: values.validationAdPlacements,
+            videoFileChunk: values.videoFileChunk,
+            videoIdOriginal: values.videoIdOriginal,
+            videoStartTimeMs: values.videoStartTimeMs,
+            waterfallId: values.waterfallId
+        )
+    }
+
+    public var values: Values {
+        .init(
+            creativeFolderId: creativeFolderId,
+            adPlacementsValidationOnly: adPlacementsValidationOnly,
+            applicationId: applicationId,
+            askedFunFactPromptId: askedFunFactPromptId,
+            audioStoryWaveAnimationHandle: audioStoryWaveAnimationHandle,
+            chunkSessionId: chunkSessionId,
+            composerEntryPicker: composerEntryPicker,
+            composerEntryPoint: composerEntryPoint,
+            composerEntryTime: composerEntryTime,
+            composerSessionEventsLog: composerSessionEventsLog,
+            composerSessionId: composerSessionId,
+            composerSourceSurface: composerSourceSurface,
+            composerType: composerType,
+            containerType: containerType,
+            contentCategory: contentCategory,
+            creativeTools: creativeTools,
+            description: description,
+            editDescriptionSpec: editDescriptionSpec,
+            embeddable: embeddable,
+            endOffset: endOffset,
+            fbuploaderVideoFileChunk: fbuploaderVideoFileChunk,
+            fileSize: fileSize,
+            fileUrl: fileUrl,
+            fisheyeVideoCropped: fisheyeVideoCropped,
+            formatting: formatting,
+            fov: fov,
+            frontZRotation: frontZRotation,
+            funFactPromptId: funFactPromptId,
+            funFactToasteeId: funFactToasteeId,
+            guide: guide,
+            guideEnabled: guideEnabled,
+            initialHeading: initialHeading,
+            initialPitch: initialPitch,
+            instantGameEntryPointData: instantGameEntryPointData,
+            isAiGenerated: isAiGenerated,
+            isBoostIntended: isBoostIntended,
+            isGroupLinkingPost: isGroupLinkingPost,
+            isPartnershipAd: isPartnershipAd,
+            isVoiceClip: isVoiceClip,
+            locationSourceId: locationSourceId,
+            ogActionTypeId: ogActionTypeId,
+            ogIconId: ogIconId,
+            ogObjectId: ogObjectId,
+            ogPhrase: ogPhrase,
+            ogSuggestionMechanism: ogSuggestionMechanism,
+            originalFov: originalFov,
+            originalProjectionType: originalProjectionType,
+            partnershipAdAdCode: partnershipAdAdCode,
+            publishEventId: publishEventId,
+            referencedStickerId: referencedStickerId,
+            replaceVideoId: replaceVideoId,
+            selectedAudioSpec: selectedAudioSpec,
+            slideshowSpec: slideshowSpec,
+            source: source,
+            sourceInstagramMediaId: sourceInstagramMediaId,
+            spherical: spherical,
+            startOffset: startOffset,
+            swapMode: swapMode,
+            textFormatMetadata: textFormatMetadata,
+            timeSinceOriginalPost: timeSinceOriginalPost,
+            title: title,
+            transcodeSettingProperties: transcodeSettingProperties,
+            unpublishedContentType: unpublishedContentType,
+            uploadPhase: uploadPhase,
+            uploadSessionId: uploadSessionId,
+            uploadSettingProperties: uploadSettingProperties,
+            validationAdPlacements: validationAdPlacements,
+            videoFileChunk: videoFileChunk,
+            videoIdOriginal: videoIdOriginal,
+            videoStartTimeMs: videoStartTimeMs,
+            waterfallId: waterfallId
+        )
+    }
+
+    public var files: [String: [HTTP.Body.Multipart.File]] {
+        var parts: [String: [HTTP.Body.Multipart.File]] = [:]
+        parts["thumb"] = thumb.map { [$0] }
+        return parts
+    }
+
+    public static var contentTypes: [String: String] {
+        [
+            "edit_description_spec": "application/json",
+            "guide": "application/json",
+            "selected_audio_spec": "application/json",
+            "slideshow_spec": "application/json",
+            "validation_ad_placements": "application/json",
+        ]
+    }
+}
+
+extension MetaGraphContracts12.Business.Request.Videos {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        public var creativeFolderId: String
+        public var adPlacementsValidationOnly: Bool?
+        public var applicationId: String?
+        public var askedFunFactPromptId: Int64?
+        public var audioStoryWaveAnimationHandle: String?
+        public var chunkSessionId: String?
+        public var composerEntryPicker: String?
+        public var composerEntryPoint: String?
+        public var composerEntryTime: Int64?
+        public var composerSessionEventsLog: String?
+        public var composerSessionId: String?
+        public var composerSourceSurface: String?
+        public var composerType: String?
+        public var containerType: MetaGraphContracts12.Business.Request.Videos.Values.ContainerType?
+        public var contentCategory: MetaGraphContracts12.Business.Request.Videos.Values.ContentCategory?
+        public var creativeTools: String?
+        public var description: String?
+        public var editDescriptionSpec: Meta.Graph.Encoded<JSON>?
+        public var embeddable: Bool?
+        public var endOffset: Int64?
+        public var fbuploaderVideoFileChunk: String?
+        public var fileSize: Int64?
+        public var fileUrl: String?
+        public var fisheyeVideoCropped: Bool?
+        public var formatting: MetaGraphContracts12.Business.Request.Videos.Values.Formatting?
+        public var fov: Int64?
+        public var frontZRotation: Double?
+        public var funFactPromptId: String?
+        public var funFactToasteeId: Int64?
+        public var guide: Meta.Graph.Encoded<[[Int64]]>?
+        public var guideEnabled: Bool?
+        public var initialHeading: Int64?
+        public var initialPitch: Int64?
+        public var instantGameEntryPointData: String?
+        public var isAiGenerated: Bool?
+        public var isBoostIntended: Bool?
+        public var isGroupLinkingPost: Bool?
+        public var isPartnershipAd: Bool?
+        public var isVoiceClip: Bool?
+        public var locationSourceId: String?
+        public var ogActionTypeId: String?
+        public var ogIconId: String?
+        public var ogObjectId: String?
+        public var ogPhrase: String?
+        public var ogSuggestionMechanism: String?
+        public var originalFov: Int64?
+        public var originalProjectionType: MetaGraphContracts12.Business.Request.Videos.Values.OriginalProjectionType?
+        public var partnershipAdAdCode: String?
+        public var publishEventId: Int64?
+        public var referencedStickerId: String?
+        public var replaceVideoId: String?
+        public var selectedAudioSpec: Meta.Graph.Encoded<JSON>?
+        public var slideshowSpec: Meta.Graph.Encoded<JSON>?
+        public var source: String?
+        public var sourceInstagramMediaId: String?
+        public var spherical: Bool?
+        public var startOffset: Int64?
+        public var swapMode: String?
+        public var textFormatMetadata: String?
+        public var timeSinceOriginalPost: Int64?
+        public var title: String?
+        public var transcodeSettingProperties: String?
+        public var unpublishedContentType: MetaGraphContracts12.Business.Request.Videos.Values.UnpublishedContentType?
+        public var uploadPhase: MetaGraphContracts12.Business.Request.Videos.Values.UploadPhase?
+        public var uploadSessionId: String?
+        public var uploadSettingProperties: String?
+        public var validationAdPlacements: Meta.Graph.Encoded<[MetaGraphContracts12.Business.Request.Videos.Values.ValidationAdPlacements]>?
+        public var videoFileChunk: String?
+        public var videoIdOriginal: String?
+        public var videoStartTimeMs: Int64?
+        public var waterfallId: String?
+
+        @inline(never)
+        public init(
+            creativeFolderId: String,
+            adPlacementsValidationOnly: Bool? = nil,
+            applicationId: String? = nil,
+            askedFunFactPromptId: Int64? = nil,
+            audioStoryWaveAnimationHandle: String? = nil,
+            chunkSessionId: String? = nil,
+            composerEntryPicker: String? = nil,
+            composerEntryPoint: String? = nil,
+            composerEntryTime: Int64? = nil,
+            composerSessionEventsLog: String? = nil,
+            composerSessionId: String? = nil,
+            composerSourceSurface: String? = nil,
+            composerType: String? = nil,
+            containerType: MetaGraphContracts12.Business.Request.Videos.Values.ContainerType? = nil,
+            contentCategory: MetaGraphContracts12.Business.Request.Videos.Values.ContentCategory? = nil,
+            creativeTools: String? = nil,
+            description: String? = nil,
+            editDescriptionSpec: Meta.Graph.Encoded<JSON>? = nil,
+            embeddable: Bool? = nil,
+            endOffset: Int64? = nil,
+            fbuploaderVideoFileChunk: String? = nil,
+            fileSize: Int64? = nil,
+            fileUrl: String? = nil,
+            fisheyeVideoCropped: Bool? = nil,
+            formatting: MetaGraphContracts12.Business.Request.Videos.Values.Formatting? = nil,
+            fov: Int64? = nil,
+            frontZRotation: Double? = nil,
+            funFactPromptId: String? = nil,
+            funFactToasteeId: Int64? = nil,
+            guide: Meta.Graph.Encoded<[[Int64]]>? = nil,
+            guideEnabled: Bool? = nil,
+            initialHeading: Int64? = nil,
+            initialPitch: Int64? = nil,
+            instantGameEntryPointData: String? = nil,
+            isAiGenerated: Bool? = nil,
+            isBoostIntended: Bool? = nil,
+            isGroupLinkingPost: Bool? = nil,
+            isPartnershipAd: Bool? = nil,
+            isVoiceClip: Bool? = nil,
+            locationSourceId: String? = nil,
+            ogActionTypeId: String? = nil,
+            ogIconId: String? = nil,
+            ogObjectId: String? = nil,
+            ogPhrase: String? = nil,
+            ogSuggestionMechanism: String? = nil,
+            originalFov: Int64? = nil,
+            originalProjectionType: MetaGraphContracts12.Business.Request.Videos.Values.OriginalProjectionType? = nil,
+            partnershipAdAdCode: String? = nil,
+            publishEventId: Int64? = nil,
+            referencedStickerId: String? = nil,
+            replaceVideoId: String? = nil,
+            selectedAudioSpec: Meta.Graph.Encoded<JSON>? = nil,
+            slideshowSpec: Meta.Graph.Encoded<JSON>? = nil,
+            source: String? = nil,
+            sourceInstagramMediaId: String? = nil,
+            spherical: Bool? = nil,
+            startOffset: Int64? = nil,
+            swapMode: String? = nil,
+            textFormatMetadata: String? = nil,
+            timeSinceOriginalPost: Int64? = nil,
+            title: String? = nil,
+            transcodeSettingProperties: String? = nil,
+            unpublishedContentType: MetaGraphContracts12.Business.Request.Videos.Values.UnpublishedContentType? = nil,
+            uploadPhase: MetaGraphContracts12.Business.Request.Videos.Values.UploadPhase? = nil,
+            uploadSessionId: String? = nil,
+            uploadSettingProperties: String? = nil,
+            validationAdPlacements: Meta.Graph.Encoded<[MetaGraphContracts12.Business.Request.Videos.Values.ValidationAdPlacements]>? = nil,
+            videoFileChunk: String? = nil,
+            videoIdOriginal: String? = nil,
+            videoStartTimeMs: Int64? = nil,
+            waterfallId: String? = nil
+        ) {
+            self.creativeFolderId = creativeFolderId
+            self.adPlacementsValidationOnly = adPlacementsValidationOnly
+            self.applicationId = applicationId
+            self.askedFunFactPromptId = askedFunFactPromptId
+            self.audioStoryWaveAnimationHandle = audioStoryWaveAnimationHandle
+            self.chunkSessionId = chunkSessionId
+            self.composerEntryPicker = composerEntryPicker
+            self.composerEntryPoint = composerEntryPoint
+            self.composerEntryTime = composerEntryTime
+            self.composerSessionEventsLog = composerSessionEventsLog
+            self.composerSessionId = composerSessionId
+            self.composerSourceSurface = composerSourceSurface
+            self.composerType = composerType
+            self.containerType = containerType
+            self.contentCategory = contentCategory
+            self.creativeTools = creativeTools
+            self.description = description
+            self.editDescriptionSpec = editDescriptionSpec
+            self.embeddable = embeddable
+            self.endOffset = endOffset
+            self.fbuploaderVideoFileChunk = fbuploaderVideoFileChunk
+            self.fileSize = fileSize
+            self.fileUrl = fileUrl
+            self.fisheyeVideoCropped = fisheyeVideoCropped
+            self.formatting = formatting
+            self.fov = fov
+            self.frontZRotation = frontZRotation
+            self.funFactPromptId = funFactPromptId
+            self.funFactToasteeId = funFactToasteeId
+            self.guide = guide
+            self.guideEnabled = guideEnabled
+            self.initialHeading = initialHeading
+            self.initialPitch = initialPitch
+            self.instantGameEntryPointData = instantGameEntryPointData
+            self.isAiGenerated = isAiGenerated
+            self.isBoostIntended = isBoostIntended
+            self.isGroupLinkingPost = isGroupLinkingPost
+            self.isPartnershipAd = isPartnershipAd
+            self.isVoiceClip = isVoiceClip
+            self.locationSourceId = locationSourceId
+            self.ogActionTypeId = ogActionTypeId
+            self.ogIconId = ogIconId
+            self.ogObjectId = ogObjectId
+            self.ogPhrase = ogPhrase
+            self.ogSuggestionMechanism = ogSuggestionMechanism
+            self.originalFov = originalFov
+            self.originalProjectionType = originalProjectionType
+            self.partnershipAdAdCode = partnershipAdAdCode
+            self.publishEventId = publishEventId
+            self.referencedStickerId = referencedStickerId
+            self.replaceVideoId = replaceVideoId
+            self.selectedAudioSpec = selectedAudioSpec
+            self.slideshowSpec = slideshowSpec
+            self.source = source
+            self.sourceInstagramMediaId = sourceInstagramMediaId
+            self.spherical = spherical
+            self.startOffset = startOffset
+            self.swapMode = swapMode
+            self.textFormatMetadata = textFormatMetadata
+            self.timeSinceOriginalPost = timeSinceOriginalPost
+            self.title = title
+            self.transcodeSettingProperties = transcodeSettingProperties
+            self.unpublishedContentType = unpublishedContentType
+            self.uploadPhase = uploadPhase
+            self.uploadSessionId = uploadSessionId
+            self.uploadSettingProperties = uploadSettingProperties
+            self.validationAdPlacements = validationAdPlacements
+            self.videoFileChunk = videoFileChunk
+            self.videoIdOriginal = videoIdOriginal
+            self.videoStartTimeMs = videoStartTimeMs
+            self.waterfallId = waterfallId
+        }
+    }
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias AdAccountInfos = MetaGraphContracts3.Business.AdAccountInfos
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias AdAccounts = MetaGraphContracts3.Business.AdAccounts
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias AdCustomDerivedMetrics = MetaGraphContracts3.Business.AdCustomDerivedMetrics
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias AdStudies = MetaGraphContracts3.Business.AdStudies
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias Adnetworkanalytics = MetaGraphContracts3.Business.Adnetworkanalytics
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias AdnetworkanalyticsResults = MetaGraphContracts3.Business.AdnetworkanalyticsResults
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias AdsDataset = MetaGraphContracts3.Business.AdsDataset
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias AdsReportingMmmReports = MetaGraphContracts3.Business.AdsReportingMmmReports
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias AdsReportingMmmSchedulers = MetaGraphContracts3.Business.AdsReportingMmmSchedulers
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias Adspixels = MetaGraphContracts3.Business.Adspixels
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias Agencies = MetaGraphContracts3.Business.Agencies
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias AnPlacements = MetaGraphContracts3.Business.AnPlacements
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias BusinessAssetGroups = MetaGraphContracts3.Business.BusinessAssetGroups
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias BusinessInvoices = MetaGraphContracts3.Business.BusinessInvoices
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias BusinessUsers = MetaGraphContracts3.Business.BusinessUsers
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias Businessprojects = MetaGraphContracts3.Business.Businessprojects
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias ClientAdAccounts = MetaGraphContracts3.Business.ClientAdAccounts
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias ClientApps = MetaGraphContracts3.Business.ClientApps
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias ClientInstagramAssets = MetaGraphContracts3.Business.ClientInstagramAssets
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias ClientOffsiteSignalContainerBusinessObjects = MetaGraphContracts3.Business.ClientOffsiteSignalContainerBusinessObjects
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias ClientPages = MetaGraphContracts3.Business.ClientPages
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias ClientPixels = MetaGraphContracts3.Business.ClientPixels
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias ClientProductCatalogs = MetaGraphContracts3.Business.ClientProductCatalogs
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias ClientWhatsappBusinessAccounts = MetaGraphContracts3.Business.ClientWhatsappBusinessAccounts
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias Clients = MetaGraphContracts3.Business.Clients
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias CollaborativeAdsCollaborationRequests = MetaGraphContracts3.Business.CollaborativeAdsCollaborationRequests
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias CollaborativeAdsSuggestedPartners = MetaGraphContracts3.Business.CollaborativeAdsSuggestedPartners
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias CommerceMerchantSettings = MetaGraphContracts3.Business.CommerceMerchantSettings
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias CpasBusinessSetupConfig = MetaGraphContracts3.Business.CpasBusinessSetupConfig
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias CpasMerchantConfig = MetaGraphContracts3.Business.CpasMerchantConfig
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias Creditcards = MetaGraphContracts3.Business.Creditcards
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias EventSourceGroups = MetaGraphContracts3.Business.EventSourceGroups
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias Extendedcreditapplications = MetaGraphContracts3.Business.Extendedcreditapplications
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias Extendedcredits = MetaGraphContracts3.Business.Extendedcredits
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias InitiatedAudienceSharingRequests = MetaGraphContracts3.Business.InitiatedAudienceSharingRequests
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias InstagramAccounts = MetaGraphContracts3.Business.InstagramAccounts
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias InstagramBusinessAccounts = MetaGraphContracts3.Business.InstagramBusinessAccounts
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias ManagedBusinesses = MetaGraphContracts3.Business.ManagedBusinesses
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias ManagedPartnerAdsFundingSourceDetails = MetaGraphContracts3.Business.ManagedPartnerAdsFundingSourceDetails
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias ManagedPartnerBusinesses = MetaGraphContracts3.Business.ManagedPartnerBusinesses
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias OpenbridgeConfigurations = MetaGraphContracts3.Business.OpenbridgeConfigurations
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias OwnedAdAccounts = MetaGraphContracts3.Business.OwnedAdAccounts
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias OwnedApps = MetaGraphContracts3.Business.OwnedApps
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias OwnedBusinesses = MetaGraphContracts3.Business.OwnedBusinesses
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias OwnedInstagramAccounts = MetaGraphContracts3.Business.OwnedInstagramAccounts
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias OwnedInstagramAssets = MetaGraphContracts3.Business.OwnedInstagramAssets
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias OwnedOffsiteSignalContainerBusinessObjects = MetaGraphContracts3.Business.OwnedOffsiteSignalContainerBusinessObjects
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias OwnedPages = MetaGraphContracts3.Business.OwnedPages
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias OwnedPixels = MetaGraphContracts3.Business.OwnedPixels
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias OwnedProductCatalogs = MetaGraphContracts3.Business.OwnedProductCatalogs
+}
+
+extension MetaGraphContracts12.Business {
+    public typealias OwnedWhatsappBusinessAccounts = MetaGraphContracts3.Business.OwnedWhatsappBusinessAccounts
+}
 
-extension MetaGraphContracts12.Page {
-    public typealias Photos = MetaGraphContracts3.Page.Photos
+extension MetaGraphContracts12.Business {
+    public typealias Pages = MetaGraphContracts3.Business.Pages
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias Picture = MetaGraphContracts3.Page.Picture
+extension MetaGraphContracts12.Business {
+    public typealias PartnerAccountLinking = MetaGraphContracts3.Business.PartnerAccountLinking
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias Posts = MetaGraphContracts3.Page.Posts
+extension MetaGraphContracts12.Business {
+    public typealias PendingClientAdAccounts = MetaGraphContracts3.Business.PendingClientAdAccounts
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias ProductCatalogs = MetaGraphContracts3.Page.ProductCatalogs
+extension MetaGraphContracts12.Business {
+    public typealias PendingClientApps = MetaGraphContracts3.Business.PendingClientApps
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias PublishedPosts = MetaGraphContracts3.Page.PublishedPosts
+extension MetaGraphContracts12.Business {
+    public typealias PendingClientPages = MetaGraphContracts3.Business.PendingClientPages
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias Ratings = MetaGraphContracts3.Page.Ratings
+extension MetaGraphContracts12.Business {
+    public typealias PendingOwnedAdAccounts = MetaGraphContracts3.Business.PendingOwnedAdAccounts
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias Roles = MetaGraphContracts3.Page.Roles
+extension MetaGraphContracts12.Business {
+    public typealias PendingOwnedPages = MetaGraphContracts3.Business.PendingOwnedPages
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias RtbDynamicPosts = MetaGraphContracts3.Page.RtbDynamicPosts
+extension MetaGraphContracts12.Business {
+    public typealias PendingSharedOffsiteSignalContainerBusinessObjects = MetaGraphContracts3.Business.PendingSharedOffsiteSignalContainerBusinessObjects
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias ScheduledPosts = MetaGraphContracts3.Page.ScheduledPosts
+extension MetaGraphContracts12.Business {
+    public typealias PendingUsers = MetaGraphContracts3.Business.PendingUsers
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias Settings = MetaGraphContracts3.Page.Settings
+extension MetaGraphContracts12.Business {
+    public typealias Picture = MetaGraphContracts3.Business.Picture
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias ShopSetupStatus = MetaGraphContracts3.Page.ShopSetupStatus
+extension MetaGraphContracts12.Business {
+    public typealias PreverifiedNumbers = MetaGraphContracts3.Business.PreverifiedNumbers
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias SpaceParticipants = MetaGraphContracts3.Page.SpaceParticipants
+extension MetaGraphContracts12.Business {
+    public typealias ReceivedAudienceSharingRequests = MetaGraphContracts3.Business.ReceivedAudienceSharingRequests
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias StoreLocations = MetaGraphContracts3.Page.StoreLocations
+extension MetaGraphContracts12.Business {
+    public typealias ResellerGuidances = MetaGraphContracts3.Business.ResellerGuidances
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias Stories = MetaGraphContracts3.Page.Stories
+extension MetaGraphContracts12.Business {
+    public typealias SelfCertifiedWhatsappBusinessSubmissions = MetaGraphContracts3.Business.SelfCertifiedWhatsappBusinessSubmissions
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias SubscribedApps = MetaGraphContracts3.Page.SubscribedApps
+extension MetaGraphContracts12.Business {
+    public typealias SharePreverifiedNumbers = MetaGraphContracts3.Business.SharePreverifiedNumbers
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias Tabs = MetaGraphContracts3.Page.Tabs
+extension MetaGraphContracts12.Business {
+    public typealias SystemUsers = MetaGraphContracts3.Business.SystemUsers
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias Tagged = MetaGraphContracts3.Page.Tagged
+extension MetaGraphContracts12.Business {
+    public typealias ThirdPartyMeasurementReportDataset = MetaGraphContracts3.Business.ThirdPartyMeasurementReportDataset
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias ThreadOwner = MetaGraphContracts3.Page.ThreadOwner
+extension MetaGraphContracts12.Business {
+    public typealias Agreement = MetaGraphContracts3.Business.Agreement
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias Threads = MetaGraphContracts3.Page.Threads
+extension MetaGraphContracts12.Business {
+    public typealias Asset = MetaGraphContracts3.Business.Asset
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias VideoCopyrightRules = MetaGraphContracts3.Page.VideoCopyrightRules
+extension MetaGraphContracts12.Business {
+    public typealias CatalogAdvertiserInsights = MetaGraphContracts3.Business.CatalogAdvertiserInsights
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias VideoLists = MetaGraphContracts3.Page.VideoLists
+extension MetaGraphContracts12.Business {
+    public typealias CreativeFolder = MetaGraphContracts3.Business.CreativeFolder
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias VideoReels = MetaGraphContracts3.Page.VideoReels
+extension MetaGraphContracts12.Business {
+    public typealias FranchiseConfig = MetaGraphContracts4.Business.FranchiseConfig
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias Videos = MetaGraphContracts3.Page.Videos
+extension MetaGraphContracts12.Business {
+    public typealias Image = MetaGraphContracts4.Business.Image
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias VisitorPosts = MetaGraphContracts3.Page.VisitorPosts
+extension MetaGraphContracts12.Business {
+    public typealias ObjectTransferOwnershipAgreement = MetaGraphContracts4.Business.ObjectTransferOwnershipAgreement
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias WelcomeMessageFlows = MetaGraphContracts3.Page.WelcomeMessageFlows
+extension MetaGraphContracts12.Business {
+    public typealias Owned = MetaGraphContracts4.Business.Owned
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias CallToAction = MetaGraphContracts3.Page.CallToAction
+extension MetaGraphContracts12.Business {
+    public typealias Project = MetaGraphContracts4.Business.Project
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias InsightsAsyncExportRun = MetaGraphContracts3.Page.InsightsAsyncExportRun
+extension MetaGraphContracts12.Business {
+    public typealias Recommendations = MetaGraphContracts4.Business.Recommendations
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias LeadsAccessConfig = MetaGraphContracts3.Page.LeadsAccessConfig
+extension MetaGraphContracts12.Business {
+    public typealias RequestNode = MetaGraphContracts4.Business.RequestNode
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias OwnedProductCatalog = MetaGraphContracts3.Page.OwnedProductCatalog
+extension MetaGraphContracts12.Business {
+    public typealias RoleRequest = MetaGraphContracts4.Business.RoleRequest
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias Post = MetaGraphContracts3.Page.Post
+extension MetaGraphContracts12.Business {
+    public typealias Tag = MetaGraphContracts4.Business.Tag
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias UpcomingChange = MetaGraphContracts4.Page.UpcomingChange
+extension MetaGraphContracts12.Business {
+    public typealias User = MetaGraphContracts4.Business.User
 }
 
-extension MetaGraphContracts12.Page {
-    public typealias UserMessageThreadLabel = MetaGraphContracts4.Page.UserMessageThreadLabel
+extension MetaGraphContracts12.Business {
+    public typealias Video = MetaGraphContracts4.Business.Video
 }

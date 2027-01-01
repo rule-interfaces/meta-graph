@@ -21,49 +21,44 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Meta_Graph_Types_1
-public import Meta_Graph_Types_2
 
 extension Meta.Graph {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BusinessImage: Hashable, Sendable, JSON.Coded {
-        public var business: Meta.Graph.Business?
-        public var creationTime: String?
-        public var hash: String?
-        public var height: Int64?
+    public struct AppRequest: Hashable, Sendable, JSON.Coded {
+        public var actionType: String?
+        public var application: Meta.Graph.Application?
+        public var createdTime: String?
+        public var data: String?
+        public var from: JSON?
         public var id: String?
-        public var mediaLibraryUrl: String?
-        public var name: String?
-        public var url: String?
-        @Named("url_128")
-        public var url128: String?
-        public var width: Int64?
+        public var message: String?
+        public var object: JSON?
+        public var to: JSON?
 
+        @inline(never)
         public init(
-            business: Meta.Graph.Business? = nil,
-            creationTime: String? = nil,
-            hash: String? = nil,
-            height: Int64? = nil,
+            actionType: String? = nil,
+            application: Meta.Graph.Application? = nil,
+            createdTime: String? = nil,
+            data: String? = nil,
+            from: JSON? = nil,
             id: String? = nil,
-            mediaLibraryUrl: String? = nil,
-            name: String? = nil,
-            url: String? = nil,
-            url128: String? = nil,
-            width: Int64? = nil
+            message: String? = nil,
+            object: JSON? = nil,
+            to: JSON? = nil
         ) {
-            self.business = business
-            self.creationTime = creationTime
-            self.hash = hash
-            self.height = height
+            self.actionType = actionType
+            self.application = application
+            self.createdTime = createdTime
+            self.data = data
+            self.from = from
             self.id = id
-            self.mediaLibraryUrl = mediaLibraryUrl
-            self.name = name
-            self.url = url
-            self.url128 = url128
-            self.width = width
+            self.message = message
+            self.object = object
+            self.to = to
         }
     }
 }

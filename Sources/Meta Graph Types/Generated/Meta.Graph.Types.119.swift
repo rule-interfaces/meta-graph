@@ -21,120 +21,19 @@
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import Meta_Graph_Types_1
 
 extension Meta.Graph {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct BusinessForm: Hashable, Sendable, Form.Coded {
-        public var blockOfflineAnalytics: Bool?
-        public var collaborativeAdsManagedPartnerBusinessInfo: Meta.Graph.Looped<Meta.Graph.ManagedPartnerBusinessForm>?
-        public var collaborativeAdsManagedPartnerEligibility: Meta.Graph.BusinessManagedPartnerEligibilityForm?
-        public var collaborativeAdsPartnerPremiumOptions: Meta.Graph.BusinessPartnerPremiumOptionsForm?
-        public var createdBy: [String: String]?
-        public var createdTime: String?
-        public var extendedUpdatedTime: String?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PageLeadsAccessConfig: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var isHidden: Bool?
-        public var link: String?
-        public var marketingMessagesOnboardingStatus: Meta.Graph.MarketingMessagesOnboardingStatusForm?
-        public var name: String?
-        public var primaryPage: Meta.Graph.Looped<Meta.Graph.PageForm>?
-        public var profilePictureUri: String?
-        public var timezoneId: Int64?
-        public var twoFactorType: String?
-        public var updatedBy: [String: String]?
-        public var updatedTime: String?
-        public var userAccessExpireTime: String?
-        public var verificationStatus: Meta.Graph.BusinessForm.VerificationStatus?
-        public var vertical: String?
-        public var verticalId: Int64?
-        public var whatsappBusinessManagerMessagingLimit: Meta.Graph.BusinessForm.WhatsappBusinessManagerMessagingLimit?
+        public var page: Meta.Graph.Indirect<Meta.Graph.Page>?
 
-        public init(
-            blockOfflineAnalytics: Bool? = nil,
-            collaborativeAdsManagedPartnerBusinessInfo: Meta.Graph.Looped<Meta.Graph.ManagedPartnerBusinessForm>? = nil,
-            collaborativeAdsManagedPartnerEligibility: Meta.Graph.BusinessManagedPartnerEligibilityForm? = nil,
-            collaborativeAdsPartnerPremiumOptions: Meta.Graph.BusinessPartnerPremiumOptionsForm? = nil,
-            createdBy: [String: String]? = nil,
-            createdTime: String? = nil,
-            extendedUpdatedTime: String? = nil,
-            id: String? = nil,
-            isHidden: Bool? = nil,
-            link: String? = nil,
-            marketingMessagesOnboardingStatus: Meta.Graph.MarketingMessagesOnboardingStatusForm? = nil,
-            name: String? = nil,
-            primaryPage: Meta.Graph.Looped<Meta.Graph.PageForm>? = nil,
-            profilePictureUri: String? = nil,
-            timezoneId: Int64? = nil,
-            twoFactorType: String? = nil,
-            updatedBy: [String: String]? = nil,
-            updatedTime: String? = nil,
-            userAccessExpireTime: String? = nil,
-            verificationStatus: Meta.Graph.BusinessForm.VerificationStatus? = nil,
-            vertical: String? = nil,
-            verticalId: Int64? = nil,
-            whatsappBusinessManagerMessagingLimit: Meta.Graph.BusinessForm.WhatsappBusinessManagerMessagingLimit? = nil
-        ) {
-            self.blockOfflineAnalytics = blockOfflineAnalytics
-            self.collaborativeAdsManagedPartnerBusinessInfo = collaborativeAdsManagedPartnerBusinessInfo
-            self.collaborativeAdsManagedPartnerEligibility = collaborativeAdsManagedPartnerEligibility
-            self.collaborativeAdsPartnerPremiumOptions = collaborativeAdsPartnerPremiumOptions
-            self.createdBy = createdBy
-            self.createdTime = createdTime
-            self.extendedUpdatedTime = extendedUpdatedTime
+        public init(id: String? = nil, page: Meta.Graph.Indirect<Meta.Graph.Page>? = nil) {
             self.id = id
-            self.isHidden = isHidden
-            self.link = link
-            self.marketingMessagesOnboardingStatus = marketingMessagesOnboardingStatus
-            self.name = name
-            self.primaryPage = primaryPage
-            self.profilePictureUri = profilePictureUri
-            self.timezoneId = timezoneId
-            self.twoFactorType = twoFactorType
-            self.updatedBy = updatedBy
-            self.updatedTime = updatedTime
-            self.userAccessExpireTime = userAccessExpireTime
-            self.verificationStatus = verificationStatus
-            self.vertical = vertical
-            self.verticalId = verticalId
-            self.whatsappBusinessManagerMessagingLimit = whatsappBusinessManagerMessagingLimit
+            self.page = page
         }
-    }
-}
-
-extension Meta.Graph.BusinessForm.VerificationStatus {
-    public var description: String { rawValue }
-}
-
-extension Meta.Graph.BusinessForm.WhatsappBusinessManagerMessagingLimit {
-    public var description: String { rawValue }
-}
-
-extension Meta.Graph.BusinessForm {
-    public enum VerificationStatus: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case expired
-        case failed
-        case ineligible
-        case notVerified = "not_verified"
-        case pending
-        case pendingNeedMoreInfo = "pending_need_more_info"
-        case pendingSubmission = "pending_submission"
-        case rejected
-        case revoked
-        case verified
-    }
-}
-
-extension Meta.Graph.BusinessForm {
-    public enum WhatsappBusinessManagerMessagingLimit: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case tier100K = "TIER_100K"
-        case tier10K = "TIER_10K"
-        case tier250 = "TIER_250"
-        case tier2K = "TIER_2K"
-        case tier50 = "TIER_50"
-        case tierUnlimited = "TIER_UNLIMITED"
-        case untiered = "UNTIERED"
     }
 }

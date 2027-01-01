@@ -24,7 +24,7 @@
 public import JSON
 public import Meta_Graph_Calls_1
 public import Meta_Graph_Calls_2
-public import Meta_Graph_Contracts_8
+public import Meta_Graph_Contracts_9
 
 extension Meta.Graph.Path.ProductFeed.ProductFeedUpload {
     public struct Errors: Sendable {
@@ -38,10 +38,10 @@ extension Meta.Graph.Path.ProductFeed.ProductFeedUpload {
 }
 
 extension Meta.Graph.Path.ProductFeed.ProductFeedUpload.Errors {
-    public func get(errorPriority: MetaGraphContracts8.ProductFeed.Upload.Errors.Request.GetQuery.ErrorPriority? = nil) async throws(Meta.Graph.Failure) -> JSON {
+    public func get(errorPriority: MetaGraphContracts9.ProductFeed.Upload.Errors.Request.GetQuery.ErrorPriority? = nil) async throws(Meta.Graph.Failure) -> JSON {
         try await self.contract.productFeed.upload.errors.get(
             productFeedUploadId: self.productFeedUploadId,
-            MetaGraphContracts8.ProductFeed.Upload.Errors.Request.GetQuery(errorPriority: errorPriority)
+            MetaGraphContracts9.ProductFeed.Upload.Errors.Request.GetQuery(errorPriority: errorPriority)
         )
     }
 }
