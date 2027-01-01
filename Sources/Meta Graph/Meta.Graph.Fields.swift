@@ -1,5 +1,5 @@
 extension Meta.Graph {
-    @frozen public struct Fields<Field: RawRepresentable & CaseIterable & Hashable & Sendable>: Hashable, Sendable
+    @frozen public struct Fields<Field: RawRepresentable & CaseIterable & Hashable & Sendable>: Hashable
     where Field.RawValue == String {
         public var names: [Field]
 
