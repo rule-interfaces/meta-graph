@@ -8,6 +8,13 @@ Class: composition.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence).
 
+## Install
+
+- `.package(url: "https://github.com/rule-interfaces/meta-graph", branch: "main")`
+- `.product(name: "Meta Graph", package: "meta-graph")`
+- `.product(name: "Meta Graph HTTP Client", package: "meta-graph")`, which needs `traits: ["HTTPClient"]` on the `.package` line
+- `.product(name: "Meta Graph Test Support", package: "meta-graph")`
+
 ## Start
 
 Read this before you use the package. Most of it is under Meta's licence, not ours.
@@ -16,13 +23,6 @@ Read this before you use the package. Most of it is under Meta's licence, not ou
 - Ours, under the AGPL 3.0 only or the commercial licence: everything else.
 
 [NOTICE.md](NOTICE.md) says more, and each of those folders holds Meta's licence.
-
-## Install
-
-- `.package(url: "https://github.com/rule-interfaces/meta-graph", branch: "main")`
-- `.product(name: "Meta Graph", package: "meta-graph")`
-- `.product(name: "Meta Graph HTTP Client", package: "meta-graph")`, which needs `traits: ["HTTPClient"]` on the `.package` line
-- `.product(name: "Meta Graph Test Support", package: "meta-graph")`
 
 ## Products
 
