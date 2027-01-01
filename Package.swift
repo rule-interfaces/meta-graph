@@ -66,7 +66,6 @@ let package = Package(
                 .product(name: "HTTP Router Form", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "HTTP Router JSON", package: "http-router"),
-                .product(name: "HTTP Router Multipart", package: "http-router"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
@@ -214,15 +213,12 @@ let package = Package(
         .target(
             name: "Meta Graph Contracts 11",
             dependencies: [
-                .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
                 .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Form", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "HTTP Router JSON", package: "http-router"),
-                .product(name: "HTTP Router Multipart", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
@@ -315,7 +311,6 @@ let package = Package(
         .target(
             name: "Meta Graph Contracts 5",
             dependencies: [
-                .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
                 .product(name: "HTTP", package: "http"),
@@ -374,7 +369,6 @@ let package = Package(
         .target(
             name: "Meta Graph Contracts 8",
             dependencies: [
-                .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
                 .product(name: "HTTP", package: "http"),
@@ -432,13 +426,10 @@ let package = Package(
             name: "Meta Graph Types",
             dependencies: [
                 .product(name: "Coder Macros", package: "coder"),
-                .product(name: "Form", package: "form"),
-                .product(name: "Form Macros", package: "form"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
                 .target(name: "Meta Graph Failure"),
                 .target(name: "Meta Graph Types 1"),
-                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
@@ -446,7 +437,6 @@ let package = Package(
             dependencies: [
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
-                .product(name: "Form Macros", package: "form"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
                 .product(name: "Meta", package: "meta-publications"),
