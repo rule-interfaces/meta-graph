@@ -400,22 +400,33 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Meta Graph Types",
+            name: "Meta Graph Failure",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
-                .product(name: "Form", package: "form"),
-                .product(name: "Form Macros", package: "form"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
+                .product(name: "Meta", package: "meta-publications"),
+                .target(name: "Meta Graph Types 1"),
+                .product(name: "Product Macro", package: "product"),
+            ]
+        ),
+        .target(
+            name: "Meta Graph Types",
+            dependencies: [
+                .product(name: "Coder Macros", package: "coder"),
+                .product(name: "Form", package: "form"),
+                .product(name: "Form Macros", package: "form"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "JSON Macros", package: "json"),
+                .target(name: "Meta Graph Failure"),
                 .target(name: "Meta Graph Types 1"),
                 .target(name: "Meta Graph Types 2"),
-                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
