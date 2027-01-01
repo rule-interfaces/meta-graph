@@ -39,6 +39,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -104,6 +105,7 @@ let package = Package(
                 .product(name: "Coder", package: "coder"),
                 .product(name: "ISO 8601-1", package: "iso-8601-1"),
                 .product(name: "JSON", package: "json"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

@@ -10,6 +10,7 @@
     import IETF_RFC_3986
     import IETF_RFC_9110
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension Meta.Graph.Credential {
@@ -21,7 +22,7 @@
     }
 
     extension Meta.Graph.Credential.Test.Integration {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the Graph client sends each call to graph.facebook.com with the call's token`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
@@ -38,7 +39,7 @@
             #expect(request.headers[.authorization].first?.text == "Bearer user")
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the upload client sends the video to rupload.facebook.com`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
