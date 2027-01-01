@@ -27,7 +27,7 @@ public import Interface
 
 extension MetaGraphContracts2.Ad {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Async: Async.Interface, Sendable {
+    public struct Async: MetaGraphContracts2.Ad.Async.Interface, Sendable {
         public protocol Interface {
             var requestNode: MetaGraphContracts2.Ad.Async.RequestNode { get }
             var requestSet: MetaGraphContracts2.Ad.Async.RequestSet { get }
