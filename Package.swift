@@ -524,7 +524,7 @@ let package = Package(
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Coder", package: "coder"),
-                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["HTTPClient"])),
             ]
         ),
     ],
