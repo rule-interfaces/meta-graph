@@ -18,7 +18,7 @@ extension Meta.Graph.Failure {
 extension Meta.Graph.Failure.Test.Unit {
     static func response(_ status: IETF.RFC.`9110`.Status, _ body: String) -> HTTP.Router.Response {
         var response = HTTP.Router.Response(status: status)
-        response.content = Array(body.utf8).map(Byte.init(bitPattern:))
+        response.content = [Byte](utf8: body)
         return response
     }
 

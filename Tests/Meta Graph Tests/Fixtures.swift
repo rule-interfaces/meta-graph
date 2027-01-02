@@ -21,7 +21,7 @@
         var client: HTTP.Client {
             HTTP.Client { [self] request throws(HTTP.Client.Error) in
                 asked.withLock { $0.append(request) }
-                return IETF.RFC.`9110`.Message.Response(status: status, headers: .init([]), content: body.utf8.map { Byte($0) })
+                return IETF.RFC.`9110`.Message.Response(status: status, headers: .init([]), content: [Byte](utf8: body))
             }
         }
 
@@ -29,7 +29,7 @@
     }
 
     func text(_ bytes: [Byte]?) -> String {
-        String(decoding: (bytes ?? []).map(\.bitPattern), as: UTF8.self)
+        String(decoding: bytes ?? [], as: UTF8.self)
     }
 
     func bearer(_ token: String) throws(IETF.RFC.`6750`.Bearer.Error) -> IETF.RFC.`6750`.Bearer {
